@@ -70,9 +70,24 @@ const naturalSizes = new Map<string, { w: number; h: number }>();
 // the dark header a few hundred ms later. Ready later than this, it fades in like any other.
 const INSTANT_WINDOW_MS = 100;
 
+// The fade from the blurhash to the photo: slow enough to read as the picture sharpening, not a cut. Without a blurhash
+// (the plain dark box) the quicker fade stays.
+const BLUR_FADE = { duration: 600, easing: Easing.inOut(Easing.quad) };
+const QUICK_FADE = { duration: 220, easing: Easing.out(Easing.quad) };
+
+// After a photo has loaded, how long its framing may take to land before it is shown anyway (at whatever crop it has).
+const PLACE_FAILSAFE_MS = 500;
+
+// The photo's size before it loads: the one it had last time it was shown, else its blurhash's aspect ratio (only the
+// ratio matters to its framing). Laid out at its framing from the first frame, the photo appears in place; framed only
+// once it had loaded, a slow photo showed at the header's plain crop first and then visibly resized to its framing.
+const seedSize = (remote: string | undefined, placeholder: Placeholder | null) =>
+  (remote ? naturalSizes.get(remote) : undefined) ?? (placeholder ? { w: placeholder.aspect * 1000, h: 1000 } : undefined);
+const sameAspect = (a: { w: number; h: number }, b: { w: number; h: number }) => Math.abs(a.w / a.h - b.w / b.h) < 0.01 * (a.w / a.h);
+
 function FramedImage({ instant, onLoad, style, subject, frame, remote, uri, placeholder }: Inner & { frame: AnimatedFrame }) {
   const opacity = useSharedValue(0);
-  const known = remote ? naturalSizes.get(remote) : undefined;
+  const known = seedSize(remote, placeholder);
   const naturalW = useSharedValue(known?.w ?? 0), naturalH = useSharedValue(known?.h ?? 0);
   // The photo's laid-out width (onLayout). The framing transform below assumes the photo's box already has its framing
   // size; until the layout has caught up it is left off, and the box (the header's full size, 'cover') fills the header.
@@ -84,20 +99,23 @@ function FramedImage({ instant, onLoad, style, subject, frame, remote, uri, plac
   // (the first destination opened after a launch) used to fade in at once, at the plain centred crop it has before its
   // size is known, and then jump to its framing when that layout landed, a few frames late (later still mid-slide).
   const placed = useSharedValue(known ? 1 : 0);
+  // The photo has loaded: it is shown once it has, and is placed. (Shown on a timer instead, a photo slower than the
+  // timer appeared the moment it arrived, with no fade, at the wrong crop.)
+  const loaded = useSharedValue(0);
   const [mountedAt] = useState(Date.now);
+  const fade = placeholder ? BLUR_FADE : QUICK_FADE;
   const fadeIn = () => {
     'worklet';
-    opacity.value = instant && Date.now() - mountedAt < INSTANT_WINDOW_MS ? 1 : withTiming(1, { duration: 220, easing: Easing.out(Easing.quad) });
+    opacity.value = instant && Date.now() - mountedAt < INSTANT_WINDOW_MS ? 1 : withTiming(1, fade);
   };
   useAnimatedReaction(() => {
     const nw = naturalW.value, nh = naturalH.value;
     if (placed.value || !nw || !nh) return false;
     const a = subjectCoverRectUI(frame.width, frame.fullH, nw, nh, sx, sy, zoom);
     return laidW.value > 0 && Math.abs(laidW.value - a.width) <= 1 && Math.abs(laidY.value - a.top) <= 1;
-  }, (now, prev) => { if (now && !prev) { placed.value = 1; fadeIn(); } });
-  const show = () => { if (placed.value) fadeIn(); };
-  // Failsafe, as in BoxImage: shown after a moment whatever happened (at the plain crop, if the framing never landed).
-  useEffect(() => { const t = setTimeout(() => { placed.value = 1; fadeIn(); }, 1500); return () => clearTimeout(t); }, []);
+  }, (now, prev) => { if (now && !prev) { placed.value = 1; if (loaded.value) fadeIn(); } });
+  const failsafe = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (failsafe.current) clearTimeout(failsafe.current); }, []);
   // Laid out once at the full-height framing; the move toward the shortest framing is a transform (both framings cover
   // the box at the photo's own aspect, so one is the other scaled and moved). Animating left/top/width/height instead
   // re-laid-out the screen on every frame of a sheet drag.
@@ -143,10 +161,14 @@ function FramedImage({ instant, onLoad, style, subject, frame, remote, uri, plac
           onLoad={e => {
             const size = loadedSize(e);
             if (size) {
+              // A real size that differs from the seeded one re-frames the photo, and it waits (hidden) for that layout.
+              if (known && !sameAspect(known, size)) { placed.value = 0; laidW.value = 0; }
               naturalW.value = size.w; naturalH.value = size.h;
               if (remote) naturalSizes.set(remote, size);
             }
-            show();
+            loaded.value = 1;
+            if (placed.value) fadeIn();
+            else failsafe.current = setTimeout(() => { placed.value = 1; fadeIn(); }, PLACE_FAILSAFE_MS);
             onLoad?.();
           }}
         />
@@ -156,36 +178,36 @@ function FramedImage({ instant, onLoad, style, subject, frame, remote, uri, plac
 }
 
 // `fadeMs`: a slower, gentler fade (ease in and out) than the default quick one, for a photo arriving over a dark tile.
-function BoxImage({ instant, onLoad, style, subject, fadeMs, uri, fit, placeholder }: Inner) {
+function BoxImage({ instant, onLoad, style, subject, fadeMs, remote, uri, fit, placeholder }: Inner) {
   const opacity = useSharedValue(instant && !subject ? 1 : 0);
   const animStyle = useAnimatedStyle(() => ({ opacity: opacity.value }));
   const [box, setBox] = useState<{ w: number; h: number } | null>(null);
-  const [natural, setNatural] = useState<{ w: number; h: number } | null>(null);
+  // Seeded before the photo loads (seedSize), so a subject photo is laid out at its framing from the first frame.
+  const [natural, setNatural] = useState<{ w: number; h: number } | null>(() => (subject ? seedSize(remote, placeholder) ?? null : null));
+  const [loaded, setLoaded] = useState(false);
   const placed = !!subject && !!box && !!natural;
   const [mountedAt] = useState(Date.now);
 
   const show = () => {
     opacity.value = instant && Date.now() - mountedAt < INSTANT_WINDOW_MS ? 1
-      : withTiming(1, fadeMs ? { duration: fadeMs, easing: Easing.inOut(Easing.quad) } : { duration: 220, easing: Easing.out(Easing.quad) });
+      : withTiming(1, fadeMs ? { duration: fadeMs, easing: Easing.inOut(Easing.quad) } : placeholder ? BLUR_FADE : QUICK_FADE);
   };
-  // A subject photo appears only once it is placed (it is hidden until then even when `instant`).
-  useEffect(() => { if (placed) show(); }, [placed]);
-
-  // Failsafe: the fade is driven by onLoad, and if that event never arrives (a cached image
-  // re-mounted while hidden, say) the photo would sit at opacity 0 over the dark placeholder for
-  // good — the "header image turns black" bug. Fade in regardless after a moment.
+  // Shown once it has loaded and (a subject photo) is placed: never on a timer before it has loaded, which showed a slow
+  // photo the moment it arrived, unfaded and at the wrong crop.
   useEffect(() => {
-    if (instant && !subject) return;
-    const t = setTimeout(show, 1500);
+    if (!loaded) return;
+    if (!subject) { if (!instant) show(); return; }
+    if (placed) { show(); return; }
+    const t = setTimeout(show, PLACE_FAILSAFE_MS);   // its framing never landed: shown at the plain crop
     return () => clearTimeout(t);
-  }, []);
+  }, [loaded, placed]);
 
   const handleLoad = (e: ImageLoadEventData) => {
     if (subject) {
       const size = loadedSize(e);
-      if (size) setNatural(size);
-      else show();
-    } else if (!instant) show();
+      if (size && !(natural && sameAspect(natural, size))) setNatural(size);
+    }
+    setLoaded(true);
     onLoad?.();
   };
 
