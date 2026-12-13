@@ -1,6 +1,7 @@
 import { Dimensions, Image, PixelRatio } from 'react-native';
 import { NO_PHOTO, WIKI_IMAGE_OVERRIDES } from '../data/imageOverrides';
 import imageManifest from '../data/imageManifest.json';
+import blurhashes from '../data/blurhashes.json';
 import { buildThumbUrl, manifestKey, type ManifestEntry } from './imageUrl';
 
 // Which Wikimedia image each place uses, resolved ahead of time by scripts/build-image-manifest.ts. With
@@ -9,15 +10,43 @@ import { buildThumbUrl, manifestKey, type ManifestEntry } from './imageUrl';
 // last generated, or one it couldn't find a photo for) falls through to the live lookup below.
 const MANIFEST = (imageManifest as { entries: Record<string, ManifestEntry> }).entries;
 
+// Each photo's blurhash and aspect ratio (scripts/build-blurhashes.py), keyed by the photo's id: its manifest entry's
+// thumbnail template, or its original URL when it has none. Every URL built from the manifest records its photo's id
+// (thumbFrom), so a URL can be matched to its blurhash whatever width was asked for.
+const BLURHASHES = blurhashes as unknown as Record<string, [string, number]>;
+const urlPhotoId = new Map<string, string>();
+const placeholders = new Map<string, Placeholder | null>();
+export type Placeholder = { source: { blurhash: string; width: number; height: number }; aspect: number };
+
+function thumbFrom(entry: ManifestEntry, width: number): string {
+  const url = buildThumbUrl(entry, width);
+  urlPhotoId.set(url, entry.t ?? entry.o);
+  return url;
+}
+
+// The blurred stand-in to show while `url` loads (a stable object per URL), or null for a photo with no blurhash: one
+// found by a live lookup rather than the manifest, or added since build-blurhashes.py last ran.
+export function placeholderFor(url: string | undefined): Placeholder | null {
+  if (!url) return null;
+  let p = placeholders.get(url);
+  if (p !== undefined) return p;
+  const id = urlPhotoId.get(url);
+  const b = id ? BLURHASHES[id] : undefined;
+  // Decoded small: the blurhash only holds 4×3 colours, and expo-image scales the result up to the box.
+  p = b ? { source: { blurhash: b[0], width: 32, height: Math.max(1, Math.round(32 / b[1])) }, aspect: b[1] } : null;
+  placeholders.set(url, p);
+  return p;
+}
+
 // Width to request for a full-width header photo, in pixels. The header shows a roughly square crop
 // of a (usually 3:2) photo at full screen width, so the photo needs ~1.5× the screen's pixel width to
 // fill it without being upscaled — 900px, the old request, was blown up ~2× on a 3× phone.
 // The manifest's thumbnail URL for a place, synchronously (null when the manifest has none, or the place is photoless).
 // Used to tell whether a photo cached on disk is still the one the place uses.
-export function manifestThumbUrl(title: string, width: number): string | null {
+export function manifestThumbUrl(title: string, width: number, context?: string): string | null {
   if (NO_PHOTO.has(title)) return null;
-  const e = MANIFEST[manifestKey(title)];
-  return e ? buildThumbUrl(e, width) : null;
+  const e = MANIFEST[manifestKey(title, context)];
+  return e ? thumbFrom(e, width) : null;
 }
 
 export const HEADER_PX = Math.min(1920, Math.ceil(Dimensions.get('window').width * PixelRatio.get() * 1.5));
@@ -53,7 +82,7 @@ export const thumbCache = new Map<string, string>();
 export async function fetchWikiThumbnail(title: string, width: number, context?: string): Promise<string | null> {
   if (NO_PHOTO.has(title)) return null;   // deliberately photoless: see NO_PHOTO
   const known = MANIFEST[manifestKey(title, context)];
-  if (known) return buildThumbUrl(known, width);
+  if (known) return thumbFrom(known, width);
 
   // A hand-picked photo takes precedence over whatever the article's own lead image is — see
   // WIKI_IMAGE_OVERRIDES for why some places need one. Falls through to the normal lookup if
@@ -121,7 +150,7 @@ export function getOrFetchWikiThumbnail(
  */
 export async function fetchCommonsPhoto(file: string, width: number): Promise<string | null> {
   const known = MANIFEST['File:' + file];
-  if (known) return buildThumbUrl(known, width);
+  if (known) return thumbFrom(known, width);
   return fetchCommonsFileThumbnail(file, width);
 }
 

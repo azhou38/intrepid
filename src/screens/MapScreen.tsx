@@ -1,5 +1,5 @@
 import React, { memo, useRef, useState, useMemo, useCallback, useEffect, useLayoutEffect } from 'react';
-import { flagSource } from '../utils/flags';
+import FlagImage from '../components/FlagImage';
 import { unstable_batchedUpdates, View, StyleSheet, Pressable, Text, Dimensions, Animated, Platform, TextInput, Image, Easing as RNEasing, Keyboard, ScrollView } from 'react-native';
 import Reanimated, { useSharedValue, useAnimatedStyle, useAnimatedReaction, runOnJS, withTiming, Easing, interpolate as rInterpolate, Extrapolation as RExtrapolation, type SharedValue } from 'react-native-reanimated';
 import Svg, { Rect, Path, Circle } from 'react-native-svg';
@@ -1710,20 +1710,6 @@ const CRUMB_ARROW_MS = 250;
 const CRUMB_ARROW_SLOT = 26;
 // A Pressable that takes Reanimated styles (the breadcrumb's country segment, see countryCrumbLeft).
 const AnimatedPressable = Reanimated.createAnimatedComponent(Pressable);
-
-// The country pills' flags, drawn invisibly at the pills' exact size from MapScreen's first render (FlagWarmup), two seconds
-// before the map is ready and the pills mount. React Native's iOS image loader runs four network loads at a time, first come
-// first served: the pills' flags used to wait behind every destination photo queued at start-up and showed seconds late. A
-// view whose image is already in the decoded image cache (same URL, size and resize mode) skips the queue, so the pills
-// draw their flags at once. (A release build's bundled flags skip the queue anyway; see flagSource.)
-const PILL_FLAG_CODES = COUNTRY_GROUPS.map(g => g.countryCode);
-const FlagWarmup = memo(function FlagWarmup() {
-  return (
-    <View pointerEvents="none" style={styles.flagWarmup}>
-      {PILL_FLAG_CODES.map(cc => <Image key={cc} source={flagSource(cc)} style={styles.countryPillFlagImg} resizeMode="cover" />)}
-    </View>
-  );
-});
 
 export default function MapScreen({ onMapReady }: { onMapReady?: () => void } = {}) {
   const insets = useSafeAreaInsets();
@@ -5892,10 +5878,9 @@ const destItems = useMemo((): DestItem[] =>
                 isSelectedPill && (isClusterVisited ? styles.countryPillCircleGlow : styles.countryPillCircleGlowWhite),
               ]}>
                 <View style={styles.countryPillFlagClip}>
-                  <Image
-                    source={flagSource(cluster.countryCode)}
+                  <FlagImage
+                    code={cluster.countryCode}
                     style={styles.countryPillFlagImg}
-                    resizeMode="cover"
                   />
                 </View>
                 {(isSelectedPill || isVisitedHighlighted || isUnvisitedPlain) && (
@@ -6386,7 +6371,6 @@ const destItems = useMemo((): DestItem[] =>
       onTouchCancel={handleRootTouchEnd}
     >
       {/* First in the tree, so its loads are queued before any photo's. */}
-      <FlagWarmup />
 
       {/* ── MAP ──────────────────────────────────────────────────────────── */}
       {styleResolved && (
@@ -6920,7 +6904,7 @@ const destItems = useMemo((): DestItem[] =>
               <View style={styles.breadcrumbPillRow}>
                 <View style={styles.bcFlagCircle}>
                   <View style={styles.bcFlagClip}>
-                    <Image source={flagSource(shownCrumb.countryCode)} style={styles.bcFlagImg} resizeMode="cover" />
+                    <FlagImage code={shownCrumb.countryCode} style={styles.bcFlagImg} />
                   </View>
                 </View>
                 <Text style={styles.breadcrumbTxtLight}>{shownCrumb.country}</Text>
@@ -6934,10 +6918,9 @@ const destItems = useMemo((): DestItem[] =>
               <AnimatedPressable style={[styles.breadcrumbSegmentInactive, destCrumbLeft]} onPress={handleZoomToCountry} hitSlop={6}>
                 <View style={styles.bcFlagCircle}>
                   <View style={styles.bcFlagClip}>
-                    <Image
-                      source={flagSource(shownCrumb.countryCode)}
+                    <FlagImage
+                      code={shownCrumb.countryCode}
                       style={styles.bcFlagImg}
-                      resizeMode="cover"
                     />
                   </View>
                 </View>
@@ -6970,10 +6953,9 @@ const destItems = useMemo((): DestItem[] =>
               <Reanimated.View style={[styles.breadcrumbPillRow, countryCrumbRight]}>
                 <View style={styles.bcFlagCircle}>
                   <View style={styles.bcFlagClip}>
-                    <Image
-                      source={flagSource(selectedCountry!.countryCode)}
+                    <FlagImage
+                      code={selectedCountry!.countryCode}
                       style={styles.bcFlagImg}
-                      resizeMode="cover"
                     />
                   </View>
                 </View>
@@ -7372,7 +7354,6 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   countryPillFlagImg: { width: 22, height: 22 },
-  flagWarmup: { position: 'absolute', left: 0, top: 0, flexDirection: 'row', opacity: 0 },
   countryPillFlagRingClip: {
     position: 'absolute', top: 0, left: 0,
     width: 12, height: 24, overflow: 'hidden',

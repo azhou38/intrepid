@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, type StyleProp, type ImageStyle } from 'react-native';
 import Reanimated, { useSharedValue, useAnimatedStyle, useAnimatedReaction, withTiming, Easing, type SharedValue } from 'react-native-reanimated';
-import type { ImageProps } from 'react-native';
+import { Image as ExpoImage, type ImageLoadEventData } from 'expo-image';
 import { subjectCoverRect, subjectCoverRectUI, type Subject } from '../../utils/subjectCrop';
+import { placeholderFor, type Placeholder } from '../../utils/photoCache';
+import { offlineUri } from '../../utils/offlinePhotos';
 
 /**
  * Drop-in replacement for `Image` that cross-fades in once its data actually loads, instead of
@@ -20,9 +22,41 @@ import { subjectCoverRect, subjectCoverRectUI, type Subject } from '../../utils/
 // rest), instead of being re-fitted to a measured box a frame late at every step.
 export type AnimatedFrame = { width: number; fullH: number; height: SharedValue<number>; minH: SharedValue<number> };
 
-export default function FadeInImage({ instant, onLoad, style, subject, frame, fadeMs, ...rest }: ImageProps & { instant?: boolean; subject?: Subject; frame?: AnimatedFrame; fadeMs?: number }) {
-  if (frame) return <FramedImage instant={instant} onLoad={onLoad} style={style} subject={subject} frame={frame} {...rest} />;
-  return <BoxImage instant={instant} onLoad={onLoad} style={style} subject={subject} fadeMs={fadeMs} {...rest} />;
+// Drawn with expo-image, which keeps every photo in a memory and disk cache of its own (React Native's Image left them to
+// the system's small URL cache, which iOS empties when it likes, so photos already seen downloaded again). While a photo
+// loads, its blurhash (utils/photoCache placeholderFor) shows in its place: its colours and shape, blurred, under the
+// fade, instead of an empty box. A photo kept on the phone (utils/offlinePhotos: visited places) loads from that file.
+type Props = {
+  source: { uri?: string };
+  style?: StyleProp<ImageStyle>;
+  resizeMode?: 'cover' | 'contain' | 'stretch' | 'center';
+  onLoad?: () => void;
+  instant?: boolean;
+  subject?: Subject;
+  frame?: AnimatedFrame;
+  fadeMs?: number;
+};
+type Inner = Omit<Props, 'source' | 'resizeMode'> & { remote?: string; uri?: string; fit: 'cover' | 'contain' | 'fill' | 'none'; placeholder: Placeholder | null };
+
+const FIT = { cover: 'cover', contain: 'contain', stretch: 'fill', center: 'none' } as const;
+
+export default function FadeInImage({ source, resizeMode = 'cover', ...rest }: Props) {
+  const remote = source?.uri;
+  const uri = offlineUri(remote) ?? remote;
+  // A blurred stand-in only behind a photo that will cover its box: around a 'contain' photo it would show as bands.
+  const placeholder = resizeMode === 'cover' ? placeholderFor(remote) : null;
+  const inner = { ...rest, remote, uri, fit: FIT[resizeMode], placeholder };
+  if (rest.frame) return <FramedImage {...inner} frame={rest.frame} />;
+  return <BoxImage {...inner} />;
+}
+
+// A local file is already on the phone: caching it again on disk would only store it twice.
+const cachePolicyFor = (uri?: string) => (uri?.startsWith('file:') ? 'memory' : 'memory-disk');
+const loadedSize = (e: ImageLoadEventData) => (e?.source?.width && e?.source?.height ? { w: e.source.width, h: e.source.height } : null);
+
+// The blurhash, filling the box at the crop the photo will get (the subject placement, from the photo's aspect ratio).
+function PlaceholderImage({ placeholder, rect }: { placeholder: Placeholder; rect: object }) {
+  return <ExpoImage source={placeholder.source} style={rect} contentFit="cover" cachePolicy="memory" />;
 }
 
 // Each photo's pixel size, once it has loaded: a photo shown again (a sheet remounted for the same place, as going back
@@ -36,10 +70,9 @@ const naturalSizes = new Map<string, { w: number; h: number }>();
 // the dark header a few hundred ms later. Ready later than this, it fades in like any other.
 const INSTANT_WINDOW_MS = 100;
 
-function FramedImage({ instant, onLoad, style, subject, frame, ...rest }: ImageProps & { instant?: boolean; subject?: Subject; frame: AnimatedFrame }) {
+function FramedImage({ instant, onLoad, style, subject, frame, remote, uri, placeholder }: Inner & { frame: AnimatedFrame }) {
   const opacity = useSharedValue(0);
-  const uri = (rest.source as { uri?: string } | undefined)?.uri;
-  const known = uri ? naturalSizes.get(uri) : undefined;
+  const known = remote ? naturalSizes.get(remote) : undefined;
   const naturalW = useSharedValue(known?.w ?? 0), naturalH = useSharedValue(known?.h ?? 0);
   // The photo's laid-out width (onLayout). The framing transform below assumes the photo's box already has its framing
   // size; until the layout has caught up it is left off, and the box (the header's full size, 'cover') fills the header.
@@ -95,27 +128,35 @@ function FramedImage({ instant, onLoad, style, subject, frame, ...rest }: ImageP
   });
   return (
     <View style={[style as any, { overflow: 'hidden' }]} pointerEvents="none">
-      <Reanimated.Image
-        {...rest}
-        resizeMode="cover"
+      {placeholder && (
+        <PlaceholderImage placeholder={placeholder} rect={subjectCoverRect(frame.width, frame.fullH, placeholder.aspect, 1, subject)} />
+      )}
+      <Reanimated.View
         style={[layoutStyle, animStyle]}
         onLayout={e => { laidY.value = e.nativeEvent.layout.y; if (laidW.value !== -1) laidW.value = e.nativeEvent.layout.width; }}
-        onLoad={e => {
-          const src = e.nativeEvent?.source;
-          if (src?.width && src?.height) {
-            naturalW.value = src.width; naturalH.value = src.height;
-            if (uri) naturalSizes.set(uri, { w: src.width, h: src.height });
-          }
-          show();
-          onLoad?.(e);
-        }}
-      />
+      >
+        <ExpoImage
+          source={uri ? { uri } : null}
+          style={StyleSheet.absoluteFill}
+          contentFit="cover"
+          cachePolicy={cachePolicyFor(uri)}
+          onLoad={e => {
+            const size = loadedSize(e);
+            if (size) {
+              naturalW.value = size.w; naturalH.value = size.h;
+              if (remote) naturalSizes.set(remote, size);
+            }
+            show();
+            onLoad?.();
+          }}
+        />
+      </Reanimated.View>
     </View>
   );
 }
 
 // `fadeMs`: a slower, gentler fade (ease in and out) than the default quick one, for a photo arriving over a dark tile.
-function BoxImage({ instant, onLoad, style, subject, fadeMs, ...rest }: ImageProps & { instant?: boolean; subject?: Subject; fadeMs?: number }) {
+function BoxImage({ instant, onLoad, style, subject, fadeMs, uri, fit, placeholder }: Inner) {
   const opacity = useSharedValue(instant && !subject ? 1 : 0);
   const animStyle = useAnimatedStyle(() => ({ opacity: opacity.value }));
   const [box, setBox] = useState<{ w: number; h: number } | null>(null);
@@ -139,30 +180,32 @@ function BoxImage({ instant, onLoad, style, subject, fadeMs, ...rest }: ImagePro
     return () => clearTimeout(t);
   }, []);
 
-  const handleLoad: ImageProps['onLoad'] = e => {
+  const handleLoad = (e: ImageLoadEventData) => {
     if (subject) {
-      const src = e.nativeEvent?.source;
-      if (src?.width && src?.height) setNatural({ w: src.width, h: src.height });
+      const size = loadedSize(e);
+      if (size) setNatural(size);
       else show();
     } else if (!instant) show();
-    onLoad?.(e);
+    onLoad?.();
   };
 
-  if (!subject) {
-    return <Reanimated.Image {...rest} style={[style, animStyle]} onLoad={handleLoad} />;
-  }
+  const image = (rect: object) => (
+    <Reanimated.View style={[rect, animStyle]}>
+      <ExpoImage source={uri ? { uri } : null} style={StyleSheet.absoluteFill} contentFit={fit} cachePolicy={cachePolicyFor(uri)} onLoad={handleLoad} />
+    </Reanimated.View>
+  );
+  const placeholderRect = placeholder && box
+    ? subjectCoverRect(box.w, box.h, placeholder.aspect, 1, subject)
+    : StyleSheet.absoluteFill;
+
   return (
     <View
       style={[style as any, { overflow: 'hidden' }]}
       pointerEvents="none"
-      onLayout={ev => { const { width, height } = ev.nativeEvent.layout; setBox({ w: width, h: height }); }}
+      onLayout={subject || placeholder ? ev => { const { width, height } = ev.nativeEvent.layout; setBox({ w: width, h: height }); } : undefined}
     >
-      <Reanimated.Image
-        {...rest}
-        resizeMode="cover"
-        style={[placed ? subjectCoverRect(box!.w, box!.h, natural!.w, natural!.h, subject) : StyleSheet.absoluteFill, animStyle]}
-        onLoad={handleLoad}
-      />
+      {placeholder && <PlaceholderImage placeholder={placeholder} rect={placeholderRect} />}
+      {image(placed ? subjectCoverRect(box!.w, box!.h, natural!.w, natural!.h, subject) : StyleSheet.absoluteFill)}
     </View>
   );
 }

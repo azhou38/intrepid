@@ -1,5 +1,5 @@
 import React from 'react';
-import { flagSource } from '../utils/flags';
+import FlagImage from './FlagImage';
 import { View, Image, StyleProp, ViewStyle } from 'react-native';
 
 interface Props {
@@ -18,10 +18,9 @@ interface Props {
 export default function CircleFlag({ countryCode, size = 20, ring = false, ringColor = '#fff', ringWidth = 2, style }: Props) {
   const img = (
     <View style={{ width: size, height: size, borderRadius: size / 2, overflow: 'hidden', backgroundColor: '#E5E7EB' }}>
-      <Image
-        source={flagSource(countryCode)}
+      <FlagImage
+        code={countryCode}
         style={{ width: size, height: size }}
-        resizeMode="cover"
       />
     </View>
   );

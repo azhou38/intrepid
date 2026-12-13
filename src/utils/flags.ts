@@ -1,4 +1,5 @@
-import type { ImageSourcePropType } from 'react-native';
+import { Image, type ImageSourcePropType } from 'react-native';
+import { Image as ExpoImage } from 'expo-image';
 
 // Country flags ship with the app (assets/flags, flagcdn's 160 px PNGs) so the map's country pins and every other flag
 // show at once on a cold start instead of waiting on one network request each. A code with no bundled file (a country
@@ -210,13 +211,20 @@ const FLAGS: Record<string, ImageSourcePropType> = {
   zw: require('../../assets/flags/zw.png'),
 };
 
-// In a dev build a bundled image is fetched from Metro, which serves it "no-store", so React Native never keeps it in its
-// decoded image cache and every view fetches it again through the image loader's four-at-a-time queue (MapScreen's
-// FlagWarmup could not help: the country pills waited seconds behind the start-up photos). flagcdn's files are cacheable for
-// a month, so a dev build uses them. A release build loads the bundled files directly, which skips the queue.
+// Always the bundled copy, drawn with expo-image (components/FlagImage). A dev build used to load flagcdn's copies instead,
+// because React Native's own Image refetched Metro's bundled images (served "no-store") through its four-at-a-time queue;
+// expo-image keeps them in its own memory and disk cache, so a dev build now shows the bundled files at once too, with no
+// internet involved.
 export function flagSource(countryCode: string): ImageSourcePropType {
   const cc = countryCode.toLowerCase();
-  const remote = { uri: `https://flagcdn.com/w160/${cc}.png` };
-  return __DEV__ ? remote : FLAGS[cc] ?? remote;
+  return FLAGS[cc] ?? { uri: `https://flagcdn.com/w160/${cc}.png` };
 }
 
+// Loads every bundled flag into expo-image's memory cache at launch (a few hundred KB), so the first sheet, profile row or
+// pill to show a flag draws it in its first frame instead of decoding it then.
+export function warmFlags(): void {
+  const uris = Object.values(FLAGS)
+    .map(src => Image.resolveAssetSource(src as number)?.uri)
+    .filter((u): u is string => !!u);
+  ExpoImage.prefetch(uris, 'memory-disk').catch(() => {});
+}

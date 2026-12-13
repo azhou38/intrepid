@@ -1,7 +1,7 @@
 import React, { useRef, useEffect, useLayoutEffect, useState, useCallback, useMemo } from 'react';
+import FlagImage from '../FlagImage';
 import { beginSheetMotion, endSheetMotion, sheetInMotion } from '../../utils/sheetMotion';
 import * as Haptics from 'expo-haptics';
-import { flagSource } from '../../utils/flags';
 import {
   View, Text, StyleSheet, Pressable, Image, Alert,
   Animated, Dimensions, Modal, TextInput, Platform,
@@ -1862,10 +1862,9 @@ function DestinationSheet({
                 <View style={st.heroMeta}>
                   <View style={st.heroFlagCircle}>
                     <View style={st.heroFlagClip}>
-                      <Image
-                        source={flagSource(destination.countryCode)}
+                      <FlagImage
+                        code={destination.countryCode}
                         style={st.heroFlagImg}
-                        resizeMode="cover"
                       />
                     </View>
                   </View>
@@ -2038,7 +2037,7 @@ function DestinationSheet({
               <View style={[st.commRatingRow, { marginTop: 0 }]}>
                 <View style={st.peekFlagCircle}>
                   <View style={st.peekFlagClip}>
-                    <Image source={flagSource(destination.countryCode)} style={st.peekFlagImg} resizeMode="cover" />
+                    <FlagImage code={destination.countryCode} style={st.peekFlagImg} />
                   </View>
                 </View>
                 <Text style={[st.peekMetaTxt, st.peekCountry]} numberOfLines={1}>{destination.country}</Text>

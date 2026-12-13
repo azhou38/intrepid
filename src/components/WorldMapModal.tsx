@@ -1,4 +1,5 @@
 import React, { memo, useEffect, useMemo, useRef, useState } from 'react';
+import BundledFlag from './FlagImage';
 import { Modal, View, Text, Pressable, StyleSheet, Image } from 'react-native';
 import MapboxGL from '@rnmapbox/maps';
 import Svg, { Defs, LinearGradient as SvgLinearGradient, Stop, Rect } from 'react-native-svg';
@@ -8,7 +9,6 @@ import { X } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import CircleFlag from './CircleFlag';
 import CountryPhoto from './CountryPhoto';
-import { flagSource } from '../utils/flags';
 import EntityPhoto from './Map/EntityPhoto';
 import PhotoPlaceholder from './Map/PhotoPlaceholder';
 import { thumbCache, getOrFetchWikiThumbnail } from '../utils/photoCache';
@@ -67,7 +67,7 @@ const FlagImage = memo(function FlagImage({ code }: { code: string }) {
         <View style={{ width: outer, height: outer, borderRadius: outer / 2, backgroundColor: 'rgba(0,0,0,0.14)', alignItems: 'center', justifyContent: 'center' }}>
           <View style={{ width: outer - 2, height: outer - 2, borderRadius: (outer - 2) / 2, backgroundColor: 'white', alignItems: 'center', justifyContent: 'center' }}>
             <View style={{ width: FLAG_SIZE, height: FLAG_SIZE, borderRadius: FLAG_SIZE / 2, overflow: 'hidden', backgroundColor: '#E5E7EB' }}>
-              <Image source={flagSource(code)} style={{ width: FLAG_SIZE, height: FLAG_SIZE }} resizeMode="cover" onLoad={() => setTimeout(refresh, 30)} />
+              <BundledFlag code={code} style={{ width: FLAG_SIZE, height: FLAG_SIZE }} onLoad={() => setTimeout(refresh, 30)} />
             </View>
           </View>
         </View>

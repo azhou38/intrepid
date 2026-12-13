@@ -14,6 +14,10 @@ import Reanimated, { useSharedValue, useAnimatedStyle, useFrameCallback, runOnJS
 import MapScreen     from './src/screens/MapScreen';
 import { ShadowSync, syncAfterTouch } from './src/utils/shadowSync';
 import ProfileScreen from './src/screens/ProfileScreen';
+import { useKeepVisitedPhotosOffline } from './src/utils/offlinePhotos';
+import { warmFlags } from './src/utils/flags';
+
+warmFlags();
 
 class ErrorBoundary extends React.Component<
   { children: React.ReactNode },
@@ -112,6 +116,12 @@ function AnimatedTabButton({ children, onPress, onLongPress, style, ...rest }: a
   );
 }
 
+// Keeps visited places' photos on the phone (utils/offlinePhotos). Its own component, so a visit change re-renders only this.
+function OfflinePhotoKeeper() {
+  useKeepVisitedPhotosOffline();
+  return null;
+}
+
 export default function App() {
   const [fontsLoaded, fontError] = useFonts({ PlayfairDisplay_700Bold });
   if (fontError) {
@@ -142,6 +152,7 @@ export default function App() {
       <GestureHandlerRootView style={{ flex: 1 }}>
       <View style={{ flex: 1 }} onTouchEndCapture={syncAfterTouch} onTouchCancel={syncAfterTouch}>
         <ShadowSync />
+        <OfflinePhotoKeeper />
         <SafeAreaProvider>
           <StatusBar style="dark" />
           {fontGateOpen && (

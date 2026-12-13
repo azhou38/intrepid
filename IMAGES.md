@@ -149,7 +149,10 @@ Without network access (this applies to some sessions) you cannot see Commons: d
 ```bash
 npx tsx scripts/check-destination-headers.ts   # offline: every destination has a hand-picked header
 npx tsx scripts/build-image-manifest.ts        # needs Commons; refuses to run if a header is missing
+python3 scripts/build-blurhashes.py            # needs network; blurred placeholders for any photo new to the manifest
 ```
+
+**Blurhash placeholders.** While a photo loads, the app shows its blurhash: a short code for a blurred version of it, so the card shows the photo's colours and shape at once instead of an empty box. `scripts/build-blurhashes.py` computes them from each photo's 120 px thumbnail into `src/data/blurhashes.json`, keyed by the manifest entry's thumbnail template (or original URL). It is incremental, so run it after every manifest rebuild and commit the JSON with the manifest. A photo with no hash just shows the plain grey box while it loads.
 
 The manifest build resolves every file, records its size and credit, and lists headers that are too small or too wide: fix those and re-run. Commit the rebuilt `src/data/imageManifest.json`.
 

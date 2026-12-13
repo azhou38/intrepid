@@ -1,4 +1,5 @@
 import React, { useRef, useEffect, useLayoutEffect, useState, useMemo, useCallback } from 'react';
+import FlagImage from '../FlagImage';
 import { beginSheetMotion, endSheetMotion, sheetInMotion } from '../../utils/sheetMotion';
 import {
   View, Text, StyleSheet, Pressable, ScrollView, Alert,
@@ -34,7 +35,6 @@ import { showVisitToast } from './VisitToast';
 import { buildThumbUrl, type ManifestEntry } from '../../utils/imageUrl';
 import spotGalleries from '../../data/spotGalleries.json';
 import CircleFlag from '../CircleFlag';
-import { flagSource } from '../../utils/flags';
 import { CARD_SCRIM_FADE, CARD_SCRIM_ABOVE, cardScrimStops } from './cardScrim';
 import { fitNameSizeExact, breakNameLinesExact } from '../../utils/fitNameFontSize';
 import { photoSubject } from '../../utils/subjectCrop';
@@ -1715,7 +1715,7 @@ isVisited ? (
                 {!!spotCountryCode(activeSpot) && (
                   <View style={st.peekFlagCircle}>
                     <View style={st.peekFlagClip}>
-                      <Image source={flagSource(spotCountryCode(activeSpot)!)} style={st.peekFlagImg} resizeMode="cover" />
+                      <FlagImage code={spotCountryCode(activeSpot)!} style={st.peekFlagImg} />
                     </View>
                   </View>
                 )}
