@@ -17,6 +17,7 @@ Each hash is computed from the photo's smallest thumbnail (120 px), so a full ru
 import io
 import json
 import math
+import re
 import sys
 import time
 import urllib.request
@@ -34,7 +35,7 @@ COMPONENTS_X, COMPONENTS_Y = 4, 3
 SAMPLE_W = 32                      # the thumbnail is shrunk to this width before hashing: plenty for 4x3 components
 THUMB_STEPS = [120, 250, 500, 960, 1280, 1920]   # mirror of src/utils/imageUrl.ts
 UA = 'IntrepidBlurhashBuilder/1.0 (offline placeholder generation; python-urllib)'
-WORKERS = 6
+WORKERS = 3
 
 B83 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz#$%*+,-.:;=?@[]^_{|}~'
 
@@ -85,7 +86,15 @@ def small_url(entry: dict) -> str:
     """The entry's 120 px thumbnail (the same width rule as buildThumbUrl), else its original."""
     t, ow = entry.get('t'), entry.get('ow') or 0
     fit = [s for s in THUMB_STEPS if s <= ow]
-    return t.replace('{w}', str(fit[0])) if t and fit else entry['o']
+    if t and fit:
+        return t.replace('{w}', str(fit[0]))
+    # A Commons original with no thumbnail template: Wikimedia throttles scripts that download originals, and asks for a
+    # thumbnail instead, which any original wider than 120 px has at /thumb/<path>/120px-<name>.
+    m = re.match(r'https://upload\.wikimedia\.org/wikipedia/commons/(\w/\w\w)/([^?]+)', entry['o'])
+    if m and ow > 120:
+        name = m.group(2)
+        return f'https://upload.wikimedia.org/wikipedia/commons/thumb/{m.group(1)}/{name}/120px-{name}' + ('.png' if name.lower().endswith(('.svg', '.tif', '.tiff')) else '')
+    return entry['o']
 
 
 def fetch(url: str) -> bytes:
