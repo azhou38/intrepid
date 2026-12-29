@@ -1,0 +1,3 @@
+- Lomaiviti/Lau/Rotuma additions: 29/11/10; fiji.travel 403 (needs browser)
+- Vanua Levu additions: 54; fiji.travel Taveuni/Vanua Levu pages 403; Waisali Rainforest reported closed
+- Wikivoyage has no page for Navua, Mana Island, Malolo, Ba (Fiji), Tavua, Beqa (checked: missing, not unresolved)
