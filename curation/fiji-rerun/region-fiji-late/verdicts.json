@@ -1,0 +1,538 @@
+[
+ {
+  "name": "Sailors Beach",
+  "region": "fiji-viti-levu-west",
+  "verdict": "reject",
+  "rule": "3 distinct draw",
+  "reason": "The name is a beach resort at Newtown, Nadi (its own site, sailorsbeachfiji.com), on the Wailoaloa beachfront already kept. Against rejecting: Tourism Fiji gives it a place page.",
+  "counted_sources": [
+   "https://www.fiji.travel/places-to-go/nadi/places/sailors-beach"
+  ],
+  "wiki": null,
+  "coordinates": null,
+  "coordinates_source": null,
+  "pin_confidence": "LOW",
+  "duplicate_of": "Wailoaloa Beach"
+ },
+ {
+  "name": "Maui Bay Beach",
+  "region": "fiji-viti-levu-west",
+  "verdict": "keep",
+  "rule": "1-4, second-tier beach",
+  "reason": "Tourism Fiji place page and its best public beaches on Viti Levu list; a beach with reef pools. Against: one publisher only.",
+  "counted_sources": [
+   "https://www.fiji.travel/places-to-go/coral-coast/places/maui-bay-beach",
+   "https://www.fiji.travel/things-to-do/family-adventures/best-public-beaches-on-viti-levu"
+  ],
+  "wiki": null,
+  "coordinates": {
+   "lat": -18.203558,
+   "lng": 177.68
+  },
+  "coordinates_source": "commons: median of 3 geotagged files",
+  "pin_confidence": "LOW",
+  "duplicate_of": null
+ },
+ {
+  "name": "Cuvu Beach",
+  "region": "fiji-viti-levu-west",
+  "verdict": "keep",
+  "rule": "1-4, second-tier beach",
+  "reason": "Tourism Fiji place page and best public beaches list; a public swimming and picnic beach. Against: one publisher only, few facilities.",
+  "counted_sources": [
+   "https://www.fiji.travel/places-to-go/coral-coast/places/cuvu-beach",
+   "https://www.fiji.travel/things-to-do/family-adventures/best-public-beaches-on-viti-levu"
+  ],
+  "wiki": null,
+  "coordinates": {
+   "lat": -18.13414,
+   "lng": 177.415706
+  },
+  "coordinates_source": "OSM natural=beach",
+  "pin_confidence": "MEDIUM",
+  "duplicate_of": null
+ },
+ {
+  "name": "Big Bula Waterpark",
+  "region": "fiji-viti-levu-west",
+  "verdict": "review",
+  "rule": "3 distinct draw",
+  "reason": "Wikivoyage and Tourism Fiji name a ticketed water park, a half-day permanent visit. Against: Denarau Island is already kept partly for this waterpark, and the Wikivoyage listing dates from 2017, so current opening is unverified.",
+  "counted_sources": [
+   "https://en.wikivoyage.org/wiki/Denarau_Island",
+   "https://www.fiji.travel/places-to-go/denurau-island/locations/top-things-to-do-in-denarau"
+  ],
+  "wiki": null,
+  "coordinates": {
+   "lat": -17.77169,
+   "lng": 177.372153
+  },
+  "coordinates_source": "OSM tourism=attraction",
+  "pin_confidence": "MEDIUM",
+  "duplicate_of": null
+ },
+ {
+  "name": "Port Denarau Marina",
+  "region": "fiji-viti-levu-west",
+  "verdict": "reject",
+  "rule": "2-3: shopping centre, part of a kept place",
+  "reason": "A marina and shopping mall (Tourism Fiji titles the page marina shopping); part of Denarau Island. It is also the ferry departure point, which is not a spot.",
+  "counted_sources": [
+   "https://www.fiji.travel/places-to-go/denurau-island/places/port-denarau-marina-shopping"
+  ],
+  "wiki": null,
+  "coordinates": null,
+  "coordinates_source": null,
+  "pin_confidence": "LOW",
+  "duplicate_of": "Denarau Island"
+ },
+ {
+  "name": "Bulaccino Organic Farm",
+  "region": "fiji-viti-levu-west",
+  "verdict": "reject",
+  "rule": "operator, not a place",
+  "reason": "A coffee company farm tour named by Tourism Fiji only. Against rejecting: the farm can be toured.",
+  "counted_sources": [
+   "https://www.fiji.travel/places-to-go/nadi/places/bulaccino-organic-farm-tour"
+  ],
+  "wiki": null,
+  "coordinates": null,
+  "coordinates_source": null,
+  "pin_confidence": "LOW",
+  "duplicate_of": null
+ },
+ {
+  "name": "Pacific Harbour Beach",
+  "region": "fiji-viti-levu-central",
+  "verdict": "keep",
+  "rule": "1-4, second-tier beach",
+  "reason": "Tourism Fiji place page and best public beaches list name the beach itself. Against: one publisher, and Pacific Harbour town is only in review.",
+  "counted_sources": [
+   "https://www.fiji.travel/places-to-go/pacific-harbour/places/pacific-harbour-beach",
+   "https://www.fiji.travel/things-to-do/family-adventures/best-public-beaches-on-viti-levu"
+  ],
+  "wiki": null,
+  "coordinates": null,
+  "coordinates_source": null,
+  "pin_confidence": "LOW",
+  "duplicate_of": null
+ },
+ {
+  "name": "Horse Sanctuary Pacific Harbour",
+  "region": "fiji-viti-levu-central",
+  "verdict": "review",
+  "rule": "1: marginal",
+  "reason": "Tourism Fiji place page; Fiji Traveller reports a 2025 visit to a rescue sanctuary with about 40 horses. Against: one counted source, and visits appear to be by arrangement or riding booking.",
+  "counted_sources": [
+   "https://www.fiji.travel/places-to-go/pacific-harbour/places/the-horse-sanctuary",
+   "https://fijitraveller.com/active/a-sanctuary-for-horses-and-the-people-who-love-them/"
+  ],
+  "wiki": null,
+  "coordinates": null,
+  "coordinates_source": null,
+  "pin_confidence": "LOW",
+  "duplicate_of": null
+ },
+ {
+  "name": "Terratrek waterfall tour",
+  "region": "fiji-viti-levu-central",
+  "verdict": "reject",
+  "rule": "operator, not a place",
+  "reason": "A guided tour product, not a named place.",
+  "counted_sources": [
+   "https://www.fiji.travel/places-to-go/pacific-harbour/places/terratrek-waterfall-tour"
+  ],
+  "wiki": null,
+  "coordinates": null,
+  "coordinates_source": null,
+  "pin_confidence": "LOW",
+  "duplicate_of": null
+ },
+ {
+  "name": "Nasilai Beach",
+  "region": "fiji-viti-levu-central",
+  "verdict": "keep",
+  "rule": "1-4, second-tier beach",
+  "reason": "Tourism Fiji place page and best public beaches list. Against: one publisher, and no mapped beach of this name was found, so the pin needs work.",
+  "counted_sources": [
+   "https://www.fiji.travel/places-to-go/suva-and-surrounds/places/nasilai-beach",
+   "https://www.fiji.travel/things-to-do/family-adventures/best-public-beaches-on-viti-levu"
+  ],
+  "wiki": null,
+  "coordinates": null,
+  "coordinates_source": null,
+  "pin_confidence": "LOW",
+  "duplicate_of": null
+ },
+ {
+  "name": "Savulelele Waterfall",
+  "region": "fiji-viti-levu-central",
+  "verdict": "keep",
+  "rule": "1-4",
+  "reason": "Tourism Fiji (place page, best waterfalls) and Suncoast tourism board: 1.5 km hike from Nabalesere village to the falls. Against: remote 4WD access and village protocol (call ahead, Monday to Saturday).",
+  "counted_sources": [
+   "https://www.fiji.travel/places-to-go/suncoast/locations/top-things-to-do-in-the-suncoast",
+   "https://www.fiji.travel/things-to-do/hikes-walks/fijis-best-waterfalls",
+   "https://www.suncoastfiji.org/experiences/savulelele-waterfall-nabalasere-village/"
+  ],
+  "wiki": null,
+  "coordinates": null,
+  "coordinates_source": null,
+  "pin_confidence": "LOW",
+  "duplicate_of": null
+ },
+ {
+  "name": "Church of St Francis Xavier, Naiserelagi",
+  "region": "fiji-viti-levu-central",
+  "verdict": "keep",
+  "rule": "2 church test",
+  "reason": "Visitors go for Jean Charlot's 1962 Black Christ fresco; named by Tourism Fiji, Lonely Planet and Fiji Guide.",
+  "counted_sources": [
+   "https://www.fiji.travel/places-to-go/suncoast/locations/top-things-to-do-in-the-suncoast",
+   "https://www.lonelyplanet.com/points-of-interest/st-francis-xavier-church/1413067",
+   "https://fijiguide.com/destination-fiji/sun-coast/sun-coast-activities/"
+  ],
+  "wiki": null,
+  "coordinates": null,
+  "coordinates_source": null,
+  "pin_confidence": "LOW",
+  "duplicate_of": null
+ },
+ {
+  "name": "Waitika Bee Farm",
+  "region": "fiji-viti-levu-central",
+  "verdict": "reject",
+  "rule": "operator, not a place",
+  "reason": "A commercial farm tour named by Tourism Fiji only. Against rejecting: a farm that can be visited.",
+  "counted_sources": [
+   "https://www.fiji.travel/places-to-go/suncoast/places/waitika-bee-farm-tours"
+  ],
+  "wiki": null,
+  "coordinates": null,
+  "coordinates_source": null,
+  "pin_confidence": "LOW",
+  "duplicate_of": null
+ },
+ {
+  "name": "Bligh Waters",
+  "region": "fiji-viti-levu-central",
+  "verdict": "reject",
+  "rule": "3 distinct draw",
+  "reason": "A broad stretch of sea used as a dive-region name; its visited dive draw is the Vatu-i-Ra Passage already in review.",
+  "counted_sources": [
+   "https://www.fiji.travel/places-to-go/suncoast/places/diving-in-bligh-waters"
+  ],
+  "wiki": null,
+  "coordinates": null,
+  "coordinates_source": null,
+  "pin_confidence": "LOW",
+  "duplicate_of": "Vatu-i-Ra Passage"
+ },
+ {
+  "name": "Wainibau Waterfall",
+  "region": "fiji-vanua-levu",
+  "verdict": "reject",
+  "rule": "3 part of a larger spot",
+  "reason": "The waterfall at the end of the kept Lavena Coastal Walk. Against rejecting: Tourism Fiji lists it among the best waterfalls.",
+  "counted_sources": [
+   "https://www.fiji.travel/places-to-go/taveuni-island/places/wainibau-waterfall"
+  ],
+  "wiki": null,
+  "coordinates": null,
+  "coordinates_source": null,
+  "pin_confidence": "LOW",
+  "duplicate_of": "Lavena Coastal Walk"
+ },
+ {
+  "name": "Somosomo Strait",
+  "region": "fiji-vanua-levu",
+  "verdict": "reject",
+  "rule": "3 distinct draw",
+  "reason": "A strait whose dive draw is Rainbow Reef, already kept.",
+  "counted_sources": [
+   "https://www.fiji.travel/places-to-go/taveuni-island/places/somosomo-strait"
+  ],
+  "wiki": null,
+  "coordinates": null,
+  "coordinates_source": null,
+  "pin_confidence": "LOW",
+  "duplicate_of": "Rainbow Reef"
+ },
+ {
+  "name": "J. Hunter Pearl Farm",
+  "region": "fiji-vanua-levu",
+  "verdict": "keep",
+  "rule": "1-4",
+  "reason": "Wikivoyage (Savusavu, educational farm tours) and Tourism Fiji: a working pearl farm visitors tour. Against: a commercial business with a showroom; the Wikivoyage point is the showroom.",
+  "counted_sources": [
+   "https://en.wikivoyage.org/wiki/Savusavu",
+   "https://www.fiji.travel/places-to-go/vanua-levu/places/pearl-farm"
+  ],
+  "wiki": null,
+  "coordinates": {
+   "lat": -16.779518,
+   "lng": 179.326898
+  },
+  "coordinates_source": "Wikivoyage listing (showroom)",
+  "pin_confidence": "LOW",
+  "duplicate_of": null
+ },
+ {
+  "name": "Civa Pearl Farm",
+  "region": "fiji-vanua-levu",
+  "verdict": "keep",
+  "rule": "1-4",
+  "reason": "Tourism Fiji and Fiji Guide: 90-minute tour of a working pearl farm with snorkelling. Against: commercial, tours by booking, current schedule unconfirmed.",
+  "counted_sources": [
+   "https://www.fiji.travel/places-to-go/taveuni-island/locations/top-things-to-do-in-taveuni",
+   "https://fijiguide.com/destination-fiji/taveuni-fijis-garden-island/taveuni-activities-attractions/"
+  ],
+  "wiki": null,
+  "coordinates": null,
+  "coordinates_source": null,
+  "pin_confidence": "LOW",
+  "duplicate_of": null
+ },
+ {
+  "name": "Vuna Blowholes",
+  "region": "fiji-vanua-levu",
+  "verdict": "reject",
+  "rule": "3 near-duplicate",
+  "reason": "Southern Taveuni blowholes, treated as the site already in review as Warrior Burial Cave/Southcape Blowholes (identity inferred). If so, Tourism Fiji and Fiji Guide give that entry further counted sources and it could be upgraded to keep.",
+  "counted_sources": [
+   "https://www.fiji.travel/places-to-go/taveuni-island/locations/top-things-to-do-in-taveuni",
+   "https://fijiguide.com/destination-fiji/taveuni-fijis-garden-island/taveuni-activities-attractions/"
+  ],
+  "wiki": null,
+  "coordinates": null,
+  "coordinates_source": null,
+  "pin_confidence": "LOW",
+  "duplicate_of": "Warrior Burial Cave/Southcape Blowholes"
+ },
+ {
+  "name": "Naveria Heights",
+  "region": "fiji-vanua-levu",
+  "verdict": "reject",
+  "rule": "operator / accommodation",
+  "reason": "Naveria Heights Lodge, which runs guided hikes; no separate named lookout or trail found. Against rejecting: Tourism Fiji and Fiji Pocket Guide name its hikes.",
+  "counted_sources": [
+   "https://www.fiji.travel/places-to-go/vanua-levu/locations/top-things-to-do-in-savusavu-and-vanua-levu",
+   "https://fijipocketguide.com/10-best-walks-on-vanua-levu/"
+  ],
+  "wiki": null,
+  "coordinates": null,
+  "coordinates_source": null,
+  "pin_confidence": "LOW",
+  "duplicate_of": null
+ },
+ {
+  "name": "Bobby's Farm",
+  "region": "fiji-vanua-levu",
+  "verdict": "review",
+  "rule": "1-2: arguable",
+  "reason": "Tourism Fiji and Fiji Guide name a 100-acre organic farm and forest with tours by the owner. Against: one-man private farm visited by arrangement, cyclone damage noted, current operation unconfirmed.",
+  "counted_sources": [
+   "https://www.fiji.travel/places-to-go/taveuni-island/locations/top-things-to-do-in-taveuni",
+   "https://fijiguide.com/destination-fiji/taveuni-fijis-garden-island/taveuni-activities-attractions/"
+  ],
+  "wiki": null,
+  "coordinates": null,
+  "coordinates_source": null,
+  "pin_confidence": "LOW",
+  "duplicate_of": null
+ },
+ {
+  "name": "Qeleni Village",
+  "region": "fiji-vanua-levu",
+  "verdict": "review",
+  "rule": "1-2: marginal",
+  "reason": "Wikivoyage See listing (village cultural dances and handicrafts, 2019); Fiji Guide names Qeleni for birdwatching. Against: a village visit by arrangement, stale listing.",
+  "counted_sources": [
+   "https://en.wikivoyage.org/wiki/Taveuni",
+   "https://fijiguide.com/destination-fiji/taveuni-fijis-garden-island/taveuni-activities-attractions/"
+  ],
+  "wiki": null,
+  "coordinates": {
+   "lat": -16.771789,
+   "lng": -179.842274
+  },
+  "coordinates_source": "Wikivoyage listing",
+  "pin_confidence": "LOW",
+  "duplicate_of": null
+ },
+ {
+  "name": "Beach Street, Levuka",
+  "region": "fiji-lomaiviti",
+  "verdict": "reject",
+  "rule": "3 part of a larger spot",
+  "reason": "Levuka's main street; the town is kept for its streetscape.",
+  "counted_sources": [
+   "https://www.fiji.travel/places-to-go/outer-islandslomaiviti-lau/locations/best-historical-sites-to-visit-in-levuka"
+  ],
+  "wiki": null,
+  "coordinates": null,
+  "coordinates_source": null,
+  "pin_confidence": "LOW",
+  "duplicate_of": "Levuka"
+ },
+ {
+  "name": "Mission Hill, Levuka",
+  "region": "fiji-lomaiviti",
+  "verdict": "reject",
+  "rule": "3 near-duplicate",
+  "reason": "The hill reached by the 199 Steps, already kept.",
+  "counted_sources": [
+   "https://www.fiji.travel/places-to-go/outer-islandslomaiviti-lau/locations/best-historical-sites-to-visit-in-levuka"
+  ],
+  "wiki": null,
+  "coordinates": null,
+  "coordinates_source": null,
+  "pin_confidence": "LOW",
+  "duplicate_of": "199 Steps"
+ },
+ {
+  "name": "Bishop's Tomb, Cawaci",
+  "region": "fiji-lomaiviti",
+  "verdict": "keep",
+  "rule": "1-4",
+  "reason": "Tourism Fiji historic sites and Frommer's: tomb of Fiji's first Catholic bishop on a sea bluff beside the Gothic St John's Church. Against: a short stop on school grounds.",
+  "counted_sources": [
+   "https://www.fiji.travel/places-to-go/outer-islandslomaiviti-lau/locations/best-historical-sites-to-visit-in-levuka",
+   "https://www.frommers.com/destinations/levuka/things-to-do/"
+  ],
+  "wiki": null,
+  "coordinates": {
+   "lat": -17.6332,
+   "lng": 178.8135
+  },
+  "coordinates_source": "Wikipedia: St John's College (same mission grounds, not the tomb itself)",
+  "pin_confidence": "LOW",
+  "duplicate_of": null
+ },
+ {
+  "name": "Masonic Lodge, Levuka",
+  "region": "fiji-lomaiviti",
+  "verdict": "reject",
+  "rule": "3 near-duplicate",
+  "reason": "Same ruin as Levuka Masonic Temple, already in review.",
+  "counted_sources": [
+   "https://www.fiji.travel/places-to-go/outer-islandslomaiviti-lau/locations/best-historical-sites-to-visit-in-levuka"
+  ],
+  "wiki": null,
+  "coordinates": null,
+  "coordinates_source": null,
+  "pin_confidence": "LOW",
+  "duplicate_of": "Levuka Masonic Temple"
+ },
+ {
+  "name": "Gun Rock",
+  "region": "fiji-lomaiviti",
+  "verdict": "review",
+  "rule": "1: marginal",
+  "reason": "Fiji Pocket Guide names the rockface above Levuka Village with its colonial cannon-target story. Against: one counted source and a short look.",
+  "counted_sources": [
+   "https://fijipocketguide.com/10-must-dos-in-the-lomaiviti-islands/"
+  ],
+  "wiki": null,
+  "coordinates": {
+   "lat": -17.668397,
+   "lng": 178.831273
+  },
+  "coordinates_source": "OSM tourism=viewpoint",
+  "pin_confidence": "MEDIUM",
+  "duplicate_of": null
+ },
+ {
+  "name": "Matuku",
+  "region": "fiji-lau",
+  "verdict": "review",
+  "rule": "1: marginal",
+  "reason": "Fiji Pocket Guide names it for surf breaks; Noonsite (yachting guide) calls the crater lagoon worth a visit. Against: reached only by charter, yacht or occasional shipping.",
+  "counted_sources": [
+   "https://fijipocketguide.com/10-wonderful-things-to-do-in-the-lau-islands/",
+   "https://www.noonsite.com/place/fiji/lau-group/matuku/"
+  ],
+  "wiki": null,
+  "coordinates": null,
+  "coordinates_source": null,
+  "pin_confidence": "LOW",
+  "duplicate_of": null
+ },
+ {
+  "name": "Vatalutu Island trails",
+  "region": "fiji-kadavu",
+  "verdict": "review",
+  "rule": "1: one counted publisher",
+  "reason": "Fiji Pocket Guide names a trail network, viewpoint and beaches on Vatalutu Island, a 2-3 hour visit. Against: one publisher; access by resort boat.",
+  "counted_sources": [
+   "https://fijipocketguide.com/8-best-walks-on-kadavu/",
+   "https://fijipocketguide.com/the-best-day-trips-on-kadavu/"
+  ],
+  "wiki": null,
+  "coordinates": null,
+  "coordinates_source": null,
+  "pin_confidence": "LOW",
+  "duplicate_of": null
+ },
+ {
+  "name": "Naikorokoro Cascades",
+  "region": "fiji-kadavu",
+  "verdict": "review",
+  "rule": "1: one counted publisher",
+  "reason": "Fiji Pocket Guide: one-hour hike to cascades with plunge pools. Against: one publisher; reached by resort boat and guide.",
+  "counted_sources": [
+   "https://fijipocketguide.com/8-best-walks-on-kadavu/"
+  ],
+  "wiki": null,
+  "coordinates": null,
+  "coordinates_source": null,
+  "pin_confidence": "LOW",
+  "duplicate_of": null
+ },
+ {
+  "name": "One Mile Beach",
+  "region": "fiji-kadavu",
+  "verdict": "review",
+  "rule": "1: marginal",
+  "reason": "Fiji Pocket Guide names the cove at the end of the trail from Papageno Resort. Against: one publisher, and it is mainly the end point of a guided walk.",
+  "counted_sources": [
+   "https://fijipocketguide.com/8-best-walks-on-kadavu/"
+  ],
+  "wiki": null,
+  "coordinates": null,
+  "coordinates_source": null,
+  "pin_confidence": "LOW",
+  "duplicate_of": null
+ },
+ {
+  "name": "Mamfiri volcanic vent",
+  "region": "fiji-rotuma",
+  "verdict": "keep",
+  "rule": "1-4",
+  "reason": "Wikivoyage (as Manfiri) and Lonely Planet name the 25 m volcanic vent between Losa beach and Solroroa Bluff. Against: a short look.",
+  "counted_sources": [
+   "https://en.wikivoyage.org/wiki/Rotuma",
+   "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf"
+  ],
+  "wiki": null,
+  "coordinates": null,
+  "coordinates_source": null,
+  "pin_confidence": "LOW",
+  "duplicate_of": null
+ },
+ {
+  "name": "Oinafa freshwater springs",
+  "region": "fiji-rotuma",
+  "verdict": "review",
+  "rule": "1: one counted source",
+  "reason": "Lonely Planet names the freshwater spring swimming holes between Else'e and Oinafa. Against: one source; the PDF text could not be read here, only seen via search.",
+  "counted_sources": [
+   "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf"
+  ],
+  "wiki": null,
+  "coordinates": null,
+  "coordinates_source": null,
+  "pin_confidence": "LOW",
+  "duplicate_of": null
+ }
+]

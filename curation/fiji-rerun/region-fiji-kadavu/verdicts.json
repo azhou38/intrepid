@@ -94,7 +94,7 @@
   "existing": false,
   "spot_id": null,
   "verdict": "reject",
-  "reason": "Not a distinct draw: same place as the already-kept candidate Kadavu; its wiki title, coordinates and views belong on that entry.",
+  "reason": "Duplicate of \"Kadavu\" (merged: its wiki title, coordinates and views moved there).",
   "decided_by": "judge",
   "views": 6199,
   "counted_sources": 0
@@ -390,16 +390,6 @@
   "counted_sources": 1
  },
  {
-  "name": "Malumu Bay",
-  "existing": false,
-  "spot_id": null,
-  "verdict": "review",
-  "reason": "One counted source (Rough Guides): a resort kayak trip to the bay; it is on Beqa, not Kadavu as the candidate note says.",
-  "decided_by": "judge",
-  "views": 0,
-  "counted_sources": 1
- },
- {
   "name": "Tavuki Bay",
   "existing": false,
   "spot_id": null,
@@ -436,7 +426,7 @@
   "verdict": "keep",
   "reason": "3 counted sources, 207 page views",
   "decided_by": "script",
-  "views": 207,
+  "views": 6199,
   "counted_sources": 3
  }
 ]

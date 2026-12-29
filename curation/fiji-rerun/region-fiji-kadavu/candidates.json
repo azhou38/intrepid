@@ -557,18 +557,6 @@
   "views": 0
  },
  {
-  "name": "Malumu Bay",
-  "wiki": "Malumu Bay",
-  "aliases": [],
-  "coordinates": null,
-  "counted_sources": [
-   "https://www.roughguides.com/fiji/beqa-vatulele-kadavu/"
-  ],
-  "other_sources": [],
-  "note": "Bay: bay on Kadavu's east coast, a secluded village-side stop.",
-  "views": 0
- },
- {
   "name": "Tavuki Bay",
   "wiki": "Tavuki Bay",
   "aliases": [],
@@ -606,17 +594,22 @@
  },
  {
   "name": "Kadavu",
-  "wiki": "Kadavu",
+  "wiki": "Kadavu Island",
   "aliases": [],
-  "coordinates": null,
+  "coordinates": {
+   "lat": -19.05,
+   "lng": 178.25
+  },
   "counted_sources": [
-   "https://www.fijijournal.com/fiji/places/kadavu/",
    "https://fijipocketguide.com/10-sensational-things-to-do-in-kadavu/",
+   "https://www.fijijournal.com/fiji/places/kadavu/",
    "https://www.roughguides.com/fiji/beqa-vatulele-kadavu/"
   ],
   "other_sources": [],
   "note": "Island: the island itself, the Kadavu group's main island and the base for the reef; a destination rather than a spot.",
-  "views": 207,
-  "disambiguation": true
+  "views": 6199,
+  "disambiguation": true,
+  "wikidata": "Q1048944",
+  "coordinates_source": "wikipedia:Kadavu Island"
  }
 ]
