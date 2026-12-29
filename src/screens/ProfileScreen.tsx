@@ -254,6 +254,19 @@ export default function ProfileScreen() {
   const setSpotsSort = useCallback((v: ExploredSort) => setSorts(c => ({ ...c, spots: v })), []);
   // The Explored places as a photo grid, or as a ranked list in the order of the sort (see RankList).
   const [exploredView, setExploredView] = useState<ExploredView>('grid');
+  // Each level's grid and list both stay mounted once built, the one not shown hidden (ViewSwitch), so the toggle only
+  // changes which shows. It used to rebuild all three levels' grid or list from scratch (every tile and row, and their
+  // photos), which held the page back for a beat after the toggle moved. The list is built just after the page first
+  // draws, in a low-priority render, or at once if it is chosen before then.
+  const [builtViews, setBuiltViews] = useState<Record<ExploredView, boolean>>({ grid: true, list: false });
+  useEffect(() => {
+    const t = setTimeout(() => startTransition(() => setBuiltViews({ grid: true, list: true })), 800);
+    return () => clearTimeout(t);
+  }, []);
+  const selectView = useCallback((v: ExploredView) => {
+    setBuiltViews(b => (b[v] ? b : { ...b, [v]: true }));
+    setExploredView(v);
+  }, []);
   const savedSpots = useStore(s => s.savedSpots);
   const savedDests = useStore(s => s.savedDestinations);
   const savedCountries = useStore(s => s.savedCountries);
@@ -468,16 +481,9 @@ export default function ProfileScreen() {
   const [paneHeights, setPaneHeights] = useState<Partial<Record<WorldMode, number>>>({});
   const onPaneHeight = useCallback((m: WorldMode, h: number) => setPaneHeights(c => (c[m] === h ? c : { ...c, [m]: h })), []);
   const countriesPick = pickFor('countries'), destsPick = pickFor('destinations'), spotsPick = pickFor('spots');
-  // Each level's sections, rebuilt only when what they show changes, never by a switch of level (see LevelPane).
-  const countriesView = useMemo(() => (
-        <View style={styles.exploredSection}>
-          <View style={styles.exploredPad}>
-            <View style={styles.mapShadow}><WorldMapCard mode="countries" width={mapW} dots={NO_DOTS} focusCountry={null} pickedId={countriesPick} visited={visitedCountrySet} onOpen={openMap} /></View>
-          </View>
-          {exploredCountries.length > 0 && <SortRow sort={sorts.countries} onSort={setCountriesSort} view={exploredView} onView={setExploredView} options={SORT_OPTIONS.countries} countries={[]} total={exploredCountries.length} country={null} onCountry={() => {}} matches={exploredCountries.length} />}
-          {exploredCountries.length === 0 ? (
-            <Text style={[styles.topEmpty, styles.exploredPad, { marginTop: 12 }]}>No countries visited yet.</Text>
-          ) : exploredView === 'list' ? (
+  // Each level's grid and list, built apart from the level's other sections so a switch of view rebuilds neither (see
+  // ViewSwitch). A level's are built with the level (`built`), the list once `builtViews.list` is set.
+  const countriesList = useMemo(() => !builtViews.list || exploredCountries.length === 0 ? null : (
             <RankList sort={sorts.countries} pickedId={countriesPick} onPick={pickTile} onClearPick={clearPick} rows={exploredCountries.map(c => {
               const n = countsByCountry.get(c.id);
               return {
@@ -488,8 +494,9 @@ export default function ProfileScreen() {
                 photo: <CountryPhoto code={c.id} name={c.name} dark />,
               };
             })} />
-          ) : (
-            /* A photo grid: one tile per country, its name and (by the sort) its count, date or rating over its photo. */
+  ), [builtViews.list, sorts.countries, exploredCountries, countsByCountry, countryKeys, countriesPick]);
+  // A photo grid: one tile per country, its name and (by the sort) its count, date or rating over its photo.
+  const countriesGrid = useMemo(() => exploredCountries.length === 0 ? null : (
             <PhotoGrid pickedId={countriesPick} onPick={pickTile} onClearPick={clearPick} tiles={exploredCountries.map(c => {
               const n = countsByCountry.get(c.id);
               const counted = sorts.countries === 'dests' ? n?.dests ?? 0 : sorts.countries === 'spots' ? n?.spots ?? 0 : 0;
@@ -502,26 +509,8 @@ export default function ProfileScreen() {
                 photo: <CountryPhoto code={c.id} name={c.name} dark />,
               };
             })} />
-          )}
-        </View>
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  ), [sorts.countries, exploredView, exploredCountries, countsByCountry, countryKeys, countriesPick, visitedCountrySet]);
-  const destsView = useMemo(() => !built.destinations ? null : (<>
-        <View style={styles.exploredSection}>
-          <View style={styles.exploredPad}>
-            <View style={styles.mapShadow}><WorldMapCard mode="destinations" width={mapW} dots={destDots} focusCountry={destCountry} pickedId={destsPick} visited={visitedCountrySet} onOpen={openMap} /></View>
-          </View>
-          {exploredDests.length > 0 && <SortRow sort={sorts.destinations} onSort={setDestsSort} view={exploredView} onView={setExploredView} options={SORT_OPTIONS.destinations} countries={destCountries} total={exploredDests.length} country={destCountry} onCountry={setDestCountry} matches={shownDests.length} />}
-          {exploredDests.length === 0 ? (
-            <Text style={[styles.topEmpty, styles.exploredPad, { marginTop: 12 }]}>No destinations visited yet.</Text>
-          ) : (
-            <>
-            {shownDests.length === 0 && (
-              <Text style={[styles.topEmpty, styles.exploredPad]}>
-                No destinations match.
-              </Text>
-            )}
-            {exploredView === 'list' ? (
+  ), [sorts.countries, exploredCountries, countsByCountry, countryKeys, countriesPick]);
+  const destsList = useMemo(() => !builtViews.list || !built.destinations ? null : (
               <RankList sort={sorts.destinations} pickedId={destsPick} onPick={pickTile} onClearPick={clearPick} rows={shownDests.map(d => {
                 const n = spotsByDest.get(d.id) ?? 0;
                 return {
@@ -540,8 +529,9 @@ export default function ProfileScreen() {
                   ),
                 };
               })} />
-            ) : (
-            /* A photo grid: one tile per destination, its name and its visited spots over its photo. */
+  ), [builtViews.list, built.destinations, sorts.destinations, shownDests, spotsByDest, sortKeys, destsPick]);
+  // A photo grid: one tile per destination, its name and its visited spots over its photo.
+  const destsGrid = useMemo(() => !built.destinations ? null : (
             <PhotoGrid pickedId={destsPick} onPick={pickTile} onClearPick={clearPick} tiles={shownDests.map(d => {
               const n = spotsByDest.get(d.id) ?? 0;
               return {
@@ -560,29 +550,8 @@ export default function ProfileScreen() {
                 ),
               };
             })} />
-            )}
-            </>
-          )}
-        </View>
-  </>
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  ), [built.destinations, sorts.destinations, exploredView, exploredDests, shownDests, destCountries, destCountry, spotsByDest, sortKeys, destsPick, destDots, visitedCountrySet]);
-  const spotsView = useMemo(() => !built.spots ? null : (
-        <View style={styles.exploredSection}>
-          <View style={styles.exploredPad}>
-            <View style={styles.mapShadow}><WorldMapCard mode="spots" width={mapW} dots={spotDots} focusCountry={spotCountryF} pickedId={spotsPick} visited={visitedCountrySet} onOpen={openMap} /></View>
-          </View>
-          {exploredSpots.length > 0 && <SortRow sort={sorts.spots} onSort={setSpotsSort} view={exploredView} onView={setExploredView} options={SORT_OPTIONS.spots} countries={spotCountries} total={exploredSpots.length} country={spotCountryF} onCountry={setSpotCountryF} dests={spotDests} dest={spotDestF} onDest={setSpotDestF} matches={shownSpots.length} />}
-          {exploredSpots.length === 0 ? (
-            <Text style={[styles.topEmpty, styles.exploredPad, { marginTop: 12 }]}>No spots visited yet.</Text>
-          ) : (
-            <>
-            {shownSpots.length === 0 && (
-              <Text style={[styles.topEmpty, styles.exploredPad]}>
-                No spots match.
-              </Text>
-            )}
-            {exploredView === 'list' ? (
+  ), [built.destinations, sorts.destinations, shownDests, spotsByDest, sortKeys, destsPick]);
+  const spotsList = useMemo(() => !builtViews.list || !built.spots ? null : (
               <RankList sort={sorts.spots} pickedId={spotsPick} onPick={pickTile} onClearPick={clearPick} rows={shownSpots.map(sp => ({
                 // Its photo in front, and under its name the country's flag and its destination.
                 key: sp.id, name: sp.name, countryCode: spotCountryCode(sp), flagBelow: true, sub: spotDestination(sp)?.name ?? '',
@@ -599,8 +568,9 @@ export default function ProfileScreen() {
                       fallback={<PhotoPlaceholder icon={sp.icon} category={sp.category} size={30} />}
                     />,
               }))} />
-            ) : (
-            /* The same photo grid for spots: the spot's country under its name. */
+  ), [builtViews.list, built.spots, sorts.spots, shownSpots, savedSpots, sortKeys, spotsPick]);
+  // The same photo grid for spots: the spot's country under its name.
+  const spotsGrid = useMemo(() => !built.spots ? null : (
             <PhotoGrid pickedId={spotsPick} onPick={pickTile} onClearPick={clearPick} tiles={shownSpots.map(sp => ({
               key: sp.id, name: sp.name, countryCode: spotCountryCode(sp),
               sub: sorts.spots === 'rating' ? '' : tileSub(sorts.spots, visitLabel(sortKeys.spotVisit.get(sp.id)), spotCountry(sp) ?? ''),
@@ -618,12 +588,65 @@ export default function ProfileScreen() {
                     fallback={<PhotoPlaceholder icon={sp.icon} category={sp.category} size={TILE} />}
                   />,
             }))} />
+  ), [built.spots, sorts.spots, shownSpots, savedSpots, sortKeys, spotsPick]);
+  // Each level's sections, rebuilt only when what they show changes, never by a switch of level (see LevelPane).
+  const countriesView = useMemo(() => (
+        <View style={styles.exploredSection}>
+          <View style={styles.exploredPad}>
+            <View style={styles.mapShadow}><WorldMapCard mode="countries" width={mapW} dots={NO_DOTS} focusCountry={null} pickedId={countriesPick} visited={visitedCountrySet} onOpen={openMap} /></View>
+          </View>
+          {exploredCountries.length > 0 && <SortRow sort={sorts.countries} onSort={setCountriesSort} view={exploredView} onView={selectView} options={SORT_OPTIONS.countries} countries={[]} total={exploredCountries.length} country={null} onCountry={() => {}} matches={exploredCountries.length} />}
+          {exploredCountries.length === 0 ? (
+            <Text style={[styles.topEmpty, styles.exploredPad, { marginTop: 12 }]}>No countries visited yet.</Text>
+          ) : (
+            <ViewSwitch view={exploredView} grid={countriesGrid} list={countriesList} />
+          )}
+        </View>
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  ), [sorts.countries, exploredView, exploredCountries, countriesGrid, countriesList, countriesPick, visitedCountrySet]);
+  const destsView = useMemo(() => !built.destinations ? null : (<>
+        <View style={styles.exploredSection}>
+          <View style={styles.exploredPad}>
+            <View style={styles.mapShadow}><WorldMapCard mode="destinations" width={mapW} dots={destDots} focusCountry={destCountry} pickedId={destsPick} visited={visitedCountrySet} onOpen={openMap} /></View>
+          </View>
+          {exploredDests.length > 0 && <SortRow sort={sorts.destinations} onSort={setDestsSort} view={exploredView} onView={selectView} options={SORT_OPTIONS.destinations} countries={destCountries} total={exploredDests.length} country={destCountry} onCountry={setDestCountry} matches={shownDests.length} />}
+          {exploredDests.length === 0 ? (
+            <Text style={[styles.topEmpty, styles.exploredPad, { marginTop: 12 }]}>No destinations visited yet.</Text>
+          ) : (
+            <>
+            {shownDests.length === 0 && (
+              <Text style={[styles.topEmpty, styles.exploredPad]}>
+                No destinations match.
+              </Text>
             )}
+            <ViewSwitch view={exploredView} grid={destsGrid} list={destsList} />
+            </>
+          )}
+        </View>
+  </>
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  ), [built.destinations, sorts.destinations, exploredView, exploredDests, shownDests, destCountries, destCountry, destsGrid, destsList, destsPick, destDots, visitedCountrySet]);
+  const spotsView = useMemo(() => !built.spots ? null : (
+        <View style={styles.exploredSection}>
+          <View style={styles.exploredPad}>
+            <View style={styles.mapShadow}><WorldMapCard mode="spots" width={mapW} dots={spotDots} focusCountry={spotCountryF} pickedId={spotsPick} visited={visitedCountrySet} onOpen={openMap} /></View>
+          </View>
+          {exploredSpots.length > 0 && <SortRow sort={sorts.spots} onSort={setSpotsSort} view={exploredView} onView={selectView} options={SORT_OPTIONS.spots} countries={spotCountries} total={exploredSpots.length} country={spotCountryF} onCountry={setSpotCountryF} dests={spotDests} dest={spotDestF} onDest={setSpotDestF} matches={shownSpots.length} />}
+          {exploredSpots.length === 0 ? (
+            <Text style={[styles.topEmpty, styles.exploredPad, { marginTop: 12 }]}>No spots visited yet.</Text>
+          ) : (
+            <>
+            {shownSpots.length === 0 && (
+              <Text style={[styles.topEmpty, styles.exploredPad]}>
+                No spots match.
+              </Text>
+            )}
+            <ViewSwitch view={exploredView} grid={spotsGrid} list={spotsList} />
             </>
           )}
         </View>
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  ), [built.spots, sorts.spots, exploredView, exploredSpots, shownSpots, spotCountries, spotCountryF, spotDests, spotDestF, savedSpots, sortKeys, spotsPick, spotDots, visitedCountrySet]);
+  ), [built.spots, sorts.spots, exploredView, exploredSpots, shownSpots, spotCountries, spotCountryF, spotDests, spotDestF, spotsGrid, spotsList, spotsPick, spotDots, visitedCountrySet]);
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
@@ -793,6 +816,16 @@ export default function ProfileScreen() {
 // All three are stacked at the top of their box, laid out once and kept that way, so a switch changes only which one is
 // opaque and the box's height (moving a level in or out of the page's flow laid both out again, ~60 ms on a long list).
 // Until the shown level's height is known (`measured`), it sits in the flow to give the box its height.
+// A level's grid and list, both kept mounted once built: the one not shown is taken out of the layout (display none), so a
+// toggle re-renders neither (their elements are memoised by the screen) and only lays the shown one out again.
+function ViewSwitch({ view, grid, list }: { view: ExploredView; grid: React.ReactNode; list: React.ReactNode }) {
+  return (
+    <>
+      {grid != null && <View style={view === 'grid' ? undefined : styles.viewHidden}>{grid}</View>}
+      {list != null && <View style={view === 'list' ? undefined : styles.viewHidden}>{list}</View>}
+    </>
+  );
+}
 function LevelPane({ mode, shown, measured, onHeight, children }: {
   mode: WorldMode; shown: boolean; measured: boolean; onHeight: (m: WorldMode, h: number) => void; children: React.ReactNode;
 }) {
@@ -1453,6 +1486,7 @@ const FADE = 36;
 const TABS_H = 36;
 
 const styles = StyleSheet.create({
+  viewHidden: { display: 'none' },
   container: { flex: 1, backgroundColor: '#F9FAFB' },
   // The levels, stacked at the top of their box (LevelPane); the ones not chosen are see-through.
   levelStacked: { position: 'absolute', top: 0, left: 0, right: 0 },
