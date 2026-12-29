@@ -239,7 +239,17 @@ export default function ProfileScreen() {
   const slidePill = (mode: WorldMode) => {
     levelSV.value = withTiming(WORLD_MODES.findIndex(m => m.mode === mode), { duration: PILL_MS, easing: Easing.out(Easing.cubic) });
   };
-  useEffect(() => { slidePill(worldMode); }, [worldMode]);
+  // Which level shows (its index), set on the UI thread from the tap itself (see selectMode and LevelPane).
+  const shownSV = useSharedValue(0);
+  // The level a tap has chosen, ahead of worldMode while its render waits for the pill to land (see selectMode).
+  const targetModeRef = useRef<WorldMode>(worldMode);
+  const modeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => {
+    slidePill(worldMode);
+    targetModeRef.current = worldMode;
+    shownSV.value = WORLD_MODES.findIndex(m => m.mode === worldMode);
+  }, [worldMode]);
+  useEffect(() => () => { if (modeTimerRef.current) clearTimeout(modeTimerRef.current); }, []);
   // The page below the selector: the new level shows from the tap itself, easing in from part-faded (opacity only, on the UI
   // thread) so the change is seen to follow the selection.
   const contentSV = useSharedValue(1);
@@ -462,15 +472,22 @@ export default function ProfileScreen() {
     setWorldMode(mode);
     if (left !== mode) startTransition(() => setSorts(c => (c[left] === DEFAULT_SORT[left] ? c : { ...c, [left]: DEFAULT_SORT[left] })));
   };
-  // A tap slides the pill on the UI thread and swaps the level in the same moment: the swap is only a change of which
-  // (already built) level shows, so it no longer holds the pill back.
+  // A tap slides the pill and swaps which level shows, both on the UI thread, from the tap itself. The screen's own render for
+  // the new level (which level takes taps, the box's height) waits until the pill has landed: committed mid-slide, it held
+  // the UI thread for 40-50 ms, and the pill and the fading-in level stopped for three frames halfway. A level not built
+  // yet has nothing to show, so it is rendered at once.
   const selectMode = (mode: WorldMode) => {
-    if (mode === worldMode) return;
+    if (mode === targetModeRef.current) return;
+    targetModeRef.current = mode;
     Haptics.selectionAsync();
     slidePill(mode);
+    shownSV.value = WORLD_MODES.findIndex(m => m.mode === mode);
     contentSV.value = CONTENT_FROM;
     contentSV.value = withTiming(1, { duration: CONTENT_IN_MS, easing: Easing.out(Easing.cubic) });
-    changeMode(mode);
+    if (modeTimerRef.current) { clearTimeout(modeTimerRef.current); modeTimerRef.current = null; }
+    if (mode === worldMode) return;
+    if (!built[mode]) { changeMode(mode); return; }
+    modeTimerRef.current = setTimeout(() => { modeTimerRef.current = null; changeMode(mode); }, PILL_MS + MODE_COMMIT_AFTER_MS);
   };
   // With a country picked in a level's Explored dropdown, its map frames that country (see WorldMapCard).
   const pickedCountry = worldMode === 'destinations' ? destCountry : worldMode === 'spots' ? spotCountryF : null;
@@ -776,9 +793,9 @@ export default function ProfileScreen() {
       {/* Every level's sections, only the chosen one showing (see LevelPane); the new one eases in from the tap (selectMode). */}
       <Animated.View style={contentFadeStyle}>
       <View style={paneHeights[worldMode] ? { height: paneHeights[worldMode] } : null}>
-        <LevelPane mode="countries" shown={worldMode === 'countries'} measured={!!paneHeights[worldMode]} onHeight={onPaneHeight}>{countriesView}</LevelPane>
-        <LevelPane mode="destinations" shown={worldMode === 'destinations'} measured={!!paneHeights[worldMode]} onHeight={onPaneHeight}>{destsView}</LevelPane>
-        <LevelPane mode="spots" shown={worldMode === 'spots'} measured={!!paneHeights[worldMode]} onHeight={onPaneHeight}>{spotsView}</LevelPane>
+        <LevelPane mode="countries" index={0} shownSV={shownSV} shown={worldMode === 'countries'} measured={!!paneHeights[worldMode]} onHeight={onPaneHeight}>{countriesView}</LevelPane>
+        <LevelPane mode="destinations" index={1} shownSV={shownSV} shown={worldMode === 'destinations'} measured={!!paneHeights[worldMode]} onHeight={onPaneHeight}>{destsView}</LevelPane>
+        <LevelPane mode="spots" index={2} shownSV={shownSV} shown={worldMode === 'spots'} measured={!!paneHeights[worldMode]} onHeight={onPaneHeight}>{spotsView}</LevelPane>
       </View>
       </Animated.View>
       </View>
@@ -842,15 +859,18 @@ function ViewSwitch({ view, grid, list }: { view: ExploredView; grid: React.Reac
     </View>
   );
 }
-function LevelPane({ mode, shown, measured, onHeight, children }: {
-  mode: WorldMode; shown: boolean; measured: boolean; onHeight: (m: WorldMode, h: number) => void; children: React.ReactNode;
+// Whether it is seen follows shownSV, on the UI thread, so a tap shows the new level before the screen re-renders.
+function LevelPane({ mode, index, shownSV, shown, measured, onHeight, children }: {
+  mode: WorldMode; index: number; shownSV: SharedValue<number>; shown: boolean; measured: boolean;
+  onHeight: (m: WorldMode, h: number) => void; children: React.ReactNode;
 }) {
+  const seen = useAnimatedStyle(() => ({ opacity: shownSV.value === index ? 1 : 0 }));
   return (
-    <View style={[(!shown || measured) && styles.levelStacked, !shown && styles.levelHidden]} pointerEvents={shown ? 'auto' : 'none'}
+    <Animated.View style={[(!shown || measured) && styles.levelStacked, seen]} pointerEvents={shown ? 'auto' : 'none'}
       onLayout={e => onHeight(mode, Math.round(e.nativeEvent.layout.height))}
       accessibilityElementsHidden={!shown} importantForAccessibility={shown ? 'auto' : 'no-hide-descendants'}>
       {children}
-    </View>
+    </Animated.View>
   );
 }
 
@@ -1178,6 +1198,8 @@ const PILL_MS = 220;
 // The new level's ease-in from the tap: from this opacity to full.
 const CONTENT_FROM = 0.4;
 const CONTENT_IN_MS = 180;
+// How long after the pill lands the screen renders a level change (see selectMode).
+const MODE_COMMIT_AFTER_MS = 30;
 // A row's rating, sorted by it: five stars, filled to the rating (an average such as 4.3 fills the fifth star by a
 // third), in the rating's colour as on the visit's own stars (RATING_COLORS); five grey outlines for a place unrated.
 const RATING_STAR = 14;
