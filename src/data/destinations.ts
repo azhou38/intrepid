@@ -5888,4 +5888,21 @@ export const DESTINATIONS: Destination[] = [
     bestMonths: [6, 7, 8, 9],
     bestTimeBlurb: "{months} are Suva's driest months, though showers can arrive at any time of year.",
   },
+  {
+    id: 'taveuni', name: "Taveuni", country: "Fiji", countryCode: 'FJ', timezone: 'Pacific/Fiji', defaultZoomSpanKm: 50,
+    continent: 'Oceania', coordinates: { latitude: -16.782363, longitude: -179.963279 },
+    category: 'island', icon: "🌺", rank: 3,
+    tagline: "Fiji's Garden Island, with rainforest waterfalls above soft coral reefs",
+    description: "Taveuni is a rugged island rising steeply just off Vanua Levu, with much of its rainforest protected. The mongoose was never introduced here, so birds lost from the main islands still thrive. The rare tagimaucia flower grows by a crater lake high in the mountains.",
+    whyVisit: ["Dive soft coral reefs", "Swim beneath rainforest waterfalls", "Hike wild rainforest coastline"],
+    whyVisitPhotos: ["", "", ""],
+    highlights: ["Soft coral", "Rainforest waterfalls", "Coastal hiking"],
+    goodToKnow: [
+      { icon: "✈️", title: "Reserve small planes early", detail: "Flights to Matei use small planes with tight baggage limits. Reserve early, above all from June to September." },
+      { icon: "💵", title: "Carry enough cash", detail: "Village entry fees need cash, and Taveuni's one ATM is in Naqara. Stock up before you set out." },
+      { icon: "🤿", title: "Expect strong currents", detail: "Somosomo Strait dives can be strong drifts that suit divers with some experience. Tell your operator your level." },
+    ],
+    bestMonths: [5, 6, 7, 8, 9, 10],
+    bestTimeBlurb: "Come in {months} for drier trails, clearer diving and a chance of passing humpbacks.",
+  },
 ];
