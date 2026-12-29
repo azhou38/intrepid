@@ -5854,4 +5854,21 @@ export const DESTINATIONS: Destination[] = [
     bestMonths: [5, 6, 7, 8, 9, 10],
     bestTimeBlurb: "Come in {months} for drier weather and the manta ray feeding season.",
   },
+  {
+    id: 'nadi', name: "Nadi", country: "Fiji", countryCode: 'FJ', timezone: 'Pacific/Fiji', defaultZoomSpanKm: 45,
+    continent: 'Oceania', coordinates: { latitude: -17.79927, longitude: 177.41785 },
+    category: 'city', icon: "🛕", rank: 3,
+    tagline: "Where many Fiji trips begin, between green ranges and boats to the islands",
+    description: "Nadi is Fiji's third-largest city, on the sugar cane and tourism side of western Viti Levu. Its airport, chosen for a drier climate than Suva's, is the country's main point of entry. The Sabeto Range rises nearby, with orchid gardens and mud pools at its foot.",
+    whyVisit: ["Sail out to the Mamanuca and Yasawa islands", "Soak in warm mud and geothermal pools", "Visit a great Dravidian-style Hindu temple"],
+    whyVisitPhotos: ["", "", ""],
+    highlights: ["Island boats", "Mud baths", "Hindu temple"],
+    goodToKnow: [
+      { icon: "🛕", title: "Cover up at the temple", detail: "Cover shoulders and knees at the Sri Siva Subramaniya Temple. A sarong or shawl is lent if you arrive in shorts." },
+      { icon: "🚕", title: "Agree taxi fares first", detail: "Settle the fare before getting in, and ask your hotel what a typical trip should cost." },
+      { icon: "🌙", title: "Take care after dark", detail: "Petty theft and scams happen. Avoid wandering around town after nightfall." },
+    ],
+    bestMonths: [5, 6, 7, 8, 9, 10],
+    bestTimeBlurb: "{months} brings cooler, less humid days and little rain, though crowds peak too.",
+  },
 ];
