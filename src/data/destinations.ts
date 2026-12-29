@@ -5987,4 +5987,20 @@ export const DESTINATIONS: Destination[] = [
     bestMonths: [5, 6, 7, 8, 9, 10],
     bestTimeBlurb: "{months} is drier, and manta sightings are steadiest from June to October.",
   },
+  {
+    id: 'rotuma', name: "Rotuma", country: "Fiji", countryCode: 'FJ', timezone: 'Pacific/Fiji', defaultZoomSpanKm: 20,
+    continent: 'Oceania', coordinates: { latitude: -12.502073, longitude: 177.073085 },
+    category: 'island', icon: "🏝️", rank: 5,
+    tagline: "A remote Polynesian island of white beaches and its own proud culture",
+    description: "Rotuma is a small volcanic island far to the north of the rest of Fiji, part of the country since 1881. Its people have their own language and a culture closer to that of Tonga and Samoa. There are no resorts, so visitors stay with families.",
+    whyVisit: ["Swim off quiet white-sand beaches", "Climb volcanic heights for ocean views"],
+    whyVisitPhotos: ["", ""],
+    highlights: ["Quiet beaches", "Volcanic lookouts"],
+    goodToKnow: [
+      { icon: "📝", title: "Get Council permission", detail: "Non-residents need permission from the Council of Rotuma. Get it before booking travel and arrange a host family." },
+      { icon: "💵", title: "Bring all your cash", detail: "There are no ATMs or card payments. Bring all the Fijian cash you need, plus medicines and essentials." },
+    ],
+    bestMonths: [5, 6, 7, 8, 9],
+    bestTimeBlurb: "Visit in {months} to avoid cyclone season, but still pack for rain.",
+  },
 ];
