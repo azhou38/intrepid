@@ -2799,7 +2799,9 @@ export default function MapScreen({ onMapReady }: { onMapReady?: () => void } = 
   // The same plan for a back tap ("← Destination", "← Country"), which selects the parent instead of clearing the selection:
   // the pins plan at the parent's view (targetZoom) from the tap, as for an X close, while the camera waits for the sheet
   // swap and then flies there. Ends when the camera arrives, at the map idle, on a gesture or after the safety timer.
-  const beginBackPlan = useCallback((targetZoom: number, durationMs: number) => {
+  // `render: false` sets the plan without re-rendering for it now: "← Country" starts it at the tap but renders it once the
+  // destination sheet has slid off (see flushCountryBackPlan).
+  const beginBackPlan = useCallback((targetZoom: number, durationMs: number, render = true) => {
     if (targetZoom >= camZoomRef.current - ZOOM_EPSILON) return;
     planZoomTargetRef.current = targetZoom;
     planWithSelRef.current = true;
@@ -2813,7 +2815,7 @@ export default function MapScreen({ onMapReady }: { onMapReady?: () => void } = 
       planZoomTargetRef.current = null;
       setHeldSelTick(t => t + 1);
     }, durationMs + 2500);   // generous: the swap's render can hold the camera's start back by a second or more
-    setHeldSelTick(t => t + 1);
+    if (render) setHeldSelTick(t => t + 1);
   }, []);
 
   // See zoomInTierRef.
@@ -4970,6 +4972,16 @@ const destItems = useMemo((): DestItem[] =>
   // still selected; the selection itself changes once the country sheet has risen (handleCloseDestinationSheetToCountry).
   // `countryBackCameraRef` holds the destination whose zoom-out has started, so that step does not start it again.
   const countryBackCameraRef = useRef<string | null>(null);
+  // The pins' plan for the country is set at the tap but rendered only once the destination sheet has slid off: a React
+  // commit while a sheet slides re-applies its position from a moment before (see shadowSync.tsx), and on the phone the
+  // plan's render landed near the end of the slide, so the sheet, already off the screen, showed again for a frame.
+  const countryBackPlanPendingRef = useRef(false);
+  const flushCountryBackPlan = useCallback(() => {
+    if (!countryBackPlanPendingRef.current) return false;
+    countryBackPlanPendingRef.current = false;
+    setHeldSelTick(t => t + 1);
+    return true;
+  }, []);
   const startCountryBackZoom = useCallback(() => {
     const dest = selectedDestRef.current;
     if (!dest || selectedSpotRef.current) return;
@@ -4979,12 +4991,14 @@ const destItems = useMemo((): DestItem[] =>
     // destination's own pin, drawn at every zoom while it is selected, does not ride the zoom-out and fade after it.
     const from: NavSel = { country: selectedCountryRef.current?.countryCode ?? null, dest: dest.id, spot: null };
     navTargetRef.current = { from, to: { country: cluster.countryCode, dest: null, spot: null }, country: cluster, dest: null };
-    if (target !== null) beginBackPlan(target, COUNTRY_BACK_ZOOM_MS);
+    if (target !== null) { beginBackPlan(target, COUNTRY_BACK_ZOOM_MS, false); countryBackPlanPendingRef.current = true; }
     countryBackCameraRef.current = dest.id;
     fitCountryDefaultView(cluster, 'flyTo', 'topHalf', COUNTRY_BACK_ZOOM_MS);
   }, [countryClusterOf, countryTargetZoom, beginBackPlan, fitCountryDefaultView]);
 
   const handleCloseDestinationSheetToCountry = useCallback((toCollapsed?: boolean) => {
+    // The pins' plan renders first (it waited for the slide off), the country sheet's mount a frame later, in its own commit.
+    if (flushCountryBackPlan()) { requestAnimationFrame(() => closeDestToCountryRef.current(toCollapsed)); return; }
     if (!selectedDest) return;
     const cameraStarted = countryBackCameraRef.current === selectedDest.id;
     countryBackCameraRef.current = null;
@@ -5023,7 +5037,9 @@ const destItems = useMemo((): DestItem[] =>
       handleCountryPress(cluster, 'flyTo', false, { cameraStarted: true });
       if (!cameraStarted) runCameraAfterPins(() => fitCountryDefaultView(cluster, 'flyTo', 'topHalf'));
     }, COUNTRY_MOUNT_SLIDE_DELAY_MS + COUNTRY_BACK_SLIDE_MS + 20);
-  }, [selectedDest, savedDestinations, handleCountryPress, countryClusterOf, countryTargetZoom, beginBackPlan, isMapInteracting, fitCountryDefaultView, runCameraAfterPins]);
+  }, [selectedDest, savedDestinations, handleCountryPress, countryClusterOf, countryTargetZoom, beginBackPlan, isMapInteracting, fitCountryDefaultView, runCameraAfterPins, flushCountryBackPlan]);
+  const closeDestToCountryRef = useRef(handleCloseDestinationSheetToCountry);
+  closeDestToCountryRef.current = handleCloseDestinationSheetToCountry;
 
   // The breadcrumb's own back-return while a country (and no destination) is selected: just
   // re-centre the camera, leaving the sheet exactly where it is. So the framing has to follow
