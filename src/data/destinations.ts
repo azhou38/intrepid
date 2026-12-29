@@ -5803,4 +5803,21 @@ export const DESTINATIONS: Destination[] = [
     bestMonths: [3, 4, 5, 9, 10, 11],
     bestTimeBlurb: "Mild, clear weather in {months} suits lake walks. Summers are humid, with June rains.",
   },
+  {
+    id: 'mamanuca-islands', name: "Mamanuca Islands", country: "Fiji", countryCode: 'FJ', timezone: 'Pacific/Fiji', defaultZoomSpanKm: 60,
+    continent: 'Oceania', coordinates: { latitude: -17.739834, longitude: 177.173757 },
+    category: 'island', icon: "🏝️", rank: 1,
+    tagline: "Palm-fringed islets and coral reefs, a short boat ride west of Nadi",
+    description: "The Mamanucas are about 20 small volcanic islands off western Viti Levu, south of the Yasawas. Some of the smallest disappear at high tide, while larger ones hold villages and resorts. Stay on an island or cross for the day from Port Denarau to snorkel, sail, kayak and dive.",
+    whyVisit: ["Snorkel coral reefs straight off the beach", "Sail out to tiny islands for the day", "See the Cast Away island, Monuriki", "Surf powerful waves over offshore reefs"],
+    whyVisitPhotos: ["", "", "", ""],
+    highlights: ["Reef snorkelling", "Island day trips", "Cast Away island", "Reef surf breaks"],
+    goodToKnow: [
+      { icon: "🩴", title: "Wear easy-off shoes", detail: "Most resorts have no jetty, so small boats take you ashore and you may get wet feet. Wear shoes that slip off easily." },
+      { icon: "⛴️", title: "Check in before sailing", detail: "Resort boats leave Port Denarau, about 20 minutes from Nadi Airport. South Sea Cruises passengers check in 30 minutes early." },
+      { icon: "🪸", title: "Protect the coral", detail: "Never walk on or touch the coral while you snorkel." },
+    ],
+    bestMonths: [5, 6, 7, 8, 9, 10],
+    bestTimeBlurb: "Visit in {months} for drier days, calmer seas and the season's surf swells.",
+  },
 ];
