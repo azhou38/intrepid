@@ -33,3 +33,30 @@
 - Pins B (Vanua Levu/Lomaiviti/Kadavu/Lau/Rotuma): 50 spots H3 M26 L21 (5 null: Civa Pearl Farm, Levuka Peak Trail, Losa Beach, Mamfiri vent, +1) + 5 centres. Name fix: Namaka → Nakama Hot Springs. "180th Meridian (International Date Line, Taveuni)" breaks the naming rule → rename in copy
 - After merge: 111 placed, pins H12 M66 L33; all spots inside their destination's reach; overlap check passes after Suncoast. Retry agent on the 33 LOW. Vanua Levu and Kadavu centres may be on water — check in audit
 - Ids: returning places keep old ids (list in placement); Suncoast new spots suncoast-1 (Naiserelagi church), suncoast-2 (Savulelele Waterfall); rakiraki destination id retired (saved visits on "rakiraki" lost)
+- BROWSER QUEUE (Quill): fiji.travel temple page (fee?), fiji.travel mudpool-bath (operator link?); Sabeto candidate ticketUrl https://sabetohotspringandmudpool.com/ (rival sites — verify)
+- Quill nadi: Sleeping Giant FJD 35; temple FJD 5 (third-party only; Wikivoyage 2019 says free w/ donation); Viseisei FJD 10 (FBC 2024); visit hours estimated for temple, Nausori Highlands, Denarau, Viseisei
+- Quill mamanucas-2: Mana 339, South Sea 245–285, Malamala 185–215 (tour); Yanuya village fee unknown
+- BROWSER QUEUE: fiji.travel tavuni-hill-fort, biausevu-waterfall, momi-battery-historic-park (fees)
+- Quill coral-coast: Dunes 10, Momi 10 (National Trust links), Tavuni 12 (2018 article; others 13–20), Biausevu 25 (third-party; reports 20/50). Biausevu Wikivoyage point -18.193,177.733 is 1.7 km from current LOW pin
+- BROWSER QUEUE: fiji.travel tavoro-waterfall
+- Quill taveuni-1: Tavoro 50 entry, Waitabu 70–100 tour, Wairiki free, Vidawa 80–100 tour (low confidence; older 30–60); Tavoro/Vidawa ticketUrl = Taveuni Tourism Association page (not park-run). Rainbow Reef free/open, no link
+- BROWSER QUEUE: fiji.travel des-voeux-peak-tagimoucia, how-to-hike-the-lavena-coastal-walk; civafijipearls.com ("April 5th 2027" — closed until then? check)
+- Quill taveuni-2: Lavena 35 entry (resort says 40); Civa 50 tour; Waitavala, 180th Meridian free/open. Lake Tagimaucia: NO sourced price (unfinished → can't apply until found). taveuni-11 renamed "180th Meridian"; bio must not claim stepping between days. Taveuni Tourism Association pages not treated as steward links
+- BROWSER QUEUE: fiji.travel levuka-museum, mission-hill; facebook communitycentre.levuka (museum status)
+- Quill levuka: Levuka Museum (levuka-6) reopening NOT confirmed, no fee → hold unless browser confirms; levuka-9 (Levuka Peak Trail) FJD 30 guided approx., no pin; levuka-7/-10 free inferred; visit hours estimated
+- BROWSER QUEUE: forestry.gov.fj Colo-i-Suva page (ticketUrl + open status: closed for weather 19 May 2026, no reopening notice); fiji.travel the-great-astrolabe-reef (not needed)
+- Quill suva: Museum 20, Colo-i-Suva 5, Market & Thurston Gardens free; suva-3/suva-5 no official site
+- Quill kadavu: 4 spots free/open; wiki "Ono Island (Fiji)"; Kavala waterfall village fee unknown
+- Quill vanua-levu: Pearl Farm FJD 150 tour (fijipearls.com/farm-tours/); Namena 30 entry (vs 50 in a 2026 trip report; namena.org timed out → browser); Vuadomo 25 (vs "no official fee"); Savusavu/Labasa/Nakama free; Naag Mandir free (inferred)
+- Quill rotuma: 3 spots free/open; Council of Rotuma permission needed (Fiji Times Oct 2026) — goodToKnow; Mount Suelhof is the highest peak (fix bio); Sisilo Hill ask elders
+- Browser: fiji.travel pages give no prices (see browser-checks.md)
+- Browser: civafijipearls.com shows tours running, FJ$50 pp, Mon–Thu 2pm/Fri 10–4, bookings essential (the "April 5th 2027" line is unexplained). namena.org did not load in browser either (timeout) → Namena no ticketUrl
+- Quill mamanucas-1: Monuriki 137–239 tour (no link; weak evidence), Cloudbreak free (2025 repeal bill of free surf access — outcome unconfirmed), Beachcomber 249, Castaway 369, Bounty 145–175 (resort now "Serenity Island"). Treasure Island: NO day-trip price (day visits maybe closed since 2016) → HOLD unless price found
+- Quill yasawas: Sawa-i-Lau 35 (one 2025 blog), Kuata 279–399 tour (South Sea Cruises; 279 valid to Mar 2025 only). Manta channels kept free/open (guided snorkel FJD 109 sold by Barefoot Manta — owner may prefer ticket)
+- Quill suncoast: Savulelele 50 entry, Navala 30–40 (sources 25–40), church free/donation, Nananu-i-Ra & Udre Udre tomb free; wiki Navala → "Navala", tomb → "Udre Udre"
+- Quill lau/mixed: Fulaga FJD 50 per boat yacht anchorage fee (no land fee) → decided free/open with the yacht fee in bio/notes; Koroyanitu park & Batilamu trail FJD 35 (koroyanituheritagepark.org); Batilamu round trip ~4 h; Bay of Islands needs sevusevu + Daliconi elders
+- Quill lomaiviti standalone: Leleuvia 180 tour (leleuvia.com day trips, from Bau Landing not Levuka); Caqalai free provisional; Lovoni 70–110 (sources disagree); Naigani resort closed (don't mention)
+- Simple bios: 25 drafted; oinafa-beach bio fixed to east side; thin evidence: coral-coast-12, suva-7, pacific-harbour-2, vaioa-beach, oinafa-beach, rotuma-3. mount-tomanivi and taveuni-3 visit hours wrong in tiers (use placement 4–8 / 3–6)
+- Pins retry: 13 upgraded (4 HIGH), 20 LOW; no point: Civa Pearl Farm, Levuka Peak Trail. Savulelele moved 5.8 km to Suncoast tourism board's Google point
+- Destinations batch 2 (nadi, taveuni, vanua-levu, suncoast): done; suncoast category → nature
+- HOLD candidates (cannot apply: no cost or no pin): Treasure Island (no price), Lake Tagimaucia (no price), Levuka Museum (status + price), Civa Pearl Farm (no pin), Levuka Peak Trail (no pin)

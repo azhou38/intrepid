@@ -1,0 +1,106 @@
+{
+ "bio_fit_checked": false,
+ "bio_fit_note": "No shell available to this agent; bio-fit.py not run. Variants were kept to about 110 characters or fewer by hand.",
+ "spots": {
+  "nadi-8": {"name": "Nausori Highlands", "category": "nature", "icon": "⛰️", "bio": {"current": "Dry-zone mountain rainforest in Viti Levu's interior, with villages such as Navala and views, and a window onto Fijian culture.", "variants": [
+   "Highlands inland on Viti Levu, where dry-zone mountain rainforest surrounds small villages such as Navala.",
+   "Mountain country in Viti Levu's interior, visited for its small villages and a look at Fijian culture."
+  ]}},
+  "nadi-6": {"name": "Wailoaloa Beach", "category": "beach", "icon": "🏖️", "bio": {"current": "A 3 km beach north of Nadi town, lined with resorts and beach clubs.", "variants": [
+   "A 3 km beach just north of Nadi town, lined with resorts and beach clubs.",
+   "Beach north of Nadi town, where resorts and beach clubs line about 3 km of shore."
+  ]}},
+  "yasawa-islands-2": {"name": "Blue Lagoon", "category": "beach", "icon": "🏝️", "bio": {"current": "Lagoon in the Yasawa Islands ringed by soft rolling peaks and white sand beaches, with coral reefs to snorkel.", "variants": [
+   "A Yasawa Islands lagoon ringed by rolling peaks and white sand, with coral reefs to snorkel.",
+   "Snorkel coral reefs in this Yasawa lagoon, framed by white sand beaches and rolling green peaks."
+  ], "note": "'green' in the second variant is not in the source; drop it if strictness requires."}},
+  "coral-coast-2": {"name": "Natadola Beach", "category": "beach", "icon": "🏖️", "bio": {"current": "White-sand beach on the Coral Coast with shade trees, considered one of Fiji's best and good for horse riding.", "variants": [
+   "White-sand Coral Coast beach with shade trees, a good spot for a swim or a horse ride.",
+   "A white-sand beach on the Coral Coast, with trees for shade and horse rides along the shore."
+  ], "note": "'swim' in the first variant is implied by a beach, not stated in the notes."}},
+  "coral-coast-10": {"name": "Sigatoka", "category": "market", "icon": "🛶", "bio": {"current": "The Coral Coast's riverside market town, with a busy produce market beside the Sigatoka River.", "variants": [
+   "Coral Coast town at the mouth of the Sigatoka River, worth a stop for its busy produce market.",
+   "Riverside town about 61 km from Nadi, where a busy produce market sits beside the Sigatoka River."
+  ]}},
+  "coral-coast-11": {"name": "Maui Bay Beach", "category": "beach", "icon": "🏖️", "bio": {"current": "A public Coral Coast beach with reef pools for a swim and a look at marine life.", "variants": [
+   "Public beach on the Coral Coast, where reef pools let you swim and watch marine life.",
+   "A public Coral Coast beach with reef pools for swimming and spotting sea life."
+  ]}},
+  "coral-coast-12": {"name": "Cuvu Beach", "category": "beach", "icon": "🏖️", "thin": true, "bio": {"current": "A public beach on the Coral Coast near Sigatoka, good for a swim and a picnic.", "variants": [
+   "Public Coral Coast beach near Sigatoka, an easy place to stop for a swim and a picnic.",
+   "A public beach west of Sigatoka on the Coral Coast, good for swimming and picnics."
+  ]}},
+  "taveuni-3": {"name": "Des Voeux Peak", "wiki": "De Voeux Peak", "category": "viewpoint", "icon": "⛰️", "bio": {"current": "Lookout peak at about 1,195 m with views to Lake Tagimoucia and the Lau Group, reached on foot or by 4WD, with good birdwatching.", "variants": [
+   "A Taveuni peak of about 1,195 m with views to Lake Tagimoucia and the Lau Group, plus good birdwatching.",
+   "Hike or 4WD up this 1,195 m Taveuni peak for birdwatching and views to Lake Tagimoucia."
+  ]}},
+  "taveuni-11": {"name": "180th Meridian", "category": "landmark", "icon": "🧭", "bio": {"current": "A marker on Taveuni where the 180th meridian crosses land, for a photo in two hemispheres.", "variants": [
+   "A marker on Taveuni where the 180th meridian crosses land, so you can stand in two hemispheres.",
+   "Stand in two hemispheres at this Taveuni marker on the line of the 180th meridian."
+  ]}},
+  "taveuni-13": {"name": "Beverley Beach", "category": "beach", "icon": "🏖️", "bio": {"current": "A sandy, tree-backed beach near Matei with a snorkelling drop-off close to shore.", "variants": [
+   "Sandy, tree-backed beach near Matei on Taveuni, with a snorkelling drop-off close to shore.",
+   "A tree-backed Taveuni beach near Matei, where you can snorkel a drop-off just off the sand."
+  ]}},
+  "suva-6": {"name": "Nausori", "category": "landmark", "icon": "🏘️", "bio": {"current": "A market town on the Rewa River, on the Greater Suva fringe beside the domestic airport.", "variants": [
+   "Market town on the Rewa River, 19 km from Suva and next to the domestic airport.",
+   "A busy end of the Suva-Nausori corridor: a market town on the Rewa River by the domestic airport."
+  ]}},
+  "suva-7": {"name": "Nasilai Beach", "category": "beach", "icon": "🏖️", "thin": true, "bio": {"current": "A public beach on the Rewa delta side of Viti Levu, a quiet swim within reach of Suva.", "variants": [
+   "Public beach on the Rewa delta side of Viti Levu, within easy reach of Suva for a swim.",
+   "A public beach by the Rewa delta, a place to swim on an outing from Suva."
+  ], "note": "'quiet' in the current bio is unsupported."}},
+  "levuka-8": {"name": "Cession Stone", "category": "monument", "icon": "🪨", "bio": {"current": "The Nasova site where the Deed of Cession made Fiji a British colony in 1874.", "variants": [
+   "Monument at Nasova in Levuka marking where the 1874 Deed of Cession made Fiji a British colony.",
+   "Stand at Nasova, Levuka, where the Deed of Cession made Fiji a British colony in 1874."
+  ]}},
+  "vanua-levu-7": {"name": "Split Rock", "category": "beach", "icon": "🤿", "bio": {"current": "A snorkelling rock swum to from a public beach near Savusavu, with a reef below.", "variants": [
+   "A rock off a public beach near Savusavu: swim out and snorkel the reef below it.",
+   "Swim out from a public beach near Savusavu to snorkel the reef around this split rock."
+  ]}},
+  "kadavu-2": {"name": "Dravuni", "category": "viewpoint", "icon": "🏝️", "bio": {"current": "A tiny Kadavu island with a short hilltop walk and snorkelling on the Great Astrolabe Reef.", "variants": [
+   "Tiny volcanic island in the Kadavu Group, with a short hilltop walk and reef snorkelling.",
+   "Walk up the hill on this tiny Kadavu island, then snorkel on the Great Astrolabe Reef."
+  ]}},
+  "kadavu-5": {"name": "Daku Beach", "category": "beach", "icon": "🏄", "bio": {"current": "A beach in western Kadavu with reef surf breaks and a gentler break for beginners.", "variants": [
+   "Beach in western Kadavu with reef surf breaks, plus a gentler one for beginners.",
+   "Surf reef breaks off this western Kadavu beach, where beginners have a gentler wave too."
+  ]}},
+  "pacific-harbour-2": {"name": "Pacific Harbour Beach", "category": "beach", "icon": "🏖️", "thin": true, "bio": {"current": "The long public beach at Pacific Harbour, an easy swim and walk between adventure trips.", "variants": [
+   "A long public beach at Pacific Harbour, good for a swim or a walk between adventure trips.",
+   "Long public beach at Pacific Harbour, an easy place to swim or stroll along the shore."
+  ]}},
+  "rakiraki-4": {"name": "Navatu Rock", "wiki": "Navatu Hill", "category": "landmark", "icon": "🪨", "bio": {"current": "Sacred rock by Kings Road at Vitawa village that looks like a man or woman from different angles.", "variants": [
+   "Sacred rock beside Kings Road at Vitawa village, seen as a man or a woman depending on the angle.",
+   "A sacred rock at Vitawa village near Rakiraki whose profile changes from man to woman as you move."
+  ]}},
+  "rotuma-2": {"name": "Solroroa Bluff", "category": "viewpoint", "icon": "🌄", "bio": {"current": "A cliff walk with a local guide to the widest views over Rotuma and the ocean.", "variants": [
+   "Take a guided cliff walk to this Rotuma bluff for wide views over the island and ocean.",
+   "A Rotuma bluff reached on a cliff walk with a local guide, looking over the island and sea."
+  ]}},
+  "vaioa-beach": {"name": "Vai'oa Beach", "category": "beach", "icon": "🏖️", "thin": true, "bio": {"current": "Vai'oa Beach is one of Rotuma's best beaches, on the island's west side near Solroroa Bluff.", "variants": [
+   "Beach on Rotuma's west side near Solroroa Bluff, a favoured place to stop for a swim.",
+   "A beach near Solroroa Bluff on the west side of Rotuma, worth a stop for a swim."
+  ], "note": "Single source; 'favoured' and 'swim' go beyond it slightly. The second variant is preferred."}},
+  "oinafa-beach": {"name": "Oinafa Beach", "category": "beach", "icon": "🏖️", "thin": true, "bio": {"current": "Oinafa is one of Rotuma's finest beaches, on the island's west side near Solroroa Bluff.", "variants": [
+   "A beach by Oinafa village on the eastern side of Rotuma, a place to stop for a swim.",
+   "Beach at Oinafa village in eastern Rotuma, an island stop for sand and sea."
+  ], "note": "Current bio is wrong: the pin (OSM Oinafa village, 177.12 E) is on the east side; Solroroa Bluff is west (177.03 E). Looks copied from Vai'oa. Variants take 'east' from the coordinates."}},
+  "rotuma-3": {"name": "Losa Beach", "category": "beach", "icon": "🏖️", "thin": true, "bio": {"current": "A quiet white-sand beach on Rotuma with a view across to Solroroa Bluff.", "variants": [
+   "Quiet white-sand beach on Rotuma, looking across to the cliffs of Solroroa Bluff.",
+   "A quiet beach of white sand on Rotuma, with a view across to Solroroa Bluff."
+  ], "note": "No pin (NO PIN in placement)."}},
+  "lautoka": {"name": "Lautoka", "category": "market", "icon": "🏭", "bio": {"current": "Fiji's second city, the Sugar City, with a large market, gardens and a mosque and temple to see.", "variants": [
+   "Fiji's Sugar City on western Viti Levu, with a large market, gardens, a mosque and a temple.",
+   "City in Fiji's sugar cane country, worth a stop for its large market, gardens, mosque and temple."
+  ]}},
+  "mount-tomanivi": {"name": "Mount Tomanivi", "category": "hike", "icon": "⛰️", "bio": {"current": "Mount Tomanivi, formerly Mount Victoria, is Fiji's highest peak at 1,324 m, reached by a trail from Navai village.", "variants": [
+   "Fiji's highest peak, a 1,324 m extinct volcano climbed by a trail from Navai village.",
+   "Climb from Navai village to Fiji's highest point, a 1,324 m extinct volcano in Viti Levu's north."
+  ]}},
+  "navua": {"name": "Navua", "category": "landmark", "icon": "🛶", "bio": {"current": "A riverside market town that is the departure point for boat trips up the Navua River.", "variants": [
+   "Riverside market town on Viti Levu where boat trips set off up the Navua River.",
+   "A market town on Viti Levu, the departure point for boat trips up the Navua River."
+  ]}}
+ }
+}

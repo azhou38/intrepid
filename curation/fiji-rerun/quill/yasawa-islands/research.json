@@ -1,0 +1,331 @@
+{
+ "spots": {
+  "yasawa-islands-1": {
+   "name": "Sawa-i-Lau Caves",
+   "category": "nature",
+   "visitHoursMin": 1,
+   "visitHoursMax": 2,
+   "currency": "FJD",
+   "free": false,
+   "costMin": 35,
+   "costMax": 35,
+   "costBasis": "entry",
+   "costPer": null,
+   "needs": null,
+   "ticketUrl": null,
+   "wiki": null,
+   "bio": "Limestone caves on Sawa-i-Lau island, where you swim in a skylit cavern and can duck through an underwater passage.",
+   "facts": [
+    {
+     "fact": "Limestone island in the northern Yasawas; main cavern with a pool lit from above; inner cave through an underwater passage with a rope; reached only on guided boat trips",
+     "sources": [
+      "https://www.fijitravel.org/posts/sawa-i-lau-caves/"
+     ]
+    },
+    {
+     "fact": "A village manages access and charges FJ$35 per person",
+     "sources": [
+      "https://agaaga.khoolbrew.ca/index.php/2025/04/16/swimming-at-sawa-i-lau-limestone-caves/"
+     ]
+    },
+    {
+     "fact": "Resort day trip FJ$199 including boat and cave entrance (Tue and Thu, June to October, that resort)",
+     "sources": [
+      "https://www.paradisecoveresortfiji.com/experiences/caves"
+     ]
+    }
+   ],
+   "sources": {
+    "cost": [
+     "https://agaaga.khoolbrew.ca/index.php/2025/04/16/swimming-at-sawa-i-lau-limestone-caves/",
+     "https://www.paradisecoveresortfiji.com/experiences/caves"
+    ],
+    "bio": [
+     "https://www.fijitravel.org/posts/sawa-i-lau-caves/"
+    ],
+    "category": [
+     "https://www.fijitravel.org/posts/sawa-i-lau-caves/"
+    ],
+    "visitHours": [
+     "https://www.paradisecoveresortfiji.com/experiences/caves"
+    ],
+    "ticketUrl": [
+     "https://www.paradisecoveresortfiji.com/experiences/caves"
+    ]
+   },
+   "notes": "FJ$35 entrance comes from a visitor's April 2025 account, not an official tariff (approximate); placement draft had FJ$10, which is outdated. Cost excludes the boat. visitHours 1-2 is an estimate for time at the caves (unverified). No English Wikipedia article.",
+   "ticket_note": "Village-managed access with no official village or operator website; trips are sold by many resorts."
+  },
+  "yasawa-islands-5": {
+   "name": "Manta Ray Channels",
+   "category": "nature",
+   "visitHoursMin": 1,
+   "visitHoursMax": 2,
+   "currency": "FJD",
+   "free": true,
+   "costBasis": "open",
+   "costPer": null,
+   "needs": null,
+   "ticketUrl": null,
+   "wiki": null,
+   "bio": "A channel between Drawaqa and Naviti where snorkellers join manta rays feeding from May to October.",
+   "facts": [
+    {
+     "fact": "Mantas feed in a narrow channel between Drawaqa and Naviti, May to October; sightings not guaranteed",
+     "sources": [
+      "https://www.barefootmantafiji.com/fiji-manta-rays"
+     ]
+    },
+    {
+     "fact": "Barefoot Manta's guided snorkel costs FJ$109 per person and lasts 45-60 minutes; its guests may not swim to the site alone because of currents and boat traffic",
+     "sources": [
+      "https://www.barefootmantafiji.com/fiji-manta-rays"
+     ]
+    },
+    {
+     "fact": "South Sea Cruises sells a Manta Ray Experience day trip from Denarau from FJ$445, May to October",
+     "sources": [
+      "https://southseacruisesfiji.com/day-trips/"
+     ]
+    },
+    {
+     "fact": "Manta Ray Passage lies between southern Naviti and Drawaqa",
+     "sources": [
+      "https://fijipocketguide.com/the-guide-to-swimming-with-manta-rays-in-fiji/"
+     ]
+    }
+   ],
+   "sources": {
+    "cost": [
+     "https://www.barefootmantafiji.com/fiji-manta-rays",
+     "https://southseacruisesfiji.com/day-trips/"
+    ],
+    "bio": [
+     "https://www.barefootmantafiji.com/fiji-manta-rays"
+    ],
+    "category": [
+     "https://www.barefootmantafiji.com/fiji-manta-rays"
+    ],
+    "visitHours": [
+     "https://www.barefootmantafiji.com/fiji-manta-rays"
+    ],
+    "ticketUrl": [
+     "https://www.barefootmantafiji.com/fiji-manta-rays",
+     "https://southseacruisesfiji.com/day-trips/"
+    ]
+   },
+   "notes": "free/open follows the run brief (reef sold by many operators, no reserve fee found). Alternative for the orchestrator: in practice visitors join a paid guided snorkel, so costBasis 'ticket' FJ$109 (Barefoot Manta) would describe it better. visitHours 1-2 includes briefing and boat (activity itself 45-60 min).",
+   "ticket_note": "Reef channel visited by several resorts and operators; no single official site."
+  },
+  "yasawa-islands-6": {
+   "name": "Waya Island",
+   "category": "hike",
+   "visitHoursMin": 3,
+   "visitHoursMax": 8,
+   "currency": "FJD",
+   "free": true,
+   "costBasis": "open",
+   "costPer": null,
+   "needs": null,
+   "ticketUrl": null,
+   "wiki": null,
+   "bio": "A rugged Yasawa island with a steep guided ridge climb, sweeping island views and the village of Yalobi.",
+   "facts": [
+    {
+     "fact": "Steep ridge trail with scrambling and views over the southern Yasawas and Mamanucas; guide required (about FJ$30-50 via accommodation); 2-3 hours return",
+     "sources": [
+      "https://www.fijitravel.org/posts/waya-island-guide/"
+     ]
+    },
+    {
+     "fact": "Yalobi village on the west coast takes visitors; modest dress",
+     "sources": [
+      "https://www.fijitravel.org/posts/waya-island-guide/"
+     ]
+    },
+    {
+     "fact": "Yasawa Flyer from Port Denarau reaches Waya in about 1.5-2 hours",
+     "sources": [
+      "https://www.fijitravel.org/posts/waya-island-guide/"
+     ]
+    },
+    {
+     "fact": "Waya is in the southern Yasawas, about 40 km from Lautoka",
+     "sources": [
+      "https://en.wikipedia.org/wiki/Waya_Island"
+     ]
+    }
+   ],
+   "sources": {
+    "cost": [
+     "https://en.wikivoyage.org/wiki/Yasawa_Islands",
+     "https://www.fijitravel.org/posts/waya-island-guide/"
+    ],
+    "bio": [
+     "https://www.fijitravel.org/posts/waya-island-guide/"
+    ],
+    "category": [
+     "https://fijipocketguide.com/7-best-walks-in-the-yasawa-islands/"
+    ],
+    "visitHours": [
+     "https://www.fijitravel.org/posts/waya-island-guide/"
+    ]
+   },
+   "notes": "No island fee found. The guide fee for the summit hike is an extra, not the spot's price. visitHours 3-8 is a judgment from the 2-3 h hike plus village or beach time.",
+   "ticket_note": "Inhabited island with several resorts and villages; no single steward."
+  },
+  "yasawa-islands-7": {
+   "name": "Naviti",
+   "category": "beach",
+   "visitHoursMin": 3,
+   "visitHoursMax": 8,
+   "currency": "FJD",
+   "free": true,
+   "costBasis": "open",
+   "costPer": null,
+   "needs": null,
+   "ticketUrl": null,
+   "wiki": null,
+   "bio": "The largest Yasawa island, a volcanic ridge with beaches, villages and manta rays off its southern end.",
+   "facts": [
+    {
+     "fact": "Volcanic island, largest of the Yasawas, 33 sq km, highest point 388 m",
+     "sources": [
+      "https://en.wikipedia.org/wiki/Naviti"
+     ]
+    },
+    {
+     "fact": "Several resorts on the island",
+     "sources": [
+      "https://en.wikivoyage.org/wiki/Yasawa_Islands"
+     ]
+    },
+    {
+     "fact": "Manta Ray Passage is between southern Naviti and Drawaqa",
+     "sources": [
+      "https://fijipocketguide.com/the-guide-to-swimming-with-manta-rays-in-fiji/"
+     ]
+    }
+   ],
+   "sources": {
+    "cost": [
+     "https://en.wikivoyage.org/wiki/Yasawa_Islands"
+    ],
+    "bio": [
+     "https://en.wikipedia.org/wiki/Naviti",
+     "https://fijipocketguide.com/the-guide-to-swimming-with-manta-rays-in-fiji/",
+     "https://en.wikivoyage.org/wiki/Yasawa_Islands"
+    ],
+    "category": [
+     "https://en.wikivoyage.org/wiki/Yasawa_Islands"
+    ]
+   },
+   "notes": "No island fee found. visitHours 3-8 is an estimate (unverified). Manta snorkelling is its own spot (yasawa-islands-5).",
+   "ticket_note": "Inhabited island with several resorts and villages; no single steward."
+  },
+  "yasawa-islands-8": {
+   "name": "Nacula",
+   "category": "beach",
+   "visitHoursMin": 3,
+   "visitHoursMax": 8,
+   "currency": "FJD",
+   "free": true,
+   "costBasis": "open",
+   "costPer": null,
+   "needs": null,
+   "ticketUrl": null,
+   "wiki": null,
+   "bio": "A hilly northern Yasawa island with four villages, a long beach at Oarsman's Bay and clear snorkelling.",
+   "facts": [
+    {
+     "fact": "Hilly volcanic island, third-largest of the Yasawas; four villages; beaches and lagoons popular for snorkelling and diving",
+     "sources": [
+      "https://en.wikipedia.org/wiki/Nacula"
+     ]
+    },
+    {
+     "fact": "Oarsman's Bay on the west coast has one of the best beaches in the Yasawas, good for swimming, with a marine protected area",
+     "sources": [
+      "https://fijipocketguide.com/7-best-beaches-in-the-yasawa-islands/"
+     ]
+    }
+   ],
+   "sources": {
+    "cost": [
+     "https://en.wikivoyage.org/wiki/Yasawa_Islands"
+    ],
+    "bio": [
+     "https://en.wikipedia.org/wiki/Nacula",
+     "https://fijipocketguide.com/7-best-beaches-in-the-yasawa-islands/"
+    ],
+    "category": [
+     "https://en.wikipedia.org/wiki/Nacula"
+    ]
+   },
+   "notes": "No island fee found. 'Long beach' rests on a search summary (1,200 m) more than a fetched page; drop 'long' if the fact-checker wants. visitHours 3-8 is an estimate (unverified).",
+   "ticket_note": "Inhabited island with four villages and several resorts; no single steward."
+  },
+  "yasawa-islands-9": {
+   "name": "Kuata",
+   "category": "hike",
+   "visitHoursMin": 3,
+   "visitHoursMax": 6,
+   "currency": "FJD",
+   "free": false,
+   "costMin": 279,
+   "costMax": 399,
+   "costBasis": "tour",
+   "costPer": null,
+   "needs": null,
+   "ticketUrl": "https://southseacruisesfiji.com/day-trips/barefoot-kuata-island-resort/",
+   "wiki": null,
+   "bio": "A small, craggy southern Yasawa island with a 45-minute summit return walk and reef sharks offshore.",
+   "facts": [
+    {
+     "fact": "45-minute return summit walk under cliffs to a grassy hilltop; flat trails to a cave; reached by South Sea Cruises / Barefoot Kuata",
+     "sources": [
+      "https://fijipocketguide.com/7-best-walks-in-the-yasawa-islands/"
+     ]
+    },
+    {
+     "fact": "Resort offers snorkelling with sharks; the island is ringed by a marine sanctuary set up with landowners",
+     "sources": [
+      "https://www.barefootkuatafiji.com/"
+     ]
+    },
+    {
+     "fact": "South Sea Cruises Barefoot Kuata day trip: adult FJ$279 with lunch, about five hours ashore (price labelled valid to 31 March 2025)",
+     "sources": [
+      "https://southseacruisesfiji.com/day-trips/barefoot-kuata-island-resort/"
+     ]
+    },
+    {
+     "fact": "Kuata Marine Conservation day trip: adult standard FJ$399 (FJ$319 discounted in set 2026-27 periods), valid to 31 March 2028",
+     "sources": [
+      "https://southseacruisesfiji.com/day-trips/barefoot-kuata-marine-conservation-experience/"
+     ]
+    }
+   ],
+   "sources": {
+    "cost": [
+     "https://southseacruisesfiji.com/day-trips/barefoot-kuata-island-resort/",
+     "https://southseacruisesfiji.com/day-trips/barefoot-kuata-marine-conservation-experience/"
+    ],
+    "bio": [
+     "https://fijipocketguide.com/7-best-walks-in-the-yasawa-islands/",
+     "https://www.barefootkuatafiji.com/"
+    ],
+    "category": [
+     "https://fijipocketguide.com/7-best-walks-in-the-yasawa-islands/"
+    ],
+    "visitHours": [
+     "https://southseacruisesfiji.com/day-trips/barefoot-kuata-island-resort/"
+    ],
+    "ticketUrl": [
+     "https://southseacruisesfiji.com/day-trips/barefoot-kuata-island-resort/"
+    ]
+   },
+   "notes": "Priced as the one operator's day trip per the run brief. Lower figure FJ$279 is from a page stating validity to March 2025 (may have risen). Overnight guests also visit. Summit walk is not listed in day-trip inclusions."
+  }
+ }
+}

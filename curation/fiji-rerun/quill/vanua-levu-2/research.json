@@ -1,0 +1,125 @@
+{
+ "spots": {
+  "vanua-levu-4": {
+   "name": "Namena Marine Reserve",
+   "category": "nature",
+   "visitHoursMin": 4,
+   "visitHoursMax": 8,
+   "free": false,
+   "costMin": 30,
+   "costMax": 30,
+   "currency": "FJD",
+   "costBasis": "entry",
+   "ticketUrl": null,
+   "wiki": null,
+   "bio_facts": [
+    {
+     "fact": "A no-take reserve of about 60 km2 around a horseshoe barrier reef and Namenalala Island, just south of Vanua Levu.",
+     "source": "https://fiji.wcs.org/Initiatives/Protected-Areas/Namena-Marine-Reserve.aspx"
+    },
+    {
+     "fact": "Over 1,000 fish species; spinner and bottlenose dolphins visit.",
+     "source": "https://fiji.wcs.org/Initiatives/Protected-Areas/Namena-Marine-Reserve.aspx"
+    },
+    {
+     "fact": "Namenalala is a seabird nesting area with over 600 pairs of red-footed boobies and a hawksbill turtle nesting ground.",
+     "source": "https://fiji.wcs.org/Initiatives/Protected-Areas/Namena-Marine-Reserve.aspx"
+    },
+    {
+     "fact": "Soft coral gardens, hammerheads and pelagic fish; reached by fast boat from Savusavu, about 35 km.",
+     "source": "https://www.fijitravel.org/posts/complete-guide-to-vanua-levu"
+    },
+    {
+     "fact": "Managed by the Kubulau community; dive tag fees fund patrols, moorings and scholarships.",
+     "source": "https://coral.org/blog/the-success-story-of-namena-marine-reserves-dive-tags/"
+    }
+   ],
+   "sources": {
+    "visitHours": "unverified: estimate for a boat day trip from Savusavu",
+    "cost": "https://coral.org/blog/the-success-story-of-namena-marine-reserves-dive-tags/"
+   },
+   "notes": [
+    "Fee CONFLICT: FJD 30 per year (CORAL blog; Jean-Michel Cousteau rate sheet http://www.jeanmichelcousteaudiving.com/dive-packages/rates/; namena.org per search snippet only) vs FJD 50 (https://www.noxoma.com/2026/09/27/namena-fiji-diving-one-of-fijis-best-marine-reserves/, a recent trip report). Verify on namena.org.",
+    "CORAL/WCS call the tag voluntary.",
+    "No article for the reserve; en.wikipedia \"Namena Lala\" covers the island only, so wiki left null."
+   ],
+   "ticket_note": "Official site https://www.namena.org/ is UNREACHABLE (connection timed out by fetch.ts, WebFetch and curl); orchestrator to open in a real browser and use as ticketUrl if it loads."
+  },
+  "vanua-levu-6": {
+   "name": "Vuadomo Waterfall",
+   "category": "nature",
+   "visitHoursMin": 1,
+   "visitHoursMax": 2,
+   "free": false,
+   "costMin": 25,
+   "costMax": 25,
+   "currency": "FJD",
+   "costBasis": "entry",
+   "ticketUrl": null,
+   "wiki": null,
+   "bio_facts": [
+    {
+     "fact": "A waterfall with a rock pool to swim in, by Vuadomo village, about 14 km from Savusavu.",
+     "source": "https://fijipocketguide.com/10-best-things-to-do-in-savusavu/"
+    },
+    {
+     "fact": "A 10-minute walk through a valley leads to the falls.",
+     "source": "https://fijipocketguide.com/10-best-things-to-do-in-savusavu/"
+    },
+    {
+     "fact": "Visitors bring a sevusevu (kava) to the village; the trailhead is unmarked, so a villager points it out.",
+     "source": "https://tropicalgo.com/vuadomo-waterfall-savusavu-fiji/"
+    },
+    {
+     "fact": "One of the few easy-to-reach waterfalls near Savusavu.",
+     "source": "https://tropicalgo.com/vuadomo-waterfall-savusavu-fiji/"
+    }
+   ],
+   "sources": {
+    "visitHours": "unverified: estimate (10-minute walk, village welcome, swim; https://fijipocketguide.com/10-best-things-to-do-in-savusavu/)",
+    "cost": "https://fijipocketguide.com/10-best-things-to-do-in-savusavu/"
+   },
+   "notes": [
+    "FJD 25 entry per Fiji Pocket Guide; Tropical Go says there is no official fee, only about FJD 10 of kava. fiji-savusavu.com (tourism association) returned HTTP 525.",
+    "Sevusevu belongs in goodToKnow, not the price."
+   ],
+   "ticket_note": "No village or operator-of-record website found."
+  },
+  "vanua-levu-8": {
+   "name": "Naag Mandir",
+   "category": "religious",
+   "visitHoursMin": 0.5,
+   "visitHoursMax": 1,
+   "free": true,
+   "costBasis": "entry",
+   "ticketUrl": null,
+   "wiki": null,
+   "bio_facts": [
+    {
+     "fact": "Hindu temple at Nagigi, about 13 km from Labasa, built around a black basalt rock shaped like a cobra hood.",
+     "source": "https://www.fijitimes.com.fj/in-the-realm-of-a-snake-god-temple/"
+    },
+    {
+     "fact": "Devotees believe the \"snake stone\" of Shiva keeps growing; the temple has been extended to fit it.",
+     "source": "https://www.fijitimes.com.fj/in-the-realm-of-a-snake-god-temple/"
+    },
+    {
+     "fact": "Visitors remove footwear before entering.",
+     "source": "https://www.fijitimes.com.fj/in-the-realm-of-a-snake-god-temple/"
+    },
+    {
+     "fact": "Devotees circle the rock and leave offerings.",
+     "source": "https://newagetravel.com/floating-islands-and-snake-temples-miracles-and-legends-in-labasa-fiji/"
+    }
+   ],
+   "sources": {
+    "visitHours": "unverified: estimate for a temple visit",
+    "cost": "no fee mentioned in https://www.fijitimes.com.fj/in-the-realm-of-a-snake-god-temple/ or https://newagetravel.com/floating-islands-and-snake-temples-miracles-and-legends-in-labasa-fiji/"
+   },
+   "notes": [
+    "No sourced fee or donation request: recorded as free entry (inference)."
+   ],
+   "ticket_note": "No official temple website found; Tourism Fiji page is BLOCKED to scripts: https://www.fiji.travel/places-to-go/vanua-levu/places/naag-mandir"
+  }
+ }
+}

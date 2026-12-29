@@ -555,7 +555,7 @@
     "latitude": -17.80315,
     "longitude": 177.58794
    },
-   "coordinates_source": "wikidata:Q6981434",
+   "coordinates_source": "Kept: Wikidata Q6981434 = GeoNames \"Nausori Highlands\" (same data, one source; a mountain area). Tried OSM, Nominatim, Commons: no viewpoint found",
    "reason": "Bounds: in Nadi or filed under Nadi by Tourism Fiji / the Nadi-Lautoka Wikivoyage pages. 18 km from centre, within 34 km (75% of span).",
    "spot": {
     "name": "Nausori Highlands",
@@ -1014,7 +1014,7 @@
     "latitude": -18.179113,
     "longitude": 177.738741
    },
-   "coordinates_source": "fiji.travel (Tourism Fiji) place page map coordinates [orchestrator: single Tourism Fiji map point, treated as LOW]",
+   "coordinates_source": "Kept: Tourism Fiji map point; Wikidata Q111449074 \"Biausevu Waterfall\" is 122 m away (over the 100 m HIGH limit). No OSM waterfall; no Commons geotags",
    "reason": "Bounds: on the Coral Coast as Tourism Fiji and the Sigatoka Wikivoyage page file it. 27 km from centre, within 52 km (75% of span).",
    "spot": {
     "name": "Biausevu Waterfalls",
@@ -1114,7 +1114,7 @@
     "latitude": -18.202337,
     "longitude": 177.678575
    },
-   "coordinates_source": "fiji.travel (Tourism Fiji) place page map coordinates; Commons geotags 200 m [orchestrator: single Tourism Fiji map point, treated as LOW]",
+   "coordinates_source": "Kept: Tourism Fiji map point, 71 m from OSM coastline; Commons \"Maui Jetty\" geotag 122 m is the jetty, not the beach. No OSM beach",
    "reason": "Bounds: on the Coral Coast as Tourism Fiji and the Sigatoka Wikivoyage page file it. 22 km from centre, within 52 km (75% of span).",
    "spot": {
     "icon": "🏖️",
@@ -1272,7 +1272,7 @@
     "latitude": -16.777,
     "longitude": 179.9322
    },
-   "coordinates_source": "Wikipedia \"Rainbow Reef\" article coordinates",
+   "coordinates_source": "Kept: Wikipedia \"Rainbow Reef\" point (reef). Wikivoyage listing geo tag is near Matei, rejected; dive sites found do not corroborate",
    "reason": "Bounds: on Taveuni or its Somosomo Strait reef. 9 km from centre, within 38 km (75% of span).",
    "spot": {
     "name": "Rainbow Reef",
@@ -1306,10 +1306,10 @@
    "id": "taveuni-6",
    "region": "fiji-vanua-levu",
    "coordinates": {
-    "latitude": -16.823977,
-    "longitude": -179.937668
+    "latitude": -16.824137,
+    "longitude": -179.937716
    },
-   "coordinates_source": "OSM natural=water lake (unnamed, way 1096311683, noted approximate), vertex mean",
+   "coordinates_source": "OSM way/1096311683 natural=water lake, vertex mean (OSM notes it is approximate: cloud cover); GeoNames 4035897 \"Tangimauthea Lake\" (rounded) about 900 m",
    "reason": "Bounds: on Taveuni or its Somosomo Strait reef. 6 km from centre, within 38 km (75% of span). Distance uses a placement hint; recheck once pinned.",
    "spot": {
     "name": "Lake Tagimaucia",
@@ -1331,7 +1331,7 @@
     "https://www.roughguides.com/fiji/vanua-levu-taveuni/vanua-levu/"
    ],
    "category": "nature",
-   "pin_confidence": "LOW"
+   "pin_confidence": "MEDIUM"
   },
   {
    "name": "De Voeux Peak",
@@ -1343,7 +1343,7 @@
     "latitude": -16.840896,
     "longitude": -179.964614
    },
-   "coordinates_source": "End of the unnamed OSM highway=track (way 1096311095) on the summit ridge",
+   "coordinates_source": "End of OSM summit track way/1096311095; GeoNames 11706518 \"Devo Peak\" (-16.84145,-179.96399) about 90 m away",
    "reason": "Bounds: on Taveuni or its Somosomo Strait reef. 5 km from centre, within 38 km (75% of span). Distance uses a placement hint; recheck once pinned.",
    "spot": {
     "name": "Des Voeux Peak",
@@ -1363,7 +1363,7 @@
     "https://www.roughguides.com/fiji/vanua-levu-taveuni/taveuni/"
    ],
    "category": "viewpoint",
-   "pin_confidence": "LOW"
+   "pin_confidence": "HIGH"
   },
   {
    "name": "Waitabu Marine Park",
@@ -1510,7 +1510,7 @@
     "latitude": -16.823367,
     "longitude": -179.871904
    },
-   "coordinates_source": "OSM \"Korovou Village\" (Bouma park side)",
+   "coordinates_source": "Kept: OSM \"Korovou Village\" (Bouma park side). No OSM path, GeoNames or Wikidata entry for the Vidawa hike; route midpoint unknown",
    "reason": "Bounds: on Taveuni or its Somosomo Strait reef. 13 km from centre, within 38 km (75% of span). Distance uses a placement hint; recheck once pinned.",
    "spot": {
     "icon": "🥾",
@@ -1540,10 +1540,10 @@
    "id": "taveuni-13",
    "region": "fiji-vanua-levu",
    "coordinates": {
-    "latitude": -16.6934,
-    "longitude": -179.8988
+    "latitude": -16.694644,
+    "longitude": -179.891574
    },
-   "coordinates_source": "Computed: 2 km west of OSM Matei town, per Rough Guides",
+   "coordinates_source": "Shore (OSM coastline way/25207360) 71 m from GeoNames \"Beverly's Camp Ground\" (-16.69519,-179.89191), the camp on the beach; replaces computed point",
    "reason": "Bounds: on Taveuni or its Somosomo Strait reef. 0 km from centre, within 38 km (75% of span). Distance uses a placement hint; recheck once pinned.",
    "spot": {
     "icon": "🏖️",
@@ -1673,10 +1673,10 @@
    "id": "suva-2",
    "region": "fiji-viti-levu-central",
    "coordinates": {
-    "latitude": -18.059539,
-    "longitude": 178.459019
+    "latitude": -18.063123,
+    "longitude": 178.470189
    },
-   "coordinates_source": "fiji.travel (Tourism Fiji) place page map coordinates (by the OSM forestry station) [orchestrator: single Tourism Fiji map point, treated as LOW]",
+   "coordinates_source": "OSM way/1295495035 amenity=parking \"Kolo-I-Suva Trailhead Car park\" (park visitor point, by the waterfall track)",
    "reason": "Bounds: in Greater Suva or filed under Suva and Surrounds by Tourism Fiji. 11 km from centre, within 38 km (75% of span). Distance uses a placement hint; recheck once pinned.",
    "spot": {
     "name": "Colo-i-Suva Forest Reserve",
@@ -1702,7 +1702,7 @@
     "https://www.fijijournal.com/fiji/places/suva/"
    ],
    "category": "nature",
-   "pin_confidence": "LOW"
+   "pin_confidence": "MEDIUM"
   },
   {
    "name": "Thurston Gardens",
@@ -1782,7 +1782,7 @@
     "latitude": -18.065526,
     "longitude": 178.663404
    },
-   "coordinates_source": "fiji.travel (Tourism Fiji) place page map coordinates [orchestrator: single Tourism Fiji map point, treated as LOW]",
+   "coordinates_source": "Kept: Tourism Fiji map point, about 120 m from OSM coastline; Wikidata/GeoNames \"Nasilai\" entries are village, reef and river points",
    "reason": "Bounds: in Greater Suva or filed under Suva and Surrounds by Tourism Fiji. 17 km from centre, within 38 km (75% of span). Distance uses a placement hint; recheck once pinned.",
    "spot": {
     "icon": "🏖️",
@@ -2130,7 +2130,7 @@
     "latitude": -16.780034,
     "longitude": 179.330961
    },
-   "coordinates_source": "OSM service road \"Hot Springs Hotel Loop\" (sources: springs on Nakama Road, across from the hotel)",
+   "coordinates_source": "Kept: OSM Hot Springs Hotel Loop. hotspringsguides.com gives -16.7793,179.3393 (900 m east, conflicts with \"across from the hotel\"); no OSM hot spring",
    "reason": "Bounds: on Vanua Levu or its reserves, per Tourism Fiji and the Savusavu sources. 20 km from centre, within 75 km (75% of span). Distance uses a placement hint; recheck once pinned.",
    "spot": {
     "icon": "♨️",
@@ -2194,10 +2194,10 @@
    "id": "vanua-levu-7",
    "region": "fiji-vanua-levu",
    "coordinates": {
-    "latitude": -16.789238,
-    "longitude": 179.311624
+    "latitude": -16.807158,
+    "longitude": 179.291159
    },
-   "coordinates_source": "OSM natural=reef off Lesiaceva Road",
+   "coordinates_source": "Split Rock waypoint: twoatsea.com 16 48.4310 S, 179 17.4683 E, matching fijipocketguide.com anchorage (likely the same origin, so not counted twice); off Lesiaceva Road about 6 km west. Previous unnamed OSM reef was unsupported",
    "reason": "Bounds: on Vanua Levu or its reserves, per Tourism Fiji and the Savusavu sources. 20 km from centre, within 75 km (75% of span). Distance uses a placement hint; recheck once pinned.",
    "spot": {
     "icon": "🤿",
@@ -2264,7 +2264,7 @@
     "latitude": -16.364248,
     "longitude": 179.408943
    },
-   "coordinates_source": "Google Maps listing \"Nagigi Naag Mandir\" (seen in a web search result)",
+   "coordinates_source": "Google Maps listing \"Nagigi Naag Mandir\"; noforeignland gives a point about 10 m away (independence uncertain; seen in search results); Mapcarta 320 m",
    "reason": "Bounds: on Vanua Levu or its reserves, per Tourism Fiji and the Savusavu sources. 19 km from centre, within 75 km (75% of span). Distance uses a placement hint; recheck once pinned.",
    "spot": {
     "icon": "🛕",
@@ -2285,7 +2285,7 @@
     "https://www.fiji.travel/places-to-go/vanua-levu/locations/top-things-to-do-in-vanua-levu"
    ],
    "category": "religious",
-   "pin_confidence": "LOW"
+   "pin_confidence": "MEDIUM"
   },
   {
    "name": "J. Hunter Pearl Farm",
@@ -2331,7 +2331,7 @@
     "latitude": -18.8619,
     "longitude": 178.4984
    },
-   "coordinates_source": "Wikipedia \"Great Astrolabe Reef\" article coordinates",
+   "coordinates_source": "Kept: Wikipedia point for a large reef; GeoNames 2205206 is 11 km north-east on the same reef",
    "reason": "Bounds: on Kadavu, its islets or reef. 23 km from centre, within 68 km (75% of span).",
    "spot": {
     "name": "Great Astrolabe Reef",
@@ -2464,10 +2464,10 @@
    "id": "kadavu-4",
    "region": "fiji-kadavu",
    "coordinates": {
-    "latitude": -18.969899,
-    "longitude": 178.413574
+    "latitude": -18.97472,
+    "longitude": 178.41965
    },
-   "coordinates_source": "OSM place=village \"Kavala\"",
+   "coordinates_source": "GeoNames 2205062 \"Kavala Bay\" (bay); replaces the village point",
    "reason": "Bounds: on Kadavu, its islets or reef. 12 km from centre, within 68 km (75% of span). Distance uses a placement hint; recheck once pinned.",
    "spot": {
     "icon": "🛶",
@@ -2497,10 +2497,10 @@
    "id": "kadavu-5",
    "region": "fiji-kadavu",
    "coordinates": {
-    "latitude": -18.962284,
-    "longitude": 178.277817
+    "latitude": -18.961867,
+    "longitude": 178.277249
    },
-   "coordinates_source": "OSM place=village \"Daku\"",
+   "coordinates_source": "Shore (OSM coastline way/22570717) by Daku village, 76 m from the village node; no named beach found. Owner to check",
    "reason": "Bounds: on Kadavu, its islets or reef. 12 km from centre, within 68 km (75% of span). Distance uses a placement hint; recheck once pinned.",
    "spot": {
     "icon": "🏄",
@@ -2551,10 +2551,10 @@
    "id": "pacific-harbour-1",
    "region": "fiji-viti-levu-central",
    "coordinates": {
-    "latitude": -18.380755,
-    "longitude": 178.10063
+    "latitude": -18.42973,
+    "longitude": 178.04924
    },
-   "coordinates_source": "fiji.travel Beqa Lagoon sportfishing page (resort shore)",
+   "coordinates_source": "GeoNames 2203718 \"Beqa Lagoon\" (lagoon, named site); replaces the resort shore",
    "reason": "Bounds: filed under Pacific Harbour by Tourism Fiji, or in the Beqa Lagoon it serves. 9 km from centre, within 38 km (75% of span).",
    "spot": {
     "icon": "🦈",
@@ -2586,10 +2586,10 @@
    "id": "coral-coast-5",
    "region": "fiji-viti-levu-central",
    "coordinates": {
-    "latitude": -18.173175,
-    "longitude": 178.107044
+    "latitude": -18.193373,
+    "longitude": 178.105051
    },
-   "coordinates_source": "OSM relation/4549486 natural=water \"Navua River\"",
+   "coordinates_source": "OSM way/320964762 waterway=river \"Navua River\", point by Nakavu village, the river-trip side",
    "reason": "Bounds: filed under Pacific Harbour by Tourism Fiji, or in the Beqa Lagoon it serves. 9 km from centre, within 38 km (75% of span).",
    "spot": {
     "name": "Navua River",
@@ -2611,7 +2611,7 @@
     "https://www.fiji.travel/places-to-go/pacific-harbour/locations/top-things-to-do-in-pacific-harbour"
    ],
    "category": "nature",
-   "pin_confidence": "LOW"
+   "pin_confidence": "MEDIUM"
   },
   {
    "name": "Beqa Island",
@@ -2655,10 +2655,10 @@
    "id": "pacific-harbour-2",
    "region": "fiji-viti-levu-central",
    "coordinates": {
-    "latitude": -18.251457,
-    "longitude": 178.077812
+    "latitude": -18.251737,
+    "longitude": 178.078067
    },
-   "coordinates_source": "fiji.travel (Tourism Fiji) place page map coordinates [orchestrator: single Tourism Fiji map point, treated as LOW]",
+   "coordinates_source": "OSM way/355904000 natural=beach (sand), 41 m from the Tourism Fiji map point",
    "reason": "Bounds: filed under Pacific Harbour by Tourism Fiji, or in the Beqa Lagoon it serves. 7 km from centre, within 38 km (75% of span). Distance uses a placement hint; recheck once pinned.",
    "spot": {
     "icon": "🏖️",
@@ -2680,7 +2680,7 @@
     "https://www.fiji.travel/things-to-do/family-adventures/best-public-beaches-on-viti-levu"
    ],
    "category": "beach",
-   "pin_confidence": "LOW"
+   "pin_confidence": "HIGH"
   },
   {
    "name": "Damodar Arts Village",
@@ -2722,10 +2722,10 @@
    "id": "pacific-harbour-4",
    "region": "fiji-viti-levu-central",
    "coordinates": {
-    "latitude": -18.476281,
-    "longitude": 177.925569
+    "latitude": -18.44468,
+    "longitude": 177.94494
    },
-   "coordinates_source": "mondo.surf Frigates Passage guide",
+   "coordinates_source": "GeoNames 2205215 \"Frigate Passage\" (named channel, same as Wikidata Q24570185), in the gap between OSM reefs ways 886785890/886785891; mondo.surf and surf-forecast points differ by kilometres",
    "reason": "Bounds: filed under Pacific Harbour by Tourism Fiji, or in the Beqa Lagoon it serves. 12 km from centre, within 38 km (75% of span). Distance uses a placement hint; recheck once pinned.",
    "spot": {
     "icon": "🏄",
@@ -2794,7 +2794,7 @@
     "latitude": -17.3719,
     "longitude": 178.11
    },
-   "coordinates_source": "Wikivoyage Rakiraki listing geo tag",
+   "coordinates_source": "Kept: Wikivoyage listing geo tag (190 m from Vitawa village); no OSM rock or peak, no GeoNames entry for this rock",
    "reason": "Bounds: in the Rakiraki area (Wikivoyage / Tourism Fiji Suncoast). 4 km from centre, within 38 km (75% of span).",
    "spot": {
     "name": "Navatu Rock",
@@ -2861,10 +2861,10 @@
    "id": "suncoast-1",
    "region": "fiji-viti-levu-central",
    "coordinates": {
-    "latitude": -17.469035,
-    "longitude": 178.23325
+    "latitude": -17.469661,
+    "longitude": 178.22789
    },
-   "coordinates_source": "fiji.travel (Tourism Fiji) place page map coordinates [orchestrator: single Tourism Fiji map point, treated as LOW]",
+   "coordinates_source": "OSM way/400658203 building, tourism=attraction \"catholic mission\" at Naiserelagi (the church mission); Tourism Fiji point was 570 m off",
    "reason": "Bounds: in the Rakiraki area (Wikivoyage / Tourism Fiji Suncoast). 0 km from centre, within 38 km (75% of span). Distance uses a placement hint; recheck once pinned.",
    "spot": {
     "icon": "⛪",
@@ -2887,7 +2887,7 @@
     "https://fijiguide.com/destination-fiji/sun-coast/sun-coast-activities/"
    ],
    "category": "religious",
-   "pin_confidence": "LOW"
+   "pin_confidence": "MEDIUM"
   },
   {
    "name": "Sisilo Hill",
@@ -2899,7 +2899,7 @@
     "latitude": -12.515964,
     "longitude": 177.132785
    },
-   "coordinates_source": "PeakVisor \"Sisilo\" hill; Wikidata Q24566793 about 100 m away (rounded)",
+   "coordinates_source": "Kept: PeakVisor; GeoNames 2198351 \"Sisilo\" (rounded) and Wikidata about 100 m, likely the same data. No OSM peak within 700 m",
    "reason": "Bounds: on Rotuma. 0 km from centre, within 15 km (75% of span). Distance uses a placement hint; recheck once pinned.",
    "spot": {
     "icon": "🗿",
@@ -2930,10 +2930,10 @@
    "id": "rotuma-2",
    "region": "fiji-rotuma",
    "coordinates": {
-    "latitude": -12.4933,
-    "longitude": 177.0255
+    "latitude": -12.493204,
+    "longitude": 177.025811
    },
-   "coordinates_source": "Wikidata Q24566840 \"Solroroa\"",
+   "coordinates_source": "OSM node/12466839015 natural=peak (unnamed), 35 m from Wikidata Q24566840 \"Solroroa\"; GeoNames 117 m",
    "reason": "Bounds: on Rotuma. 0 km from centre, within 15 km (75% of span). Distance uses a placement hint; recheck once pinned.",
    "spot": {
     "icon": "🌄",
@@ -2955,7 +2955,7 @@
     "https://www.fijitravel.org/posts/rotuma-fiji/"
    ],
    "category": "viewpoint",
-   "pin_confidence": "LOW"
+   "pin_confidence": "HIGH"
   },
   {
    "name": "Vai'oa Beach",
@@ -2964,10 +2964,10 @@
    "id": "vaioa-beach",
    "region": "fiji-rotuma",
    "coordinates": {
-    "latitude": -12.49492,
-    "longitude": 177.02245
+    "latitude": -12.494132,
+    "longitude": 177.021778
    },
-   "coordinates_source": "Retired app pin, no map source",
+   "coordinates_source": "OSM way/384478315 natural=beach, nearest point to GeoNames 2197272 \"Vaioa Beach\" (114 m)",
    "reason": "Bounds: on Rotuma. 6 km from centre, within 15 km (75% of span). Distance uses a placement hint; recheck once pinned.",
    "spot": {
     "name": "Vai'oa Beach",
@@ -2988,7 +2988,7 @@
     "https://tripcuro.com/travelguide/fiji/rotuma/"
    ],
    "category": "beach",
-   "pin_confidence": "LOW"
+   "pin_confidence": "MEDIUM"
   },
   {
    "name": "Oinafa Beach",
@@ -2997,10 +2997,10 @@
    "id": "oinafa-beach",
    "region": "fiji-rotuma",
    "coordinates": {
-    "latitude": -12.488959,
-    "longitude": 177.124017
+    "latitude": -12.488422,
+    "longitude": 177.125283
    },
-   "coordinates_source": "OSM place=village \"Oinafa\"",
+   "coordinates_source": "OSM way/861037217 natural=beach, at Oinafa village (54 m)",
    "reason": "Bounds: on Rotuma. 5 km from centre, within 15 km (75% of span). Distance uses a placement hint; recheck once pinned.",
    "spot": {
     "name": "Oinafa Beach",
@@ -3022,7 +3022,7 @@
     "https://www.fijitravel.org/posts/rotuma-fiji/"
    ],
    "category": "beach",
-   "pin_confidence": "LOW"
+   "pin_confidence": "MEDIUM"
   },
   {
    "name": "Losa Beach",
@@ -3030,8 +3030,11 @@
    "destination": "rotuma",
    "id": "rotuma-3",
    "region": "fiji-rotuma",
-   "coordinates": null,
-   "coordinates_source": "NO PIN: No source for Losa beach found.",
+   "coordinates": {
+    "latitude": -12.510637,
+    "longitude": 177.010265
+   },
+   "coordinates_source": "OSM way/861037244 natural=beach (unnamed), 36 m from GeoNames 2204272 \"Losa\"",
    "reason": "Bounds: on Rotuma. 0 km from centre, within 15 km (75% of span). Distance uses a placement hint; recheck once pinned.",
    "spot": {
     "icon": "🏖️",
@@ -3052,7 +3055,7 @@
     "https://tripcuro.com/travelguide/fiji/rotuma/"
    ],
    "category": "beach",
-   "pin_confidence": "LOW"
+   "pin_confidence": "MEDIUM"
   },
   {
    "name": "Mount Suelhof",
@@ -3061,10 +3064,10 @@
    "id": "rotuma-4",
    "region": "fiji-rotuma",
    "coordinates": {
-    "latitude": -12.49989,
-    "longitude": 177.07538
+    "latitude": -12.49928,
+    "longitude": 177.075174
    },
-   "coordinates_source": "Mapcarta hill \"Solmefu\" (alias Suelhof), as quoted in a web search result; Wikidata Q24566805 agrees (rounded)",
+   "coordinates_source": "OSM node/12466839007 natural=peak (unnamed), 71 m from GeoNames 2198321 \"Solmefu\" hill (Suelhof); Wikidata agrees",
    "reason": "Bounds: on Rotuma. 0 km from centre, within 15 km (75% of span). Distance uses a placement hint; recheck once pinned.",
    "spot": {
     "icon": "⛰️",
@@ -3085,7 +3088,7 @@
     "https://www.fijitravel.org/posts/rotuma-fiji/"
    ],
    "category": "hike",
-   "pin_confidence": "LOW"
+   "pin_confidence": "HIGH"
   },
   {
    "name": "Mamfiri volcanic vent",
@@ -3093,8 +3096,11 @@
    "destination": "rotuma",
    "id": "rotuma-5",
    "region": "fiji-rotuma",
-   "coordinates": null,
-   "coordinates_source": "NO PIN: Only described as between Losa beach and Solroroa Bluff.",
+   "coordinates": {
+    "latitude": -12.5,
+    "longitude": 177.01667
+   },
+   "coordinates_source": "GeoNames 2204100 \"Mamfiri\" cave, rounded to the arc-minute (about 900 m uncertainty); fits \"between Losa and Solroroa\". Owner to check",
    "reason": "Bounds: on Rotuma. 0 km from centre, within 15 km (75% of span). Distance uses a placement hint; recheck once pinned.",
    "spot": {
     "icon": "🌋",
@@ -3342,10 +3348,10 @@
    "id": "suncoast-2",
    "region": "fiji-viti-levu-central",
    "coordinates": {
-    "latitude": -17.578235,
-    "longitude": 178.141086
+    "latitude": -17.590824,
+    "longitude": 178.08808
    },
-   "coordinates_source": "fiji.travel (Tourism Fiji) place page map coordinates (Savulelele Waterfall Adventure) [orchestrator: single Tourism Fiji map point, treated as LOW]",
+   "coordinates_source": "Google Maps \"Nabalasere Waterfall\" linked by the Suncoast tourism board page (suncoastfiji.org); 900 m west of OSM Nabalasere hall, matching the short hike. Tourism Fiji point was 6 km off. Not an OSM feature",
    "reason": "Inland at Nabalesere village, reached by 4WD; no source files it under Rakiraki town, so it stands alone (point is a Rakiraki hint).",
    "spot": {
     "icon": "💦",
@@ -3372,7 +3378,7 @@
     "https://www.suncoastfiji.org/experiences/savulelele-waterfall-nabalasere-village/"
    ],
    "category": "hike",
-   "pin_confidence": "LOW"
+   "pin_confidence": "MEDIUM"
   },
   {
    "name": "Navua",
@@ -3774,7 +3780,7 @@
     "latitude": -17.16805,
     "longitude": -179.04
    },
-   "coordinates_source": "SPREP Pacific seabird colony record \"Qilaqila Island\"",
+   "coordinates_source": "Kept: SPREP \"Qilaqila Island\" record; GeoNames \"Qilaqila Passage\" 1.6 km away; no OSM or Commons geotags",
    "reason": "Lau, with Vanua Balavu only two places around this base, below the four-spot bar.",
    "spot": {
     "icon": "🚤",
@@ -4086,7 +4092,7 @@
    "id": "suncoast",
    "name": "Suncoast",
    "rank": 4,
-   "category": "city",
+   "category": "nature",
    "country": "Fiji",
    "countryCode": "FJ",
    "continent": "Oceania",
