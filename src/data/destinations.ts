@@ -5955,4 +5955,20 @@ export const DESTINATIONS: Destination[] = [
     bestMonths: [5, 6, 7, 8, 9, 10],
     bestTimeBlurb: "Dive in {months} for clearer water and calmer boat crossings to the reefs.",
   },
+  {
+    id: 'suncoast', name: "Suncoast", country: "Fiji", countryCode: 'FJ', timezone: 'Pacific/Fiji', defaultZoomSpanKm: 80,
+    continent: 'Oceania', coordinates: { latitude: -17.45, longitude: 178.05 },
+    category: 'nature', icon: "🌞", rank: 4,
+    tagline: "Drier skies, reef diving and old legends along Viti Levu's northern shore",
+    description: "The Suncoast is the north coast of Viti Levu around Rakiraki, about halfway between Nadi and Suva on the Kings Road. The central highlands shelter it from much of the rain. Navatu Rock marks one of Fiji's oldest settlements, with pottery dated to 1000 BC.",
+    whyVisit: ["Dive soft coral in the Bligh Water", "Escape to quiet island beaches", "Discover legends of chiefs and spirits"],
+    whyVisitPhotos: ["", "", ""],
+    highlights: ["Reef diving", "Island beaches", "Ancient legends"],
+    goodToKnow: [
+      { icon: "💵", title: "Bring cash", detail: "Rakiraki has a bank ATM, but carry enough cash as cards may not be taken outside town." },
+      { icon: "🌿", title: "Arrange village visits", detail: "Set them up through your resort or a guide, and take kava as a sevusevu gift." },
+    ],
+    bestMonths: [5, 6, 7, 8, 9, 10],
+    bestTimeBlurb: "This coast works all year, but {months} is the most pleasant stretch.",
+  },
 ];
