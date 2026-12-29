@@ -866,7 +866,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "Australia's cultural capital, with Victorian architecture, galleries and trams",
     description: "Melbourne, known as Naarm in Woiworrung, is Australia's second-biggest city, home to about 5.4 million people. It is noted for Victorian-era architecture, museums, galleries, theatres, parks and gardens, and for a strong food, wine and coffee culture and live music scene. Australian rules football was invented here, and the World Heritage-listed Royal Exhibition Building and the Melbourne Cricket Ground are landmarks. It is also the usual base for the Great Ocean Road, the Grampians and Phillip Island's penguin parade.",
     whyVisit: ["Wander laneways for street art and coffee", "Ride trams across the city", "Visit galleries and museums", "Eat through the city's migrant cuisines"],
-    whyVisitPhotos: ["", "", "", ""],
+    whyVisitPhotos: ["", "ext-dest-melbourne-why2.jpg", "ext-dest-melbourne-why3.jpg", "ext-dest-melbourne-why4.jpg"],
     highlights: ["Laneway culture", "Tram network", "Galleries and museums", "Food scene"],
     goodToKnow: [
       { icon: "🚋", title: "Free Tram Zone", detail: "Trams in the CBD Free Tram Zone cost nothing and need no touch-on. Touching on inside it charges a full fare." },
@@ -1019,7 +1019,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "Little penguins, fur seals and surf beaches on an island two hours from Melbourne.",
     description: "Phillip Island lies at the mouth of Western Port, about 140 km from Melbourne, and is joined to the mainland by a 640 m bridge from San Remo to Newhaven. About 40,000 little penguins live here, and the Penguin Parade at Summerland Beach has run since the 1920s. Seal Rocks, off the Nobbies, hosts Australia's largest fur seal colony, up to about 16,000. Australia's first Grand Prix was held on the island in 1928.",
     whyVisit: ["Watch penguins come ashore at dusk", "See fur seals and wild coastline", "Meet koalas and wallabies", "Surf and walk the beaches"],
-    whyVisitPhotos: ["ext-dest-phillip-island-why1.jpg", "", "ext-dest-phillip-island-why3.jpg", "ext-dest-phillip-island-why4.jpg"],
+    whyVisitPhotos: ["ext-dest-phillip-island-why1.jpg", "ext-dest-phillip-island-why2.jpg", "ext-dest-phillip-island-why3.jpg", "ext-dest-phillip-island-why4.jpg"],
     highlights: ["Penguin Parade", "Seals and coast", "Native wildlife", "Surf beaches"],
     goodToKnow: [
       { icon: "🐧", title: "Penguin times vary", detail: "Penguins arrive about 5:15pm in June to 8:45pm in January. Viewing areas are outdoors, so bring warm, wind-proof layers." },
@@ -1359,7 +1359,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "A bay-and-ocean peninsula south of Melbourne with hot springs and vineyards",
     description: "The Mornington Peninsula lies south of Melbourne on the eastern side of Port Phillip Bay, about 40 km long and tapering to Point Nepean. The bay side has sheltered sandy beaches for families, while the ocean side is popular with surfers. Peninsula Hot Springs has mineral-rich thermal pools up to 50 C, and Arthurs Seat reaches 305 m with wide views from its summit road. Point Nepean has an old fort and quarantine station, and is where Prime Minister Harold Holt vanished while swimming in 1967.",
     whyVisit: ["Soak in thermal hot springs", "Walk coastal cliffs and bay beaches", "Taste wine at cellar doors"],
-    whyVisitPhotos: ["", "", "ext-dest-mornington-peninsula-why3.jpg"],
+    whyVisitPhotos: ["ext-dest-mornington-peninsula-why1.jpg", "ext-dest-mornington-peninsula-why2.jpg", "ext-dest-mornington-peninsula-why3.jpg"],
     highlights: ["Hot springs", "Coastal walks", "Cellar doors"],
     goodToKnow: [
       { icon: "🚗", title: "Drive or ferry in", detail: "Public transport is limited beyond the main towns, so a car helps. The Sorrento-Queenscliff car ferry runs hourly, 7am-6pm." },
@@ -1376,7 +1376,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "Cool-climate wine country an hour from Melbourne, with wildlife and a rail trail.",
     description: "The Yarra Valley is a wine region about an hour's drive from Melbourne, with more than 80 wineries known for cool-climate Chardonnay, Pinot Noir and sparkling wine. The first vineyards were planted in the 1830s, making it one of Australia's oldest wine industries. Beyond the cellar doors are a wildlife sanctuary with breeding programmes for endangered species, and TarraWarra Museum of Art, with its views over the vines.",
     whyVisit: ["Taste cool-climate wines at cellar doors", "Meet native wildlife up close", "Visit galleries among the vineyards"],
-    whyVisitPhotos: ["Rochford Wines vineyard in Yarra Valley Australia.jpg", "", ""],
+    whyVisitPhotos: ["Rochford Wines vineyard in Yarra Valley Australia.jpg", "ext-dest-yarra-valley-why2.jpg", "ext-dest-yarra-valley-why3.jpg"],
     highlights: ["Cool-climate wine", "Native wildlife", "Art among vineyards"],
     goodToKnow: [
       { icon: "🚌", title: "Public transport is patchy", detail: "Train to Lilydale, then bus 685 to Yarra Glen, TarraWarra and Healesville. For several cellar doors, book a driver or tour." },
@@ -1410,7 +1410,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "A gold-rush town turned spa retreat, set among Australia's mineral springs.",
     description: "Daylesford is about an hour and a half north-west of Melbourne, founded in 1852 as a gold mining town. It is one of Australia's few spa towns, with the highest concentration of natural mineral springs in the country. Bathhouses, food and wine, and artists fill the town, and Hepburn Springs lies 3 km north with its Swiss-Italian heritage. The town centre is small and walkable.",
     whyVisit: ["Soak in natural mineral springs", "Taste spring water from town taps", "Wander lakeside and garden paths"],
-    whyVisitPhotos: ["", "ext-dest-daylesford-why2.jpg", ""],
+    whyVisitPhotos: ["ext-dest-daylesford-why1.jpg", "ext-dest-daylesford-why2.jpg", "ext-dest-daylesford-why3.jpg"],
     highlights: ["Mineral springs", "Free spring taps", "Lake and gardens"],
     goodToKnow: [
       { icon: "🚗", title: "Bring a car", detail: "Only one V/Line coach stop serves town and the sights are spread out. A car or bike is needed beyond the centre, and it is steep." },
@@ -1427,7 +1427,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "A gold-rush city of grand Victorian buildings, mines and Chinese heritage",
     description: "Gold found on Bendigo Creek in 1851 turned a sheep station into one of colonial Australia's largest boomtowns, drawing migrants from Europe and China. The wealth built grand Victorian public buildings, and Sacred Heart Cathedral is the third-largest cathedral in Australia. Visitors can go underground at Central Deborah Gold Mine and see Sun Loong, the world's longest imperial dragon, at the Golden Dragon Museum. Bendigo is Victoria's fourth-largest city, about 140 km north-north-west of Melbourne.",
     whyVisit: ["Go underground in a gold-rush mine", "Admire grand Victorian architecture", "See art at a major regional gallery"],
-    whyVisitPhotos: ["ext-dest-bendigo-why1.jpg", "", ""],
+    whyVisitPhotos: ["ext-dest-bendigo-why1.jpg", "ext-dest-bendigo-why2.jpg", ""],
     highlights: ["Gold-rush mine", "Victorian architecture", "Regional art"],
     goodToKnow: [
       { icon: "🐉", title: "Book for Easter", detail: "The Easter Festival procession draws tens of thousands over the long weekend, so book beds well ahead." },
@@ -1444,7 +1444,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "Fern gullies, hill villages and a heritage steam railway east of Melbourne",
     description: "The Dandenong Ranges are low mountain ranges about 35 km east of Melbourne, rising to 633 m at Mount Dandenong, topped by a TV tower. Puffing Billy, a heritage steam railway, runs 24 km on its original mountain track from Belgrave to Gembrook and is the most popular attraction in the ranges. Sheltered gullies hold temperate rainforest, tree ferns and mountain ash forest, with superb lyrebirds and kookaburras. The ranges have been a day-trip and weekend retreat for Melburnians since the 1870s.",
     whyVisit: ["Ride a steam train through the hills", "Walk fern gullies and tall forest", "Wander quiet hill villages"],
-    whyVisitPhotos: ["", "ext-dest-dandenong-ranges-why2.jpg", ""],
+    whyVisitPhotos: ["ext-dest-dandenong-ranges-why1.jpg", "ext-dest-dandenong-ranges-why2.jpg", ""],
     highlights: ["Steam railway", "Fern gullies", "Hill villages"],
     goodToKnow: [
       { icon: "🚆", title: "Train from Melbourne", detail: "Belgrave line trains reach Belgrave in just over an hour, where Puffing Billy departs. Buses up the hills run rarely." },
@@ -1512,7 +1512,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "Hanging Rock, Mount Macedon and village gardens between Melbourne and Bendigo",
     description: "The Macedon Ranges is a region of native forest, villages and cool-climate gardens in Central Victoria. Hanging Rock, a 718 m volcanic mamelon formed 6.25 million years ago, was the setting of Joan Lindsay's novel Picnic at Hanging Rock. Mount Macedon's Camel's Hump reaches 1,001 m, the region's highest point, and snow falls there on 15 to 20 days a year. The region has more working artists per capita than anywhere else in Victoria.",
     whyVisit: ["Hike volcanic rock at Hanging Rock", "Wander historic villages and markets", "Visit cool-climate gardens and lookouts"],
-    whyVisitPhotos: ["", "", ""],
+    whyVisitPhotos: ["", "ext-dest-macedon-ranges-why2.jpg", "ext-dest-macedon-ranges-why3.jpg"],
     highlights: ["Volcanic rock", "Village markets", "Gardens and lookouts"],
     goodToKnow: [
       { icon: "❄️", title: "Colder than Melbourne", detail: "Mount Macedon sits above 1,000 m and sees snow most winters. Pack a layer even when the city is mild." },
@@ -1546,7 +1546,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "An Ovens Valley town known for autumn colour, on the edge of the Victorian Alps.",
     description: "Bright is a town of about 2,600 people at 319 m, at the south-eastern end of the Ovens Valley in north-eastern Victoria. Tourism is its main industry, built around the autumn colours of European trees planted in the area. It is a gateway to alpine scenery near Mount Buffalo National Park, Mount Feathertop and Mount Hotham. The old rail line is now a rail trail to Wangaratta, and many paragliding launch sites lie close by.",
     whyVisit: ["See autumn colours along the river", "Cycle rail trails and riverside paths", "Paraglide from nearby launch sites"],
-    whyVisitPhotos: ["ext-dest-bright-why1.jpg", "ext-dest-bright-why2.jpg", ""],
+    whyVisitPhotos: ["ext-dest-bright-why1.jpg", "ext-dest-bright-why2.jpg", "ext-dest-bright-why3.jpg"],
     highlights: ["Autumn colour", "Rail trails", "Paragliding"],
     goodToKnow: [
       { icon: "🍂", title: "Autumn is busiest", detail: "Autumn colours and the Bright Autumn Festival draw crowds, and many houses are holiday rentals. Book accommodation well ahead." },
@@ -2005,7 +2005,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "A port city on Corio Bay and the gateway to the Bellarine and Great Ocean Road",
     description: "Geelong is Victoria's second-largest city, home to 282,809 people in 2023, on Corio Bay about 75 km south-west of Melbourne. Its waterfront is a working maritime area with cafes, an antique carousel and botanical gardens. The National Wool Museum on Moorabool Street takes about 90 minutes and holds a tourist information office. You Yangs Regional Park, 22 km north, has a 3.2 km walk to Flinders Peak (348 m).",
     whyVisit: ["Stroll the waterfront and carousel", "Explore wool and maritime history", "Walk up to wide hill views"],
-    whyVisitPhotos: ["ext-dest-geelong-why1.jpg", "", "ext-dest-geelong-why3.jpg"],
+    whyVisitPhotos: ["ext-dest-geelong-why1.jpg", "ext-dest-geelong-why2.jpg", "ext-dest-geelong-why3.jpg"],
     highlights: ["Working waterfront", "Wool and maritime", "Hilltop views"],
     goodToKnow: [
       { icon: "✈️", title: "Avalon Airport is close", detail: "Avalon Airport, a second Melbourne-area airport, is about 20 minutes by road from Geelong, with a shuttle to Geelong and South Geelong stations." },
@@ -2021,7 +2021,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "A web of coastal lakes behind Ninety Mile Beach, made for boating and fishing.",
     description: "The Gippsland Lakes are a network of coastal lakes, marshes and lagoons covering about 354 km2 in East Gippsland. Ninety Mile Beach, just over 151 km long, separates them from Bass Strait, and the lakes drain to the sea through a short man-made canal at Lakes Entrance. People cruise, hire boats and kayaks, and fish from jetties at Paynesville, Lakes Entrance and Metung. The lakes are a Ramsar-listed wetland, home to about 50 rare Burrunan dolphins.",
     whyVisit: ["Cruise the lakes by boat", "Fish for bream and flathead", "Spot dolphins and waterbirds"],
-    whyVisitPhotos: ["", "", ""],
+    whyVisitPhotos: ["ext-dest-gippsland-lakes-why1.jpg", "", "ext-dest-gippsland-lakes-why3.jpg"],
     highlights: ["Lake cruising", "Lake fishing", "Dolphins and birds"],
     goodToKnow: [
       { icon: "🏖️", title: "Summer beach patrols", detail: "Eastern Beach at Lakes Entrance is patrolled between Christmas and Australia Day. Swim between the flags." },
@@ -2037,7 +2037,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "Murray River city of paddle steamers, grapes and citrus groves in the Sunraysia",
     description: "Mildura is a regional city on the Victorian bank of the Murray River and the largest settlement in Sunraysia. George Chaffey founded the irrigation settlement in 1887, and the area now grows about 80% of Victoria's grapes and more than 70% of Australia's dried vine fruits, plus citrus, avocados and almonds. Paddle steamers pass through the lock and weir at Lock 11, and the Murray can be cruised on the Paddlesteamer Melbourne or a chartered houseboat. Mungo National Park is about two hours away for a day trip.",
     whyVisit: ["Cruise the Murray by paddlesteamer", "Taste fresh Sunraysia produce", "Swim and walk along the river"],
-    whyVisitPhotos: ["", "ext-dest-mildura-why2.jpg", ""],
+    whyVisitPhotos: ["ext-dest-mildura-why1.jpg", "ext-dest-mildura-why2.jpg", ""],
     highlights: ["Paddlesteamer cruises", "Fresh produce", "River beaches"],
     goodToKnow: [
       { icon: "🍊", title: "Fruit fly zone", detail: "Don't bring fruit or vegetables into Mildura's fruit-fly-free zone, or take them out across the zone or interstate borders. Fines can reach $100,000." },
@@ -2053,7 +2053,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "South-west Victoria's largest town, with shipwreck history and a volcano reserve",
     description: "Warrnambool is the largest town in south-west Victoria, about 260 km west of Melbourne, and is sometimes treated as the end of the Great Ocean Road. Flagstaff Hill Maritime Museum has a replica maritime village and a night show telling the story of the Loch Ard wreck. Tower Hill, 14 km west, is an extinct volcano that erupted at least 34,000 years ago and is now a wildlife reserve. A 37 km rail trail links the town with Port Fairy via Koroit.",
     whyVisit: ["Watch southern right whales from shore", "Learn shipwreck history at a maritime village", "Walk the rim of an extinct volcano"],
-    whyVisitPhotos: ["ext-dest-warrnambool-why1.jpg", "", "ext-dest-warrnambool-why3.jpg"],
+    whyVisitPhotos: ["ext-dest-warrnambool-why1.jpg", "ext-dest-warrnambool-why2.jpg", "ext-dest-warrnambool-why3.jpg"],
     highlights: ["Shore whale watching", "Maritime history", "Volcano walks"],
     goodToKnow: [
       { icon: "🐋", title: "Whale season June-September", detail: "Southern right whales visit Logans Beach from June to September. Check the visitor centre for confirmed sightings." },
@@ -2117,7 +2117,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "A high-country gateway to Mount Buller skiing, lakes and mountain trails",
     description: "Mansfield is a country town about two hours' drive north-east of Melbourne and the support town for Mount Buller ski resort. Mount Buller has 22 lifts, the highest lift capacity in Victoria, while Mount Stirling is a cross-country and backcountry ski area. In summer, hiking and mountain biking are popular on both mountains, and Lake Eildon is the only inland waterway in Victoria where houseboats are permitted. Mansfield is also on the Ned Kelly Trail.",
     whyVisit: ["Ski and snowboard in winter", "Hike and bike the high country", "Cruise and waterski on big lakes"],
-    whyVisitPhotos: ["ext-dest-mansfield-why1.jpg", "", ""],
+    whyVisitPhotos: ["ext-dest-mansfield-why1.jpg", "ext-dest-mansfield-why2.jpg", ""],
     highlights: ["Winter snow", "High-country trails", "Lake days"],
     goodToKnow: [
       { icon: "⛓️", title: "Carry wheel chains", detail: "Wheel chains must be carried on the road up to Mount Buller throughout the winter season." },
@@ -3839,7 +3839,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "Gateway to the Grampians with gold-rush, Chinese and asylum history",
     description: "Ararat is about 200 km north-west of Melbourne on the Western Highway and is known as the Gateway to the Grampians. Gold found in 1857 made it a boomtown, and it is the only city in Australia founded by Chinese people, a story told at the Gum San Chinese Heritage Centre. Visitors can tour J Ward, the former home of the criminally insane, and the Aradale asylum. Seppelt at Great Western, a short drive away, has 3 km of 1800s tunnels, the largest underground cellar in the Southern Hemisphere.",
     whyVisit: ["Tour the old asylum buildings", "Taste wine at nearby cellar doors"],
-    whyVisitPhotos: ["", ""],
+    whyVisitPhotos: ["ext-dest-ararat-why1.jpg", ""],
     highlights: ["Asylum tours", "Wine tasting"],
     goodToKnow: [
       { icon: "🚆", title: "Train from Melbourne", detail: "V/Line runs trains from Southern Cross several times daily, and The Overland to Adelaide stops twice a week." },
