@@ -44,8 +44,8 @@ export type SpotPhotoImageSpec = { name: string; spot: Spot; visited: boolean };
 // its outline (two faint dark rings, about 3 pt in all: a wider one looked unnatural) over the soft shadow of the photo pin
 // under it, and thin dark borders round the photo and round the pin. One image for every spot, so selecting one registers nothing new.
 export const SPOT_SELECTED_RING = 'spotselring';
-// The same for a visited spot, with a small green tick badge on the bubble's top right (the tick of the app's "Visited" tags),
-// as its own green rim is covered by the outline.
+// The same for a visited spot, with its rim and tail in the visited green instead of grey, so it stays the green pin it
+// is when not selected (a grey pin with a green tick badge read as no longer visited).
 export const SPOT_SELECTED_RING_VISITED = 'spotselring:visited';
 const SELECTED_RING_COLOR = '#9CA3AF';   // light-medium grey (orange was #F97316)
 const SELECTED_RING_W = 2.5;
@@ -67,7 +67,6 @@ function teardrop(cx: number, cy: number, d: number): string {
 // up to a multiple of 4 pt, adding the space at the right and bottom, so the outline must round exactly as the pin's own
 // image does (32 x 42 -> 32 x 44) or it sits a point off it, with the pin's rim showing at its edge: 40 x 46 -> 40 x 48.
 const RING_M = 4;
-const BADGE_R = 5.5;
 export const spotPhotoImageName = (id: string, visited: boolean) => `sp:${id}:${visited ? 1 : 0}`;
 
 const SpotPhotoImage = memo(function SpotPhotoImage({ spec, onReady }: { spec: SpotPhotoImageSpec; onReady: (name: string) => void }) {
@@ -137,7 +136,7 @@ const SelectedRing = memo(function SelectedRing({ name, visited }: { name: strin
   }, []);
   const cx = RING_M + PAD + R, cy = RING_M + PAD + R;
 
-  const bx = cx + R * 0.72, by = cy - R * 0.72;
+  const color = visited ? VISITED_COLOR : SELECTED_RING_COLOR;
   const tailFill = `M ${cx + TAN_X} ${cy + TAN_Y} L ${cx} ${cy + TIP_D} L ${cx - TAN_X} ${cy + TAN_Y} A ${R} ${R} 0 0 0 ${cx + TAN_X} ${cy + TAN_Y} Z`;
   return (
     <MapboxGL.Image name={name} ref={imageRef as any}>
@@ -148,18 +147,11 @@ const SelectedRing = memo(function SelectedRing({ name, visited }: { name: strin
           {HALO.map(([d, o]) => (
             <Path key={d} d={teardrop(cx, cy, d)} fill="none" stroke={HALO_COLOR} strokeOpacity={o} strokeWidth={1.4} strokeLinejoin="round" />
           ))}
-          <Path d={tailFill} fill={SELECTED_RING_COLOR} />
-          <Circle cx={cx} cy={cy} r={R - 1} fill="none" stroke={SELECTED_RING_COLOR} strokeWidth={SELECTED_RING_W} />
+          <Path d={tailFill} fill={color} />
+          <Circle cx={cx} cy={cy} r={R - 1} fill="none" stroke={color} strokeWidth={SELECTED_RING_W} />
           {/* Thin dark borders: round the photo (the grey ring's inner edge) and round the whole pin (its outer edge). */}
           <Circle cx={cx} cy={cy} r={R - 1 - SELECTED_RING_W / 2} fill="none" stroke={SELECTED_EDGE} strokeWidth={SELECTED_EDGE_W} />
           <Path d={teardrop(cx, cy, 0.25)} fill="none" stroke={SELECTED_EDGE} strokeWidth={SELECTED_EDGE_W} strokeLinejoin="round" />
-          {visited && (
-            <>
-              <Circle cx={bx} cy={by} r={BADGE_R} fill={VISITED_COLOR} stroke="white" strokeWidth={1.5} />
-              <Path d={`M ${bx - 2.4} ${by + 0.2} l 1.7 1.7 l 3.2 -3.4`} fill="none" stroke="white" strokeWidth={1.6}
-                strokeLinecap="round" strokeLinejoin="round" />
-            </>
-          )}
         </Svg>
       </View>
     </MapboxGL.Image>

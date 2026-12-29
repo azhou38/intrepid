@@ -6775,8 +6775,8 @@ const destItems = useMemo((): DestItem[] =>
               textHaloWidth: 1.5,
             }}
           />
-          {/* The selected spot's outline over its photo pin: its rim and tail in slate instead of white (or green),
-              so the selected pin stands out, with a green tick when the spot is visited (SpotPhotoImages' SPOT_SELECTED_RING
+          {/* The selected spot's outline over its photo pin: its rim and tail in grey instead of white, or still
+              green when the spot is visited, so the selected pin stands out (SpotPhotoImages' SPOT_SELECTED_RING
               and SPOT_SELECTED_RING_VISITED, anchored at the pin's tip like the pin). The
               same feature as the photo pin, so the two appear together. (A white halo, then a drop shadow, were tried first.) */}
           <MapboxGL.SymbolLayer
