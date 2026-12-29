@@ -5700,6 +5700,11 @@ const destItems = useMemo((): DestItem[] =>
       camZoomRef.current = state.properties.zoom;
       return;
     }
+    // The hold is over and this event is newer than the one its flush would apply: drop the flush. Left to fire, it set
+    // the region and zoom back to the last held frame after the live updates had moved on, so a fly-in's zoom went
+    // 6 → 8.4 → 6 → 8.4 in React: a tapped destination's spot pins appeared, vanished and came back, and a country's
+    // neighbouring pills faded out and in again.
+    if (regionHoldFlushRef.current) { clearTimeout(regionHoldFlushRef.current); regionHoldFlushRef.current = null; }
     // A planned zoom-out (a back or X close: planZoomTargetRef holds its target, and every pin is already planned for it)
     // has ARRIVED once no camera event has come for 150 ms (a native camera animation reports every frame until it ends,
     // fly-to arcs included). Release the plan then, as onMapIdle does, instead of waiting for idle, which only fires once
