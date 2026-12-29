@@ -4663,7 +4663,11 @@ const destItems = useMemo((): DestItem[] =>
     setSheetSnapState(openPeeked ? 'peek' : 'collapsed');
     // The spot sheet opens at half-screen, where there is no breadcrumb: snap the gate there rather than ease it over the
     // slide, which showed a breadcrumb that was already up (the map had been panned) fading out (see handleMarkerPress).
-    if (!openPeeked) {
+    // Unless it was showing (the destination's sheet at bottom-screen): then it fades out as it was, as when a destination
+    // is opened from there (fadeCrumbForNewSelection). Snapped off, it read as a flash.
+    const crumbShowing = sheetCollapsedSV.value < 0.5 && Math.max(returnPromptProgress.value, destReturnPromptProgress.value, crumbPeekSV.value) > 0.05;
+    if (!openPeeked && crumbShowing) fadeCrumbForNewSelection();
+    else if (!openPeeked) {
       crumbPeekSV.value = 0;
       sheetCollapsedSV.value = 1;
       returnPromptProgress.value = 0; returnPromptVisibleRef.current = false;
@@ -4673,7 +4677,7 @@ const destItems = useMemo((): DestItem[] =>
     // match (see SpotSheet's own focusSpotId effect), and the slower of the two dominates how
     // sluggish the combined transition reads.
     fitSpotView(spot, 'flyTo', 280);
-  }, [showBreadcrumb, fitSpotView, spotFocusId, dropCountryIfForeign]);
+  }, [showBreadcrumb, fitSpotView, spotFocusId, dropCountryIfForeign, fadeCrumbForNewSelection]);
   // Stable for the memoized SpotMarker pins (a two-finger gesture landing on a pin isn't a tap).
   // Reads handleSpotPress through a ref: it changes with every selection, and passing it straight through re-rendered every
   // spot pin on each open and close of a spot.
