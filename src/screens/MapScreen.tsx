@@ -1358,6 +1358,11 @@ const SPOT_FADE_DATA_MS = 120;    // the fade's pins reaching the map (still tra
 const SPOT_FADE_MS = 260;         // a photo pin fading in over its small pin
 const SPOT_FADE_RESET_MS = 80;    // the fade layers turning transparent, before the next fade's pins go into them
 const SPOT_FADE_SETTLE_MS = 300;  // the faded pins reaching their usual layers before the next fade resets the fade layers
+// After a selection, the first fade waits (up to SPOT_GATHER_MS from its first ready pin) for the other photo pins in view
+// whose photos are still on their way, so a destination's pins fade in together rather than in waves a fade cycle apart.
+const SPOT_GATHER_WINDOW_MS = 4000;   // how long after a selection a fade gathers
+const SPOT_GATHER_MS = 700;           // the longest a ready pin waits for the rest
+const SPOT_GATHER_POLL_MS = 60;
 const SPOT_PREFETCH_MS = 250;     // how often the camera's position is checked for pin photos to fetch ahead
 const SPOT_PREFETCH_AHEAD = 1.5;  // zoom levels ahead of a spot's photo pin that its photo starts downloading
 const MAX_SPOT_PREFETCH = 24;     // photos asked for per check
@@ -3345,11 +3350,17 @@ const destItems = useMemo((): DestItem[] =>
   // sheet's slide-in for ~130 ms (the sheet stalled, then jumped). So no new images are registered while a sheet slides in.
   const pinImagesHoldUntilRef = useRef(0);
   const pinImagesHoldKeyRef = useRef('');
+  // See SPOT_GATHER_MS: until when a fade gathers, how many photo pins in view are due but still lack their photo, and when
+  // the pins now waiting for a fade began waiting.
+  const spotGatherUntilRef = useRef(0);
+  const spotDueUnreadyRef = useRef(0);
+  const spotWaitSinceRef = useRef(0);
   const selectionKey = `${selectedDest?.id ?? ''}|${selectedSpot?.id ?? ''}`;
   // Set during the render that changes the selection (an effect would run after it, too late for that render's pass).
   if (selectionKey !== pinImagesHoldKeyRef.current) {
     pinImagesHoldKeyRef.current = selectionKey;
     pinImagesHoldUntilRef.current = Date.now() + PIN_IMAGE_HOLD_MS;
+    spotGatherUntilRef.current = Date.now() + SPOT_GATHER_WINDOW_MS;
   }
   // The pass the hold postponed runs as soon as it ends.
   useEffect(() => {
@@ -3391,7 +3402,14 @@ const destItems = useMemo((): DestItem[] =>
       if (spotFadeOnRef.current && !spotFadingRef.current.size) { spotFadeOnRef.current = false; setSpotFadeOn(false); }
       return;
     }
+    // Soon after a selection, wait a little for the photo pins in view still loading, so they all fade in together. Each
+    // fade takes ~0.76 s, and a pin ready a moment after one started waited for the next: Brisbane's came in three waves.
+    const now = Date.now();
+    if (spotDueUnreadyRef.current > 0 && now < spotGatherUntilRef.current && now - (spotWaitSinceRef.current || now) < SPOT_GATHER_MS) {
+      return later(SPOT_GATHER_POLL_MS, runSpotFade);
+    }
     if (spotFadeOnRef.current) { spotFadeOnRef.current = false; setSpotFadeOn(false); return later(SPOT_FADE_RESET_MS, runSpotFade); }
+    spotWaitSinceRef.current = 0;
     spotFadingRef.current = spotFadeWaitingRef.current;
     spotFadeWaitingRef.current = new Set();
     setSpotImagesTick(n => n + 1);
@@ -3515,11 +3533,13 @@ const destItems = useMemo((): DestItem[] =>
     // next fade as a small pin (see runSpotFade). A ticked spot's ring change keeps it shown: `shown` is by spot.
     const shown = spotShownRef.current, fading = spotFadingRef.current, waiting = spotFadeWaitingRef.current;
     const nowDue = new Set<string>();
+    let dueUnready = 0;
     for (const sp of sorted) {
       const visited = visitIndex.isSpotVisited(sp.id);
       const loaded = readyImage(sp.id, visited);
       const early = isEarly(sp);
       let img = '';
+      if (!loaded && !early && photoPlan.has(sp.id) && !pinHitsSelected(sp)) dueUnready++;
       if (loaded && !early && photoPlan.has(sp.id) && !pinHitsSelected(sp)) {
         nowDue.add(sp.id);
         if (shown.has(sp.id) || fading.has(sp.id)) img = loaded; else waiting.add(sp.id);
@@ -3586,6 +3606,9 @@ const destItems = useMemo((): DestItem[] =>
     }
     for (const id of [...shown]) if (!nowDue.has(id)) shown.delete(id);
     for (const id of [...waiting]) if (!nowDue.has(id)) waiting.delete(id);
+    spotDueUnreadyRef.current = dueUnready;
+    if (!waiting.size) spotWaitSinceRef.current = 0;
+    else if (!spotWaitSinceRef.current) spotWaitSinceRef.current = Date.now();
     if (added) spotPhotoSpecListRef.current = [...specs.values()];
     spotPhotoPrevRef.current = new Set(features.filter(f => f.properties!.img).map(f => String(f.properties!.id)));
     // visibleSpots is rebuilt on every camera frame (it follows the live bounds), but its CONTENT rarely changes: hand the
