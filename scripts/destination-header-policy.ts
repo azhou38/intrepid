@@ -41,7 +41,14 @@ export function checkCuratedHeaders(): { errors: string[]; warnings: string[] } 
   const external = EXTERNAL_PHOTOS as Record<string, unknown>;   // a header that is not on Commons lives in externalPhotos.json
   const ids = new Set(DESTINATIONS.map(d => d.id));
   for (const d of DESTINATIONS) {
-    const curated = !!overrides[d.name] || !!external[d.name] || NO_PHOTO.has(d.name);   // NO_PHOTO: no passing header exists; the owner is asked for one (IMAGES.md)
+    // A destination's name is never in NO_PHOTO: that blanks its header and map pin. With no passing photo the header falls back to
+    // the lead image of the Wikipedia article about it, which build-image-manifest.ts checks is that place, not a namesake
+    // (IMAGES.md, "Headers"). Nadi, Suva, Horsham and 26 more shipped blank this way.
+    if (NO_PHOTO.has(d.name)) {
+      errors.push(`${d.name} (${d.id}) is in NO_PHOTO, which leaves its header blank. Remove it from NO_PHOTO in `
+        + `src/data/imageOverrides.ts: with no hand-picked header it falls back to its Wikipedia article's lead image.`);
+    }
+    const curated = !!overrides[d.name] || !!external[d.name];
     if (!curated && !HEADER_REVIEW_BACKLOG.has(d.id)) {
       // No hand-picked header: the destination uses its Wikipedia article's lead image (IMAGES.md, "Headers").
       warnings.push(`${d.name} (${d.id}) has no hand-picked header; it uses its Wikipedia lead image. Add one to `

@@ -26,7 +26,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve as resolvePath } from 'node:path';
 import { DESTINATIONS } from '../src/data/destinations';
-import { SPOTS, spotPhotoTitle, spotCountry } from '../src/data/spots';
+import { SPOTS, spotPhotoTitle, spotCountry, spotDestination } from '../src/data/spots';
 import { NO_PHOTO, WIKI_IMAGE_OVERRIDES } from '../src/data/imageOverrides';
 import { manifestKey, buildThumbUrl, THUMB_STEPS, type ManifestEntry } from '../src/utils/imageUrl';
 import { checkCuratedHeaders, checkHeaderDimensions } from './destination-header-policy';
@@ -102,14 +102,15 @@ interface Hit { source: string; file: string }
 // PLACE_RADIUS_KM of the place's pin, or, for an article with no coordinates, its introduction names the place's
 // country. An exact-title article that fails falls through to a search for "<name>, <country>", and a search result
 // must pass the same test. A place nothing passes for gets no photo rather than another place's (IMAGES.md, check 1).
-type Place = { country: string; lat: number; lon: number };
+type Place = { country: string; lat: number; lon: number; hints: string[] };   // hints: the country, and a spot's destination
 const PLACE_RADIUS_KM = 200;
 const placeOf = new Map<string, Place>();
-for (const d of DESTINATIONS) if (!placeOf.has(d.name)) placeOf.set(d.name, { country: d.country, lat: d.coordinates.latitude, lon: d.coordinates.longitude });
+for (const d of DESTINATIONS) if (!placeOf.has(d.name)) placeOf.set(d.name, { country: d.country, lat: d.coordinates.latitude, lon: d.coordinates.longitude, hints: [d.country] });
 for (const s of SPOTS) {
   const t = spotPhotoTitle(s);
   const country = spotCountry(s);
-  if (country && !placeOf.has(t)) placeOf.set(t, { country, lat: s.coordinates.latitude, lon: s.coordinates.longitude });
+  const dest = spotDestination(s)?.name;
+  if (country && !placeOf.has(t)) placeOf.set(t, { country, lat: s.coordinates.latitude, lon: s.coordinates.longitude, hints: dest ? [country, dest] : [country] });
 }
 const km = (a: number, b: number, c: number, d: number) => {
   const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2;
@@ -120,14 +121,31 @@ function inPlace(page: any, place: Place | undefined): boolean {
   if (!place) return true;                                 // a country's own name: nothing to confuse it with
   const co = page?.coordinates?.[0];
   if (co) return km(place.lat, place.lon, co.lat, co.lon) <= PLACE_RADIUS_KM;
-  return typeof page?.extract === 'string' && page.extract.includes(place.country);
+  return typeof page?.extract === 'string' && place.hints.some(h => page.extract.includes(h));   // "Belconnen Arts Centre … in Canberra"
 }
 // The search query for a place: its name followed by its country ("Horsham, Australia"), never the bare name.
 const placeQuery = (title: string, place: Place | undefined, context?: string) =>
   [title, context, place && !title.includes(place.country) && context !== place.country ? place.country : undefined].filter(Boolean).join(', ');
 const EXTRACT = 'exintro=1&explaintext=1&exchars=600';
 
-async function viaSearch(query: string, place: Place | undefined): Promise<Hit | null> {
+// A lead image that is a map, flag, logo or other drawing is never a place's photo (IMAGES.md, "Every photo"): a shire
+// map for Surf Coast, an island-group map for the Whitsundays, a zoo's logo. Such a place gets no default photo.
+// Countries are exempt: their flag is what the app shows for them.
+const DIAGRAM = /\.svg|(^|[_\s(-])(maps?|locator|location|logo|flag|coat[_\s]of[_\s]arms|diagram)([_\s.),-]|$)|map\.(png|jpe?g|gif)$|^locat(ion|or)/i;
+const isDiagram = (file: string) => DIAGRAM.test(decodeURIComponent(file));
+
+// Where a name's own article title redirects ("Marokopa Falls" → "Marokopa River", "Wineglass Bay" → "Freycinet National
+// Park"): Wikipedia's editors have said that article covers the place, so a search hit on it is the place's article.
+const redirectTo = new Map<string, string>();
+async function loadRedirects(titles: string[]) {
+  for (let i = 0; i < titles.length; i += BATCH) {
+    const data = await getJson(`https://en.wikipedia.org/w/api.php?action=query&titles=${enc(titles.slice(i, i + BATCH))}&redirects=1&format=json&origin=*`);
+    const norm = new Map<string, string>((data?.query?.normalized ?? []).map((n: any) => [n.to, n.from]));
+    for (const r of data?.query?.redirects ?? []) redirectTo.set(norm.get(r.from) ?? r.from, r.to);
+  }
+}
+
+async function viaSearch(query: string, place: Place | undefined, name: string): Promise<Hit | null> {
   const data = await getJson(
     `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}` +
     `&gsrlimit=5&prop=pageimages|coordinates|extracts&piprop=thumbnail|name&colimit=max&exlimit=max&${EXTRACT}` +
@@ -136,8 +154,29 @@ async function viaSearch(query: string, place: Place | undefined): Promise<Hit |
   if (!pages) return null;
   // Results come back keyed by page id, not in relevance order — re-sort by the API's own `index`.
   const ordered = (Object.values(pages) as any[]).sort((a, b) => (a?.index ?? 0) - (b?.index ?? 0));
-  for (const p of ordered) if (p?.thumbnail?.source && p?.pageimage && inPlace(p, place)) return { source: p.thumbnail.source, file: p.pageimage };
+  for (const p of ordered) if (p?.thumbnail?.source && p?.pageimage && !(place && isDiagram(p.pageimage)) && inPlace(p, place) && (sameName(p.title, name) || p.title === redirectTo.get(name))) return { source: p.thumbnail.source, file: p.pageimage };
   return null;
+}
+
+// Whether a search result's article is about the named thing, not a neighbour or namesake that merely shares the
+// country ("Cathedral Cave" → "Nick Cave", "Auckland Point" → "Auckland FC", "Hokianga Sand Dunes" → "Lake Taupō").
+// Every distinctive word of the name must be in the article's title ("The Louvre" → "Louvre", "Prado Museum" →
+// "Museo del Prado", "Whitsundays" → "Whitsunday Islands"), or every distinctive word of a title of two or more such
+// words must be in the name ("Hell's Gate (New Zealand)" for "Hell's Gate Geothermal Park and Mud Spa"). Words that
+// titles commonly drop (the, of, museum, gallery, shrine…) are not distinctive; feature words (cave, point, beach, bay)
+// are. A stand-in is never a photo of the place (IMAGES.md), so a place no title matches gets no photo.
+const NOT_DISTINCTIVE = new Set(['the', 'of', 'and', 'a', 'de', 'del', 'la', 'le', 'di', 'museum', 'museo', 'musee',
+  'gallery', 'galleria', 'village', 'district', 'shrine', 'temple', 'church', 'basilica', 'old', 'town', 'area',
+  'scenic', 'centre', 'center', 'new', 'zealand', 'australia', 'fortress', 'wharf']);
+const words = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/\s*\(.*?\)\s*/g, ' ').split(',')[0].replace(/[’']/g, "'").split(/[^a-z0-9']+/)
+  .map(w => w.replace(/'s$/, '').replace(/s$/, '')).filter(w => w && !NOT_DISTINCTIVE.has(w));
+function sameName(title: string, name: string): boolean {
+  const t = new Set(words(title)), n = new Set(words(name));
+  if (!t.size || !n.size) return false;
+  if ([...t].join('') === [...n].join('')) return true;   // "Waiotapu" for "Wai-O-Tapu"
+  if ([...n].every(w => t.has(w))) return true;
+  return t.size >= 2 && [...t].every(w => n.has(w));
 }
 
 // ── File metadata: original URL/size (a thumbnail can't be wider than the source) + credit ─────
@@ -231,7 +270,7 @@ async function main() {
   const sigOf = (key: string): string => {
     if (key.startsWith('File:')) return 'f';
     const o = overrides[lookups.get(key)?.title ?? key];
-    return o ? `o:${o}` : 'd:place';   // d:place = default lead image, checked to be the right place (inPlace)
+    return o ? `o:${o}` : 'd:place4';   // d:place4 = default lead image, checked to be the right place (inPlace) and, from a search, the right name (sameName)
   };
   const OUT = process.env.MANIFEST_OUT ?? resolvePath(process.cwd(), 'src/data/imageManifest.json');
   const SIGS = resolvePath(process.cwd(), 'scripts/image-manifest.sigs.json');
@@ -283,6 +322,7 @@ async function main() {
   for (const t of exactTitles) {
     const p = exactPages.get(t);
     if (!p?.thumbnail?.source || !p?.pageimage) continue;
+    if (placeOf.has(t) && isDiagram(p.pageimage)) continue;   // a map or logo: search for a photo instead
     if (!inPlace({ ...p, extract: extracts.get(t)?.extract }, placeOf.get(t))) { wrongPlace.push(t); continue; }
     byTitle.set(t, { source: p.thumbnail.source, file: p.pageimage });
   }
@@ -297,10 +337,11 @@ async function main() {
     const settled = byTitle.get(title);
     if (settled) hitFor.set(key, settled); else needSearch.push(key);
   }
+  await loadRedirects([...new Set(needSearch.map(k => lookups.get(k)!.title))]);
   let searched = 0;
   for (const key of needSearch) {
     const { title, context } = lookups.get(key)!;
-    const hit = await viaSearch(placeQuery(title, placeOf.get(title), context), placeOf.get(title));
+    const hit = await viaSearch(placeQuery(title, placeOf.get(title), context), placeOf.get(title), title);
     if (hit) hitFor.set(key, hit);
     if (++searched % 10 === 0) console.log(`  search ${searched}/${needSearch.length}`);
   }

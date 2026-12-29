@@ -26,7 +26,7 @@ d = final['destination']
 picks = json.load(open(args[args.index('--picks') + 1])) if '--picks' in args else {}
 dry = '--dry-run' in args
 
-no_header = '--allow-no-header' in args   # no passing header exists in any tier: still add the destination, with NO_PHOTO (the owner is asked for one)
+no_header = '--allow-no-header' in args   # no passing header exists in any tier: still add the destination; its header falls back to its Wikipedia article's lead image (the owner is asked for a better one)
 # A strong reason with no honest photo in any tier keeps its wording and gets a grey card (an empty slot, "" in whyVisitPhotos)
 # rather than being reworded away from the destination's real draw; the owner is asked for a photo (IMAGES.md, "Photos still missing").
 missing_why = '--allow-missing-why' in args
@@ -144,8 +144,8 @@ if not dry:
         else:
             i = s.index('};', s.index('export const WIKI_IMAGE_OVERRIDES'))
             s = s[:i] + f'  {k}: {v},\n' + s[i:]
-    else:
-        i = s.index(']);', s.index('export const NO_PHOTO'))
-        s = s[:i] + f'  {k},\n' + s[i:]
+    # No passing header: the destination is NOT put in NO_PHOTO. Its header falls back to the lead image of the Wikipedia
+    # article about it, which build-image-manifest.ts only takes when the article is that place (pin distance or country:
+    # "Horsham" is the English town, so Horsham, Victoria is found by searching "Horsham, Australia"). IMAGES.md → Headers.
     open(p, 'w').write(s)
 print(f"{'would add' if dry else 'added'} destination {d['id']} ({d['name']}) after line {at}")
