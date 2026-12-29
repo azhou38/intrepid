@@ -848,14 +848,20 @@ const DEST_TIER_UNDRAWN = 'undrawn';
 const HL_FADE = { duration: 0, delay: 0 };
 const DEST_GATE_FADE_MS = 250;
 const DEST_GATE_FADE_OUT_MS = 140;
+// A tier that is on fades in natively over this many zoom levels up to its gate (and out over the same band below it), on
+// the camera's own zoom every frame. During a country's zoom-in (zoomInTierRef) its tiers are switched on from the tap,
+// so each pin fades in as the camera itself passes its gate. At rest it is always fully shown or hidden: outside a
+// zoom-in a tier is only on at or past its gate, where this reads 1.
+const DEST_GATE_RAMP = 0.4;
 // One layer per photo-plan tier (destPhotoPlan): bottom to top, the latest to switch on first, '' (always shown) on top.
 // Pins and names are drawn without collision (the plan has already spaced them), so the order only sets which pin draws
 // over which where a fading pin passes another.
 const destTierOrder = (): string[] => [...destLadder().map((_, i) => `z${i}`).reverse(), ''];
 const destTierStyleCache = new Map<string, any>();
 // `snap`: the opacity changes at once, not animated (a handoff layer changing state while it holds no pin yet).
-// A tier that is on is still hidden natively below its gate: its opacity steps to 0 at the gate on the camera's own zoom,
-// evaluated every frame, so the frame a zoom-out passes the gate it is gone, without waiting for destTierOn's render.
+// A tier that is on is still hidden natively below its gate: its opacity ramps to 0 just below the gate (DEST_GATE_RAMP) on
+// the camera's own zoom, evaluated every frame, so a zoom-out passing the gate fades it without waiting for destTierOn's
+// render.
 // That used to be the layer's min zoom, but Mapbox checks a layer's min zoom against the zoom of the TILE it draws:
 // zooming out, it fills in with lower-zoom parent tiles while the new ones are built, and every gated tier was left out
 // of those, so all their pins vanished mid-zoom (Blue Mountains, Jervis Bay, Canberra… zooming out from Sydney) and came
@@ -867,7 +873,7 @@ const destTierStyle = (tier: string, on: boolean, snap = false) => {
     // Fading out is quicker than fading in, so pins clear out of the way on a fast zoom-out.
     const ms = snap ? 0 : on ? DEST_GATE_FADE_MS : DEST_GATE_FADE_OUT_MS;
     const gate = tier ? destGateZooms()[tier] : undefined;
-    const shown = !on ? 0 : gate === undefined ? 1 : ['step', ['zoom'], 0, gate, 1];
+    const shown = !on ? 0 : gate === undefined ? 1 : ['interpolate', ['linear'], ['zoom'], gate - DEST_GATE_RAMP, 0, gate, 1];
     st = {
       ...DEST_SYMBOL_STYLE,
       iconOpacity: shown, textOpacity: shown,
@@ -1348,7 +1354,9 @@ const DEST_TAP_PLAN_MAX_MS = 3000;   // its safety net, should the flight never 
 const DEST_TAP_PLAN_IDLE_MAX_MS = 10000;   // how long a landed flight's plan waits for the map idle before the safety net ends it anyway
 const COUNTRY_BACK_SLIDE_MS = 400;   // "← Country": the country sheet's slide-in, a little slower than the usual 280 ms
 const CAMERA_AFTER_PINS_MIN_MS = 80;    // see runCameraAfterPins: an idle sooner than this predates the new pin data
-const CAMERA_AFTER_PINS_MAX_MS = 400;   // its safety net: the camera goes anyway
+const CAMERA_AFTER_PINS_MAX_MS = 400;
+const ZOOM_IN_TIER_MAX_MS = 2500;   // zoomInTierRef's safety net, if no idle ends it
+const ZOOM_IN_TIER_MIN_MS = 300;    // an idle sooner than this after the tap comes before its flight   // its safety net: the camera goes anyway
 const PLAN_SPOT_DELAY_MS = 600;   // see destPhotoPlan: after the sheet's slide-in
 const SPOT_PHOTO_PIN_STYLE = { iconImage: ['get', 'img'] as any, iconAnchor: 'bottom', iconAllowOverlap: true, iconIgnorePlacement: false, iconPadding: 2, symbolZOrder: 'source' };
 const SPOT_MINI_PIN_STYLE = { iconImage: ['get', 'mini'] as any, iconAnchor: 'bottom', iconAllowOverlap: true, iconIgnorePlacement: true, iconPadding: 0, symbolSortKey: ['get', 'sort'] as any };
@@ -2553,12 +2561,22 @@ export default function MapScreen({ onMapReady }: { onMapReady?: () => void } = 
   // once, whatever its fly-to does on the way: its zoom-out passes many tiers' gates, and each tier's pins lingered until
   // the camera reached its gate, clumping on the way out.
   const destTierOnRef = useRef<Map<string, boolean>>(new Map());
+  // A country's zoom-in (handleCountryPress): its tiers switch on at the zoom the camera is flying to, from the tap. The
+  // live zoom reaches React late in a zoom-in (camera updates are held while the sheet slides up, and lag the camera
+  // otherwise), so the tiers it passed near the end only came on once the camera had landed, a second batch of photo
+  // pins half a second after the first. Each pin still shows only as the camera itself passes its gate (destTierStyle's
+  // native ramp). Ends at the map idle after the flight, a gesture, the next selection or its safety timer.
+  const zoomInTierRef = useRef<{ target: number; since: number; cc: string } | null>(null);
+  const zoomInTierTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   // The tier layers' own on/off always follows the live zoom, also during a back or close plan: that plan routes its pins
   // through the data instead (planTier in nativeDestPins), so the layers' styles change a few at a time as the camera
   // passes their gates rather than ~30 at once at the tap, each a main-thread Mapbox updateLayer (a profiled ~60 ms of
   // the back tap's commit).
+  if (zoomInTierRef.current && selectedCountry?.countryCode !== zoomInTierRef.current.cc) zoomInTierRef.current = null;
+  const zoomInTier = zoomInTierRef.current;
+  const tierZoom = zoomInTier ? Math.max(camZoom, zoomInTier.target) : camZoom;
   const destTierOn = (tier: string): boolean => {
-    const on = destGateOn(tier, camZoom);
+    const on = destGateOn(tier, tierZoom);
     destTierOnRef.current.set(tier, on);
     return on;
   };
@@ -2796,6 +2814,20 @@ export default function MapScreen({ onMapReady }: { onMapReady?: () => void } = 
     }, durationMs + 2500);   // generous: the swap's render can hold the camera's start back by a second or more
     setHeldSelTick(t => t + 1);
   }, []);
+
+  // See zoomInTierRef.
+  const endZoomInTier = useCallback(() => {
+    if (zoomInTierTimerRef.current) { clearTimeout(zoomInTierTimerRef.current); zoomInTierTimerRef.current = null; }
+    if (!zoomInTierRef.current) return;
+    zoomInTierRef.current = null;
+    setHeldSelTick(t => t + 1);
+  }, []);
+  const beginZoomInTier = useCallback((cc: string, target: number) => {
+    if (target <= camZoomRef.current + ZOOM_EPSILON) { endZoomInTier(); return; }   // not a zoom-in
+    zoomInTierRef.current = { target, since: Date.now(), cc };
+    if (zoomInTierTimerRef.current) clearTimeout(zoomInTierTimerRef.current);
+    zoomInTierTimerRef.current = setTimeout(endZoomInTier, ZOOM_IN_TIER_MAX_MS);
+  }, [endZoomInTier]);
 
   const lastPillsRef = useRef<{ sig: string; value: CountryCluster[] } | null>(null);
   // The span the country pills plan at: the live one, except during a back or close plan (backPlan), where it is the
@@ -5121,7 +5153,11 @@ const destItems = useMemo((): DestItem[] =>
     // The camera starts once the map has drawn the selection (its border highlight, its pins), not at the tap: started at
     // once, the flight's own tile loading kept the highlight waiting until the camera had landed. A short wait at most
     // (runCameraAfterPins: the map's next idle, or CAMERA_AFTER_PINS_MAX_MS).
-    if (!opts?.cameraStarted) runCameraAfterPins(() => fitCountryDefaultView(cluster, cameraMode, openPeeked ? 'full' : 'topHalf'));
+    if (!opts?.cameraStarted) {
+      const target = openPeeked ? null : countryTargetZoom(cluster);
+      if (target !== null) beginZoomInTier(cluster.countryCode, target); else endZoomInTier();
+      runCameraAfterPins(() => fitCountryDefaultView(cluster, cameraMode, openPeeked ? 'full' : 'topHalf'));
+    }
     // Kick off CountrySheet's own header-photo fetch right now, in parallel with the sheet's
     // slide-up/camera animation, instead of waiting for CountrySheet to mount and run its own
     // effect a render cycle later — same top-destination lookup CountrySheet uses for its
@@ -5133,7 +5169,7 @@ const destItems = useMemo((): DestItem[] =>
     const cacheKey = `country_${cluster.countryCode}`;
     if (topDest) prefetchWikiThumbnail(cacheKey, photoCache, topDest.name, HEADER_PX, cluster.country);
     else prefetchWikiThumbnail(cacheKey, photoCache, cluster.country, HEADER_PX);
-  }, [showBreadcrumb, animateCamera, fitCountryDefaultView, setSheetSnapState, runCameraAfterPins]);
+  }, [showBreadcrumb, animateCamera, fitCountryDefaultView, setSheetSnapState, runCameraAfterPins, countryTargetZoom, beginZoomInTier, endZoomInTier]);
 
   // Closing from the back pill's X while a sheet is half-screen or bottom-screen: let it slide
   // off the bottom first (exitSignal → the sheets' own slide-out), and only then run the actual
@@ -5469,6 +5505,7 @@ const destItems = useMemo((): DestItem[] =>
     if (isGestureActive && !wasMapGestureActiveRef.current) {
       releaseHeldSelection();   // the user took over the camera: don't keep planning around the closed selection
       endDestTapPlan();
+      endZoomInTier();
       endSpotFlight();
       releaseSpotCloseTarget();
       if (showMapMenuRef.current) { showMapMenuRef.current = false; setShowMapMenu(false); }
@@ -5710,14 +5747,19 @@ const destItems = useMemo((): DestItem[] =>
     wasMapGestureActiveRef.current = false;
     if (regionHoldFlushRef.current) { clearTimeout(regionHoldFlushRef.current); regionHoldFlushRef.current = null; }
     releaseSheetsAfterCamera();
-    // The new pin data is drawn: a camera move waiting for it starts (see runCameraAfterPins).
+    // The new pin data is drawn: a camera move waiting for it starts (see runCameraAfterPins). This idle comes before that
+    // move, so it ends none of the plans made for it: ending a back tap's plan here (releaseSpotCloseTarget, below) left
+    // "← Country"'s zoom-out to the live zoom, its photo pins fading in and out tier by tier on the way out and the last
+    // ones arriving after it had landed.
+    const movePending = !!cameraAfterPinsRef.current;
     if (cameraAfterPinsRef.current && Date.now() - cameraAfterPinsRef.current.since >= CAMERA_AFTER_PINS_MIN_MS) fireCameraAfterPins();
+    if (!movePending && zoomInTierRef.current && Date.now() - zoomInTierRef.current.since > ZOOM_IN_TIER_MIN_MS) endZoomInTier();
     // A destination tap's flight has landed (not an idle from before it got going): the live zoom takes over.
     if (destTapPlanRef.current && state.properties.zoom >= destTapPlanRef.current.target - ZOOM_EPSILON) endDestTapPlan();
     if (spotFlightDestIdRef.current && isPastDestDefaultZoom(spotFlightDestIdRef.current, state.properties.zoom)) endSpotFlight();
     // A close's zoom-out has settled: let the pin/pill planning drop the old selection. Not a landed plan, which stands
     // until the user's next move (see planLandedRef).
-    if (!planLandedRef.current) {
+    if (!planLandedRef.current && !movePending) {
       releaseHeldSelection();
       releaseSpotCloseTarget();
     }
