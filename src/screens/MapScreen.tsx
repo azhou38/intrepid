@@ -123,7 +123,7 @@ import CountrySheet, { COUNTRY_MOUNT_SLIDE_DELAY_MS } from '../components/Map/Co
 import ExploreSheet from '../components/Map/ExploreSheet';
 import { prefetchPinPhotos, pinPhotoUri, loadPinPhoto } from '../utils/pinPhotoCache';
 import { pumpedTimeout, pumpTimeouts } from '../utils/pumpedTimeout';
-import { thumbCache, photoCache, fetchWikiThumbnail, prefetchWikiThumbnail, prewarmDestinationPins, HEADER_PX } from '../utils/photoCache';
+import { thumbCache, photoCache, fetchWikiThumbnail, prefetchWikiThumbnail, HEADER_PX } from '../utils/photoCache';
 import DestPinImages, { DEST_PIN_SIZE, destPinImageName, type DestPinImageSpec } from '../components/Map/DestPinImages';
 import PhotoPlaceholder from '../components/Map/PhotoPlaceholder';
 import { NO_PHOTO } from '../data/imageOverrides';
@@ -6412,8 +6412,6 @@ const destItems = useMemo((): DestItem[] =>
         )}
         onDidFinishLoadingMap={() => {
           setMapReady(true);
-          // Pin photos for every destination, so a pin's photo is already there when it first appears instead of popping in.
-          prewarmDestinationPins(DESTINATIONS);
           // onDidFinishLoadingMap fires once the STYLE has loaded, but the globe's own
           // atmosphere/lighting shader keeps visibly settling for a bit after that — the
           // "shines white, then flashes" effect this delay is masking. There's no public event

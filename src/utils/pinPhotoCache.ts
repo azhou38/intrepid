@@ -12,17 +12,30 @@ import { fetchWikiThumbnail, thumbCache, manifestThumbUrl } from './photoCache';
 //   prefetchPinPhotos(spots)   → starts downloading every one of them now (most important first), without waiting, behind
 //                                any photo a pin is waiting for
 //
-// Downloads run a few at a time (MAX_PARALLEL) so a destination with 84 spots doesn't open 84 connections at once.
+// Downloads run MAX_PARALLEL at a time, so a destination with 84 spots doesn't open 84 connections at once.
 
 export const PIN_PHOTO_WIDTH = 120;
 const DIR = FileSystem.cacheDirectory ? `${FileSystem.cacheDirectory}pinphotos/` : null;
-const MAX_PARALLEL = 6;
+// Each 120 px photo takes ~0.35 s, nearly all of it waiting on the network, so more at once is what makes a cold start
+// quick: a fresh install downloads every destination's pin photo (346). On the simulator the median pin waited 7.5 s for
+// its photo at 6, ~6.5 s at 12 and 4.4 s at 24, with no request refused.
+const MAX_PARALLEL = 24;
 
 const onDisk = new Map<string, string>();       // spot id -> local file URI
 const destOnDisk = new Map<string, string>();   // destination id -> local file URI (its photo pin; see loadDestPinPhoto)
 const inFlight = new Map<string, Promise<string | null>>();
-const queue: (() => void)[] = [];
-const queuedSpots = new Map<string, () => void>();   // spot id -> its download, while it waits in the queue
+// Waiting downloads, in the order they run: spot photos a pin is waiting for, then destination pin photos (the ones the
+// map shows zoomed out first: most prominent first, see destPriority), then spot photos fetched ahead (prefetchPinPhotos).
+// First come first served, a cold start's 346 destination photos ran in the order their pins mounted, and the pins on
+// screen waited behind ones nowhere near it (a median 7.5 s on the simulator).
+const urgentQueue: (() => void)[] = [];
+const destQueue: { prio: number; job: () => void }[] = [];
+const backgroundQueue: (() => void)[] = [];
+const queuedSpots = new Map<string, () => void>();   // spot id -> its download, while it waits in a queue
+// A destination's place in the download order: by rank (the map's pin plan shows the best-known destinations from the
+// farthest zoom), then by its place in DESTINATIONS (popularity within a rank).
+const DEST_INDEX = new Map(DESTINATIONS.map((d, i) => [d.id, i]));
+const destPriority = (d: Destination) => d.rank * 100_000 + (DEST_INDEX.get(d.id) ?? 99_999);
 const urgent = new Set<string>();                    // spots a pin is waiting for: ahead of every prefetch
 const prefetched = new Set<string>();                // tried once this session: a failed photo isn't asked for again each pass
 let running = 0;
@@ -74,7 +87,11 @@ init();
 export const pinPhotoUri = (spot: Spot): string | null => onDisk.get(spot.id) ?? null;
 
 function runNext() {
-  while (running < MAX_PARALLEL && queue.length) { running++; queue.shift()!(); }
+  while (running < MAX_PARALLEL) {
+    const job = urgentQueue.shift() ?? destQueue.shift()?.job ?? backgroundQueue.shift();
+    if (!job) return;
+    running++; job();
+  }
 }
 
 export function loadPinPhoto(spot: Spot, background = false): Promise<string | null> {
@@ -83,7 +100,10 @@ export function loadPinPhoto(spot: Spot, background = false): Promise<string | n
   if (!background) {
     urgent.add(spot.id);
     const job = queuedSpots.get(spot.id);
-    if (job) { queue.splice(queue.indexOf(job), 1); queue.unshift(job); }
+    if (job) {
+      const k = backgroundQueue.indexOf(job);
+      if (k >= 0) { backgroundQueue.splice(k, 1); urgentQueue.unshift(job); }
+    }
   }
   const pending = inFlight.get(spot.id);
   if (pending) return pending;
@@ -107,7 +127,7 @@ export function loadPinPhoto(spot: Spot, background = false): Promise<string | n
         finally { running--; runNext(); }
       };
       queuedSpots.set(spot.id, job);
-      if (urgent.has(spot.id)) queue.unshift(job); else queue.push(job);
+      if (urgent.has(spot.id)) urgentQueue.unshift(job); else backgroundQueue.push(job);
       runNext();
     });
   })().finally(() => { inFlight.delete(spot.id); urgent.delete(spot.id); });
@@ -142,7 +162,10 @@ export function loadDestPinPhoto(d: Destination): Promise<string | null> {
     if (!thumbCache.has(d.id)) thumbCache.set(d.id, url);
     if (!DIR) return url;
     return new Promise<string | null>(resolve => {
-      queue.push(async () => {
+      const prio = destPriority(d);
+      let at = destQueue.findIndex(q => q.prio > prio);
+      if (at < 0) at = destQueue.length;
+      destQueue.splice(at, 0, { prio, job: async () => {
         try {
           const target = destFileFor(d);
           const res = await FileSystem.downloadAsync(url, target);
@@ -150,7 +173,7 @@ export function loadDestPinPhoto(d: Destination): Promise<string | null> {
           else { await FileSystem.deleteAsync(target, { idempotent: true }); resolve(url); }
         } catch { resolve(url); }
         finally { running--; runNext(); }
-      });
+      } });
       runNext();
     });
   })().finally(() => destInFlight.delete(d.id));
