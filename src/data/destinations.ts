@@ -5820,4 +5820,21 @@ export const DESTINATIONS: Destination[] = [
     bestMonths: [5, 6, 7, 8, 9, 10],
     bestTimeBlurb: "Visit in {months} for drier days, calmer seas and the season's surf swells.",
   },
+  {
+    id: 'coral-coast', name: "Coral Coast", country: "Fiji", countryCode: 'FJ', timezone: 'Pacific/Fiji', defaultZoomSpanKm: 70,
+    continent: 'Oceania', coordinates: { latitude: -18.168423, longitude: 177.541435 },
+    category: 'beach', icon: "🌴", rank: 2,
+    tagline: "Beach resorts, tall dunes and hill forts along the road from Sigatoka to Suva",
+    description: "The Coral Coast runs along the south of Viti Levu, with resorts strung along the shore and on islets just off it. Sigatoka, its hub town, sits in farming country nicknamed the Salad Bowl of Fiji. In the dunes at the Sigatoka River mouth, burials about 2,600 years old and Lapita pottery have been found.",
+    whyVisit: ["Swim from white-sand beaches", "Climb the Sigatoka sand dunes", "Explore hill forts and wartime guns", "Walk through rainforest to village waterfalls"],
+    whyVisitPhotos: ["", "", "", ""],
+    highlights: ["White-sand beaches", "Coastal dunes", "Forts and guns", "Village waterfalls"],
+    goodToKnow: [
+      { icon: "🌿", title: "Dress for village visits", detail: "Cover up, take off hats and sunglasses, and keep swimwear for the beach. Bring kava if you visit on your own." },
+      { icon: "🚌", title: "Ride the coast road", detail: "Buses and taxis run along the coast road. Fix the price before taking a taxi." },
+      { icon: "⛪", title: "Plan around Sunday", detail: "Sunday is a day of rest and many shops and businesses close, so buy what you need beforehand." },
+    ],
+    bestMonths: [5, 6, 7, 8, 9, 10],
+    bestTimeBlurb: "Visit in {months} for the dry season, with little rain and comfortable temperatures.",
+  },
 ];
