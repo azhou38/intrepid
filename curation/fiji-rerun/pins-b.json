@@ -1,0 +1,552 @@
+[
+ {
+  "id": "taveuni-1",
+  "name": "Tavoro Waterfalls",
+  "category": "nature",
+  "lat": -16.827342,
+  "lng": -179.878906,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM waterway=waterfall \"Tavoro Lower Waterfall\"",
+  "note": "Lower fall (the one nearest the visitor centre); placement point was the middle fall."
+ },
+ {
+  "id": "taveuni-2",
+  "name": "Lavena Coastal Walk",
+  "category": "hike",
+  "lat": -16.871326,
+  "lng": -179.904324,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM highway=path \"Lavena Coastal Walk\", midpoint of the mapped way",
+  "note": "Mapped way is only 1.3 km of the ~5 km walk, so the true halfway point may differ."
+ },
+ {
+  "id": "taveuni-4",
+  "name": "Rainbow Reef",
+  "category": "nature",
+  "lat": -16.777,
+  "lng": 179.9322,
+  "confidence": "LOW",
+  "coordinates_source": "Wikipedia \"Rainbow Reef\" article coordinates",
+  "note": "Single article point for a 32 km reef; no OSM feature. Owner to confirm against a dive-operator point."
+ },
+ {
+  "id": "taveuni-6",
+  "name": "Lake Tagimaucia",
+  "category": "nature",
+  "lat": -16.823977,
+  "lng": -179.937668,
+  "confidence": "LOW",
+  "coordinates_source": "OSM natural=water lake (unnamed, way 1096311683, noted approximate), vertex mean",
+  "note": "Web gazetteers give -16.8203,-179.9536 and -16.8206,-179.9394; the sources disagree by up to 1.7 km."
+ },
+ {
+  "id": "taveuni-3",
+  "name": "De Voeux Peak",
+  "category": "viewpoint",
+  "lat": -16.840896,
+  "lng": -179.964614,
+  "confidence": "LOW",
+  "coordinates_source": "End of the unnamed OSM highway=track (way 1096311095) on the summit ridge",
+  "note": "No named peak in OSM; summit not confirmed."
+ },
+ {
+  "id": "taveuni-5",
+  "name": "Waitabu Marine Park",
+  "category": "nature",
+  "lat": -16.814873,
+  "lng": -179.858757,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM tourism=attraction \"Waitabu Marine Park\"",
+  "note": ""
+ },
+ {
+  "id": "taveuni-9",
+  "name": "Waitavala Waterslide",
+  "category": "nature",
+  "lat": -16.795877,
+  "lng": -179.990594,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM tourism=attraction/waterway=stream \"Waitavala Water Slides\"",
+  "note": ""
+ },
+ {
+  "id": "taveuni-10",
+  "name": "Wairiki Mission",
+  "category": "religious",
+  "lat": -16.806613,
+  "lng": 179.991006,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM amenity=place_of_worship \"Holy Cross (Wairiki Mission)\"",
+  "note": ""
+ },
+ {
+  "id": "taveuni-11",
+  "name": "180th Meridian (International Date Line, Taveuni)",
+  "category": "landmark",
+  "lat": -16.796584,
+  "lng": -179.999657,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM historic=monument \"International Date Line Sign\"",
+  "note": "OSM \"Dateline Monument\" and the Wikivoyage listing lie within about 120 m. The entry name breaks the naming rule (parenthesis, \"Taveuni\")."
+ },
+ {
+  "id": "taveuni-12",
+  "name": "Vidawa Rainforest Hike",
+  "category": "hike",
+  "lat": -16.823367,
+  "lng": -179.871904,
+  "confidence": "LOW",
+  "coordinates_source": "OSM \"Korovou Village\" (Bouma park side)",
+  "note": "No mapped route; Wikivoyage says the 7 km walk ends at the lower Tavoro waterfall. Candidate is not the route midpoint."
+ },
+ {
+  "id": "taveuni-13",
+  "name": "Beverley Beach",
+  "category": "beach",
+  "lat": -16.6934,
+  "lng": -179.8988,
+  "confidence": "LOW",
+  "coordinates_source": "Computed: 2 km west of OSM Matei town, per Rough Guides",
+  "note": "Not a mapped beach; other listings put Beverly's campground south of Matei airport."
+ },
+ {
+  "id": "taveuni-14",
+  "name": "Civa Pearl Farm",
+  "category": "entertainment",
+  "lat": null,
+  "lng": null,
+  "confidence": "LOW",
+  "coordinates_source": "none",
+  "note": "Operator (civafijipearls.com / Matangi) says Wailoa Lagoon, windward side; no point found. Owner to supply."
+ },
+ {
+  "id": "levuka-1",
+  "name": "199 Steps",
+  "category": "hike",
+  "lat": -17.679005,
+  "lng": 178.83312,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM highway=steps with step_count=199, midpoint",
+  "note": ""
+ },
+ {
+  "id": "levuka-6",
+  "name": "Levuka Museum",
+  "category": "museum",
+  "lat": -17.684534,
+  "lng": 178.83565,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM building \"Library/Museum, Levuka\" (Nominatim)",
+  "note": "resolve-pin suggested the Town Council by name match; rejected."
+ },
+ {
+  "id": "levuka-7",
+  "name": "Sacred Heart Church, Levuka",
+  "category": "religious",
+  "lat": -17.682688,
+  "lng": 178.83421,
+  "confidence": "HIGH",
+  "coordinates_source": "OSM amenity=place_of_worship \"Sacred Heart\"; Wikipedia article within 60 m",
+  "note": ""
+ },
+ {
+  "id": "levuka-8",
+  "name": "Cession Stone",
+  "category": "monument",
+  "lat": -17.690173,
+  "lng": 178.836471,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM tourism=attraction \"Cession Monument\"",
+  "note": ""
+ },
+ {
+  "id": "levuka-9",
+  "name": "Levuka Peak Trail",
+  "category": "hike",
+  "lat": null,
+  "lng": null,
+  "confidence": "LOW",
+  "coordinates_source": "none",
+  "note": "No mapped path or named peak; guides start it near the Mission Hill steps (Levuka Homestay). resolve-pin match (Town Council) rejected."
+ },
+ {
+  "id": "levuka-10",
+  "name": "Bishop's Tomb, Cawaci",
+  "category": "historic",
+  "lat": -17.633057,
+  "lng": 178.813294,
+  "confidence": "HIGH",
+  "coordinates_source": "OSM tourism=attraction \"Cawaci\"; Wikipedia St John's College (mission grounds) within 40 m",
+  "note": "Both points are the mission site, not the tomb itself."
+ },
+ {
+  "id": "vanua-levu-1",
+  "name": "Savusavu",
+  "category": "nature",
+  "lat": -16.780218,
+  "lng": 179.332896,
+  "confidence": "HIGH",
+  "coordinates_source": "OSM place=town \"Savusavu\"; Wikipedia article within 70 m",
+  "note": ""
+ },
+ {
+  "id": "vanua-levu-4",
+  "name": "Namena Marine Reserve",
+  "category": "nature",
+  "lat": -17.110818,
+  "lng": 179.100958,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM place=island \"Namena\"",
+  "note": "Island inside the reserve."
+ },
+ {
+  "id": "vanua-levu-5",
+  "name": "Namaka Hot Springs",
+  "category": "nature",
+  "lat": -16.780034,
+  "lng": 179.330961,
+  "confidence": "LOW",
+  "coordinates_source": "OSM service road \"Hot Springs Hotel Loop\" (sources: springs on Nakama Road, across from the hotel)",
+  "note": "The name is Nakama Hot Springs, not Namaka: fix in the entry. No OSM hot-spring feature."
+ },
+ {
+  "id": "vanua-levu-6",
+  "name": "Vuadomo Waterfall",
+  "category": "nature",
+  "lat": -16.708549,
+  "lng": 179.315581,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM tourism=attraction/waterway=waterfall \"Vuadomo Waterfall\"",
+  "note": ""
+ },
+ {
+  "id": "vanua-levu-7",
+  "name": "Split Rock",
+  "category": "beach",
+  "lat": -16.789238,
+  "lng": 179.311624,
+  "confidence": "LOW",
+  "coordinates_source": "OSM natural=reef off Lesiaceva Road",
+  "note": "Sources say about 6 km out on Lesiaceva Road, opposite road post 63, white buoy; reef choice unverified."
+ },
+ {
+  "id": "vanua-levu-3",
+  "name": "Labasa",
+  "category": "nature",
+  "lat": -16.433275,
+  "lng": 179.366485,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM place=town \"Labasa\"",
+  "note": ""
+ },
+ {
+  "id": "vanua-levu-8",
+  "name": "Naag Mandir",
+  "category": "religious",
+  "lat": -16.364248,
+  "lng": 179.408943,
+  "confidence": "LOW",
+  "coordinates_source": "Google Maps listing \"Nagigi Naag Mandir\" (seen in a web search result)",
+  "note": "Agrees with sources placing it at Nagigi, 13-15 km out; no OSM feature. resolve-pin match (a temple in town) rejected."
+ },
+ {
+  "id": "vanua-levu-9",
+  "name": "J. Hunter Pearl Farm",
+  "category": "entertainment",
+  "lat": -16.779518,
+  "lng": 179.326898,
+  "confidence": "MEDIUM",
+  "coordinates_source": "Wikivoyage J. Hunter Pearl Showroom listing; OSM man_made=pier \"Hunter Pearl Farm Pier\" 145 m away",
+  "note": ""
+ },
+ {
+  "id": "great-astrolabe-reef",
+  "name": "Great Astrolabe Reef",
+  "category": "nature",
+  "lat": -18.8619,
+  "lng": 178.4984,
+  "confidence": "LOW",
+  "coordinates_source": "Wikipedia \"Great Astrolabe Reef\" article coordinates",
+  "note": "Single point for a long barrier reef."
+ },
+ {
+  "id": "kadavu-1",
+  "name": "Ono Island",
+  "category": "nature",
+  "lat": -18.902173,
+  "lng": 178.486656,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM place=island \"Ono Island\"",
+  "note": ""
+ },
+ {
+  "id": "kadavu-2",
+  "name": "Dravuni",
+  "category": "viewpoint",
+  "lat": -18.757687,
+  "lng": 178.523277,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM place=village \"Dravuni Village\"",
+  "note": ""
+ },
+ {
+  "id": "kadavu-3",
+  "name": "Vuro Island",
+  "category": "nature",
+  "lat": -18.862639,
+  "lng": 178.518704,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM place=island \"Vurolevo\"",
+  "note": "Oneta Resort calls the manta station Vurolevu; taken to be the same islet."
+ },
+ {
+  "id": "kadavu-4",
+  "name": "Kavala Bay",
+  "category": "nature",
+  "lat": -18.969899,
+  "lng": 178.413574,
+  "confidence": "LOW",
+  "coordinates_source": "OSM place=village \"Kavala\"",
+  "note": "Village on the bay; no bay feature. Far from the placement hint."
+ },
+ {
+  "id": "kadavu-5",
+  "name": "Daku Beach",
+  "category": "beach",
+  "lat": -18.962284,
+  "lng": 178.277817,
+  "confidence": "LOW",
+  "coordinates_source": "OSM place=village \"Daku\"",
+  "note": "No beach feature."
+ },
+ {
+  "id": "coral-coast-3",
+  "name": "Beqa Island",
+  "category": "nature",
+  "lat": -18.39119,
+  "lng": 178.129435,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM place=island \"Beqa\"",
+  "note": "Island centroid."
+ },
+ {
+  "id": "rotuma-1",
+  "name": "Sisilo Hill",
+  "category": "historic",
+  "lat": -12.515964,
+  "lng": 177.132785,
+  "confidence": "LOW",
+  "coordinates_source": "PeakVisor \"Sisilo\" hill; Wikidata Q24566793 about 100 m away (rounded)",
+  "note": "Gazetteer hill point; no OSM feature."
+ },
+ {
+  "id": "rotuma-2",
+  "name": "Solroroa Bluff",
+  "category": "viewpoint",
+  "lat": -12.4933,
+  "lng": 177.0255,
+  "confidence": "LOW",
+  "coordinates_source": "Wikidata Q24566840 \"Solroroa\"",
+  "note": "Gazetteer point, type unstated."
+ },
+ {
+  "id": "vaioa-beach",
+  "name": "Vai'oa Beach",
+  "category": "beach",
+  "lat": -12.49492,
+  "lng": 177.02245,
+  "confidence": "LOW",
+  "coordinates_source": "Retired app pin, no map source",
+  "note": ""
+ },
+ {
+  "id": "oinafa-beach",
+  "name": "Oinafa Beach",
+  "category": "beach",
+  "lat": -12.488959,
+  "lng": 177.124017,
+  "confidence": "LOW",
+  "coordinates_source": "OSM place=village \"Oinafa\"",
+  "note": "Village point; beach not mapped."
+ },
+ {
+  "id": "rotuma-3",
+  "name": "Losa Beach",
+  "category": "beach",
+  "lat": null,
+  "lng": null,
+  "confidence": "LOW",
+  "coordinates_source": "none",
+  "note": "No source for Losa beach found."
+ },
+ {
+  "id": "rotuma-4",
+  "name": "Mount Suelhof",
+  "category": "hike",
+  "lat": -12.49989,
+  "lng": 177.07538,
+  "confidence": "LOW",
+  "coordinates_source": "Mapcarta hill \"Solmefu\" (alias Suelhof), as quoted in a web search result; Wikidata Q24566805 agrees (rounded)",
+  "note": "Heights conflict (217 m vs 256 m)."
+ },
+ {
+  "id": "rotuma-5",
+  "name": "Mamfiri volcanic vent",
+  "category": "nature",
+  "lat": null,
+  "lng": null,
+  "confidence": "LOW",
+  "coordinates_source": "none",
+  "note": "Only described as between Losa beach and Solroroa Bluff."
+ },
+ {
+  "id": "levuka-4",
+  "name": "Lovoni Village",
+  "category": "historic",
+  "lat": -17.68913,
+  "lng": 178.791875,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM place \"Lovoni\"",
+  "note": ""
+ },
+ {
+  "id": "levuka-5",
+  "name": "Leleuvia Island",
+  "category": "beach",
+  "lat": -17.808233,
+  "lng": 178.7217,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM place=islet \"Leleuvia\"",
+  "note": ""
+ },
+ {
+  "id": "caqalai-island",
+  "name": "Caqalai Island",
+  "category": "beach",
+  "lat": -17.788046,
+  "lng": 178.730521,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM place=islet \"Caqalai Island\"",
+  "note": ""
+ },
+ {
+  "id": "naigani-island",
+  "name": "Naigani Island",
+  "category": "historic",
+  "lat": -17.584246,
+  "lng": 178.670975,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM place=village \"Naigani Village\"",
+  "note": ""
+ },
+ {
+  "id": "makogai",
+  "name": "Makogai",
+  "category": "historic",
+  "lat": -17.447681,
+  "lng": 178.964414,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM place=island \"Makongai\"",
+  "note": ""
+ },
+ {
+  "id": "ovalau",
+  "name": "Ovalau",
+  "category": "nature",
+  "lat": -17.683877,
+  "lng": 178.787492,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM place=island \"Ovalau\"",
+  "note": "Island centroid: its landing is Levuka, which has its own point."
+ },
+ {
+  "id": "fulaga",
+  "name": "Fulaga",
+  "category": "nature",
+  "lat": -19.136662,
+  "lng": -178.573703,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM place=island \"Fulaga\"",
+  "note": "Ring island: check the node is not in the lagoon."
+ },
+ {
+  "id": "lakeba",
+  "name": "Lakeba",
+  "category": "nature",
+  "lat": -18.234921,
+  "lng": -178.810653,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM place=town \"Tubou\" (main village)",
+  "note": ""
+ },
+ {
+  "id": "vanua-balavu",
+  "name": "Vanua Balavu",
+  "category": "nature",
+  "lat": -17.290219,
+  "lng": -178.987281,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM place=village \"Lomaloma\"",
+  "note": ""
+ },
+ {
+  "id": "bay-of-islands-vanua-balavu",
+  "name": "Bay of Islands (Vanua Balavu)",
+  "category": "nature",
+  "lat": -17.16805,
+  "lng": -179.04,
+  "confidence": "LOW",
+  "coordinates_source": "SPREP Pacific seabird colony record \"Qilaqila Island\"",
+  "note": "OSM yacht-squadron marina at -17.181641,-179.002900 is the other candidate."
+ },
+ {
+  "id": "taveuni",
+  "name": "Taveuni",
+  "category": "destination-centre",
+  "lat": -16.782363,
+  "lng": -179.963279,
+  "confidence": "MEDIUM",
+  "coordinates_source": "Middle (bounding box) of the resolved pins of its spots",
+  "note": "Computed point; may fall on water, check on a map."
+ },
+ {
+  "id": "vanua-levu",
+  "name": "Vanua Levu",
+  "category": "destination-centre",
+  "lat": -16.737533,
+  "lng": 179.254951,
+  "confidence": "MEDIUM",
+  "coordinates_source": "Middle (bounding box) of the resolved pins of its spots",
+  "note": "Computed point; may fall on water, check on a map."
+ },
+ {
+  "id": "kadavu",
+  "name": "Kadavu",
+  "category": "destination-centre",
+  "lat": -18.863793,
+  "lng": 178.400547,
+  "confidence": "MEDIUM",
+  "coordinates_source": "Middle (bounding box) of the resolved pins of its spots",
+  "note": "Computed point; may fall on water, check on a map."
+ },
+ {
+  "id": "levuka",
+  "name": "Levuka",
+  "category": "destination-centre",
+  "lat": -17.68069,
+  "lng": 178.833399,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM place=town \"Levuka\"",
+  "note": ""
+ },
+ {
+  "id": "rotuma",
+  "name": "Rotuma",
+  "category": "destination-centre",
+  "lat": -12.502073,
+  "lng": 177.073085,
+  "confidence": "MEDIUM",
+  "coordinates_source": "OSM place=island \"Rotuma\"",
+  "note": ""
+ }
+]
