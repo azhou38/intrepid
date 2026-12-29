@@ -142,17 +142,15 @@ export default function DiscoverScreen({
   const progress          = searchProgress ?? fallbackProgress;
 
   // Full-screen: the feed's own "Explore · N countries…" header gives way to the search bar
-  // (which sits where the map's own search bar does). Collapses in height as well as fading, so
-  // no dead space is left above the feed. Natural height is measured once, since the wrapper's
-  // animated height would otherwise hide it from onLayout.
+  // (which sits where the map's own search bar does). It fades out, and the whole feed slides
+  // so the first section lands just below the bar (scrollFrameStyle). Moved with a transform,
+  // never by changing the header's height or the frame's padding: animating those laid the whole
+  // feed out again on every frame of the slide, and the content jumped as they snapped over the
+  // last stretch of it.
   const feedHeaderH = useSharedValue(0);
-  const feedHeaderStyle = useAnimatedStyle(() => {
-    if (!feedHeaderH.value) return {};
-    return {
-      height: interpolate(progress.value, [0, 1], [feedHeaderH.value, 0], Extrapolation.CLAMP),
-      opacity: interpolate(progress.value, [0, 0.6], [1, 0], Extrapolation.CLAMP),
-    };
-  });
+  const feedHeaderStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(progress.value, [0, 0.6], [1, 0], Extrapolation.CLAMP),
+  }));
 
   const searchBarTop = insets.top + SEARCH_BAR_TOP_GAP;
   const feedTopAtFull = searchBarTop + SEARCH_BAR_H + SEARCH_BELOW_GAP;
@@ -165,10 +163,14 @@ export default function DiscoverScreen({
       * interpolate(feedScrollY.value, [0, 12], [0, 1], Extrapolation.CLAMP),
   }));
 
-  // The feed's scroll frame starts below the bar as it appears, so scrolled content is
-  // clipped at that line rather than sliding behind the bar.
+  // At full screen the feed sits so its first section starts just below the bar (the header,
+  // faded out, above it). A cover the colour of the sheet hides whatever scrolls up past that
+  // line, so scrolled content is cut off there rather than sliding behind the bar.
   const scrollFrameStyle = useAnimatedStyle(() => ({
-    paddingTop: interpolate(progress.value, [0, 1], [0, feedTopAtFull], Extrapolation.CLAMP),
+    transform: [{ translateY: interpolate(progress.value, [0, 1], [0, feedTopAtFull - feedHeaderH.value], Extrapolation.CLAMP) }],
+  }));
+  const topCoverStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(progress.value, [0, 1], [0, 1], Extrapolation.CLAMP),
   }));
 
   const userCoords = useUserCoords();
@@ -189,6 +191,36 @@ export default function DiscoverScreen({
       items: [...sec.items].sort((a, b) => Number(visited(a)) - Number(visited(b))),
     }));
   }, [userCoords, visitIndex]);
+
+  // Built only when what they show changes: the sheet re-renders this screen whenever its snap state changes, at the start
+  // of every slide, and re-rendering every card then took time from the slide's first frames.
+  const onSelectRef = useRef(onSelectDestination);
+  onSelectRef.current = onSelectDestination;
+  const sectionViews = useMemo(() => sections.map(section => (
+    <View key={section.id} style={styles.section}>
+      <View style={styles.sectionHeader}>
+        <Text style={styles.sectionEmoji}>{section.emoji}</Text>
+        <Text style={styles.sectionTitle}>{section.title}</Text>
+      </View>
+
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={styles.cardScroll}
+        contentContainerStyle={styles.cardRow}
+      >
+        {section.items.map(dest => (
+          <DestinationCard
+            key={dest.id}
+            dest={dest}
+            isVisited={visitIndex.isDestVisited(dest.id)}
+            showHighlights={false}
+            onPress={() => onSelectRef.current(dest)}
+          />
+        ))}
+      </ScrollView>
+    </View>
+  )), [sections, visitIndex]);
 
   return (
     <View style={styles.root}>
@@ -214,10 +246,10 @@ export default function DiscoverScreen({
         alwaysBounceVertical={false}
         overScrollMode="never"
       >
-        <Animated.View style={[{ overflow: 'hidden' }, feedHeaderStyle]}>
+        <Animated.View style={feedHeaderStyle}>
           <View
             style={styles.feedHeader}
-            onLayout={e => { if (!feedHeaderH.value) feedHeaderH.value = e.nativeEvent.layout.height; }}
+            onLayout={e => { feedHeaderH.value = e.nativeEvent.layout.height; }}
           >
             <Text style={styles.feedTitle}>Explore</Text>
             <Text style={styles.feedSub}>
@@ -226,33 +258,11 @@ export default function DiscoverScreen({
           </View>
         </Animated.View>
 
-        {sections.map(section => (
-          <View key={section.id} style={styles.section}>
-            <View style={styles.sectionHeader}>
-              <Text style={styles.sectionEmoji}>{section.emoji}</Text>
-              <Text style={styles.sectionTitle}>{section.title}</Text>
-            </View>
-
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              style={styles.cardScroll}
-              contentContainerStyle={styles.cardRow}
-            >
-              {section.items.map(dest => (
-                <DestinationCard
-                  key={dest.id}
-                  dest={dest}
-                  isVisited={visitIndex.isDestVisited(dest.id)}
-                  showHighlights={false}
-                  onPress={() => onSelectDestination(dest)}
-                />
-              ))}
-            </ScrollView>
-          </View>
-        ))}
+        {sectionViews}
       </ScrollView>
       </Animated.View>
+
+      <Animated.View pointerEvents="none" style={[styles.topCover, { height: feedTopAtFull }, topCoverStyle]} />
 
       {/* Soft fade where scrolled content passes under the bar. */}
       <Animated.View
@@ -284,6 +294,7 @@ const styles = StyleSheet.create({
   feedSub:    { fontSize: 13, color: '#9CA3AF', marginTop: 2 },
 
   searchFade: { position: 'absolute', left: 0, right: 0, zIndex: 4 },
+  topCover: { position: 'absolute', left: 0, right: 0, top: 0, zIndex: 3, backgroundColor: '#F9FAFB' },
 
   // Section
   section:       { marginBottom: 6 },
