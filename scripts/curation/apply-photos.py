@@ -68,6 +68,13 @@ def set_in(block_name, key, line_val):
     ov = ov[:a] + blk + ov[b:]
 
 
+def blocked_page(path):
+    # A site behind a bot wall answers a script with an HTML challenge page ("Just a moment...") saved under the photo's
+    # name. Victoria lost 84 approved photos this way, dropped without a word: they are reported as needing the browser.
+    with open(path, 'rb') as fh: head = fh.read(2048)
+    return head.lstrip()[:1] == b'<' or re.search(rb'Just a moment|cf-chl|challenge-platform|captcha', head, re.I) is not None
+
+
 def drop_no_photo(key):
     # A place added photoless (apply-destination --allow-no-header, apply-region) is in NO_PHOTO, which the app checks
     # before any photo: left there, the photo applied here would never show.
@@ -76,7 +83,7 @@ def drop_no_photo(key):
     ov = ov[:a] + re.sub(r'^  ' + re.escape(jq(key)) + r',\n', '', ov[a:b], flags=re.M) + ov[b:]
 
 
-pending, report = [], {'copyright_risk': [], 'unresolved': [], 'applied': 0}
+pending, report = [], {'copyright_risk': [], 'unresolved': [], 'needs_browser': [], 'applied': 0}
 for f in sorted(glob.glob(os.environ.get('JUDGE_GLOB', 'curation/nz-rest/lens/judge-2-C*.json'))):   # JUDGE_GLOB limits a run to one region's verdicts
     for r in json.load(open(f)):
         slot, acc = r['slot'], r['accept']
@@ -102,6 +109,8 @@ for f in sorted(glob.glob(os.environ.get('JUDGE_GLOB', 'curation/nz-rest/lens/ju
         if non_commons:
             if not local or not os.path.exists(local):
                 report['unresolved'].append((slot, f'no local file for {acc[:60]}')); continue
+            if blocked_page(local):
+                report['needs_browser'].append((slot, r.get('page') or acc)); continue
             img = Image.open(local).convert('RGB')
             cap = 1920
             if img.width > cap: img = img.resize((cap, round(img.height * cap / img.width)), Image.LANCZOS)
@@ -147,3 +156,5 @@ json.dump(pending, open(PENDING, 'w'), indent=1, ensure_ascii=False)
 json.dump(report, open(f'curation/{RUN}/lens/photos-report.json', 'w'), indent=1, ensure_ascii=False)
 print(json.dumps({k: (v if isinstance(v, int) else len(v)) for k, v in report.items()}), 'pending external:', len(pending))
 for u in report['unresolved']: print('UNRESOLVED', u)
+# Not optional: an approved photo the site blocked is fetched in a real browser (IMAGES.md, tier 4) before the run ends.
+for u in report['needs_browser']: print('NEEDS BROWSER', u)
