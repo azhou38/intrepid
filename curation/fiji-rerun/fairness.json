@@ -1,0 +1,5272 @@
+{
+ "inside_destinations": 94,
+ "standalone": 17,
+ "new_destinations": [
+  "mamanuca-islands",
+  "nadi",
+  "yasawa-islands",
+  "coral-coast",
+  "taveuni",
+  "suva",
+  "levuka",
+  "vanua-levu",
+  "kadavu",
+  "pacific-harbour",
+  "rakiraki",
+  "rotuma"
+ ],
+ "lowest_kept": [
+  {
+   "name": "Kuata",
+   "views": 793,
+   "counted_sources": 0
+  },
+  {
+   "name": "Naviti",
+   "views": 924,
+   "counted_sources": 0
+  },
+  {
+   "name": "Nausori Highlands",
+   "views": 1372,
+   "counted_sources": 0
+  },
+  {
+   "name": "Nacula",
+   "views": 1803,
+   "counted_sources": 0
+  },
+  {
+   "name": "Dravuni",
+   "views": 3640,
+   "counted_sources": 0
+  }
+ ],
+ "stronger_left_out": [
+  {
+   "name": "Pacific Harbour",
+   "region": "fiji-viti-levu-central",
+   "views": 2715,
+   "counted_sources": 4,
+   "verdict": "review",
+   "reason": "A town is a spot only when the town itself is a draw: Wikivoyage, Rough Guides, Fiji Journal and fiji.travel treat it as the adventure base, but its draws are separate places (Arts Village, Beqa Lagoon, Upper Navua) and operators."
+  },
+  {
+   "name": "Mamanuca Islands",
+   "region": "region-fiji-mamanucas",
+   "views": 64711,
+   "counted_sources": 3,
+   "verdict": "reject",
+   "reason": "Rule 3 (distinct draw): the name of the whole island group, containing the individual island spots; not a single place to visit."
+  },
+  {
+   "name": "Rakiraki",
+   "region": "fiji-viti-levu-central",
+   "views": 2258,
+   "counted_sources": 2,
+   "verdict": "review",
+   "reason": "Gateway town: market town and Suncoast hub, base for Nananu-i-Ra, whose draw is the journey beyond it."
+  },
+  {
+   "name": "Sacred Heart Cathedral, Suva",
+   "region": "fiji-viti-levu-central",
+   "views": 1403,
+   "counted_sources": 2,
+   "verdict": "review",
+   "reason": "Church rule: Fiji Journal singles it out as an important landmark and it is a colonial-era city landmark; no counted source clearly names an interior or art to see."
+  },
+  {
+   "name": "Yadua Taba",
+   "region": "region-fiji-vanua-levu",
+   "views": 896,
+   "counted_sources": 2,
+   "verdict": "reject",
+   "reason": "Rule 2: Rough Guides says the only way to visit is on a scientific research project."
+  },
+  {
+   "name": "Tubou",
+   "region": "fiji-lau",
+   "views": 842,
+   "counted_sources": 2,
+   "verdict": "review",
+   "reason": "Two counted sources (Rough Guides: Lau seat of power, first missionary landing; Fiji Pocket Guide: \"a fascinating place to visit\", homestays); arguable because it is a village inside the Lakeba spot."
+  },
+  {
+   "name": "Sovi Basin",
+   "region": "region-fiji-viti-levu-central",
+   "views": 700,
+   "counted_sources": 2,
+   "verdict": "reject",
+   "reason": "Closed to visitors: the National Trust page states the Sovi Basin is not open to recreational visitors (research permits only)."
+  },
+  {
+   "name": "Moala Group",
+   "region": "region-fiji-lau",
+   "views": 255,
+   "counted_sources": 2,
+   "verdict": "reject",
+   "reason": "A grouping of three islands, not a distinct spot (test 3); Rough Guides and Fiji Pocket Guide describe geography and homestays but name nothing to see or do on the group as such (test 2)."
+  },
+  {
+   "name": "Navoka Methodist Church",
+   "region": "fiji-lomaiviti",
+   "views": 0,
+   "counted_sources": 2,
+   "verdict": "review",
+   "reason": "levukafiji 'places not to miss' and Fiji Pocket Guide name the 1860s church among historic sites."
+  },
+  {
+   "name": "Ovalau Club",
+   "region": "fiji-lomaiviti",
+   "views": 0,
+   "counted_sources": 2,
+   "verdict": "review",
+   "reason": "levukafiji, Tourism Fiji, Wikivoyage and Fiji Pocket Guide name Fiji's first social club, where visitors could drink."
+  },
+  {
+   "name": "Viti Levu Bay",
+   "region": "fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 2,
+   "verdict": "review",
+   "reason": "Marginal: Rough Guides calls it the most scenic roadside view in Fiji."
+  },
+  {
+   "name": "Matava Eco Adventure Resort",
+   "region": "region-fiji-kadavu",
+   "views": 0,
+   "counted_sources": 2,
+   "verdict": "reject",
+   "reason": "Resort/operator, not a spot."
+  },
+  {
+   "name": "Namalata Bay",
+   "region": "region-fiji-kadavu",
+   "views": 0,
+   "counted_sources": 2,
+   "verdict": "reject",
+   "reason": "Not a distinct draw: both sources point to Namuana village or Namalata Reef, which are judged separately, not to anything at the bay itself."
+  },
+  {
+   "name": "Namotu Island",
+   "region": "region-fiji-mamanucas",
+   "views": 0,
+   "counted_sources": 2,
+   "verdict": "reject",
+   "reason": "Rule 2: private surf-resort island; the source (Rough Guides, one publisher) names it for reef surfing by boat, not a visit to the island."
+  },
+  {
+   "name": "Sigatoka River Safari",
+   "region": "region-fiji-viti-levu-west",
+   "views": 0,
+   "counted_sources": 2,
+   "verdict": "reject",
+   "reason": "A jet-boat tour operator; the place is the Sigatoka River and its valley (vehicle/operator rule)."
+  },
+  {
+   "name": "Big Bula Waterpark",
+   "region": "fiji-viti-levu-west",
+   "views": 0,
+   "counted_sources": 2,
+   "verdict": "review",
+   "reason": "Wikivoyage and Tourism Fiji name a ticketed water park, a half-day permanent visit. Against: Denarau Island is already kept partly for this waterpark, and the Wikivoyage listing dates from 2017, so current opening is unverified."
+  },
+  {
+   "name": "Horse Sanctuary Pacific Harbour",
+   "region": "fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 2,
+   "verdict": "review",
+   "reason": "Tourism Fiji place page; Fiji Traveller reports a 2025 visit to a rescue sanctuary with about 40 horses. Against: one counted source, and visits appear to be by arrangement or riding booking."
+  },
+  {
+   "name": "Vuna Blowholes",
+   "region": "region-fiji-late",
+   "views": 0,
+   "counted_sources": 2,
+   "verdict": "reject",
+   "reason": "Southern Taveuni blowholes, treated as the site already in review as Warrior Burial Cave/Southcape Blowholes (identity inferred). If so, Tourism Fiji and Fiji Guide give that entry further counted sources and it could be upgraded to keep."
+  },
+  {
+   "name": "Naveria Heights",
+   "region": "region-fiji-late",
+   "views": 0,
+   "counted_sources": 2,
+   "verdict": "reject",
+   "reason": "Naveria Heights Lodge, which runs guided hikes; no separate named lookout or trail found. Against rejecting: Tourism Fiji and Fiji Pocket Guide name its hikes."
+  },
+  {
+   "name": "Bobby's Farm",
+   "region": "fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 2,
+   "verdict": "review",
+   "reason": "Tourism Fiji and Fiji Guide name a 100-acre organic farm and forest with tours by the owner. Against: one-man private farm visited by arrangement, cyclone damage noted, current operation unconfirmed."
+  },
+  {
+   "name": "Qeleni Village",
+   "region": "fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 2,
+   "verdict": "review",
+   "reason": "Wikivoyage See listing (village cultural dances and handicrafts, 2019); Fiji Guide names Qeleni for birdwatching. Against: a village visit by arrangement, stale listing."
+  },
+  {
+   "name": "Matuku",
+   "region": "fiji-lau",
+   "views": 0,
+   "counted_sources": 2,
+   "verdict": "review",
+   "reason": "Fiji Pocket Guide names it for surf breaks; Noonsite (yachting guide) calls the crater lagoon worth a visit. Against: reached only by charter, yacht or occasional shipping."
+  },
+  {
+   "name": "Vatalutu Island trails",
+   "region": "fiji-kadavu",
+   "views": 0,
+   "counted_sources": 2,
+   "verdict": "review",
+   "reason": "Fiji Pocket Guide names a trail network, viewpoint and beaches on Vatalutu Island, a 2-3 hour visit. Against: one publisher; access by resort boat."
+  },
+  {
+   "name": "Bouma National Heritage Park",
+   "region": "fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 2,
+   "verdict": "review",
+   "reason": "Rule 3: two counted sources (Wikivoyage, Rough Guides) name the park, but what a visitor does in it is Tavoro, Lavena, Vidawa and Waitabu, each listed separately."
+  },
+  {
+   "name": "Vanilla Plantations, Savusavu",
+   "region": "region-fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 2,
+   "verdict": "reject",
+   "reason": "A tour is not a spot: no named plantation or fixed place, only operator-run visits."
+  },
+  {
+   "name": "Hibiscus Highway",
+   "region": "fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 2,
+   "verdict": "review",
+   "reason": "Rule 3: fijiguide, Rough Guides and fiji.travel mention the coastal drive; a route rather than a place."
+  },
+  {
+   "name": "Labasa Market",
+   "region": "fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 2,
+   "verdict": "review",
+   "reason": "Rule 2: a daily town market named by fiji.travel; Rough Guides page does not name it."
+  },
+  {
+   "name": "Nakanacagi Bat Sanctuary",
+   "region": "region-fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 2,
+   "verdict": "reject",
+   "reason": "Rule 2: the National Trust states it is not open to recreational visitors."
+  },
+  {
+   "name": "Sunset Strip",
+   "region": "region-fiji-viti-levu-west",
+   "views": 91069,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "A strip of small resorts and restaurants at Korotogo (Wikivoyage Coral Coast and Sigatoka), not a place to do something; its page views belong to the Los Angeles street."
+  },
+  {
+   "name": "Botanical Gardens",
+   "region": "fiji-viti-levu-west",
+   "views": 60227,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "One counted source (Wikivoyage Lautoka) and a short town-garden visit; its page views are the generic \"Botanical garden\" article and count as 0."
+  },
+  {
+   "name": "Orchid Island Cultural Centre",
+   "region": "fiji-viti-levu-central",
+   "views": 37837,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Marginal: Rough Guides only mentions it as reachable by bus from Suva; current opening is unconfirmed (sources conflict) and the page views belong to a different Orchid Island."
+  },
+  {
+   "name": "Tavarua Island",
+   "region": "region-fiji-mamanucas",
+   "views": 16905,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Rule 2: private surf-resort island; rule 3: its surfing is the Cloudbreak spot, and it duplicates the Tavarua entry."
+  },
+  {
+   "name": "Sri Siva Subramaniya Temple",
+   "region": "region-fiji-viti-levu-west",
+   "views": 9866,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Duplicate of \"Sri Siva Subramaniya Swami Temple\" (merged: its wiki title, coordinates and views moved there)."
+  },
+  {
+   "name": "Naqara",
+   "region": "region-fiji-vanua-levu",
+   "views": 8793,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Rule 2: a trade centre; shops only, nothing named to see or do."
+  },
+  {
+   "name": "Rabi Island",
+   "region": "fiji-vanua-levu",
+   "views": 8683,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Rule 1: one counted source (Rough Guides) describes the Banaban community island; no named activity."
+  },
+  {
+   "name": "Mystery Island",
+   "region": "region-fiji-mamanucas",
+   "views": 7125,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Rule 2: leased by Captain Cook Cruises as a picnic stop for its own multi-day cruise passengers; not open to other visitors."
+  },
+  {
+   "name": "Wakaya Island",
+   "region": "region-fiji-lomaiviti",
+   "views": 6579,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Private island: Frommer's says the only way to visit is to stay at The Wakaya Club, so it is not open to the public (fails rule 2)."
+  },
+  {
+   "name": "Bau",
+   "region": "fiji-viti-levu-central",
+   "views": 6186,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Marginal: one counted source (Rough Guides) for a historic chiefly island; access is by permission or guided village visit."
+  },
+  {
+   "name": "Kioa",
+   "region": "fiji-vanua-levu",
+   "views": 2699,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Rule 1: one counted source (Rough Guides) describes the Tuvaluan community island; visit by arrangement, no named activity."
+  },
+  {
+   "name": "Malolo Lailai",
+   "region": "fiji-mamanucas",
+   "views": 2601,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "One counted source (Rough Guides) verified: resorts, a marina and golf course, reachable by public ferry. Marginal under rule 1."
+  },
+  {
+   "name": "Rewa River and Delta",
+   "region": "fiji-viti-levu-central",
+   "views": 2461,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Marginal: one counted source (Rough Guides), mangrove delta with fishing villages and Kaba Point history."
+  },
+  {
+   "name": "Tokoriki",
+   "region": "fiji-mamanucas",
+   "views": 2242,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Rough Guides names its reef dive sites (gorgonian fans at Sherwood Forest); otherwise private resorts. Marginal under rules 1-2."
+  },
+  {
+   "name": "Matei",
+   "region": "fiji-vanua-levu",
+   "views": 1986,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Rule 2: Rough Guides calls it the ideal base with pleasant beaches; one source, a town with little of its own beyond those."
+  },
+  {
+   "name": "Albert Park",
+   "region": "fiji-viti-levu-central",
+   "views": 1741,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Marginal: Fiji Journal names it as part of Suva's historic quarter and Wikivoyage as the rugby ground; half an hour only if a match or a civic-quarter walk."
+  },
+  {
+   "name": "Somosomo",
+   "region": "region-fiji-vanua-levu",
+   "views": 1592,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Rule 2: Rough Guides gives a chiefly village and a war canoe of which no trace remains; nothing to see."
+  },
+  {
+   "name": "Nukulau Island",
+   "region": "fiji-viti-levu-central",
+   "views": 1524,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Marginal: one counted source (Rough Guides) for the only sandy beach and snorkelling reef near Suva; Wikipedia says it is a public park with a fee, BBQs and camping."
+  },
+  {
+   "name": "Moturiki Island",
+   "region": "fiji-lomaiviti",
+   "views": 1511,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Fiji Pocket Guide only: village visits, early Lapita site, kayak destination."
+  },
+  {
+   "name": "Matamanoa",
+   "region": "region-fiji-mamanucas",
+   "views": 1498,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Rule 2: a single adults-only private resort; no visitor source names a day visit."
+  },
+  {
+   "name": "Vatulele",
+   "region": "fiji-kadavu",
+   "views": 1456,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "One counted source (Rough Guides): tapa-making villages, ancient rock art and a red-prawn cave; marginal on a single source."
+  },
+  {
+   "name": "Monasavu Dam",
+   "region": "fiji-viti-levu-central",
+   "views": 1300,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Marginal: one counted source (Rough Guides) names it on the remote Suva to Tavua highland drive."
+  },
+  {
+   "name": "Yanuca Island",
+   "region": "fiji-kadavu",
+   "views": 1138,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "One counted source (Rough Guides); the reason given to visit is surfing Frigates Passage from a surf camp."
+  },
+  {
+   "name": "Lawaqa Park",
+   "region": "region-fiji-viti-levu-west",
+   "views": 1122,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Fails the visitor-draw rule: a local rugby stadium hosting football matches (events), an ordinary sports ground."
+  },
+  {
+   "name": "Rotuma Day",
+   "region": "region-fiji-rotuma",
+   "views": 997,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "An annual event, not a place (rule 4)."
+  },
+  {
+   "name": "Lovoni",
+   "region": "region-fiji-lomaiviti",
+   "views": 913,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Duplicate of \"Lovoni Village\" (merged: its wiki title, coordinates and views moved there)."
+  },
+  {
+   "name": "Kabara",
+   "region": "region-fiji-lau",
+   "views": 854,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "The only counted source (Rough Guides) cites Kabara for its woodcarvers, whose work it says to buy in Suva and Nadi; it does not name the island as somewhere to go (tests 1 and 2)."
+  },
+  {
+   "name": "Cobia Island",
+   "region": "region-fiji-vanua-levu",
+   "views": 563,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Rule 3: part of the Ringgold Islands entry (the island the cruise lands on)."
+  },
+  {
+   "name": "Navini",
+   "region": "region-fiji-mamanucas",
+   "views": 417,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Rule 2: private resort island whose own site states a no day-tripper policy."
+  },
+  {
+   "name": "Dolphin Island",
+   "region": "region-fiji-viti-levu-central",
+   "views": 354,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Private-island accommodation: resorts are not spots."
+  },
+  {
+   "name": "Buca Bay",
+   "region": "region-fiji-vanua-levu",
+   "views": 339,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Rule 2: Rough Guides names it only as where the road ends and the Taveuni ferry leaves nearby; nothing to do at the bay itself."
+  },
+  {
+   "name": "Naiqoro Passage",
+   "region": "region-fiji-kadavu",
+   "views": 216,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Part of a larger spot: a drift-dive passage of the Great Astrolabe Reef, which is kept."
+  },
+  {
+   "name": "Natovi Landing",
+   "region": "region-fiji-viti-levu-central",
+   "views": 150,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Ferry landing: a transfer point, the places it sails to are the spots."
+  },
+  {
+   "name": "Silana",
+   "region": "fiji-lomaiviti",
+   "views": 147,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Wikivoyage See names beach, village green and village life; one listing only, a village stay and tour."
+  },
+  {
+   "name": "Levuka Town Hall",
+   "region": "region-fiji-lomaiviti",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "a civic building seen from the pavement"
+  },
+  {
+   "name": "Levuka Public School",
+   "region": "region-fiji-lomaiviti",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "a civic building seen from the pavement"
+  },
+  {
+   "name": "Royal Hotel Levuka",
+   "region": "region-fiji-lomaiviti",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "accommodation"
+  },
+  {
+   "name": "Queen Victoria Memorial Hall",
+   "region": "region-fiji-lomaiviti",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "a minor memorial"
+  },
+  {
+   "name": "Marist Convent School",
+   "region": "region-fiji-lomaiviti",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "A school building seen from outside (rule 2); one counted source."
+  },
+  {
+   "name": "Levuka Masonic Temple",
+   "region": "fiji-lomaiviti",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "levukafiji and Tourism Fiji (Masonic Lodge ruins) name the ruin of the South Pacific's first Masonic temple."
+  },
+  {
+   "name": "War Memorial, Niukaube Hill",
+   "region": "region-fiji-lomaiviti",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "a minor memorial"
+  },
+  {
+   "name": "Levuka Baths",
+   "region": "fiji-lomaiviti",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Fiji Pocket Guide names swimming at Levuka Baths on local tours; Fiji Guide describes Totoga Creek swimming holes reached by Bath Road."
+  },
+  {
+   "name": "Baba Melanesian Settlement",
+   "region": "fiji-lomaiviti",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Fiji Pocket Guide names it as a stop on a guest house's tours."
+  },
+  {
+   "name": "Wagadaci Reef",
+   "region": "fiji-lomaiviti",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "levukafiji names fringing-reef snorkelling easy to reach from shore about 1 km north of Levuka."
+  },
+  {
+   "name": "Nukuvula Sandbank",
+   "region": "fiji-lomaiviti",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Fiji Pocket Guide names it as a kayak destination from Ovalau."
+  },
+  {
+   "name": "Lando Rock",
+   "region": "fiji-lomaiviti",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Fiji Pocket Guide names it as a kayak destination from Ovalau."
+  },
+  {
+   "name": "Snake Island (Caqalai)",
+   "region": "region-fiji-lomaiviti",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Part of Caqalai Island: waded to from it at low tide (rule 3)."
+  },
+  {
+   "name": "Beqa Adventure Divers",
+   "region": "region-fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "An operator is not a spot; the places it dives (Beqa Lagoon, Shark Reef) are judged on their own."
+  },
+  {
+   "name": "Jetski Safari Fiji",
+   "region": "region-fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "An operator or tour is not a spot; single Wikivoyage listing with a dead link."
+  },
+  {
+   "name": "Jungle Skirmish",
+   "region": "region-fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "A commercial laser-tag activity business, not a place; one Wikivoyage listing."
+  },
+  {
+   "name": "The Pearl Championship Golf Course and Country Club",
+   "region": "region-fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Resort facility, not a distinct draw: the golf course of The Pearl resort; one Wikivoyage listing with a dead link."
+  },
+  {
+   "name": "Zip Line Pacific Harbour",
+   "region": "region-fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "An operator or activity business is not a spot; one Wikivoyage listing."
+  },
+  {
+   "name": "Ratu Sukuna Park",
+   "region": "region-fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Ordinary waterfront park; Rough Guides names it only for the evening BBQ stalls and as a turn on the walking tour."
+  },
+  {
+   "name": "Laxmi Hindu Temple",
+   "region": "region-fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Local temple seen in passing on a walking tour; nothing named to see or do."
+  },
+  {
+   "name": "Mariamma Hindu Temple",
+   "region": "region-fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Its only named draw is the yearly August fire-walking ceremony (an event); the temple itself has nothing named for visitors."
+  },
+  {
+   "name": "Suva Flea Market",
+   "region": "fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Marginal: one counted source (Rough Guides) names the daily flea market for clothes and souvenirs."
+  },
+  {
+   "name": "Toberua Island",
+   "region": "region-fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "A private resort island: resorts are not spots."
+  },
+  {
+   "name": "Magic Waterfalls",
+   "region": "fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Marginal: one counted source (fiji.travel, per the candidate record) for a swimming waterfall reached on Navua River tours."
+  },
+  {
+   "name": "Namosi Highlands",
+   "region": "fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Marginal: one publisher (Rough Guides) for mountain villages, 4WD drive, treks and waterfalls."
+  },
+  {
+   "name": "Shark Reef",
+   "region": "fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Possible near-duplicate of Beqa Lagoon: Shark Reef Marine Reserve named by fiji.travel and Fiji Journal as the national marine park for shark dives."
+  },
+  {
+   "name": "Lalati Village",
+   "region": "region-fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Rough Guides names it only as a reference point under a mountain and as a resort; no village visit is described."
+  },
+  {
+   "name": "Davui Island",
+   "region": "region-fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Private-island resort: resorts are not spots (Fiji Journal says it is not a general public beach)."
+  },
+  {
+   "name": "Korotogo Beach",
+   "region": "fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Marginal: Rough Guides names it only as the western end of the Coral Coast drive."
+  },
+  {
+   "name": "Bourewa Beach",
+   "region": "fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Marginal: Rough Guides names it only as the site of the oldest Lapita pottery."
+  },
+  {
+   "name": "Lomanisue Beach",
+   "region": "region-fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Part of a larger spot: it is the east beach of Nananu-i-Ra, which is its own candidate."
+  },
+  {
+   "name": "Ellington Wharf",
+   "region": "region-fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Boat departure point for Nananu-i-Ra: a transfer point, not a draw."
+  },
+  {
+   "name": "Nakauvadra Range",
+   "region": "region-fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Mountains seen from the road with no access or activity named; the view is covered by Viti Levu Bay."
+  },
+  {
+   "name": "Vatu-i-Ra Passage",
+   "region": "fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Marginal: one counted guide (Fiji Pocket Guide) for a soft-coral dive passage."
+  },
+  {
+   "name": "Volivoli Beach",
+   "region": "fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Marginal: Rough Guides and Fiji Pocket Guide name Volivoli Point, with a low-tide sand spit."
+  },
+  {
+   "name": "Waisali Rainforest",
+   "region": "region-fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Closed to visitors: the National Trust page says currently closed until further notice. (The same page places it on Vanua Levu, so it is also mis-filed in this region.)"
+  },
+  {
+   "name": "Kings Road",
+   "region": "region-fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "A through road, not a place to stop."
+  },
+  {
+   "name": "Tailevu Coast",
+   "region": "fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Marginal: one counted source (Rough Guides) calls it East Viti Levu's main attraction (villages, hiking, dolphin spotting)."
+  },
+  {
+   "name": "Malumu Bay",
+   "region": "fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "One counted source (Rough Guides): a resort kayak trip to the bay; it is on Beqa, not Kadavu as the candidate note says."
+  },
+  {
+   "name": "Moon Reef",
+   "region": "fiji-viti-levu-central",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Named by Tourism Fiji (dolphin watching); resident spinner dolphins seen by boat. [Orchestrator: confirmed in browser that fiji.travel has a Moon Reef place page (spinner dolphins year-round) — a counted source.]"
+  },
+  {
+   "name": "Alacrity Rocks",
+   "region": "region-fiji-kadavu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Part of a larger spot: a dive site on the Great Astrolabe Reef."
+  },
+  {
+   "name": "Manta Reef",
+   "region": "region-fiji-kadavu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Part of a larger spot: a resort dive site on the Great Astrolabe Reef, seasonal manta trips."
+  },
+  {
+   "name": "King Kong Left",
+   "region": "fiji-kadavu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Two counted sources (Rough Guides, Fiji Pocket Guide), but a reef break for experienced surfers reached by resort boat."
+  },
+  {
+   "name": "Typhoon Ally",
+   "region": "fiji-kadavu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "One counted source (Fiji Pocket Guide): a reef break for intermediate to expert surfers."
+  },
+  {
+   "name": "Bulia Island",
+   "region": "fiji-kadavu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "One counted source: resort-run manta trip with a beach lunch on the island."
+  },
+  {
+   "name": "Dravuni Island",
+   "region": "region-fiji-kadavu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Not a distinct draw: duplicate of the Dravuni candidate, which is kept."
+  },
+  {
+   "name": "Kokomo Private Island",
+   "region": "region-fiji-kadavu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Resort/operator, not a spot; private island."
+  },
+  {
+   "name": "Papageno Resort",
+   "region": "region-fiji-kadavu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "accommodation"
+  },
+  {
+   "name": "Oneta Resort",
+   "region": "region-fiji-kadavu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "accommodation"
+  },
+  {
+   "name": "Tamarillo Active Travel",
+   "region": "region-fiji-kadavu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Tour operator, not a place (A spot is a place)."
+  },
+  {
+   "name": "Malawai Falls",
+   "region": "fiji-kadavu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "One counted publisher (Fiji Pocket Guide): marked 3.5 km walk to a small waterfall and pool, about half an hour or more."
+  },
+  {
+   "name": "Waikana Falls",
+   "region": "fiji-kadavu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "One counted publisher (Fiji Pocket Guide): short walk behind Namuana village to a viewpoint and swim."
+  },
+  {
+   "name": "Namuana Village",
+   "region": "fiji-kadavu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "One counted publisher (Fiji Pocket Guide): occasional turtle-calling ceremony and hill walk."
+  },
+  {
+   "name": "Namalata Reef",
+   "region": "fiji-kadavu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "One counted source (Rough Guides) praising it as a snorkel and dive reef off Vunisea."
+  },
+  {
+   "name": "Vunisea Market",
+   "region": "fiji-kadavu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "One counted source (Fiji Pocket Guide) for the market building; trading days are not stated, so a daily market is unconfirmed."
+  },
+  {
+   "name": "Matana Beach",
+   "region": "region-fiji-kadavu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Sources name Matana Beach Resort (now described as old), not a beach to visit."
+  },
+  {
+   "name": "Tavuki Bay",
+   "region": "region-fiji-kadavu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "No visitor draw: Rough Guides mentions it only for 19th-century whalers."
+  },
+  {
+   "name": "Galoa Harbour",
+   "region": "region-fiji-kadavu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "No visitor draw: Rough Guides mentions it as trade history and as where the reef ends."
+  },
+  {
+   "name": "Korolevu Bay",
+   "region": "fiji-kadavu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "One counted source (Rough Guides): mangrove kayaking from an operator base camp."
+  },
+  {
+   "name": "Drawaqa Island",
+   "region": "region-fiji-yasawas",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Near-duplicate: what sources name there is the manta and lagoon snorkelling, covered by the manta channel; the island is otherwise a resort base."
+  },
+  {
+   "name": "Yasawa Flyer",
+   "region": "region-fiji-yasawas",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "A ferry, not a place (COVERAGE: a spot is a place)."
+  },
+  {
+   "name": "Mana Island Resort",
+   "region": "region-fiji-mamanucas",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "accommodation"
+  },
+  {
+   "name": "Ocean Sailing",
+   "region": "region-fiji-mamanucas",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "'A spot is a place': a sailing cruise (Seaspray) is an operator; its destinations Monuriki and Yanuya are judged on their own."
+  },
+  {
+   "name": "Malolo Sandbar",
+   "region": "fiji-mamanucas",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "One counted source (Lonely Planet best beaches): low-tide sandbar with snorkelling. Marginal under rule 1."
+  },
+  {
+   "name": "Yaro Village",
+   "region": "region-fiji-mamanucas",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Rule 3 (distinct draw): a village on Malolo Island named only in passing (Rough Guides), with nothing for a visitor to do stated (rule 2)."
+  },
+  {
+   "name": "Musket Cove Island",
+   "region": "region-fiji-mamanucas",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Rule 3 (distinct draw): Musket Cove is the marina resort on Malolo Lailai, judged under that island."
+  },
+  {
+   "name": "Mamanuca-i-Cake Group",
+   "region": "region-fiji-mamanucas",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Rule 3 (distinct draw): an island-group name covering private resort islands, not a single spot."
+  },
+  {
+   "name": "Cloud 9 Floating Bar",
+   "region": "fiji-mamanucas",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Rough Guides and Tourism Fiji name it; a half-day trip to a floating platform with swimming and snorkelling, permanent. Arguable under rule 2 (venue)."
+  },
+  {
+   "name": "Malolo Barrier Reef",
+   "region": "fiji-mamanucas",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Rough Guides: 30 km reef with wall dives, turtles and sharks. One source; marginal under rule 1."
+  },
+  {
+   "name": "Supermarket Dive Site",
+   "region": "fiji-mamanucas",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Rough Guides and Wikivoyage both name it for reliable shark dives off Mana. Arguable: a dive site, divers only."
+  },
+  {
+   "name": "Gotham City Dive Site",
+   "region": "region-fiji-mamanucas",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Rule 3 (distinct draw): a lesser dive site in the Mana reef cluster, named in one sentence after Supermarket."
+  },
+  {
+   "name": "Barrel Head Dive Site",
+   "region": "region-fiji-mamanucas",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Rule 3 (distinct draw): a lesser dive site in the Mana reef cluster, named in one sentence after Supermarket."
+  },
+  {
+   "name": "Salamander Wreck",
+   "region": "fiji-mamanucas",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Rough Guides names it as one of two popular wreck dives. One source; marginal under rule 1."
+  },
+  {
+   "name": "B26 Bomber Wreck",
+   "region": "fiji-mamanucas",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Rough Guides names it as one of two popular wreck dives. One source; marginal under rule 1."
+  },
+  {
+   "name": "Hot Glass Fiji",
+   "region": "fiji-viti-levu-west",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Named by Wikivoyage Sigatoka (Do) and Tourism Fiji Coral Coast; a visitor can watch glassblowing at a permanent studio."
+  },
+  {
+   "name": "Island Surf Beauty And Spa",
+   "region": "region-fiji-viti-levu-west",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Fails the visitor-activity and distinct-draw rules: a massage business with several branches, a plain service, not a place."
+  },
+  {
+   "name": "Jetboards Fiji",
+   "region": "region-fiji-viti-levu-west",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "An operator, not a spot (COVERAGE \"A spot is a place\")."
+  },
+  {
+   "name": "Land and Sea Tours Fiji",
+   "region": "region-fiji-viti-levu-west",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "A tour operator, not a spot."
+  },
+  {
+   "name": "Mt Batilamu and Abaca Trekking",
+   "region": "region-fiji-viti-levu-west",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Near-duplicate of the Mount Batilamu Trail already listed (distinct-draw rule); \"Abaca Trekking\" is also the guiding service."
+  },
+  {
+   "name": "Pacific Island Air Scenic Flights",
+   "region": "region-fiji-viti-levu-west",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "a vehicle or operator, not a place"
+  },
+  {
+   "name": "Skydive Fiji",
+   "region": "region-fiji-viti-levu-west",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "An operator, not a place."
+  },
+  {
+   "name": "Ecotrax",
+   "region": "fiji-viti-levu-west",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Named by Lonely Planet and Tourism Fiji; a rail bike ride on an old sugarcane line where the ride is the attraction."
+  },
+  {
+   "name": "Zip Fiji",
+   "region": "region-fiji-viti-levu-west",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "A zipline operator, not a place."
+  },
+  {
+   "name": "Sailors Beach",
+   "region": "region-fiji-late",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "The name is a beach resort at Newtown, Nadi (its own site, sailorsbeachfiji.com), on the Wailoaloa beachfront already kept. Against rejecting: Tourism Fiji gives it a place page."
+  },
+  {
+   "name": "Port Denarau Marina",
+   "region": "region-fiji-late",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "A marina and shopping mall (Tourism Fiji titles the page marina shopping); part of Denarau Island. It is also the ferry departure point, which is not a spot."
+  },
+  {
+   "name": "Bulaccino Organic Farm",
+   "region": "region-fiji-late",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "A coffee company farm tour named by Tourism Fiji only. Against rejecting: the farm can be toured."
+  },
+  {
+   "name": "Terratrek waterfall tour",
+   "region": "region-fiji-late",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "A guided tour product, not a named place."
+  },
+  {
+   "name": "Waitika Bee Farm",
+   "region": "region-fiji-late",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "A commercial farm tour named by Tourism Fiji only. Against rejecting: a farm that can be visited."
+  },
+  {
+   "name": "Bligh Waters",
+   "region": "region-fiji-late",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "A broad stretch of sea used as a dive-region name; its visited dive draw is the Vatu-i-Ra Passage already in review."
+  },
+  {
+   "name": "Wainibau Waterfall",
+   "region": "region-fiji-late",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "The waterfall at the end of the kept Lavena Coastal Walk. Against rejecting: Tourism Fiji lists it among the best waterfalls."
+  },
+  {
+   "name": "Somosomo Strait",
+   "region": "region-fiji-late",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "A strait whose dive draw is Rainbow Reef, already kept."
+  },
+  {
+   "name": "Beach Street, Levuka",
+   "region": "region-fiji-late",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Levuka's main street; the town is kept for its streetscape."
+  },
+  {
+   "name": "Mission Hill, Levuka",
+   "region": "region-fiji-late",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "The hill reached by the 199 Steps, already kept."
+  },
+  {
+   "name": "Masonic Lodge, Levuka",
+   "region": "region-fiji-late",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Same ruin as Levuka Masonic Temple, already in review."
+  },
+  {
+   "name": "Gun Rock",
+   "region": "fiji-lomaiviti",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Fiji Pocket Guide names the rockface above Levuka Village with its colonial cannon-target story. Against: one counted source and a short look."
+  },
+  {
+   "name": "Naikorokoro Cascades",
+   "region": "fiji-kadavu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Fiji Pocket Guide: one-hour hike to cascades with plunge pools. Against: one publisher; reached by resort boat and guide."
+  },
+  {
+   "name": "One Mile Beach",
+   "region": "fiji-kadavu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Fiji Pocket Guide names the cove at the end of the trail from Papageno Resort. Against: one publisher, and it is mainly the end point of a guided walk."
+  },
+  {
+   "name": "Oinafa freshwater springs",
+   "region": "fiji-rotuma",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Lonely Planet names the freshwater spring swimming holes between Else'e and Oinafa. Against: one source; the PDF text could not be read here, only seen via search."
+  },
+  {
+   "name": "'Agaha Islet",
+   "region": "fiji-rotuma",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Wikivoyage alone names it, as a picnic spot; one counted source."
+  },
+  {
+   "name": "Solkope Islet",
+   "region": "fiji-rotuma",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Wikivoyage alone names it, as a picnic spot; one counted source."
+  },
+  {
+   "name": "Des Veaux Peak",
+   "region": "region-fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Rule 3: duplicate of De Voeux Peak (Wikivoyage spelling of the same summit)."
+  },
+  {
+   "name": "Warrior Burial Cave/Southcape Blowholes",
+   "region": "fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Rule 1: one full counted source (Wikivoyage); fiji.travel names Vuna Blowholes, probably the same south-coast site, not confirmed."
+  },
+  {
+   "name": "Vidawa Ruins",
+   "region": "region-fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Rule 3: the same guided hike as Vidawa Rainforest Hike (its destination)."
+  },
+  {
+   "name": "Natadrua Island",
+   "region": "fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Rule 1: one counted source (Rough Guides) names a snorkelling reef off this islet at Matei."
+  },
+  {
+   "name": "Naselesele Point",
+   "region": "region-fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Rule 2: Rough Guides uses it only as a landmark for the Matei settlement; nothing to do there."
+  },
+  {
+   "name": "Ringgold Islands",
+   "region": "fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Rule 1: one counted source (Rough Guides), and access it gives is a single adventure cruise that may no longer run."
+  },
+  {
+   "name": "Nuku Atoll",
+   "region": "region-fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Rule 3: described by Rough Guides within the Ringgold Islands entry, with no access of its own."
+  },
+  {
+   "name": "Copra Shed Marina",
+   "region": "region-fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Rule 2: a commercial complex of cafe and offices; a plain venue, one source."
+  },
+  {
+   "name": "Flora Tropica Garden",
+   "region": "fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Rule 1: one counted publisher (fiji.travel); a palm garden visit of about two hours, by appointment."
+  },
+  {
+   "name": "KokoMana Farm",
+   "region": "fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Rule 1: one counted publisher (fiji.travel) names the chocolate farm tour."
+  },
+  {
+   "name": "Dreamhouse Dive Site",
+   "region": "fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Rule 1: at most one counted source (fiji.travel, not re-readable); a boat-only advanced dive on a seamount."
+  },
+  {
+   "name": "Savusavu Market",
+   "region": "fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Rule 2: a daily town market named by one counted source."
+  },
+  {
+   "name": "Natewa Peninsula",
+   "region": "fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Rule 3: Tourism Fiji names Natewa Bay for dolphins and diving; a large region rather than one place."
+  },
+  {
+   "name": "Dakuniba Petroglyphs",
+   "region": "fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Rule 1: one counted source (Rough Guides); a short look at carved boulders, ask in the village."
+  },
+  {
+   "name": "Natuvu Landing",
+   "region": "region-fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "A ferry landing: the way there, not a place to visit."
+  },
+  {
+   "name": "Labasa Sugar Mill Tour",
+   "region": "fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "Rule 2: Tourism Fiji lists a mill visit; Rough Guides mentions the working mill only as a sight. Public access unconfirmed."
+  },
+  {
+   "name": "Waisali Rainforest Reserve",
+   "region": "region-fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Rule 2: closed; the National Trust page says CURRENTLY CLOSED UNTIL FURTHER NOTICE."
+  },
+  {
+   "name": "Bua Bay",
+   "region": "region-fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Rule 2: Rough Guides gives only sandalwood-trade history; nothing to see at the bay."
+  },
+  {
+   "name": "Krishna Lele Festival (Savusavu)",
+   "region": "region-fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "an event, not a permanent place"
+  },
+  {
+   "name": "Savusavu Festival Week",
+   "region": "region-fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "an event, not a permanent place"
+  },
+  {
+   "name": "Planters Club Savusavu",
+   "region": "region-fiji-vanua-levu",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Rule 2: a bar; venues that are only a bar are not spots."
+  },
+  {
+   "name": "Lakeba Limestone Caves",
+   "region": "fiji-lau",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "One publisher (Fiji Pocket Guide) names guided caves with stalactites, a real activity; marginal on one source."
+  },
+  {
+   "name": "Vale ni Bose",
+   "region": "region-fiji-lau",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "reject",
+   "reason": "Part of a larger spot (test 3): the cathedral cave of the Bay of Islands, which both guides describe as part of the bay."
+  },
+  {
+   "name": "Namaka Hot Springs and Burial Caves",
+   "region": "fiji-lau",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "One counted source (Fiji Pocket Guide): guided visit to hot springs and burial caves from Namaka village; marginal."
+  },
+  {
+   "name": "Lomaloma to Southern Tip Walk",
+   "region": "fiji-lau",
+   "views": 0,
+   "counted_sources": 1,
+   "verdict": "review",
+   "reason": "One counted source (Fiji Pocket Guide): guided 5 km walk, over half an hour; marginal."
+  },
+  {
+   "name": "Viti Levu",
+   "region": "region-fiji-viti-levu-west",
+   "views": 51069,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "The whole main island, not a spot; everything in the region is on it (distinct-draw rule)."
+  },
+  {
+   "name": "HFC Bank Stadium",
+   "region": "region-fiji-viti-levu-central",
+   "views": 23270,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Sports stadium; visits depend on fixtures (events) and no visitor source lists it as a sight."
+  },
+  {
+   "name": "Vanua Levu",
+   "region": "region-fiji-vanua-levu",
+   "views": 20034,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Rule 3: the whole island is the container of the listed spots, not a distinct spot."
+  },
+  {
+   "name": "Mago Island",
+   "region": "region-fiji-lau",
+   "views": 17665,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "No counted visitor source names it (test 1): Wikipedia only; not found on the Fiji Pocket Guide, Rough Guides, Wikivoyage Lau or fiji.travel pages read; no visitor activity or access is described (test 2). It is a privately owned island (test 2)."
+  },
+  {
+   "name": "Tavarua",
+   "region": "region-fiji-mamanucas",
+   "views": 16905,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Rule 2: private surf-resort island; surfing off it is covered by Cloudbreak (rule 3)."
+  },
+  {
+   "name": "Taveuni",
+   "region": "region-fiji-vanua-levu",
+   "views": 14831,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Rule 3: the whole island is the container of the listed spots, not a distinct spot."
+  },
+  {
+   "name": "Lau Islands",
+   "region": "region-fiji-lau",
+   "views": 10936,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Not a single place to go (test 3): an archipelago of about 100 islands, which contains the separately judged spots."
+  },
+  {
+   "name": "Yasawa Islands",
+   "region": "region-fiji-yasawas",
+   "views": 7952,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "The whole island group is a region, not one place to go; its islands and sites are the candidates."
+  },
+  {
+   "name": "Ba Province",
+   "region": "region-fiji-viti-levu-west",
+   "views": 7224,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "No counted visitor source; an administrative province, not somewhere a visitor goes to do something."
+  },
+  {
+   "name": "Lautoka District",
+   "region": "region-fiji-viti-levu-west",
+   "views": 7224,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "No counted visitor source; an administrative district, not somewhere a visitor goes to do something."
+  },
+  {
+   "name": "Ba",
+   "region": "fiji-viti-levu-west",
+   "views": 6760,
+   "counted_sources": 0,
+   "verdict": "review",
+   "reason": "Named as a town by Wikivoyage Viti Levu (Cities list); arguable town draw (market, mosque) described only by uncounted guides."
+  },
+  {
+   "name": "Kadavu Island",
+   "region": "region-fiji-kadavu",
+   "views": 6199,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Duplicate of \"Kadavu\" (merged: its wiki title, coordinates and views moved there)."
+  },
+  {
+   "name": "Ono-i-Lau",
+   "region": "region-fiji-lau",
+   "views": 6114,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "No counted visitor source names it (test 1): Wikipedia only; not found on the Fiji Pocket Guide, Rough Guides, Wikivoyage Lau or fiji.travel pages read; no visitor activity or access is described (test 2)."
+  },
+  {
+   "name": "Nadroga-Navosa Province",
+   "region": "region-fiji-viti-levu-west",
+   "views": 6109,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "No counted visitor source; an administrative province, not somewhere a visitor goes to do something."
+  },
+  {
+   "name": "Rewa Province",
+   "region": "region-fiji-viti-levu-central",
+   "views": 5409,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Administrative province, not a place to visit."
+  },
+  {
+   "name": "Kaibu",
+   "region": "region-fiji-lau",
+   "views": 5244,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Private resort island with controlled access (test 2: private land; resorts are not spots); the Fiji Pocket Guide yachting page names it only as the location of Vatuvara Private Islands resort."
+  },
+  {
+   "name": "WG Friendship Plaza Suva",
+   "region": "region-fiji-viti-levu-central",
+   "views": 5061,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "A commercial building project, nothing for a visitor to see or do; no visitor source."
+  },
+  {
+   "name": "Tavua, Fiji",
+   "region": "region-fiji-viti-levu-west",
+   "views": 5031,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "No counted visitor source (no Wikivoyage page); a small service town."
+  },
+  {
+   "name": "Malolo",
+   "region": "region-fiji-mamanucas",
+   "views": 4787,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Rule 3 (distinct draw): same island as Malolo Island, judged under that name."
+  },
+  {
+   "name": "Vatu Vara",
+   "region": "region-fiji-lau",
+   "views": 4541,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Not open to the public in the sense of test 2: a private island where landing needs a caretaker's permission; one counted source only, as an example of a yacht anchorage beach."
+  },
+  {
+   "name": "Nanuya Levu",
+   "region": "region-fiji-yasawas",
+   "views": 4520,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Private: it is Turtle Island, a resort island (Wikivoyage lists it only under Sleep), not open to visitors."
+  },
+  {
+   "name": "Ra Province",
+   "region": "region-fiji-viti-levu-central",
+   "views": 4411,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Administrative province, not a place to visit."
+  },
+  {
+   "name": "Naitasiri Province",
+   "region": "region-fiji-viti-levu-central",
+   "views": 4197,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Administrative province, not a place to visit."
+  },
+  {
+   "name": "Lau Province",
+   "region": "region-fiji-lau",
+   "views": 4155,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Not a single place to go (test 3): an administrative province, which contains the separately judged spots."
+  },
+  {
+   "name": "Tailevu Province",
+   "region": "region-fiji-viti-levu-central",
+   "views": 3995,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Administrative province, not a place to visit."
+  },
+  {
+   "name": "Nasinu",
+   "region": "region-fiji-viti-levu-central",
+   "views": 3976,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Residential municipality, no visitor source."
+  },
+  {
+   "name": "Macuata Province",
+   "region": "region-fiji-vanua-levu",
+   "views": 3958,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Rule 2/3: a province; an administrative or geographic label, nothing to visit as a spot, and no counted source."
+  },
+  {
+   "name": "Cakaudrove Province",
+   "region": "region-fiji-vanua-levu",
+   "views": 3645,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Rule 2/3: a province; an administrative or geographic label, nothing to visit as a spot, and no counted source."
+  },
+  {
+   "name": "Qamea",
+   "region": "region-fiji-vanua-levu",
+   "views": 3554,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Rule 1: no counted source found (no Wikivoyage page; only resort and blog pages, and a fiji.travel resort listing)."
+  },
+  {
+   "name": "Koro Island",
+   "region": "fiji-lomaiviti",
+   "views": 3466,
+   "counted_sources": 0,
+   "verdict": "review",
+   "reason": "Fiji Pocket Guide names turtle calling at Nacamaki, Dere Bay snorkelling and village homestays; one counted source."
+  },
+  {
+   "name": "Nananu-i-Cake",
+   "region": "region-fiji-viti-levu-central",
+   "views": 3377,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "No counted visitor source names it as somewhere to go."
+  },
+  {
+   "name": "Totoya",
+   "region": "region-fiji-lau",
+   "views": 3106,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "No counted visitor source names it (test 1): Wikipedia only; not found on the Fiji Pocket Guide, Rough Guides, Wikivoyage Lau or fiji.travel pages read; no visitor activity or access is described (test 2)."
+  },
+  {
+   "name": "Beqa",
+   "region": "region-fiji-kadavu",
+   "views": 3025,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Not a distinct draw: exact duplicate of Beqa Island (same article and coordinates), which is kept."
+  },
+  {
+   "name": "Government House, Suva",
+   "region": "region-fiji-viti-levu-central",
+   "views": 2970,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Presidential residence, closed to the public and seen only from the road on the Rough Guides walking tour."
+  },
+  {
+   "name": "Gau Island",
+   "region": "fiji-lomaiviti",
+   "views": 2939,
+   "counted_sources": 0,
+   "verdict": "review",
+   "reason": "Fiji Pocket Guide names it for birdwatching (bird sanctuary), one counted source (also a bare region-list entry on Wikivoyage)."
+  },
+  {
+   "name": "Reserve Bank of Fiji",
+   "region": "region-fiji-viti-levu-central",
+   "views": 2725,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "An institution; office building with no public visit."
+  },
+  {
+   "name": "Grand Pacific Hotel",
+   "region": "region-fiji-viti-levu-central",
+   "views": 2566,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "accommodation"
+  },
+  {
+   "name": "Marist Brothers High School, Fiji",
+   "region": "region-fiji-viti-levu-central",
+   "views": 2531,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "A school: closed to visitors, no counted source."
+  },
+  {
+   "name": "Tovata",
+   "region": "region-fiji-vanua-levu",
+   "views": 2516,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Rule 2/3: a chiefly confederacy; an administrative or geographic label, nothing to visit as a spot, and no counted source."
+  },
+  {
+   "name": "Bua Province",
+   "region": "region-fiji-vanua-levu",
+   "views": 2512,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Rule 2/3: a province; an administrative or geographic label, nothing to visit as a spot, and no counted source."
+  },
+  {
+   "name": "Kadavu Province",
+   "region": "region-fiji-kadavu",
+   "views": 2475,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Fails \"a distinct draw\": an administrative province, not a place to visit."
+  },
+  {
+   "name": "Rakiraki District",
+   "region": "region-fiji-viti-levu-central",
+   "views": 2258,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Administrative district, not a place to visit."
+  },
+  {
+   "name": "Vatukoula",
+   "region": "region-fiji-viti-levu-west",
+   "views": 2220,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "No counted visitor source; a gold-mining settlement whose mine is not shown to be open to visitors."
+  },
+  {
+   "name": "Government Buildings, Suva",
+   "region": "region-fiji-viti-levu-central",
+   "views": 2178,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Exterior-only civic building (working government complex); Fiji Journal warns not to assume public entry."
+  },
+  {
+   "name": "Lomaloma",
+   "region": "region-fiji-lau",
+   "views": 2141,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Village named by the guides only as the walk start and the government station for anchoring permits, not as somewhere to see (tests 1 and 2)."
+  },
+  {
+   "name": "Olorua",
+   "region": "region-fiji-lau",
+   "views": 2059,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "No counted visitor source names it (test 1): Wikipedia only; not found on the Fiji Pocket Guide, Rough Guides, Wikivoyage Lau or fiji.travel pages read; no visitor activity or access is described (test 2)."
+  },
+  {
+   "name": "Suva Grammar School",
+   "region": "region-fiji-viti-levu-central",
+   "views": 2054,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "A school: closed to visitors, no visitor source."
+  },
+  {
+   "name": "Savusavu Airport",
+   "region": "region-fiji-vanua-levu",
+   "views": 2013,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Airport: not a spot (a place is not the way you get there); no counted source."
+  },
+  {
+   "name": "Matei Airport",
+   "region": "region-fiji-vanua-levu",
+   "views": 2006,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Airport: not a spot (a place is not the way you get there); no counted source."
+  },
+  {
+   "name": "Lami, Fiji",
+   "region": "region-fiji-viti-levu-central",
+   "views": 1924,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Suburb/town with no draw of its own; its cultural centre is a separate candidate."
+  },
+  {
+   "name": "Namosi Province",
+   "region": "region-fiji-viti-levu-central",
+   "views": 1869,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Administrative province, not a place; the Namosi Highlands are judged separately."
+  },
+  {
+   "name": "Labasa Airport",
+   "region": "region-fiji-vanua-levu",
+   "views": 1864,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Airport: not a spot (a place is not the way you get there); no counted source."
+  },
+  {
+   "name": "Vatoa",
+   "region": "region-fiji-lau",
+   "views": 1803,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "No visitor source names it as somewhere to go (test 1): Rough Guides mentions Vatoa only as history (Cook charted it in 1774); nothing to see or do is described."
+  },
+  {
+   "name": "Coral Coast, Fiji",
+   "region": "region-fiji-viti-levu-west",
+   "views": 1777,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Duplicate of the Coral Coast candidate (distinct-draw rule)."
+  },
+  {
+   "name": "Mana Island Airport",
+   "region": "region-fiji-mamanucas",
+   "views": 1745,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Rule 1: only Wikipedia (and at most a bare island-name list) names it; no visitor source names it as somewhere to go. Rule 2: an airstrip with no scheduled flights, nothing to see or do."
+  },
+  {
+   "name": "Burebasaga",
+   "region": "region-fiji-viti-levu-central",
+   "views": 1709,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "A chiefly confederacy, not a place; no visitor source."
+  },
+  {
+   "name": "Koro Airport",
+   "region": "region-fiji-lomaiviti",
+   "views": 1702,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Transport infrastructure, not a place a visitor goes to see or do something; no visitor source names it as a sight."
+  },
+  {
+   "name": "Serua Province",
+   "region": "region-fiji-viti-levu-west",
+   "views": 1679,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "No counted visitor source; an administrative province, not somewhere a visitor goes to do something."
+  },
+  {
+   "name": "Naitaba",
+   "region": "region-fiji-vanua-levu",
+   "views": 1654,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Rule 2: private island, no public access; no counted source."
+  },
+  {
+   "name": "Ituʻtiʻu",
+   "region": "region-fiji-rotuma",
+   "views": 1622,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Administrative district, not a visitor draw."
+  },
+  {
+   "name": "Lomaiviti Islands",
+   "region": "region-fiji-lomaiviti",
+   "views": 1573,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "An island group, not a single place to visit (rule 3); its islands are judged individually."
+  },
+  {
+   "name": "Nukulau",
+   "region": "region-fiji-viti-levu-central",
+   "views": 1524,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Duplicate of the candidate \"Nukulau Island\" (same islet)."
+  },
+  {
+   "name": "Rotuma Airport",
+   "region": "region-fiji-rotuma",
+   "views": 1524,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Transport infrastructure; nothing to see or do."
+  },
+  {
+   "name": "Moturiki",
+   "region": "region-fiji-lomaiviti",
+   "views": 1511,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Duplicate of \"Moturiki Island\" (merged: its wiki title, coordinates and views moved there)."
+  },
+  {
+   "name": "Colonial War Memorial Hospital",
+   "region": "region-fiji-viti-levu-central",
+   "views": 1500,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "a civic building seen from the pavement"
+  },
+  {
+   "name": "Suva Fiji Temple",
+   "region": "region-fiji-viti-levu-central",
+   "views": 1430,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Latter-day Saints temple: not open to the general public, no visitor source."
+  },
+  {
+   "name": "Tavua Island",
+   "region": "region-fiji-mamanucas",
+   "views": 1418,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Rule 1: only Wikipedia (and at most a bare island-name list) names it; no visitor source names it as somewhere to go. Rule 2: nothing named to do."
+  },
+  {
+   "name": "Monu Island",
+   "region": "region-fiji-mamanucas",
+   "views": 1320,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Rule 1: only Wikipedia (and at most a bare island-name list) names it; no visitor source names it as somewhere to go. Rule 2: uninhabited, no named activity."
+  },
+  {
+   "name": "Wailoa Hydro Power Station",
+   "region": "region-fiji-viti-levu-central",
+   "views": 1300,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Power station, not open to visitors, no visitor source."
+  },
+  {
+   "name": "Lomaiviti Province",
+   "region": "region-fiji-lomaiviti",
+   "views": 1292,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Administrative division, not a visitor place."
+  },
+  {
+   "name": "Kadavulailai",
+   "region": "region-fiji-mamanucas",
+   "views": 1283,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Rule 3 (distinct draw): the Wikipedia article is Bounty Island under its Fijian name, already judged as Bounty Island."
+  },
+  {
+   "name": "Rotuma Group",
+   "region": "region-fiji-rotuma",
+   "views": 1228,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "An archipelago label, not a place to go."
+  },
+  {
+   "name": "Viwa Island",
+   "region": "region-fiji-yasawas",
+   "views": 1224,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "No visitor-oriented source found naming it; Wikipedia alone does not count."
+  },
+  {
+   "name": "Vodafone Arena",
+   "region": "region-fiji-viti-levu-central",
+   "views": 1178,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Indoor sports and events arena; only events, no visitor source."
+  },
+  {
+   "name": "Namotu",
+   "region": "region-fiji-mamanucas",
+   "views": 1154,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Rule 2: private surf resort island; duplicate of Namotu Island."
+  },
+  {
+   "name": "Vunisea Airport",
+   "region": "region-fiji-kadavu",
+   "views": 1147,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Fails \"a visitor can do or see something\": a transport facility; Wikivoyage lists it only under Get in."
+  },
+  {
+   "name": "Cicia",
+   "region": "fiji-lau",
+   "views": 1138,
+   "counted_sources": 0,
+   "verdict": "review",
+   "reason": "One counted source (Fiji Pocket Guide, yachting list: \"Fiji's 100% Organic Island\", villages, farm tours, meke); marginal under the one-source rule."
+  },
+  {
+   "name": "Tivua Island",
+   "region": "fiji-mamanucas",
+   "views": 1119,
+   "counted_sources": 0,
+   "verdict": "review",
+   "reason": "Public day cruise with snorkelling and lunch (Captain Cook Cruises; Tourism Fiji carries an operator deal page); no editorial See/Do listing beyond Wikivoyage's photo and island list. Marginal under rule 1."
+  },
+  {
+   "name": "Matagi Island",
+   "region": "region-fiji-vanua-levu",
+   "views": 1100,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Rule 2: private resort island (resorts are not spots); no counted source."
+  },
+  {
+   "name": "Nanuya Lailai",
+   "region": "region-fiji-yasawas",
+   "views": 1055,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Not a distinct draw: its attraction is the Blue Lagoon beach (Lonely Planet places it on Nanuya Lailai), which is its own candidate."
+  },
+  {
+   "name": "Uea",
+   "region": "region-fiji-rotuma",
+   "views": 1044,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "No visitor activity named: Lonely Planet mentions it only as a high rocky seabird island."
+  },
+  {
+   "name": "Salt Lake",
+   "region": "fiji-vanua-levu",
+   "views": 1041,
+   "counted_sources": 0,
+   "verdict": "review",
+   "reason": "Rule 1: Tourism Fiji names Salt Lake (Savusavu) on two of its pages; one counted publisher. A kayak or float trip of a few hours."
+  },
+  {
+   "name": "Sawana",
+   "region": "region-fiji-lau",
+   "views": 1036,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "No counted visitor source names it (test 1): Wikipedia only; not found on the Fiji Pocket Guide, Rough Guides, Wikivoyage Lau or fiji.travel pages read; no visitor activity or access is described (test 2)."
+  },
+  {
+   "name": "Nabukelevu",
+   "region": "fiji-kadavu",
+   "views": 1031,
+   "counted_sources": 0,
+   "verdict": "review",
+   "reason": "Rough Guides names the volcanic cone only as landscape; no counted source opened describes a visitor climb."
+  },
+  {
+   "name": "Nairai",
+   "region": "region-fiji-lomaiviti",
+   "views": 1011,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "No visitor source names anything to see or do; Wikivoyage only lists it as a 'native island, resort under construction'."
+  },
+  {
+   "name": "Vuda Point",
+   "region": "region-fiji-viti-levu-west",
+   "views": 1010,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "No See/Do listing of its own: counted sources mention it only as the landing site behind Viseisei, already listed (distinct-draw rule)."
+  },
+  {
+   "name": "Suva-Nausori corridor",
+   "region": "region-fiji-viti-levu-central",
+   "views": 1008,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "An urban area label, not a place to visit."
+  },
+  {
+   "name": "Nakasi, Fiji",
+   "region": "region-fiji-viti-levu-central",
+   "views": 1002,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Residential town, no visitor source."
+  },
+  {
+   "name": "Kanacea",
+   "region": "region-fiji-lau",
+   "views": 991,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "No counted visitor source names it (test 1): Wikipedia only; not found on the Fiji Pocket Guide, Rough Guides, Wikivoyage Lau or fiji.travel pages read; no visitor activity or access is described (test 2)."
+  },
+  {
+   "name": "Kadavu Group",
+   "region": "region-fiji-kadavu",
+   "views": 965,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Fails \"a distinct draw\": an archipelago label covering the islands judged separately."
+  },
+  {
+   "name": "Seaqaqa",
+   "region": "region-fiji-vanua-levu",
+   "views": 956,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Rule 1: only Wikipedia/OSM/register listing; no counted visitor source found on re-look (Wikivoyage, Rough Guides, fiji.travel pages)."
+  },
+  {
+   "name": "Ba District, Fiji",
+   "region": "region-fiji-viti-levu-west",
+   "views": 953,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "No counted visitor source; an administrative district, not somewhere a visitor goes to do something."
+  },
+  {
+   "name": "Tavewa",
+   "region": "fiji-yasawas",
+   "views": 951,
+   "counted_sources": 0,
+   "verdict": "review",
+   "reason": "Named by Lonely Planet (itinerary stop), Rough Guides and Wikivoyage, but none names something to see or do on the island itself."
+  },
+  {
+   "name": "Levuka Airfield",
+   "region": "region-fiji-lomaiviti",
+   "views": 933,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Transport infrastructure, not a place a visitor goes to see or do something; no visitor source names it as a sight."
+  },
+  {
+   "name": "Cakaulevu Reef",
+   "region": "fiji-vanua-levu",
+   "views": 931,
+   "counted_sources": 0,
+   "verdict": "review",
+   "reason": "Rule 1: Rough Guides names the Great Sea Reef (this reef) as dive water off Labasa; one counted source, boat only."
+  },
+  {
+   "name": "Lautoka Jame Masjid",
+   "region": "region-fiji-viti-levu-west",
+   "views": 926,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "No counted visitor source (Wikivoyage Lautoka does not list it); a local place of worship."
+  },
+  {
+   "name": "Yadua Tabu",
+   "region": "region-fiji-vanua-levu",
+   "views": 896,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Rule 2/3: duplicate spelling of Yadua Taba, which is closed to all but research visits."
+  },
+  {
+   "name": "Viti Levu Group",
+   "region": "region-fiji-kadavu",
+   "views": 872,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Fails \"a distinct draw\": an archipelago grouping, not a place visitors go to."
+  },
+  {
+   "name": "Nadi District, Fiji",
+   "region": "region-fiji-viti-levu-west",
+   "views": 841,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "No counted visitor source; an administrative district, not somewhere a visitor goes to do something."
+  },
+  {
+   "name": "Moala Islands",
+   "region": "region-fiji-lau",
+   "views": 830,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Not a single place to go (test 3): an island sub-group, which contains the separately judged spots."
+  },
+  {
+   "name": "Batiki",
+   "region": "region-fiji-lomaiviti",
+   "views": 815,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "No source names anything to see or do: only a one-line region-list entry on Wikivoyage ('stunning picturesque island'), no See/Do, agency or guidebook listing."
+  },
+  {
+   "name": "Mount Koroyanitu",
+   "region": "region-fiji-viti-levu-west",
+   "views": 810,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Part of Koroyanitu National Heritage Park, already listed (distinct-draw rule)."
+  },
+  {
+   "name": "Mount Nasorolevu",
+   "region": "region-fiji-vanua-levu",
+   "views": 809,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Rule 1: only Wikipedia/OSM/register listing; no counted visitor source found on re-look (Wikivoyage, Rough Guides, fiji.travel pages)."
+  },
+  {
+   "name": "International School Suva",
+   "region": "region-fiji-viti-levu-central",
+   "views": 802,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "A school: closed to visitors, no visitor source."
+  },
+  {
+   "name": "Cicia Airport",
+   "region": "region-fiji-lau",
+   "views": 799,
+   "counted_sources": 0,
+   "verdict": "reject",
+   "reason": "Airports are not spots: a way of getting there, not a place to see or do something (\"A spot is a place\"); only Wikipedia names it."
+  }
+ ],
+ "strongest_outsiders": [
+  {
+   "name": "Lovoni Village",
+   "views": 913,
+   "counted_sources": 6
+  },
+  {
+   "name": "Navala",
+   "views": 2132,
+   "counted_sources": 3
+  },
+  {
+   "name": "Ovalau",
+   "views": 1943,
+   "counted_sources": 3
+  },
+  {
+   "name": "Fulaga",
+   "views": 1747,
+   "counted_sources": 3
+  },
+  {
+   "name": "Koroyanitu National Heritage Park",
+   "views": 810,
+   "counted_sources": 3
+  }
+ ],
+ "benchmark": "Not applicable: COVERAGE.md's benchmark list is New Zealand's; it does not apply to Fiji.",
+ "regions": {
+  "fiji-kadavu": {
+   "inside_destinations": 8,
+   "standalone": 0,
+   "new_destinations": [
+    "kadavu"
+   ],
+   "lowest_kept": [
+    {
+     "name": "Dravuni",
+     "views": 3640,
+     "counted_sources": 0
+    },
+    {
+     "name": "Vuro Island",
+     "views": 0,
+     "counted_sources": 1
+    },
+    {
+     "name": "Kavala Bay",
+     "views": 0,
+     "counted_sources": 1
+    },
+    {
+     "name": "Daku Beach",
+     "views": 0,
+     "counted_sources": 1
+    },
+    {
+     "name": "Beqa Island",
+     "views": 3025,
+     "counted_sources": 2
+    }
+   ],
+   "stronger_left_out": [
+    {
+     "name": "Vatalutu Island trails",
+     "region": "fiji-kadavu",
+     "views": 0,
+     "counted_sources": 2,
+     "verdict": "review",
+     "reason": "Fiji Pocket Guide names a trail network, viewpoint and beaches on Vatalutu Island, a 2-3 hour visit. Against: one publisher; access by resort boat."
+    },
+    {
+     "name": "Vatulele",
+     "region": "fiji-kadavu",
+     "views": 1456,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "One counted source (Rough Guides): tapa-making villages, ancient rock art and a red-prawn cave; marginal on a single source."
+    },
+    {
+     "name": "Yanuca Island",
+     "region": "fiji-kadavu",
+     "views": 1138,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "One counted source (Rough Guides); the reason given to visit is surfing Frigates Passage from a surf camp."
+    },
+    {
+     "name": "King Kong Left",
+     "region": "fiji-kadavu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Two counted sources (Rough Guides, Fiji Pocket Guide), but a reef break for experienced surfers reached by resort boat."
+    },
+    {
+     "name": "Typhoon Ally",
+     "region": "fiji-kadavu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "One counted source (Fiji Pocket Guide): a reef break for intermediate to expert surfers."
+    },
+    {
+     "name": "Bulia Island",
+     "region": "fiji-kadavu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "One counted source: resort-run manta trip with a beach lunch on the island."
+    },
+    {
+     "name": "Malawai Falls",
+     "region": "fiji-kadavu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "One counted publisher (Fiji Pocket Guide): marked 3.5 km walk to a small waterfall and pool, about half an hour or more."
+    },
+    {
+     "name": "Waikana Falls",
+     "region": "fiji-kadavu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "One counted publisher (Fiji Pocket Guide): short walk behind Namuana village to a viewpoint and swim."
+    },
+    {
+     "name": "Namuana Village",
+     "region": "fiji-kadavu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "One counted publisher (Fiji Pocket Guide): occasional turtle-calling ceremony and hill walk."
+    },
+    {
+     "name": "Namalata Reef",
+     "region": "fiji-kadavu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "One counted source (Rough Guides) praising it as a snorkel and dive reef off Vunisea."
+    },
+    {
+     "name": "Vunisea Market",
+     "region": "fiji-kadavu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "One counted source (Fiji Pocket Guide) for the market building; trading days are not stated, so a daily market is unconfirmed."
+    },
+    {
+     "name": "Korolevu Bay",
+     "region": "fiji-kadavu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "One counted source (Rough Guides): mangrove kayaking from an operator base camp."
+    },
+    {
+     "name": "Naikorokoro Cascades",
+     "region": "fiji-kadavu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Fiji Pocket Guide: one-hour hike to cascades with plunge pools. Against: one publisher; reached by resort boat and guide."
+    },
+    {
+     "name": "One Mile Beach",
+     "region": "fiji-kadavu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Fiji Pocket Guide names the cove at the end of the trail from Papageno Resort. Against: one publisher, and it is mainly the end point of a guided walk."
+    },
+    {
+     "name": "Nabukelevu",
+     "region": "fiji-kadavu",
+     "views": 1031,
+     "counted_sources": 0,
+     "verdict": "review",
+     "reason": "Rough Guides names the volcanic cone only as landscape; no counted source opened describes a visitor climb."
+    }
+   ],
+   "strongest_outsiders": [],
+   "benchmark": "not applicable (NZ only)"
+  },
+  "fiji-lau": {
+   "inside_destinations": 0,
+   "standalone": 4,
+   "new_destinations": [],
+   "lowest_kept": [
+    {
+     "name": "Bay of Islands (Vanua Balavu)",
+     "views": 0,
+     "counted_sources": 2
+    },
+    {
+     "name": "Lakeba",
+     "views": 3113,
+     "counted_sources": 2
+    },
+    {
+     "name": "Vanua Balavu",
+     "views": 3295,
+     "counted_sources": 2
+    },
+    {
+     "name": "Fulaga",
+     "views": 1747,
+     "counted_sources": 3
+    }
+   ],
+   "stronger_left_out": [
+    {
+     "name": "Tubou",
+     "region": "fiji-lau",
+     "views": 842,
+     "counted_sources": 2,
+     "verdict": "review",
+     "reason": "Two counted sources (Rough Guides: Lau seat of power, first missionary landing; Fiji Pocket Guide: \"a fascinating place to visit\", homestays); arguable because it is a village inside the Lakeba spot."
+    },
+    {
+     "name": "Matuku",
+     "region": "fiji-lau",
+     "views": 0,
+     "counted_sources": 2,
+     "verdict": "review",
+     "reason": "Fiji Pocket Guide names it for surf breaks; Noonsite (yachting guide) calls the crater lagoon worth a visit. Against: reached only by charter, yacht or occasional shipping."
+    },
+    {
+     "name": "Lakeba Limestone Caves",
+     "region": "fiji-lau",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "One publisher (Fiji Pocket Guide) names guided caves with stalactites, a real activity; marginal on one source."
+    },
+    {
+     "name": "Namaka Hot Springs and Burial Caves",
+     "region": "fiji-lau",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "One counted source (Fiji Pocket Guide): guided visit to hot springs and burial caves from Namaka village; marginal."
+    },
+    {
+     "name": "Lomaloma to Southern Tip Walk",
+     "region": "fiji-lau",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "One counted source (Fiji Pocket Guide): guided 5 km walk, over half an hour; marginal."
+    },
+    {
+     "name": "Cicia",
+     "region": "fiji-lau",
+     "views": 1138,
+     "counted_sources": 0,
+     "verdict": "review",
+     "reason": "One counted source (Fiji Pocket Guide, yachting list: \"Fiji's 100% Organic Island\", villages, farm tours, meke); marginal under the one-source rule."
+    }
+   ],
+   "strongest_outsiders": [
+    {
+     "name": "Fulaga",
+     "views": 1747,
+     "counted_sources": 3
+    },
+    {
+     "name": "Vanua Balavu",
+     "views": 3295,
+     "counted_sources": 2
+    },
+    {
+     "name": "Lakeba",
+     "views": 3113,
+     "counted_sources": 2
+    },
+    {
+     "name": "Bay of Islands (Vanua Balavu)",
+     "views": 0,
+     "counted_sources": 2
+    }
+   ],
+   "benchmark": "not applicable (NZ only)"
+  },
+  "fiji-lomaiviti": {
+   "inside_destinations": 7,
+   "standalone": 6,
+   "new_destinations": [
+    "levuka"
+   ],
+   "lowest_kept": [
+    {
+     "name": "Makogai",
+     "views": 1416,
+     "counted_sources": 1
+    },
+    {
+     "name": "Cession Stone",
+     "views": 0,
+     "counted_sources": 2
+    },
+    {
+     "name": "Levuka Peak Trail",
+     "views": 0,
+     "counted_sources": 2
+    },
+    {
+     "name": "Bishop's Tomb, Cawaci",
+     "views": 0,
+     "counted_sources": 2
+    },
+    {
+     "name": "Caqalai Island",
+     "views": 0,
+     "counted_sources": 2
+    }
+   ],
+   "stronger_left_out": [
+    {
+     "name": "Navoka Methodist Church",
+     "region": "fiji-lomaiviti",
+     "views": 0,
+     "counted_sources": 2,
+     "verdict": "review",
+     "reason": "levukafiji 'places not to miss' and Fiji Pocket Guide name the 1860s church among historic sites."
+    },
+    {
+     "name": "Ovalau Club",
+     "region": "fiji-lomaiviti",
+     "views": 0,
+     "counted_sources": 2,
+     "verdict": "review",
+     "reason": "levukafiji, Tourism Fiji, Wikivoyage and Fiji Pocket Guide name Fiji's first social club, where visitors could drink."
+    },
+    {
+     "name": "Moturiki Island",
+     "region": "fiji-lomaiviti",
+     "views": 1511,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Fiji Pocket Guide only: village visits, early Lapita site, kayak destination."
+    },
+    {
+     "name": "Silana",
+     "region": "fiji-lomaiviti",
+     "views": 147,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Wikivoyage See names beach, village green and village life; one listing only, a village stay and tour."
+    },
+    {
+     "name": "Levuka Masonic Temple",
+     "region": "fiji-lomaiviti",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "levukafiji and Tourism Fiji (Masonic Lodge ruins) name the ruin of the South Pacific's first Masonic temple."
+    },
+    {
+     "name": "Levuka Baths",
+     "region": "fiji-lomaiviti",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Fiji Pocket Guide names swimming at Levuka Baths on local tours; Fiji Guide describes Totoga Creek swimming holes reached by Bath Road."
+    },
+    {
+     "name": "Baba Melanesian Settlement",
+     "region": "fiji-lomaiviti",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Fiji Pocket Guide names it as a stop on a guest house's tours."
+    },
+    {
+     "name": "Wagadaci Reef",
+     "region": "fiji-lomaiviti",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "levukafiji names fringing-reef snorkelling easy to reach from shore about 1 km north of Levuka."
+    },
+    {
+     "name": "Nukuvula Sandbank",
+     "region": "fiji-lomaiviti",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Fiji Pocket Guide names it as a kayak destination from Ovalau."
+    },
+    {
+     "name": "Lando Rock",
+     "region": "fiji-lomaiviti",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Fiji Pocket Guide names it as a kayak destination from Ovalau."
+    },
+    {
+     "name": "Gun Rock",
+     "region": "fiji-lomaiviti",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Fiji Pocket Guide names the rockface above Levuka Village with its colonial cannon-target story. Against: one counted source and a short look."
+    },
+    {
+     "name": "Koro Island",
+     "region": "fiji-lomaiviti",
+     "views": 3466,
+     "counted_sources": 0,
+     "verdict": "review",
+     "reason": "Fiji Pocket Guide names turtle calling at Nacamaki, Dere Bay snorkelling and village homestays; one counted source."
+    },
+    {
+     "name": "Gau Island",
+     "region": "fiji-lomaiviti",
+     "views": 2939,
+     "counted_sources": 0,
+     "verdict": "review",
+     "reason": "Fiji Pocket Guide names it for birdwatching (bird sanctuary), one counted source (also a bare region-list entry on Wikivoyage)."
+    }
+   ],
+   "strongest_outsiders": [
+    {
+     "name": "Lovoni Village",
+     "views": 913,
+     "counted_sources": 6
+    },
+    {
+     "name": "Ovalau",
+     "views": 1943,
+     "counted_sources": 3
+    },
+    {
+     "name": "Leleuvia Island",
+     "views": 703,
+     "counted_sources": 3
+    },
+    {
+     "name": "Naigani Island",
+     "views": 590,
+     "counted_sources": 2
+    },
+    {
+     "name": "Caqalai Island",
+     "views": 0,
+     "counted_sources": 2
+    }
+   ],
+   "benchmark": "not applicable (NZ only)"
+  },
+  "fiji-mamanucas": {
+   "inside_destinations": 11,
+   "standalone": 0,
+   "new_destinations": [
+    "mamanuca-islands"
+   ],
+   "lowest_kept": [
+    {
+     "name": "Malamala Island",
+     "views": 1041,
+     "counted_sources": 1
+    },
+    {
+     "name": "Yanuya",
+     "views": 1451,
+     "counted_sources": 1
+    },
+    {
+     "name": "Mana Island",
+     "views": 6204,
+     "counted_sources": 1
+    },
+    {
+     "name": "Bounty Island",
+     "views": 224,
+     "counted_sources": 2
+    },
+    {
+     "name": "South Sea Island",
+     "views": 987,
+     "counted_sources": 2
+    }
+   ],
+   "stronger_left_out": [
+    {
+     "name": "Malolo Lailai",
+     "region": "fiji-mamanucas",
+     "views": 2601,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "One counted source (Rough Guides) verified: resorts, a marina and golf course, reachable by public ferry. Marginal under rule 1."
+    },
+    {
+     "name": "Tokoriki",
+     "region": "fiji-mamanucas",
+     "views": 2242,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Rough Guides names its reef dive sites (gorgonian fans at Sherwood Forest); otherwise private resorts. Marginal under rules 1-2."
+    },
+    {
+     "name": "Malolo Sandbar",
+     "region": "fiji-mamanucas",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "One counted source (Lonely Planet best beaches): low-tide sandbar with snorkelling. Marginal under rule 1."
+    },
+    {
+     "name": "Cloud 9 Floating Bar",
+     "region": "fiji-mamanucas",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Rough Guides and Tourism Fiji name it; a half-day trip to a floating platform with swimming and snorkelling, permanent. Arguable under rule 2 (venue)."
+    },
+    {
+     "name": "Malolo Barrier Reef",
+     "region": "fiji-mamanucas",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Rough Guides: 30 km reef with wall dives, turtles and sharks. One source; marginal under rule 1."
+    },
+    {
+     "name": "Supermarket Dive Site",
+     "region": "fiji-mamanucas",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Rough Guides and Wikivoyage both name it for reliable shark dives off Mana. Arguable: a dive site, divers only."
+    },
+    {
+     "name": "Salamander Wreck",
+     "region": "fiji-mamanucas",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Rough Guides names it as one of two popular wreck dives. One source; marginal under rule 1."
+    },
+    {
+     "name": "B26 Bomber Wreck",
+     "region": "fiji-mamanucas",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Rough Guides names it as one of two popular wreck dives. One source; marginal under rule 1."
+    },
+    {
+     "name": "Tivua Island",
+     "region": "fiji-mamanucas",
+     "views": 1119,
+     "counted_sources": 0,
+     "verdict": "review",
+     "reason": "Public day cruise with snorkelling and lunch (Captain Cook Cruises; Tourism Fiji carries an operator deal page); no editorial See/Do listing beyond Wikivoyage's photo and island list. Marginal under rule 1."
+    }
+   ],
+   "strongest_outsiders": [],
+   "benchmark": "not applicable (NZ only)"
+  },
+  "fiji-rotuma": {
+   "inside_destinations": 8,
+   "standalone": 0,
+   "new_destinations": [
+    "rotuma"
+   ],
+   "lowest_kept": [
+    {
+     "name": "Vai'oa Beach",
+     "views": 0,
+     "counted_sources": 1
+    },
+    {
+     "name": "Losa Beach",
+     "views": 0,
+     "counted_sources": 1
+    },
+    {
+     "name": "Mount Suelhof",
+     "views": 0,
+     "counted_sources": 1
+    },
+    {
+     "name": "Sisilo Hill",
+     "views": 0,
+     "counted_sources": 2
+    },
+    {
+     "name": "Solroroa Bluff",
+     "views": 0,
+     "counted_sources": 2
+    }
+   ],
+   "stronger_left_out": [
+    {
+     "name": "Oinafa freshwater springs",
+     "region": "fiji-rotuma",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Lonely Planet names the freshwater spring swimming holes between Else'e and Oinafa. Against: one source; the PDF text could not be read here, only seen via search."
+    },
+    {
+     "name": "'Agaha Islet",
+     "region": "fiji-rotuma",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Wikivoyage alone names it, as a picnic spot; one counted source."
+    },
+    {
+     "name": "Solkope Islet",
+     "region": "fiji-rotuma",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Wikivoyage alone names it, as a picnic spot; one counted source."
+    }
+   ],
+   "strongest_outsiders": [],
+   "benchmark": "not applicable (NZ only)"
+  },
+  "fiji-vanua-levu": {
+   "inside_destinations": 20,
+   "standalone": 0,
+   "new_destinations": [
+    "taveuni",
+    "vanua-levu"
+   ],
+   "lowest_kept": [
+    {
+     "name": "180th Meridian (International Date Line, Taveuni)",
+     "views": 57940,
+     "counted_sources": 0
+    },
+    {
+     "name": "De Voeux Peak",
+     "views": 0,
+     "counted_sources": 1
+    },
+    {
+     "name": "Vidawa Rainforest Hike",
+     "views": 0,
+     "counted_sources": 1
+    },
+    {
+     "name": "Beverley Beach",
+     "views": 0,
+     "counted_sources": 1
+    },
+    {
+     "name": "Vuadomo Waterfall",
+     "views": 0,
+     "counted_sources": 1
+    }
+   ],
+   "stronger_left_out": [
+    {
+     "name": "Bobby's Farm",
+     "region": "fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 2,
+     "verdict": "review",
+     "reason": "Tourism Fiji and Fiji Guide name a 100-acre organic farm and forest with tours by the owner. Against: one-man private farm visited by arrangement, cyclone damage noted, current operation unconfirmed."
+    },
+    {
+     "name": "Qeleni Village",
+     "region": "fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 2,
+     "verdict": "review",
+     "reason": "Wikivoyage See listing (village cultural dances and handicrafts, 2019); Fiji Guide names Qeleni for birdwatching. Against: a village visit by arrangement, stale listing."
+    },
+    {
+     "name": "Bouma National Heritage Park",
+     "region": "fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 2,
+     "verdict": "review",
+     "reason": "Rule 3: two counted sources (Wikivoyage, Rough Guides) name the park, but what a visitor does in it is Tavoro, Lavena, Vidawa and Waitabu, each listed separately."
+    },
+    {
+     "name": "Hibiscus Highway",
+     "region": "fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 2,
+     "verdict": "review",
+     "reason": "Rule 3: fijiguide, Rough Guides and fiji.travel mention the coastal drive; a route rather than a place."
+    },
+    {
+     "name": "Labasa Market",
+     "region": "fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 2,
+     "verdict": "review",
+     "reason": "Rule 2: a daily town market named by fiji.travel; Rough Guides page does not name it."
+    },
+    {
+     "name": "Rabi Island",
+     "region": "fiji-vanua-levu",
+     "views": 8683,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Rule 1: one counted source (Rough Guides) describes the Banaban community island; no named activity."
+    },
+    {
+     "name": "Kioa",
+     "region": "fiji-vanua-levu",
+     "views": 2699,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Rule 1: one counted source (Rough Guides) describes the Tuvaluan community island; visit by arrangement, no named activity."
+    },
+    {
+     "name": "Matei",
+     "region": "fiji-vanua-levu",
+     "views": 1986,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Rule 2: Rough Guides calls it the ideal base with pleasant beaches; one source, a town with little of its own beyond those."
+    },
+    {
+     "name": "Warrior Burial Cave/Southcape Blowholes",
+     "region": "fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Rule 1: one full counted source (Wikivoyage); fiji.travel names Vuna Blowholes, probably the same south-coast site, not confirmed."
+    },
+    {
+     "name": "Natadrua Island",
+     "region": "fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Rule 1: one counted source (Rough Guides) names a snorkelling reef off this islet at Matei."
+    },
+    {
+     "name": "Ringgold Islands",
+     "region": "fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Rule 1: one counted source (Rough Guides), and access it gives is a single adventure cruise that may no longer run."
+    },
+    {
+     "name": "Flora Tropica Garden",
+     "region": "fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Rule 1: one counted publisher (fiji.travel); a palm garden visit of about two hours, by appointment."
+    },
+    {
+     "name": "KokoMana Farm",
+     "region": "fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Rule 1: one counted publisher (fiji.travel) names the chocolate farm tour."
+    },
+    {
+     "name": "Dreamhouse Dive Site",
+     "region": "fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Rule 1: at most one counted source (fiji.travel, not re-readable); a boat-only advanced dive on a seamount."
+    },
+    {
+     "name": "Savusavu Market",
+     "region": "fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Rule 2: a daily town market named by one counted source."
+    },
+    {
+     "name": "Natewa Peninsula",
+     "region": "fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Rule 3: Tourism Fiji names Natewa Bay for dolphins and diving; a large region rather than one place."
+    },
+    {
+     "name": "Dakuniba Petroglyphs",
+     "region": "fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Rule 1: one counted source (Rough Guides); a short look at carved boulders, ask in the village."
+    },
+    {
+     "name": "Labasa Sugar Mill Tour",
+     "region": "fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Rule 2: Tourism Fiji lists a mill visit; Rough Guides mentions the working mill only as a sight. Public access unconfirmed."
+    },
+    {
+     "name": "Salt Lake",
+     "region": "fiji-vanua-levu",
+     "views": 1041,
+     "counted_sources": 0,
+     "verdict": "review",
+     "reason": "Rule 1: Tourism Fiji names Salt Lake (Savusavu) on two of its pages; one counted publisher. A kayak or float trip of a few hours."
+    },
+    {
+     "name": "Cakaulevu Reef",
+     "region": "fiji-vanua-levu",
+     "views": 931,
+     "counted_sources": 0,
+     "verdict": "review",
+     "reason": "Rule 1: Rough Guides names the Great Sea Reef (this reef) as dive water off Labasa; one counted source, boat only."
+    }
+   ],
+   "strongest_outsiders": [],
+   "benchmark": "not applicable (NZ only)"
+  },
+  "fiji-viti-levu-central": {
+   "inside_destinations": 16,
+   "standalone": 3,
+   "new_destinations": [
+    "suva",
+    "pacific-harbour",
+    "rakiraki"
+   ],
+   "lowest_kept": [
+    {
+     "name": "Suva",
+     "views": 130681,
+     "counted_sources": 0
+    },
+    {
+     "name": "Damodar Arts Village",
+     "views": 0,
+     "counted_sources": 1
+    },
+    {
+     "name": "Tomb of Udre Udre",
+     "views": 0,
+     "counted_sources": 1
+    },
+    {
+     "name": "Suva Municipal Market",
+     "views": 0,
+     "counted_sources": 2
+    },
+    {
+     "name": "Colo-i-Suva Forest Park",
+     "views": 0,
+     "counted_sources": 2
+    }
+   ],
+   "stronger_left_out": [
+    {
+     "name": "Pacific Harbour",
+     "region": "fiji-viti-levu-central",
+     "views": 2715,
+     "counted_sources": 4,
+     "verdict": "review",
+     "reason": "A town is a spot only when the town itself is a draw: Wikivoyage, Rough Guides, Fiji Journal and fiji.travel treat it as the adventure base, but its draws are separate places (Arts Village, Beqa Lagoon, Upper Navua) and operators."
+    },
+    {
+     "name": "Rakiraki",
+     "region": "fiji-viti-levu-central",
+     "views": 2258,
+     "counted_sources": 2,
+     "verdict": "review",
+     "reason": "Gateway town: market town and Suncoast hub, base for Nananu-i-Ra, whose draw is the journey beyond it."
+    },
+    {
+     "name": "Sacred Heart Cathedral, Suva",
+     "region": "fiji-viti-levu-central",
+     "views": 1403,
+     "counted_sources": 2,
+     "verdict": "review",
+     "reason": "Church rule: Fiji Journal singles it out as an important landmark and it is a colonial-era city landmark; no counted source clearly names an interior or art to see."
+    },
+    {
+     "name": "Viti Levu Bay",
+     "region": "fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 2,
+     "verdict": "review",
+     "reason": "Marginal: Rough Guides calls it the most scenic roadside view in Fiji."
+    },
+    {
+     "name": "Horse Sanctuary Pacific Harbour",
+     "region": "fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 2,
+     "verdict": "review",
+     "reason": "Tourism Fiji place page; Fiji Traveller reports a 2025 visit to a rescue sanctuary with about 40 horses. Against: one counted source, and visits appear to be by arrangement or riding booking."
+    },
+    {
+     "name": "Orchid Island Cultural Centre",
+     "region": "fiji-viti-levu-central",
+     "views": 37837,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Marginal: Rough Guides only mentions it as reachable by bus from Suva; current opening is unconfirmed (sources conflict) and the page views belong to a different Orchid Island."
+    },
+    {
+     "name": "Bau",
+     "region": "fiji-viti-levu-central",
+     "views": 6186,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Marginal: one counted source (Rough Guides) for a historic chiefly island; access is by permission or guided village visit."
+    },
+    {
+     "name": "Rewa River and Delta",
+     "region": "fiji-viti-levu-central",
+     "views": 2461,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Marginal: one counted source (Rough Guides), mangrove delta with fishing villages and Kaba Point history."
+    },
+    {
+     "name": "Albert Park",
+     "region": "fiji-viti-levu-central",
+     "views": 1741,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Marginal: Fiji Journal names it as part of Suva's historic quarter and Wikivoyage as the rugby ground; half an hour only if a match or a civic-quarter walk."
+    },
+    {
+     "name": "Nukulau Island",
+     "region": "fiji-viti-levu-central",
+     "views": 1524,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Marginal: one counted source (Rough Guides) for the only sandy beach and snorkelling reef near Suva; Wikipedia says it is a public park with a fee, BBQs and camping."
+    },
+    {
+     "name": "Monasavu Dam",
+     "region": "fiji-viti-levu-central",
+     "views": 1300,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Marginal: one counted source (Rough Guides) names it on the remote Suva to Tavua highland drive."
+    },
+    {
+     "name": "Suva Flea Market",
+     "region": "fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Marginal: one counted source (Rough Guides) names the daily flea market for clothes and souvenirs."
+    },
+    {
+     "name": "Magic Waterfalls",
+     "region": "fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Marginal: one counted source (fiji.travel, per the candidate record) for a swimming waterfall reached on Navua River tours."
+    },
+    {
+     "name": "Namosi Highlands",
+     "region": "fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Marginal: one publisher (Rough Guides) for mountain villages, 4WD drive, treks and waterfalls."
+    },
+    {
+     "name": "Shark Reef",
+     "region": "fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Possible near-duplicate of Beqa Lagoon: Shark Reef Marine Reserve named by fiji.travel and Fiji Journal as the national marine park for shark dives."
+    },
+    {
+     "name": "Korotogo Beach",
+     "region": "fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Marginal: Rough Guides names it only as the western end of the Coral Coast drive."
+    },
+    {
+     "name": "Bourewa Beach",
+     "region": "fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Marginal: Rough Guides names it only as the site of the oldest Lapita pottery."
+    },
+    {
+     "name": "Vatu-i-Ra Passage",
+     "region": "fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Marginal: one counted guide (Fiji Pocket Guide) for a soft-coral dive passage."
+    },
+    {
+     "name": "Volivoli Beach",
+     "region": "fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Marginal: Rough Guides and Fiji Pocket Guide name Volivoli Point, with a low-tide sand spit."
+    },
+    {
+     "name": "Tailevu Coast",
+     "region": "fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Marginal: one counted source (Rough Guides) calls it East Viti Levu's main attraction (villages, hiking, dolphin spotting)."
+    },
+    {
+     "name": "Malumu Bay",
+     "region": "fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "One counted source (Rough Guides): a resort kayak trip to the bay; it is on Beqa, not Kadavu as the candidate note says."
+    },
+    {
+     "name": "Moon Reef",
+     "region": "fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Named by Tourism Fiji (dolphin watching); resident spinner dolphins seen by boat. [Orchestrator: confirmed in browser that fiji.travel has a Moon Reef place page (spinner dolphins year-round) — a counted source.]"
+    }
+   ],
+   "strongest_outsiders": [
+    {
+     "name": "Savulelele Waterfall",
+     "views": 0,
+     "counted_sources": 3
+    },
+    {
+     "name": "Mount Tomanivi",
+     "views": 8029,
+     "counted_sources": 2
+    },
+    {
+     "name": "Navua",
+     "views": 2131,
+     "counted_sources": 2
+    }
+   ],
+   "benchmark": "not applicable (NZ only)"
+  },
+  "fiji-viti-levu-west": {
+   "inside_destinations": 17,
+   "standalone": 4,
+   "new_destinations": [
+    "nadi",
+    "coral-coast"
+   ],
+   "lowest_kept": [
+    {
+     "name": "Nausori Highlands",
+     "views": 1372,
+     "counted_sources": 0
+    },
+    {
+     "name": "Sigatoka",
+     "views": 6644,
+     "counted_sources": 0
+    },
+    {
+     "name": "Wailoaloa Beach",
+     "views": 0,
+     "counted_sources": 1
+    },
+    {
+     "name": "Biausevu Waterfalls",
+     "views": 0,
+     "counted_sources": 1
+    },
+    {
+     "name": "Denarau Island",
+     "views": 5479,
+     "counted_sources": 1
+    }
+   ],
+   "stronger_left_out": [
+    {
+     "name": "Big Bula Waterpark",
+     "region": "fiji-viti-levu-west",
+     "views": 0,
+     "counted_sources": 2,
+     "verdict": "review",
+     "reason": "Wikivoyage and Tourism Fiji name a ticketed water park, a half-day permanent visit. Against: Denarau Island is already kept partly for this waterpark, and the Wikivoyage listing dates from 2017, so current opening is unverified."
+    },
+    {
+     "name": "Botanical Gardens",
+     "region": "fiji-viti-levu-west",
+     "views": 60227,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "One counted source (Wikivoyage Lautoka) and a short town-garden visit; its page views are the generic \"Botanical garden\" article and count as 0."
+    },
+    {
+     "name": "Hot Glass Fiji",
+     "region": "fiji-viti-levu-west",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Named by Wikivoyage Sigatoka (Do) and Tourism Fiji Coral Coast; a visitor can watch glassblowing at a permanent studio."
+    },
+    {
+     "name": "Ecotrax",
+     "region": "fiji-viti-levu-west",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "review",
+     "reason": "Named by Lonely Planet and Tourism Fiji; a rail bike ride on an old sugarcane line where the ride is the attraction."
+    },
+    {
+     "name": "Ba",
+     "region": "fiji-viti-levu-west",
+     "views": 6760,
+     "counted_sources": 0,
+     "verdict": "review",
+     "reason": "Named as a town by Wikivoyage Viti Levu (Cities list); arguable town draw (market, mosque) described only by uncounted guides."
+    }
+   ],
+   "strongest_outsiders": [
+    {
+     "name": "Navala",
+     "views": 2132,
+     "counted_sources": 3
+    },
+    {
+     "name": "Koroyanitu National Heritage Park",
+     "views": 810,
+     "counted_sources": 3
+    },
+    {
+     "name": "Mount Batilamu Trail",
+     "views": 0,
+     "counted_sources": 3
+    },
+    {
+     "name": "Lautoka",
+     "views": 23877,
+     "counted_sources": 1
+    }
+   ],
+   "benchmark": "not applicable (NZ only)"
+  },
+  "fiji-yasawas": {
+   "inside_destinations": 7,
+   "standalone": 0,
+   "new_destinations": [
+    "yasawa-islands"
+   ],
+   "lowest_kept": [
+    {
+     "name": "Kuata",
+     "views": 793,
+     "counted_sources": 0
+    },
+    {
+     "name": "Naviti",
+     "views": 924,
+     "counted_sources": 0
+    },
+    {
+     "name": "Nacula",
+     "views": 1803,
+     "counted_sources": 0
+    },
+    {
+     "name": "Manta Ray Snorkelling Channels, Drawaqa and Naviti",
+     "views": 0,
+     "counted_sources": 1
+    },
+    {
+     "name": "Waya Island",
+     "views": 1987,
+     "counted_sources": 1
+    }
+   ],
+   "stronger_left_out": [
+    {
+     "name": "Tavewa",
+     "region": "fiji-yasawas",
+     "views": 951,
+     "counted_sources": 0,
+     "verdict": "review",
+     "reason": "Named by Lonely Planet (itinerary stop), Rough Guides and Wikivoyage, but none names something to see or do on the island itself."
+    }
+   ],
+   "strongest_outsiders": [],
+   "benchmark": "not applicable (NZ only)"
+  },
+  "region-fiji-kadavu": {
+   "inside_destinations": 0,
+   "standalone": 0,
+   "new_destinations": [],
+   "lowest_kept": [],
+   "stronger_left_out": [
+    {
+     "name": "Matava Eco Adventure Resort",
+     "region": "region-fiji-kadavu",
+     "views": 0,
+     "counted_sources": 2,
+     "verdict": "reject",
+     "reason": "Resort/operator, not a spot."
+    },
+    {
+     "name": "Namalata Bay",
+     "region": "region-fiji-kadavu",
+     "views": 0,
+     "counted_sources": 2,
+     "verdict": "reject",
+     "reason": "Not a distinct draw: both sources point to Namuana village or Namalata Reef, which are judged separately, not to anything at the bay itself."
+    },
+    {
+     "name": "Naiqoro Passage",
+     "region": "region-fiji-kadavu",
+     "views": 216,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Part of a larger spot: a drift-dive passage of the Great Astrolabe Reef, which is kept."
+    },
+    {
+     "name": "Alacrity Rocks",
+     "region": "region-fiji-kadavu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Part of a larger spot: a dive site on the Great Astrolabe Reef."
+    },
+    {
+     "name": "Manta Reef",
+     "region": "region-fiji-kadavu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Part of a larger spot: a resort dive site on the Great Astrolabe Reef, seasonal manta trips."
+    },
+    {
+     "name": "Dravuni Island",
+     "region": "region-fiji-kadavu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Not a distinct draw: duplicate of the Dravuni candidate, which is kept."
+    },
+    {
+     "name": "Kokomo Private Island",
+     "region": "region-fiji-kadavu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Resort/operator, not a spot; private island."
+    },
+    {
+     "name": "Papageno Resort",
+     "region": "region-fiji-kadavu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "accommodation"
+    },
+    {
+     "name": "Oneta Resort",
+     "region": "region-fiji-kadavu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "accommodation"
+    },
+    {
+     "name": "Tamarillo Active Travel",
+     "region": "region-fiji-kadavu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Tour operator, not a place (A spot is a place)."
+    },
+    {
+     "name": "Matana Beach",
+     "region": "region-fiji-kadavu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Sources name Matana Beach Resort (now described as old), not a beach to visit."
+    },
+    {
+     "name": "Tavuki Bay",
+     "region": "region-fiji-kadavu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "No visitor draw: Rough Guides mentions it only for 19th-century whalers."
+    },
+    {
+     "name": "Galoa Harbour",
+     "region": "region-fiji-kadavu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "No visitor draw: Rough Guides mentions it as trade history and as where the reef ends."
+    },
+    {
+     "name": "Kadavu Island",
+     "region": "region-fiji-kadavu",
+     "views": 6199,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Duplicate of \"Kadavu\" (merged: its wiki title, coordinates and views moved there)."
+    },
+    {
+     "name": "Beqa",
+     "region": "region-fiji-kadavu",
+     "views": 3025,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Not a distinct draw: exact duplicate of Beqa Island (same article and coordinates), which is kept."
+    },
+    {
+     "name": "Kadavu Province",
+     "region": "region-fiji-kadavu",
+     "views": 2475,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Fails \"a distinct draw\": an administrative province, not a place to visit."
+    },
+    {
+     "name": "Vunisea Airport",
+     "region": "region-fiji-kadavu",
+     "views": 1147,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Fails \"a visitor can do or see something\": a transport facility; Wikivoyage lists it only under Get in."
+    },
+    {
+     "name": "Kadavu Group",
+     "region": "region-fiji-kadavu",
+     "views": 965,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Fails \"a distinct draw\": an archipelago label covering the islands judged separately."
+    },
+    {
+     "name": "Viti Levu Group",
+     "region": "region-fiji-kadavu",
+     "views": 872,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Fails \"a distinct draw\": an archipelago grouping, not a place visitors go to."
+    }
+   ],
+   "strongest_outsiders": [],
+   "benchmark": "not applicable (NZ only)"
+  },
+  "region-fiji-late": {
+   "inside_destinations": 0,
+   "standalone": 0,
+   "new_destinations": [],
+   "lowest_kept": [],
+   "stronger_left_out": [
+    {
+     "name": "Vuna Blowholes",
+     "region": "region-fiji-late",
+     "views": 0,
+     "counted_sources": 2,
+     "verdict": "reject",
+     "reason": "Southern Taveuni blowholes, treated as the site already in review as Warrior Burial Cave/Southcape Blowholes (identity inferred). If so, Tourism Fiji and Fiji Guide give that entry further counted sources and it could be upgraded to keep."
+    },
+    {
+     "name": "Naveria Heights",
+     "region": "region-fiji-late",
+     "views": 0,
+     "counted_sources": 2,
+     "verdict": "reject",
+     "reason": "Naveria Heights Lodge, which runs guided hikes; no separate named lookout or trail found. Against rejecting: Tourism Fiji and Fiji Pocket Guide name its hikes."
+    },
+    {
+     "name": "Sailors Beach",
+     "region": "region-fiji-late",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "The name is a beach resort at Newtown, Nadi (its own site, sailorsbeachfiji.com), on the Wailoaloa beachfront already kept. Against rejecting: Tourism Fiji gives it a place page."
+    },
+    {
+     "name": "Port Denarau Marina",
+     "region": "region-fiji-late",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "A marina and shopping mall (Tourism Fiji titles the page marina shopping); part of Denarau Island. It is also the ferry departure point, which is not a spot."
+    },
+    {
+     "name": "Bulaccino Organic Farm",
+     "region": "region-fiji-late",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "A coffee company farm tour named by Tourism Fiji only. Against rejecting: the farm can be toured."
+    },
+    {
+     "name": "Terratrek waterfall tour",
+     "region": "region-fiji-late",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "A guided tour product, not a named place."
+    },
+    {
+     "name": "Waitika Bee Farm",
+     "region": "region-fiji-late",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "A commercial farm tour named by Tourism Fiji only. Against rejecting: a farm that can be visited."
+    },
+    {
+     "name": "Bligh Waters",
+     "region": "region-fiji-late",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "A broad stretch of sea used as a dive-region name; its visited dive draw is the Vatu-i-Ra Passage already in review."
+    },
+    {
+     "name": "Wainibau Waterfall",
+     "region": "region-fiji-late",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "The waterfall at the end of the kept Lavena Coastal Walk. Against rejecting: Tourism Fiji lists it among the best waterfalls."
+    },
+    {
+     "name": "Somosomo Strait",
+     "region": "region-fiji-late",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "A strait whose dive draw is Rainbow Reef, already kept."
+    },
+    {
+     "name": "Beach Street, Levuka",
+     "region": "region-fiji-late",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Levuka's main street; the town is kept for its streetscape."
+    },
+    {
+     "name": "Mission Hill, Levuka",
+     "region": "region-fiji-late",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "The hill reached by the 199 Steps, already kept."
+    },
+    {
+     "name": "Masonic Lodge, Levuka",
+     "region": "region-fiji-late",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Same ruin as Levuka Masonic Temple, already in review."
+    }
+   ],
+   "strongest_outsiders": [],
+   "benchmark": "not applicable (NZ only)"
+  },
+  "region-fiji-lau": {
+   "inside_destinations": 0,
+   "standalone": 0,
+   "new_destinations": [],
+   "lowest_kept": [],
+   "stronger_left_out": [
+    {
+     "name": "Moala Group",
+     "region": "region-fiji-lau",
+     "views": 255,
+     "counted_sources": 2,
+     "verdict": "reject",
+     "reason": "A grouping of three islands, not a distinct spot (test 3); Rough Guides and Fiji Pocket Guide describe geography and homestays but name nothing to see or do on the group as such (test 2)."
+    },
+    {
+     "name": "Kabara",
+     "region": "region-fiji-lau",
+     "views": 854,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "The only counted source (Rough Guides) cites Kabara for its woodcarvers, whose work it says to buy in Suva and Nadi; it does not name the island as somewhere to go (tests 1 and 2)."
+    },
+    {
+     "name": "Vale ni Bose",
+     "region": "region-fiji-lau",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Part of a larger spot (test 3): the cathedral cave of the Bay of Islands, which both guides describe as part of the bay."
+    },
+    {
+     "name": "Mago Island",
+     "region": "region-fiji-lau",
+     "views": 17665,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "No counted visitor source names it (test 1): Wikipedia only; not found on the Fiji Pocket Guide, Rough Guides, Wikivoyage Lau or fiji.travel pages read; no visitor activity or access is described (test 2). It is a privately owned island (test 2)."
+    },
+    {
+     "name": "Lau Islands",
+     "region": "region-fiji-lau",
+     "views": 10936,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Not a single place to go (test 3): an archipelago of about 100 islands, which contains the separately judged spots."
+    },
+    {
+     "name": "Ono-i-Lau",
+     "region": "region-fiji-lau",
+     "views": 6114,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "No counted visitor source names it (test 1): Wikipedia only; not found on the Fiji Pocket Guide, Rough Guides, Wikivoyage Lau or fiji.travel pages read; no visitor activity or access is described (test 2)."
+    },
+    {
+     "name": "Kaibu",
+     "region": "region-fiji-lau",
+     "views": 5244,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Private resort island with controlled access (test 2: private land; resorts are not spots); the Fiji Pocket Guide yachting page names it only as the location of Vatuvara Private Islands resort."
+    },
+    {
+     "name": "Vatu Vara",
+     "region": "region-fiji-lau",
+     "views": 4541,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Not open to the public in the sense of test 2: a private island where landing needs a caretaker's permission; one counted source only, as an example of a yacht anchorage beach."
+    },
+    {
+     "name": "Lau Province",
+     "region": "region-fiji-lau",
+     "views": 4155,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Not a single place to go (test 3): an administrative province, which contains the separately judged spots."
+    },
+    {
+     "name": "Totoya",
+     "region": "region-fiji-lau",
+     "views": 3106,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "No counted visitor source names it (test 1): Wikipedia only; not found on the Fiji Pocket Guide, Rough Guides, Wikivoyage Lau or fiji.travel pages read; no visitor activity or access is described (test 2)."
+    },
+    {
+     "name": "Lomaloma",
+     "region": "region-fiji-lau",
+     "views": 2141,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Village named by the guides only as the walk start and the government station for anchoring permits, not as somewhere to see (tests 1 and 2)."
+    },
+    {
+     "name": "Olorua",
+     "region": "region-fiji-lau",
+     "views": 2059,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "No counted visitor source names it (test 1): Wikipedia only; not found on the Fiji Pocket Guide, Rough Guides, Wikivoyage Lau or fiji.travel pages read; no visitor activity or access is described (test 2)."
+    },
+    {
+     "name": "Vatoa",
+     "region": "region-fiji-lau",
+     "views": 1803,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "No visitor source names it as somewhere to go (test 1): Rough Guides mentions Vatoa only as history (Cook charted it in 1774); nothing to see or do is described."
+    },
+    {
+     "name": "Sawana",
+     "region": "region-fiji-lau",
+     "views": 1036,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "No counted visitor source names it (test 1): Wikipedia only; not found on the Fiji Pocket Guide, Rough Guides, Wikivoyage Lau or fiji.travel pages read; no visitor activity or access is described (test 2)."
+    },
+    {
+     "name": "Kanacea",
+     "region": "region-fiji-lau",
+     "views": 991,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "No counted visitor source names it (test 1): Wikipedia only; not found on the Fiji Pocket Guide, Rough Guides, Wikivoyage Lau or fiji.travel pages read; no visitor activity or access is described (test 2)."
+    },
+    {
+     "name": "Moala Islands",
+     "region": "region-fiji-lau",
+     "views": 830,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Not a single place to go (test 3): an island sub-group, which contains the separately judged spots."
+    },
+    {
+     "name": "Cicia Airport",
+     "region": "region-fiji-lau",
+     "views": 799,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Airports are not spots: a way of getting there, not a place to see or do something (\"A spot is a place\"); only Wikipedia names it."
+    }
+   ],
+   "strongest_outsiders": [],
+   "benchmark": "not applicable (NZ only)"
+  },
+  "region-fiji-lomaiviti": {
+   "inside_destinations": 0,
+   "standalone": 0,
+   "new_destinations": [],
+   "lowest_kept": [],
+   "stronger_left_out": [
+    {
+     "name": "Wakaya Island",
+     "region": "region-fiji-lomaiviti",
+     "views": 6579,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Private island: Frommer's says the only way to visit is to stay at The Wakaya Club, so it is not open to the public (fails rule 2)."
+    },
+    {
+     "name": "Lovoni",
+     "region": "region-fiji-lomaiviti",
+     "views": 913,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Duplicate of \"Lovoni Village\" (merged: its wiki title, coordinates and views moved there)."
+    },
+    {
+     "name": "Levuka Town Hall",
+     "region": "region-fiji-lomaiviti",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "a civic building seen from the pavement"
+    },
+    {
+     "name": "Levuka Public School",
+     "region": "region-fiji-lomaiviti",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "a civic building seen from the pavement"
+    },
+    {
+     "name": "Royal Hotel Levuka",
+     "region": "region-fiji-lomaiviti",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "accommodation"
+    },
+    {
+     "name": "Queen Victoria Memorial Hall",
+     "region": "region-fiji-lomaiviti",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "a minor memorial"
+    },
+    {
+     "name": "Marist Convent School",
+     "region": "region-fiji-lomaiviti",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "A school building seen from outside (rule 2); one counted source."
+    },
+    {
+     "name": "War Memorial, Niukaube Hill",
+     "region": "region-fiji-lomaiviti",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "a minor memorial"
+    },
+    {
+     "name": "Snake Island (Caqalai)",
+     "region": "region-fiji-lomaiviti",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Part of Caqalai Island: waded to from it at low tide (rule 3)."
+    },
+    {
+     "name": "Koro Airport",
+     "region": "region-fiji-lomaiviti",
+     "views": 1702,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Transport infrastructure, not a place a visitor goes to see or do something; no visitor source names it as a sight."
+    },
+    {
+     "name": "Lomaiviti Islands",
+     "region": "region-fiji-lomaiviti",
+     "views": 1573,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "An island group, not a single place to visit (rule 3); its islands are judged individually."
+    },
+    {
+     "name": "Moturiki",
+     "region": "region-fiji-lomaiviti",
+     "views": 1511,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Duplicate of \"Moturiki Island\" (merged: its wiki title, coordinates and views moved there)."
+    },
+    {
+     "name": "Lomaiviti Province",
+     "region": "region-fiji-lomaiviti",
+     "views": 1292,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Administrative division, not a visitor place."
+    },
+    {
+     "name": "Nairai",
+     "region": "region-fiji-lomaiviti",
+     "views": 1011,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "No visitor source names anything to see or do; Wikivoyage only lists it as a 'native island, resort under construction'."
+    },
+    {
+     "name": "Levuka Airfield",
+     "region": "region-fiji-lomaiviti",
+     "views": 933,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Transport infrastructure, not a place a visitor goes to see or do something; no visitor source names it as a sight."
+    },
+    {
+     "name": "Batiki",
+     "region": "region-fiji-lomaiviti",
+     "views": 815,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "No source names anything to see or do: only a one-line region-list entry on Wikivoyage ('stunning picturesque island'), no See/Do, agency or guidebook listing."
+    }
+   ],
+   "strongest_outsiders": [],
+   "benchmark": "not applicable (NZ only)"
+  },
+  "region-fiji-mamanucas": {
+   "inside_destinations": 0,
+   "standalone": 0,
+   "new_destinations": [],
+   "lowest_kept": [],
+   "stronger_left_out": [
+    {
+     "name": "Mamanuca Islands",
+     "region": "region-fiji-mamanucas",
+     "views": 64711,
+     "counted_sources": 3,
+     "verdict": "reject",
+     "reason": "Rule 3 (distinct draw): the name of the whole island group, containing the individual island spots; not a single place to visit."
+    },
+    {
+     "name": "Namotu Island",
+     "region": "region-fiji-mamanucas",
+     "views": 0,
+     "counted_sources": 2,
+     "verdict": "reject",
+     "reason": "Rule 2: private surf-resort island; the source (Rough Guides, one publisher) names it for reef surfing by boat, not a visit to the island."
+    },
+    {
+     "name": "Tavarua Island",
+     "region": "region-fiji-mamanucas",
+     "views": 16905,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Rule 2: private surf-resort island; rule 3: its surfing is the Cloudbreak spot, and it duplicates the Tavarua entry."
+    },
+    {
+     "name": "Mystery Island",
+     "region": "region-fiji-mamanucas",
+     "views": 7125,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Rule 2: leased by Captain Cook Cruises as a picnic stop for its own multi-day cruise passengers; not open to other visitors."
+    },
+    {
+     "name": "Matamanoa",
+     "region": "region-fiji-mamanucas",
+     "views": 1498,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Rule 2: a single adults-only private resort; no visitor source names a day visit."
+    },
+    {
+     "name": "Navini",
+     "region": "region-fiji-mamanucas",
+     "views": 417,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Rule 2: private resort island whose own site states a no day-tripper policy."
+    },
+    {
+     "name": "Mana Island Resort",
+     "region": "region-fiji-mamanucas",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "accommodation"
+    },
+    {
+     "name": "Ocean Sailing",
+     "region": "region-fiji-mamanucas",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "'A spot is a place': a sailing cruise (Seaspray) is an operator; its destinations Monuriki and Yanuya are judged on their own."
+    },
+    {
+     "name": "Yaro Village",
+     "region": "region-fiji-mamanucas",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Rule 3 (distinct draw): a village on Malolo Island named only in passing (Rough Guides), with nothing for a visitor to do stated (rule 2)."
+    },
+    {
+     "name": "Musket Cove Island",
+     "region": "region-fiji-mamanucas",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Rule 3 (distinct draw): Musket Cove is the marina resort on Malolo Lailai, judged under that island."
+    },
+    {
+     "name": "Mamanuca-i-Cake Group",
+     "region": "region-fiji-mamanucas",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Rule 3 (distinct draw): an island-group name covering private resort islands, not a single spot."
+    },
+    {
+     "name": "Gotham City Dive Site",
+     "region": "region-fiji-mamanucas",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Rule 3 (distinct draw): a lesser dive site in the Mana reef cluster, named in one sentence after Supermarket."
+    },
+    {
+     "name": "Barrel Head Dive Site",
+     "region": "region-fiji-mamanucas",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Rule 3 (distinct draw): a lesser dive site in the Mana reef cluster, named in one sentence after Supermarket."
+    },
+    {
+     "name": "Tavarua",
+     "region": "region-fiji-mamanucas",
+     "views": 16905,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Rule 2: private surf-resort island; surfing off it is covered by Cloudbreak (rule 3)."
+    },
+    {
+     "name": "Malolo",
+     "region": "region-fiji-mamanucas",
+     "views": 4787,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Rule 3 (distinct draw): same island as Malolo Island, judged under that name."
+    },
+    {
+     "name": "Mana Island Airport",
+     "region": "region-fiji-mamanucas",
+     "views": 1745,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Rule 1: only Wikipedia (and at most a bare island-name list) names it; no visitor source names it as somewhere to go. Rule 2: an airstrip with no scheduled flights, nothing to see or do."
+    },
+    {
+     "name": "Tavua Island",
+     "region": "region-fiji-mamanucas",
+     "views": 1418,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Rule 1: only Wikipedia (and at most a bare island-name list) names it; no visitor source names it as somewhere to go. Rule 2: nothing named to do."
+    },
+    {
+     "name": "Monu Island",
+     "region": "region-fiji-mamanucas",
+     "views": 1320,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Rule 1: only Wikipedia (and at most a bare island-name list) names it; no visitor source names it as somewhere to go. Rule 2: uninhabited, no named activity."
+    },
+    {
+     "name": "Kadavulailai",
+     "region": "region-fiji-mamanucas",
+     "views": 1283,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Rule 3 (distinct draw): the Wikipedia article is Bounty Island under its Fijian name, already judged as Bounty Island."
+    },
+    {
+     "name": "Namotu",
+     "region": "region-fiji-mamanucas",
+     "views": 1154,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Rule 2: private surf resort island; duplicate of Namotu Island."
+    }
+   ],
+   "strongest_outsiders": [],
+   "benchmark": "not applicable (NZ only)"
+  },
+  "region-fiji-rotuma": {
+   "inside_destinations": 0,
+   "standalone": 0,
+   "new_destinations": [],
+   "lowest_kept": [],
+   "stronger_left_out": [
+    {
+     "name": "Rotuma Day",
+     "region": "region-fiji-rotuma",
+     "views": 997,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "An annual event, not a place (rule 4)."
+    },
+    {
+     "name": "Ituʻtiʻu",
+     "region": "region-fiji-rotuma",
+     "views": 1622,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Administrative district, not a visitor draw."
+    },
+    {
+     "name": "Rotuma Airport",
+     "region": "region-fiji-rotuma",
+     "views": 1524,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Transport infrastructure; nothing to see or do."
+    },
+    {
+     "name": "Rotuma Group",
+     "region": "region-fiji-rotuma",
+     "views": 1228,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "An archipelago label, not a place to go."
+    },
+    {
+     "name": "Uea",
+     "region": "region-fiji-rotuma",
+     "views": 1044,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "No visitor activity named: Lonely Planet mentions it only as a high rocky seabird island."
+    }
+   ],
+   "strongest_outsiders": [],
+   "benchmark": "not applicable (NZ only)"
+  },
+  "region-fiji-vanua-levu": {
+   "inside_destinations": 0,
+   "standalone": 0,
+   "new_destinations": [],
+   "lowest_kept": [],
+   "stronger_left_out": [
+    {
+     "name": "Yadua Taba",
+     "region": "region-fiji-vanua-levu",
+     "views": 896,
+     "counted_sources": 2,
+     "verdict": "reject",
+     "reason": "Rule 2: Rough Guides says the only way to visit is on a scientific research project."
+    },
+    {
+     "name": "Vanilla Plantations, Savusavu",
+     "region": "region-fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 2,
+     "verdict": "reject",
+     "reason": "A tour is not a spot: no named plantation or fixed place, only operator-run visits."
+    },
+    {
+     "name": "Nakanacagi Bat Sanctuary",
+     "region": "region-fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 2,
+     "verdict": "reject",
+     "reason": "Rule 2: the National Trust states it is not open to recreational visitors."
+    },
+    {
+     "name": "Naqara",
+     "region": "region-fiji-vanua-levu",
+     "views": 8793,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Rule 2: a trade centre; shops only, nothing named to see or do."
+    },
+    {
+     "name": "Somosomo",
+     "region": "region-fiji-vanua-levu",
+     "views": 1592,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Rule 2: Rough Guides gives a chiefly village and a war canoe of which no trace remains; nothing to see."
+    },
+    {
+     "name": "Cobia Island",
+     "region": "region-fiji-vanua-levu",
+     "views": 563,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Rule 3: part of the Ringgold Islands entry (the island the cruise lands on)."
+    },
+    {
+     "name": "Buca Bay",
+     "region": "region-fiji-vanua-levu",
+     "views": 339,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Rule 2: Rough Guides names it only as where the road ends and the Taveuni ferry leaves nearby; nothing to do at the bay itself."
+    },
+    {
+     "name": "Des Veaux Peak",
+     "region": "region-fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Rule 3: duplicate of De Voeux Peak (Wikivoyage spelling of the same summit)."
+    },
+    {
+     "name": "Vidawa Ruins",
+     "region": "region-fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Rule 3: the same guided hike as Vidawa Rainforest Hike (its destination)."
+    },
+    {
+     "name": "Naselesele Point",
+     "region": "region-fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Rule 2: Rough Guides uses it only as a landmark for the Matei settlement; nothing to do there."
+    },
+    {
+     "name": "Nuku Atoll",
+     "region": "region-fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Rule 3: described by Rough Guides within the Ringgold Islands entry, with no access of its own."
+    },
+    {
+     "name": "Copra Shed Marina",
+     "region": "region-fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Rule 2: a commercial complex of cafe and offices; a plain venue, one source."
+    },
+    {
+     "name": "Natuvu Landing",
+     "region": "region-fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "A ferry landing: the way there, not a place to visit."
+    },
+    {
+     "name": "Waisali Rainforest Reserve",
+     "region": "region-fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Rule 2: closed; the National Trust page says CURRENTLY CLOSED UNTIL FURTHER NOTICE."
+    },
+    {
+     "name": "Bua Bay",
+     "region": "region-fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Rule 2: Rough Guides gives only sandalwood-trade history; nothing to see at the bay."
+    },
+    {
+     "name": "Krishna Lele Festival (Savusavu)",
+     "region": "region-fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "an event, not a permanent place"
+    },
+    {
+     "name": "Savusavu Festival Week",
+     "region": "region-fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "an event, not a permanent place"
+    },
+    {
+     "name": "Planters Club Savusavu",
+     "region": "region-fiji-vanua-levu",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Rule 2: a bar; venues that are only a bar are not spots."
+    },
+    {
+     "name": "Vanua Levu",
+     "region": "region-fiji-vanua-levu",
+     "views": 20034,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Rule 3: the whole island is the container of the listed spots, not a distinct spot."
+    },
+    {
+     "name": "Taveuni",
+     "region": "region-fiji-vanua-levu",
+     "views": 14831,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Rule 3: the whole island is the container of the listed spots, not a distinct spot."
+    },
+    {
+     "name": "Macuata Province",
+     "region": "region-fiji-vanua-levu",
+     "views": 3958,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Rule 2/3: a province; an administrative or geographic label, nothing to visit as a spot, and no counted source."
+    },
+    {
+     "name": "Cakaudrove Province",
+     "region": "region-fiji-vanua-levu",
+     "views": 3645,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Rule 2/3: a province; an administrative or geographic label, nothing to visit as a spot, and no counted source."
+    },
+    {
+     "name": "Qamea",
+     "region": "region-fiji-vanua-levu",
+     "views": 3554,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Rule 1: no counted source found (no Wikivoyage page; only resort and blog pages, and a fiji.travel resort listing)."
+    },
+    {
+     "name": "Tovata",
+     "region": "region-fiji-vanua-levu",
+     "views": 2516,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Rule 2/3: a chiefly confederacy; an administrative or geographic label, nothing to visit as a spot, and no counted source."
+    },
+    {
+     "name": "Bua Province",
+     "region": "region-fiji-vanua-levu",
+     "views": 2512,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Rule 2/3: a province; an administrative or geographic label, nothing to visit as a spot, and no counted source."
+    },
+    {
+     "name": "Savusavu Airport",
+     "region": "region-fiji-vanua-levu",
+     "views": 2013,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Airport: not a spot (a place is not the way you get there); no counted source."
+    },
+    {
+     "name": "Matei Airport",
+     "region": "region-fiji-vanua-levu",
+     "views": 2006,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Airport: not a spot (a place is not the way you get there); no counted source."
+    },
+    {
+     "name": "Labasa Airport",
+     "region": "region-fiji-vanua-levu",
+     "views": 1864,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Airport: not a spot (a place is not the way you get there); no counted source."
+    },
+    {
+     "name": "Naitaba",
+     "region": "region-fiji-vanua-levu",
+     "views": 1654,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Rule 2: private island, no public access; no counted source."
+    },
+    {
+     "name": "Matagi Island",
+     "region": "region-fiji-vanua-levu",
+     "views": 1100,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Rule 2: private resort island (resorts are not spots); no counted source."
+    },
+    {
+     "name": "Seaqaqa",
+     "region": "region-fiji-vanua-levu",
+     "views": 956,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Rule 1: only Wikipedia/OSM/register listing; no counted visitor source found on re-look (Wikivoyage, Rough Guides, fiji.travel pages)."
+    },
+    {
+     "name": "Yadua Tabu",
+     "region": "region-fiji-vanua-levu",
+     "views": 896,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Rule 2/3: duplicate spelling of Yadua Taba, which is closed to all but research visits."
+    },
+    {
+     "name": "Mount Nasorolevu",
+     "region": "region-fiji-vanua-levu",
+     "views": 809,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Rule 1: only Wikipedia/OSM/register listing; no counted visitor source found on re-look (Wikivoyage, Rough Guides, fiji.travel pages)."
+    }
+   ],
+   "strongest_outsiders": [],
+   "benchmark": "not applicable (NZ only)"
+  },
+  "region-fiji-viti-levu-central": {
+   "inside_destinations": 0,
+   "standalone": 0,
+   "new_destinations": [],
+   "lowest_kept": [],
+   "stronger_left_out": [
+    {
+     "name": "Sovi Basin",
+     "region": "region-fiji-viti-levu-central",
+     "views": 700,
+     "counted_sources": 2,
+     "verdict": "reject",
+     "reason": "Closed to visitors: the National Trust page states the Sovi Basin is not open to recreational visitors (research permits only)."
+    },
+    {
+     "name": "Dolphin Island",
+     "region": "region-fiji-viti-levu-central",
+     "views": 354,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Private-island accommodation: resorts are not spots."
+    },
+    {
+     "name": "Natovi Landing",
+     "region": "region-fiji-viti-levu-central",
+     "views": 150,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Ferry landing: a transfer point, the places it sails to are the spots."
+    },
+    {
+     "name": "Beqa Adventure Divers",
+     "region": "region-fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "An operator is not a spot; the places it dives (Beqa Lagoon, Shark Reef) are judged on their own."
+    },
+    {
+     "name": "Jetski Safari Fiji",
+     "region": "region-fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "An operator or tour is not a spot; single Wikivoyage listing with a dead link."
+    },
+    {
+     "name": "Jungle Skirmish",
+     "region": "region-fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "A commercial laser-tag activity business, not a place; one Wikivoyage listing."
+    },
+    {
+     "name": "The Pearl Championship Golf Course and Country Club",
+     "region": "region-fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Resort facility, not a distinct draw: the golf course of The Pearl resort; one Wikivoyage listing with a dead link."
+    },
+    {
+     "name": "Zip Line Pacific Harbour",
+     "region": "region-fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "An operator or activity business is not a spot; one Wikivoyage listing."
+    },
+    {
+     "name": "Ratu Sukuna Park",
+     "region": "region-fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Ordinary waterfront park; Rough Guides names it only for the evening BBQ stalls and as a turn on the walking tour."
+    },
+    {
+     "name": "Laxmi Hindu Temple",
+     "region": "region-fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Local temple seen in passing on a walking tour; nothing named to see or do."
+    },
+    {
+     "name": "Mariamma Hindu Temple",
+     "region": "region-fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Its only named draw is the yearly August fire-walking ceremony (an event); the temple itself has nothing named for visitors."
+    },
+    {
+     "name": "Toberua Island",
+     "region": "region-fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "A private resort island: resorts are not spots."
+    },
+    {
+     "name": "Lalati Village",
+     "region": "region-fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Rough Guides names it only as a reference point under a mountain and as a resort; no village visit is described."
+    },
+    {
+     "name": "Davui Island",
+     "region": "region-fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Private-island resort: resorts are not spots (Fiji Journal says it is not a general public beach)."
+    },
+    {
+     "name": "Lomanisue Beach",
+     "region": "region-fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Part of a larger spot: it is the east beach of Nananu-i-Ra, which is its own candidate."
+    },
+    {
+     "name": "Ellington Wharf",
+     "region": "region-fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Boat departure point for Nananu-i-Ra: a transfer point, not a draw."
+    },
+    {
+     "name": "Nakauvadra Range",
+     "region": "region-fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Mountains seen from the road with no access or activity named; the view is covered by Viti Levu Bay."
+    },
+    {
+     "name": "Waisali Rainforest",
+     "region": "region-fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Closed to visitors: the National Trust page says currently closed until further notice. (The same page places it on Vanua Levu, so it is also mis-filed in this region.)"
+    },
+    {
+     "name": "Kings Road",
+     "region": "region-fiji-viti-levu-central",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "A through road, not a place to stop."
+    },
+    {
+     "name": "HFC Bank Stadium",
+     "region": "region-fiji-viti-levu-central",
+     "views": 23270,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Sports stadium; visits depend on fixtures (events) and no visitor source lists it as a sight."
+    },
+    {
+     "name": "Rewa Province",
+     "region": "region-fiji-viti-levu-central",
+     "views": 5409,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Administrative province, not a place to visit."
+    },
+    {
+     "name": "WG Friendship Plaza Suva",
+     "region": "region-fiji-viti-levu-central",
+     "views": 5061,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "A commercial building project, nothing for a visitor to see or do; no visitor source."
+    },
+    {
+     "name": "Ra Province",
+     "region": "region-fiji-viti-levu-central",
+     "views": 4411,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Administrative province, not a place to visit."
+    },
+    {
+     "name": "Naitasiri Province",
+     "region": "region-fiji-viti-levu-central",
+     "views": 4197,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Administrative province, not a place to visit."
+    },
+    {
+     "name": "Tailevu Province",
+     "region": "region-fiji-viti-levu-central",
+     "views": 3995,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Administrative province, not a place to visit."
+    },
+    {
+     "name": "Nasinu",
+     "region": "region-fiji-viti-levu-central",
+     "views": 3976,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Residential municipality, no visitor source."
+    },
+    {
+     "name": "Nananu-i-Cake",
+     "region": "region-fiji-viti-levu-central",
+     "views": 3377,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "No counted visitor source names it as somewhere to go."
+    },
+    {
+     "name": "Government House, Suva",
+     "region": "region-fiji-viti-levu-central",
+     "views": 2970,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Presidential residence, closed to the public and seen only from the road on the Rough Guides walking tour."
+    },
+    {
+     "name": "Reserve Bank of Fiji",
+     "region": "region-fiji-viti-levu-central",
+     "views": 2725,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "An institution; office building with no public visit."
+    },
+    {
+     "name": "Grand Pacific Hotel",
+     "region": "region-fiji-viti-levu-central",
+     "views": 2566,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "accommodation"
+    },
+    {
+     "name": "Marist Brothers High School, Fiji",
+     "region": "region-fiji-viti-levu-central",
+     "views": 2531,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "A school: closed to visitors, no counted source."
+    },
+    {
+     "name": "Rakiraki District",
+     "region": "region-fiji-viti-levu-central",
+     "views": 2258,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Administrative district, not a place to visit."
+    },
+    {
+     "name": "Government Buildings, Suva",
+     "region": "region-fiji-viti-levu-central",
+     "views": 2178,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Exterior-only civic building (working government complex); Fiji Journal warns not to assume public entry."
+    },
+    {
+     "name": "Suva Grammar School",
+     "region": "region-fiji-viti-levu-central",
+     "views": 2054,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "A school: closed to visitors, no visitor source."
+    },
+    {
+     "name": "Lami, Fiji",
+     "region": "region-fiji-viti-levu-central",
+     "views": 1924,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Suburb/town with no draw of its own; its cultural centre is a separate candidate."
+    },
+    {
+     "name": "Namosi Province",
+     "region": "region-fiji-viti-levu-central",
+     "views": 1869,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Administrative province, not a place; the Namosi Highlands are judged separately."
+    },
+    {
+     "name": "Burebasaga",
+     "region": "region-fiji-viti-levu-central",
+     "views": 1709,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "A chiefly confederacy, not a place; no visitor source."
+    },
+    {
+     "name": "Nukulau",
+     "region": "region-fiji-viti-levu-central",
+     "views": 1524,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Duplicate of the candidate \"Nukulau Island\" (same islet)."
+    },
+    {
+     "name": "Colonial War Memorial Hospital",
+     "region": "region-fiji-viti-levu-central",
+     "views": 1500,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "a civic building seen from the pavement"
+    },
+    {
+     "name": "Suva Fiji Temple",
+     "region": "region-fiji-viti-levu-central",
+     "views": 1430,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Latter-day Saints temple: not open to the general public, no visitor source."
+    },
+    {
+     "name": "Wailoa Hydro Power Station",
+     "region": "region-fiji-viti-levu-central",
+     "views": 1300,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Power station, not open to visitors, no visitor source."
+    },
+    {
+     "name": "Vodafone Arena",
+     "region": "region-fiji-viti-levu-central",
+     "views": 1178,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Indoor sports and events arena; only events, no visitor source."
+    },
+    {
+     "name": "Suva-Nausori corridor",
+     "region": "region-fiji-viti-levu-central",
+     "views": 1008,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "An urban area label, not a place to visit."
+    },
+    {
+     "name": "Nakasi, Fiji",
+     "region": "region-fiji-viti-levu-central",
+     "views": 1002,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Residential town, no visitor source."
+    },
+    {
+     "name": "International School Suva",
+     "region": "region-fiji-viti-levu-central",
+     "views": 802,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "A school: closed to visitors, no visitor source."
+    }
+   ],
+   "strongest_outsiders": [],
+   "benchmark": "not applicable (NZ only)"
+  },
+  "region-fiji-viti-levu-west": {
+   "inside_destinations": 0,
+   "standalone": 0,
+   "new_destinations": [],
+   "lowest_kept": [],
+   "stronger_left_out": [
+    {
+     "name": "Sigatoka River Safari",
+     "region": "region-fiji-viti-levu-west",
+     "views": 0,
+     "counted_sources": 2,
+     "verdict": "reject",
+     "reason": "A jet-boat tour operator; the place is the Sigatoka River and its valley (vehicle/operator rule)."
+    },
+    {
+     "name": "Sunset Strip",
+     "region": "region-fiji-viti-levu-west",
+     "views": 91069,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "A strip of small resorts and restaurants at Korotogo (Wikivoyage Coral Coast and Sigatoka), not a place to do something; its page views belong to the Los Angeles street."
+    },
+    {
+     "name": "Sri Siva Subramaniya Temple",
+     "region": "region-fiji-viti-levu-west",
+     "views": 9866,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Duplicate of \"Sri Siva Subramaniya Swami Temple\" (merged: its wiki title, coordinates and views moved there)."
+    },
+    {
+     "name": "Lawaqa Park",
+     "region": "region-fiji-viti-levu-west",
+     "views": 1122,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Fails the visitor-draw rule: a local rugby stadium hosting football matches (events), an ordinary sports ground."
+    },
+    {
+     "name": "Island Surf Beauty And Spa",
+     "region": "region-fiji-viti-levu-west",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Fails the visitor-activity and distinct-draw rules: a massage business with several branches, a plain service, not a place."
+    },
+    {
+     "name": "Jetboards Fiji",
+     "region": "region-fiji-viti-levu-west",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "An operator, not a spot (COVERAGE \"A spot is a place\")."
+    },
+    {
+     "name": "Land and Sea Tours Fiji",
+     "region": "region-fiji-viti-levu-west",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "A tour operator, not a spot."
+    },
+    {
+     "name": "Mt Batilamu and Abaca Trekking",
+     "region": "region-fiji-viti-levu-west",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Near-duplicate of the Mount Batilamu Trail already listed (distinct-draw rule); \"Abaca Trekking\" is also the guiding service."
+    },
+    {
+     "name": "Pacific Island Air Scenic Flights",
+     "region": "region-fiji-viti-levu-west",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "a vehicle or operator, not a place"
+    },
+    {
+     "name": "Skydive Fiji",
+     "region": "region-fiji-viti-levu-west",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "An operator, not a place."
+    },
+    {
+     "name": "Zip Fiji",
+     "region": "region-fiji-viti-levu-west",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "A zipline operator, not a place."
+    },
+    {
+     "name": "Viti Levu",
+     "region": "region-fiji-viti-levu-west",
+     "views": 51069,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "The whole main island, not a spot; everything in the region is on it (distinct-draw rule)."
+    },
+    {
+     "name": "Ba Province",
+     "region": "region-fiji-viti-levu-west",
+     "views": 7224,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "No counted visitor source; an administrative province, not somewhere a visitor goes to do something."
+    },
+    {
+     "name": "Lautoka District",
+     "region": "region-fiji-viti-levu-west",
+     "views": 7224,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "No counted visitor source; an administrative district, not somewhere a visitor goes to do something."
+    },
+    {
+     "name": "Nadroga-Navosa Province",
+     "region": "region-fiji-viti-levu-west",
+     "views": 6109,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "No counted visitor source; an administrative province, not somewhere a visitor goes to do something."
+    },
+    {
+     "name": "Tavua, Fiji",
+     "region": "region-fiji-viti-levu-west",
+     "views": 5031,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "No counted visitor source (no Wikivoyage page); a small service town."
+    },
+    {
+     "name": "Vatukoula",
+     "region": "region-fiji-viti-levu-west",
+     "views": 2220,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "No counted visitor source; a gold-mining settlement whose mine is not shown to be open to visitors."
+    },
+    {
+     "name": "Coral Coast, Fiji",
+     "region": "region-fiji-viti-levu-west",
+     "views": 1777,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Duplicate of the Coral Coast candidate (distinct-draw rule)."
+    },
+    {
+     "name": "Serua Province",
+     "region": "region-fiji-viti-levu-west",
+     "views": 1679,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "No counted visitor source; an administrative province, not somewhere a visitor goes to do something."
+    },
+    {
+     "name": "Vuda Point",
+     "region": "region-fiji-viti-levu-west",
+     "views": 1010,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "No See/Do listing of its own: counted sources mention it only as the landing site behind Viseisei, already listed (distinct-draw rule)."
+    },
+    {
+     "name": "Ba District, Fiji",
+     "region": "region-fiji-viti-levu-west",
+     "views": 953,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "No counted visitor source; an administrative district, not somewhere a visitor goes to do something."
+    },
+    {
+     "name": "Lautoka Jame Masjid",
+     "region": "region-fiji-viti-levu-west",
+     "views": 926,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "No counted visitor source (Wikivoyage Lautoka does not list it); a local place of worship."
+    },
+    {
+     "name": "Nadi District, Fiji",
+     "region": "region-fiji-viti-levu-west",
+     "views": 841,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "No counted visitor source; an administrative district, not somewhere a visitor goes to do something."
+    },
+    {
+     "name": "Mount Koroyanitu",
+     "region": "region-fiji-viti-levu-west",
+     "views": 810,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Part of Koroyanitu National Heritage Park, already listed (distinct-draw rule)."
+    }
+   ],
+   "strongest_outsiders": [],
+   "benchmark": "not applicable (NZ only)"
+  },
+  "region-fiji-yasawas": {
+   "inside_destinations": 0,
+   "standalone": 0,
+   "new_destinations": [],
+   "lowest_kept": [],
+   "stronger_left_out": [
+    {
+     "name": "Drawaqa Island",
+     "region": "region-fiji-yasawas",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "Near-duplicate: what sources name there is the manta and lagoon snorkelling, covered by the manta channel; the island is otherwise a resort base."
+    },
+    {
+     "name": "Yasawa Flyer",
+     "region": "region-fiji-yasawas",
+     "views": 0,
+     "counted_sources": 1,
+     "verdict": "reject",
+     "reason": "A ferry, not a place (COVERAGE: a spot is a place)."
+    },
+    {
+     "name": "Yasawa Islands",
+     "region": "region-fiji-yasawas",
+     "views": 7952,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "The whole island group is a region, not one place to go; its islands and sites are the candidates."
+    },
+    {
+     "name": "Nanuya Levu",
+     "region": "region-fiji-yasawas",
+     "views": 4520,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Private: it is Turtle Island, a resort island (Wikivoyage lists it only under Sleep), not open to visitors."
+    },
+    {
+     "name": "Viwa Island",
+     "region": "region-fiji-yasawas",
+     "views": 1224,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "No visitor-oriented source found naming it; Wikipedia alone does not count."
+    },
+    {
+     "name": "Nanuya Lailai",
+     "region": "region-fiji-yasawas",
+     "views": 1055,
+     "counted_sources": 0,
+     "verdict": "reject",
+     "reason": "Not a distinct draw: its attraction is the Blue Lagoon beach (Lonely Planet places it on Nanuya Lailai), which is its own candidate."
+    }
+   ],
+   "strongest_outsiders": [],
+   "benchmark": "not applicable (NZ only)"
+  }
+ }
+}
