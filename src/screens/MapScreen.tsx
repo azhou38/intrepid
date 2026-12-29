@@ -1352,7 +1352,8 @@ const DEST_TAP_HANDOFF_LEAD = 1.0;   // see destTapPlan: how near its default zo
 const SPOT_FLIGHT_MAX_MS = 6000;   // see spotFlightDestId: its safety net, should the camera never get there
 const DEST_TAP_PLAN_MAX_MS = 3000;   // its safety net, should the flight never get there
 const DEST_TAP_PLAN_IDLE_MAX_MS = 10000;   // how long a landed flight's plan waits for the map idle before the safety net ends it anyway
-const COUNTRY_BACK_SLIDE_MS = 400;   // "← Country": the country sheet's slide-in, a little slower than the usual 280 ms
+const COUNTRY_BACK_SLIDE_MS = 400;
+const COUNTRY_BACK_ZOOM_MS = 700;    // "← Country": the zoom-out, from the tap (startCountryBackZoom)   // "← Country": the country sheet's slide-in, a little slower than the usual 280 ms
 const CAMERA_AFTER_PINS_MIN_MS = 80;    // see runCameraAfterPins: an idle sooner than this predates the new pin data
 const CAMERA_AFTER_PINS_MAX_MS = 400;
 const ZOOM_IN_TIER_MAX_MS = 2500;   // zoomInTierRef's safety net, if no idle ends it
@@ -4949,8 +4950,44 @@ const destItems = useMemo((): DestItem[] =>
   // fires from a swipe-down while the destination sheet was itself collapsed) lands the
   // country sheet in its own collapsed view too. Only ever called for deliberate upward
   // navigation — the provenance router below decides whether "close" means this.
+  // The country a destination belongs to, as the pills build it (CountrySheet remounts from it).
+  const countryClusterOf = useCallback((dest: Destination): CountryCluster => {
+    const dests  = DESTINATIONS.filter(d => d.country === dest.country);
+    const center = getCountryCenter(dest.countryCode);
+    return {
+      country:      dest.country,
+      countryCode:  dest.countryCode,
+      latitude:     center?.latitude  ?? dest.coordinates.latitude,
+      longitude:    center?.longitude ?? dest.coordinates.longitude,
+      count:        dests.length,
+      minRank:      Math.min(...dests.map(d => d.rank)),
+      visitedCount: dests.filter(d => visitIndex.isDestVisited(d.id)).length,
+    };
+  }, [visitIndex]);
+  // "← Country"'s zoom-out starts at the tap, as the destination sheet slides off: the camera is native and costs the
+  // sheets nothing, and waiting for the sheets (the destination's slide off, the country's rise, then a map idle) held the
+  // map still for most of a second. The pins plan at the country's view from the tap (the back plan), the destination
+  // still selected; the selection itself changes once the country sheet has risen (handleCloseDestinationSheetToCountry).
+  // `countryBackCameraRef` holds the destination whose zoom-out has started, so that step does not start it again.
+  const countryBackCameraRef = useRef<string | null>(null);
+  const startCountryBackZoom = useCallback(() => {
+    const dest = selectedDestRef.current;
+    if (!dest || selectedSpotRef.current) return;
+    const cluster = countryClusterOf(dest);
+    const target = countryTargetZoom(cluster);
+    // The pins plan for the country too (navTarget, a plan prewarmed while the destination's sheet was open), so the
+    // destination's own pin, drawn at every zoom while it is selected, does not ride the zoom-out and fade after it.
+    const from: NavSel = { country: selectedCountryRef.current?.countryCode ?? null, dest: dest.id, spot: null };
+    navTargetRef.current = { from, to: { country: cluster.countryCode, dest: null, spot: null }, country: cluster, dest: null };
+    if (target !== null) beginBackPlan(target, COUNTRY_BACK_ZOOM_MS);
+    countryBackCameraRef.current = dest.id;
+    fitCountryDefaultView(cluster, 'flyTo', 'topHalf', COUNTRY_BACK_ZOOM_MS);
+  }, [countryClusterOf, countryTargetZoom, beginBackPlan, fitCountryDefaultView]);
+
   const handleCloseDestinationSheetToCountry = useCallback((toCollapsed?: boolean) => {
     if (!selectedDest) return;
+    const cameraStarted = countryBackCameraRef.current === selectedDest.id;
+    countryBackCameraRef.current = null;
     // Start the destination sheet's slide off now, on the UI thread, as an X does, rather than when the swap's render
     // commits: that render (the country sheet mounting) held the slide, and with it the whole response to the tap, back.
     // Only where the swap will animate (the same test as the swap itself: a resting sheet, the map not being dragged), so
@@ -4960,24 +4997,11 @@ const destItems = useMemo((): DestItem[] =>
     if (toCollapsed) setCountryInitialSnap('collapsed');
 
     // Rebuild the country cluster so CountrySheet can remount
-    const dests  = DESTINATIONS.filter(d => d.country === selectedDest.country);
-    const center = getCountryCenter(selectedDest.countryCode);
-    const cluster: CountryCluster = {
-      country:      selectedDest.country,
-      countryCode:  selectedDest.countryCode,
-      latitude:     center?.latitude  ?? selectedDest.coordinates.latitude,
-      longitude:    center?.longitude ?? selectedDest.coordinates.longitude,
-      count:        dests.length,
-      minRank:      Math.min(...dests.map(d => d.rank)),
-      visitedCount: dests.filter(d => visitIndex.isDestVisited(d.id)).length,
-    };
+    const cluster = countryClusterOf(selectedDest);
     // Two steps, so the country sheet's rise has its frames to itself:
-    //  1. Now (light): the country sheet mounts (sheetOverride) and slides up. The destination is still selected, so the
-    //     pins and the camera stay as they are.
-    //  2. Once it has slid up: the pins plan for the country at its view (navTarget with the same cluster, and the back plan
-    //     at the country's zoom), the camera starts its zoom-out ('flyTo', the big pan and deep zoom pure easeTo reads badly
-    //     for; always to the country's default view, this being deliberate upward navigation), and the selection changes
-    //     (handleCountryPress, the same cluster object, so nothing re-plans).
+    //  1. Now (light): the country sheet mounts (sheetOverride) and slides up. The destination is still selected; the
+    //     camera is already zooming out, the pins planned for the country (startCountryBackZoom, from the tap).
+    //  2. Once it has slid up: the selection changes (handleCountryPress, the same cluster object, so nothing re-plans).
     // All at the back tap, the pins' re-plan (the whole country's photo pins, their images made on the UI thread) landed in
     // the same render as the sheet's mount, and the camera flew under its slide: on the phone the screen froze for about a
     // third of a second after the destination sheet had gone, then the sheet showed up already halfway up and the map jumped.
@@ -4988,13 +5012,18 @@ const destItems = useMemo((): DestItem[] =>
       setSheetOverride(null);
       // Only if nothing else was selected in between (a stale back must not undo a newer selection).
       if (!sameNavSel(from, { country: selectedCountryRef.current?.countryCode ?? null, dest: selectedDestRef.current?.id ?? null, spot: selectedSpotRef.current?.id ?? null })) return;
-      navTargetRef.current = { from, to: { country: cluster.countryCode, dest: null, spot: null }, country: cluster, dest: null };
-      const target = countryTargetZoom(cluster);
-      if (target !== null) beginBackPlan(target, BACK_CAMERA_DELAY_MS + 500);
+      const to: NavSel = { country: cluster.countryCode, dest: null, spot: null };
+      navTargetRef.current = { from, to, country: cluster, dest: null };
+      // A zoom-out that has already landed keeps its pins as they stand (planLandedRef) through the selection change.
+      if (cameraStarted && planLandedRef.current) planLandedRef.current = to;
+      if (!cameraStarted) {
+        const target = countryTargetZoom(cluster);
+        if (target !== null) beginBackPlan(target, BACK_CAMERA_DELAY_MS + 500);
+      }
       handleCountryPress(cluster, 'flyTo', false, { cameraStarted: true });
-      runCameraAfterPins(() => fitCountryDefaultView(cluster, 'flyTo', 'topHalf'));
+      if (!cameraStarted) runCameraAfterPins(() => fitCountryDefaultView(cluster, 'flyTo', 'topHalf'));
     }, COUNTRY_MOUNT_SLIDE_DELAY_MS + COUNTRY_BACK_SLIDE_MS + 20);
-  }, [selectedDest, savedDestinations, handleCountryPress, visitIndex, countryTargetZoom, beginBackPlan, isMapInteracting, fitCountryDefaultView, runCameraAfterPins]);
+  }, [selectedDest, savedDestinations, handleCountryPress, countryClusterOf, countryTargetZoom, beginBackPlan, isMapInteracting, fitCountryDefaultView, runCameraAfterPins]);
 
   // The breadcrumb's own back-return while a country (and no destination) is selected: just
   // re-centre the camera, leaving the sheet exactly where it is. So the framing has to follow
@@ -5211,9 +5240,12 @@ const destItems = useMemo((): DestItem[] =>
   // destination's own zoom level instead, no fabricated country sheet in between.
   const handleCloseDestinationSheet = useCallback((toCollapsed?: boolean) => {
     // Back up to the country's sheet: the destination's slides all the way off first, then the country's rises (see openSpot).
-    if (destOrigin === 'country') closeWithSheetExit(() => handleCloseDestinationSheetToCountry(toCollapsed), true);
-    else handleCloseDestinationToCountryView();
-  }, [destOrigin, handleCloseDestinationSheetToCountry, handleCloseDestinationToCountryView, closeWithSheetExit]);
+    if (destOrigin === 'country') {
+      if (sheetExitingRef.current) return;
+      startCountryBackZoom();
+      closeWithSheetExit(() => handleCloseDestinationSheetToCountry(toCollapsed), true);
+    } else handleCloseDestinationToCountryView();
+  }, [destOrigin, handleCloseDestinationSheetToCountry, handleCloseDestinationToCountryView, closeWithSheetExit, startCountryBackZoom]);
 
   // Sheet transitions by direction. Going IN a level (country -> destination, destination or country -> spot) is the quick
   // swap: the old sheet slides down as the new one rises (see the sheet swaps below). Going back OUT (spot -> destination,
@@ -5240,8 +5272,8 @@ const destItems = useMemo((): DestItem[] =>
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     // Going out a level: the sheet slides all the way off, then the parent's rises (see openSpot).
     if (selectedSpot) { if (selectedDest) closeWithSheetExit(() => handleCloseSpotToDestination(), true); }
-    else if (selectedDest) closeWithSheetExit(() => handleCloseDestinationSheetToCountry(), true);
-  }, [selectedSpot, selectedDest, handleCloseSpotToDestination, handleCloseDestinationSheetToCountry, closeWithSheetExit]);
+    else if (selectedDest) { startCountryBackZoom(); closeWithSheetExit(() => handleCloseDestinationSheetToCountry(), true); }
+  }, [selectedSpot, selectedDest, handleCloseSpotToDestination, handleCloseDestinationSheetToCountry, closeWithSheetExit, startCountryBackZoom]);
   // The X pill: close to the map (the sheet slides off first, then the camera steps back; see the *View closes).
   // The zoom an X close will fly out to (the same rules as the close handlers), or null where the camera stays put.
   const xCloseTargetZoom = useCallback((): number | null => {
