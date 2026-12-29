@@ -5871,4 +5871,21 @@ export const DESTINATIONS: Destination[] = [
     bestMonths: [5, 6, 7, 8, 9, 10],
     bestTimeBlurb: "{months} brings cooler, less humid days and little rain, though crowds peak too.",
   },
+  {
+    id: 'suva', name: "Suva", country: "Fiji", countryCode: 'FJ', timezone: 'Pacific/Fiji', defaultZoomSpanKm: 50,
+    continent: 'Oceania', coordinates: { latitude: -18.141588, longitude: 178.442166 },
+    category: 'city', icon: "🏙️", rank: 3,
+    tagline: "Fiji's capital, where colonial landmarks meet a deep harbour and steep peaks",
+    description: "Suva is Fiji's largest city and main port, on a hilly peninsula in south-east Viti Levu. It took over from Levuka as capital after a decision in 1877. The city has no good beach, so swimmers head to Pacific Harbour.",
+    whyVisit: ["Explore Fiji's past at the national museum", "Browse produce and kava at busy markets", "Stroll past colonial landmarks and gardens"],
+    whyVisitPhotos: ["", "", ""],
+    highlights: ["National museum", "Market stalls", "Colonial landmarks"],
+    goodToKnow: [
+      { icon: "☔", title: "Pack for rain", detail: "About 3,000 mm of rain falls a year, so keep an umbrella or light jacket handy." },
+      { icon: "👛", title: "Dodge shop touts", detail: "Walk on if a friendly stranger tries to steer you into a shop, and watch for pickpockets." },
+      { icon: "🛏️", title: "Book rooms early", detail: "Rooms are hard to find at Christmas and during the Hibiscus Festival, usually in the August school holidays." },
+    ],
+    bestMonths: [6, 7, 8, 9],
+    bestTimeBlurb: "{months} are Suva's driest months, though showers can arrive at any time of year.",
+  },
 ];
