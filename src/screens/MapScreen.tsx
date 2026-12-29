@@ -4939,43 +4939,28 @@ const destItems = useMemo((): DestItem[] =>
       minRank:      Math.min(...dests.map(d => d.rank)),
       visitedCount: dests.filter(d => visitIndex.isDestVisited(d.id)).length,
     };
-    // handleCountryPress clears selectedDest/mapState/zoomedIntoDestination and calls
-    // fitCoords. 'flyTo' — a destination zooming back out to its full country's bounds is
-    // the same big-pan/deep-zoom combination pure easeTo reads badly for (see
-    // animateCamera's own comment on the equivalent zoom-IN case). Always lands on the
-    // country's default view, however far out the user has zoomed — this is deliberate upward
-    // navigation ("‹ Country"), not the bare-X close isZoomedOutBeyond's stay-put rule is for.
-    // Plan the pins at the country's view from the tap, as an X close does (see beginBackPlan).
-    const target = countryTargetZoom(cluster);
-    if (target !== null) beginBackPlan(target, BACK_CAMERA_DELAY_MS + 500);
-    // The camera starts with the sheet's slide (leaveEarlySV above; just after, once the map has taken the new pins: see
-    // runCameraAfterPins), as an X close's does (startXCloseCamera), not
-    // once the swap's render commits: that render (the country sheet mounting) took ~0.4 s on the device, a still map
-    // between the sheet leaving and the zoom. While it renders the camera zooms out over the old plan's pins, which every
-    // pin layer gates natively by zoom (constant min zooms, see spotGatesOff / planTier), so they leave as the zoom passes
-    // their gates; the country's plan lands with the render. (It used to wait for the swap because the pins were on-screen
-    // markers, which piled up under a camera that moved before they were re-planned.)
-    //
-    // Two renders. This tap's (light): the country sheet mounts (sheetOverride), the pins plan for the country at its view
-    // (navTarget with the same cluster, and the target zoom above), and the camera starts. The selection change (heavy)
-    // follows in the next task: it lands with the sheet already up and the pins already in their final plan, and its plan
-    // inputs are identical (the same cluster object), so nothing re-plans. In one render, the sheet appeared ~0.4 s after
-    // the old one had slid away (a blank gap), and the zoom ran over the old plan's pins, which left by their gates and
-    // came back when the plan landed.
+    // Two steps, so the country sheet's rise has its frames to itself:
+    //  1. Now (light): the country sheet mounts (sheetOverride) and slides up. The destination is still selected, so the
+    //     pins and the camera stay as they are.
+    //  2. Once it has slid up: the pins plan for the country at its view (navTarget with the same cluster, and the back plan
+    //     at the country's zoom), the camera starts its zoom-out ('flyTo', the big pan and deep zoom pure easeTo reads badly
+    //     for; always to the country's default view, this being deliberate upward navigation), and the selection changes
+    //     (handleCountryPress, the same cluster object, so nothing re-plans).
+    // All at the back tap, the pins' re-plan (the whole country's photo pins, their images made on the UI thread) landed in
+    // the same render as the sheet's mount, and the camera flew under its slide: on the phone the screen froze for about a
+    // third of a second after the destination sheet had gone, then the sheet showed up already halfway up and the map jumped.
     const from: NavSel = { country: selectedCountryRef.current?.countryCode ?? null, dest: selectedDestRef.current?.id ?? null, spot: selectedSpotRef.current?.id ?? null };
-    navTargetRef.current = { from, to: { country: cluster.countryCode, dest: null, spot: null }, country: cluster, dest: null };
     setSheetOverride({ cluster });
     holdRegionForSlide(COUNTRY_MOUNT_SLIDE_DELAY_MS + COUNTRY_BACK_SLIDE_MS + 60);
-    runCameraAfterPins(() => fitCountryDefaultView(cluster, 'flyTo', 'topHalf'));
-    // The selection change waits until the country sheet has slid up (its delay and COUNTRY_BACK_SLIDE_MS): its render
-    // (~150 ms, the whole screen) landed in the middle of the slide and stuttered it. The sheet and the pins already show
-    // the country (sheetOverride, navTarget), so nothing on screen waits for it but the country's border highlight.
     setTimeout(() => {
       setSheetOverride(null);
       // Only if nothing else was selected in between (a stale back must not undo a newer selection).
-      if (sameNavSel(from, { country: selectedCountryRef.current?.countryCode ?? null, dest: selectedDestRef.current?.id ?? null, spot: selectedSpotRef.current?.id ?? null })) {
-        handleCountryPress(cluster, 'flyTo', false, { cameraStarted: true });
-      }
+      if (!sameNavSel(from, { country: selectedCountryRef.current?.countryCode ?? null, dest: selectedDestRef.current?.id ?? null, spot: selectedSpotRef.current?.id ?? null })) return;
+      navTargetRef.current = { from, to: { country: cluster.countryCode, dest: null, spot: null }, country: cluster, dest: null };
+      const target = countryTargetZoom(cluster);
+      if (target !== null) beginBackPlan(target, BACK_CAMERA_DELAY_MS + 500);
+      handleCountryPress(cluster, 'flyTo', false, { cameraStarted: true });
+      runCameraAfterPins(() => fitCountryDefaultView(cluster, 'flyTo', 'topHalf'));
     }, COUNTRY_MOUNT_SLIDE_DELAY_MS + COUNTRY_BACK_SLIDE_MS + 20);
   }, [selectedDest, savedDestinations, handleCountryPress, visitIndex, countryTargetZoom, beginBackPlan, isMapInteracting, fitCountryDefaultView, runCameraAfterPins]);
 
