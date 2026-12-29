@@ -1,0 +1,872 @@
+{
+ "destinations": [
+  {
+   "id": "nadi",
+   "name": "Nadi"
+  },
+  {
+   "id": "mamanuca-islands",
+   "name": "Mamanuca Islands"
+  },
+  {
+   "id": "coral-coast",
+   "name": "Coral Coast"
+  },
+  {
+   "id": "taveuni",
+   "name": "Taveuni"
+  },
+  {
+   "id": "yasawa-islands",
+   "name": "Yasawa Islands"
+  },
+  {
+   "id": "suva",
+   "name": "Suva"
+  },
+  {
+   "id": "levuka",
+   "name": "Levuka"
+  },
+  {
+   "id": "vanua-levu",
+   "name": "Vanua Levu"
+  },
+  {
+   "id": "rakiraki",
+   "name": "Rakiraki"
+  }
+ ],
+ "dest_blocks": [
+  "  {\n    id: 'nadi', name: \"Nadi\", country: \"Fiji\", countryCode: 'FJ', timezone: 'Pacific/Fiji', defaultZoomSpanKm: 70,\n    continent: 'Oceania', coordinates: { latitude: -17.8, longitude: 177.417 },\n    category: 'city', icon: \"🛕\", rank: 2,\n    tagline: \"A Viti Levu base for temples, markets, mud pools and island ferries\",\n    description: \"Nadi is the Viti Levu city that serves as the base for Denarau and the ferries to the Mamanuca and Yasawa islands. At its southern end the Sri Siva Subramaniya Temple is a large Dravidian-style Hindu temple that visitors can enter. The Sabeto valley has a mud bath and three hot-spring pools, and Viseisei is said to be the oldest settlement in Fiji. Behind the city, Koroyanitu National Heritage Park and the Nausori Highlands offer rainforest walks, and Lautoka, the next city north, has a large covered market.\",\n    whyVisit: [\"Soak in hot springs and mud pools\", \"Step inside a Dravidian-style Hindu temple\", \"Browse spice and kava markets\", \"Hike highland rainforest trails\"],\n    whyVisitPhotos: [\"\", \"Sri Siva Subramaniya Temple 2, Nadi.jpg\", \"\", \"ext-dest-nadi-why4.jpg\"],\n    highlights: [\"Mud and springs\", \"Hindu temple\", \"Spice and kava\", \"Rainforest walks\"],\n    goodToKnow: [\n      { icon: \"👘\", title: \"Cover up at the temple\", detail: \"Visitors cover up to enter the Sri Siva Subramaniya Temple, so wear clothes that cover shoulders and knees.\" },\n      { icon: \"⛴️\", title: \"Island ferries leave Denarau\", detail: \"Boats to the Mamanuca and Yasawa islands go from Denarau, so plan your transfer around the sailing times.\" },\n      { icon: \"💵\", title: \"Carry small cash for villages\", detail: \"Viseisei Village charges an entry fee of about FJD 10, so keep small notes for village visits.\" },\n    ],\n    bestMonths: [5, 6, 7, 8, 9, 10],\n    bestTimeBlurb: \"Visit in {months} for beach days, highland hikes and market visits. Cyclones can occur Nov to Apr.\",\n  },\n",
+  "  {\n    id: 'mamanuca-islands', name: \"Mamanuca Islands\", country: \"Fiji\", countryCode: 'FJ', timezone: 'Pacific/Fiji', defaultZoomSpanKm: 60,\n    continent: 'Oceania', coordinates: { latitude: -17.68, longitude: 177.15 },\n    category: 'island', icon: \"⛵\", rank: 2,\n    tagline: \"Resort and day-trip islands off Denarau with lagoon snorkelling and reef surf\",\n    description: \"The Mamanucas are a group of resort and day-trip islands off Denarau. South Sea Island is a 30-minute day trip from Denarau, and Beachcomber Island is reached by catamaran. Mana Island has three beach areas and lagoon snorkelling, while Treasure Island and Bounty Island are marine-reserve islands. Monuriki, an uninhabited island, is where the film Cast Away was shot, and Cloudbreak off Tavarua is a well-known reef surf break.\",\n    whyVisit: [\"Snorkel lagoons and marine reserves\", \"Relax on white-sand island beaches\", \"Surf reef breaks off Tavarua\", \"Spend a day on a resort island\"],\n    whyVisitPhotos: [\"ext-dest-mamanuca-islands-why1.jpg\", \"ext-dest-mamanuca-islands-why2.jpg\", \"ext-dest-mamanuca-islands-why3.jpg\", \"ext-dest-mamanuca-islands-why4.jpg\"],\n    highlights: [\"Lagoon snorkelling\", \"Island beaches\", \"Reef surfing\", \"Day trips\"],\n    goodToKnow: [\n      { icon: \"⛴️\", title: \"Day trips leave Denarau\", detail: \"Beachcomber Island is reached by catamaran from Denarau, and South Sea Island is a 30-minute trip.\" },\n      { icon: \"🏄\", title: \"Cloudbreak is for experts\", detail: \"Cloudbreak is a reef wave off Tavarua, reached by boat, so paddle out only if you are an experienced surfer.\" },\n      { icon: \"🏝️\", title: \"Monuriki needs a boat trip\", detail: \"Monuriki is uninhabited and off the beaten track, so reach it on a trip arranged with an operator.\" },\n    ],\n    bestMonths: [5, 6, 7, 8, 9, 10],\n    bestTimeBlurb: \"Come in {months} for island days of snorkelling and beach time. Cyclones can occur Nov to Apr.\",\n  },\n",
+  "  {\n    id: 'coral-coast', name: \"Coral Coast\", country: \"Fiji\", countryCode: 'FJ', timezone: 'Pacific/Fiji', defaultZoomSpanKm: 110,\n    continent: 'Oceania', coordinates: { latitude: -18.2, longitude: 177.78 },\n    category: 'beach', icon: \"🏖️\", rank: 3,\n    tagline: \"Dunes, white beaches, shark dives and river gorges on Viti Levu's south coast\",\n    description: \"The Coral Coast is the stretch of Viti Levu's south coast between Sigatoka and Suva, a popular backpacking route. Sigatoka Sand Dunes, Fiji's first national park, rise 20 to 60 m at the river mouth, and Natadola Beach is a white-sand beach west of Sigatoka with horse riding. Pacific Harbour is the base for shark dives in Beqa Lagoon, and Beqa Island lies 10 km offshore. Inland, the Upper Navua Gorge offers whitewater rafting, and Tavuni Hill Fort is a semi-restored hill fort built by a Tongan chief.\",\n    whyVisit: [\"Swim off white-sand beaches\", \"Dive with sharks in Beqa Lagoon\", \"Raft a waterfall-lined gorge\"],\n    whyVisitPhotos: [\"\", \"ext-dest-coral-coast-why2.jpg\", \"ext-dest-coral-coast-why3.jpg\"],\n    highlights: [\"Sandy beaches\", \"Shark dives\", \"Gorge rafting\"],\n    goodToKnow: [\n      { icon: \"💧\", title: \"Pay at Biausevu village\", detail: \"Biausevu Waterfalls are about a 30-minute walk from the village, with nine stream crossings. The entry and guide fee is paid in the village first.\" },\n      { icon: \"🦈\", title: \"Base at Pacific Harbour\", detail: \"Beqa Lagoon shark dives leave from Pacific Harbour, so stay there if the dive is your reason for coming.\" },\n      { icon: \"🚣\", title: \"Rafting takes a full day\", detail: \"The Upper Navua Gorge is run on Class II-III rafting day trips of about eight hours, so keep the whole day free.\" },\n    ],\n    bestMonths: [5, 6, 7, 8, 9, 10],\n    bestTimeBlurb: \"Come in {months}, Fiji's cooler months, for beach days and reef dives. Cyclones can occur Nov to Apr.\",\n  },\n",
+  "  {\n    id: 'taveuni', name: \"Taveuni\", country: \"Fiji\", countryCode: 'FJ', timezone: 'Pacific/Fiji', defaultZoomSpanKm: 70,\n    continent: 'Oceania', coordinates: { latitude: -16.83, longitude: 179.99 },\n    category: 'island', icon: \"🌺\", rank: 3,\n    tagline: \"Fiji's garden island, with rainforest waterfalls and the 180th meridian\",\n    description: \"Taveuni is a rainforest island known as Fiji's garden island, crossed by the 180th meridian. Trails lead to the Bouma waterfalls, whose lower fall is over 30 m high, along the Lavena Coastal Walk, and up 1,195 m Des Voeux Peak. Lake Tagimaucia, a crater lake at about 830 m, is where the tagimaucia, Fiji's national flower, grows, and it grows only on Taveuni. Offshore, Rainbow Reef in the Somosomo Strait is a 32 km soft-coral reef with over 30 dive sites.\",\n    whyVisit: [\"Hike to rainforest waterfalls and pools\", \"Dive soft-coral reefs\", \"Climb to crater lakes and peaks\"],\n    whyVisitPhotos: [\"ext-dest-taveuni-why1.jpg\", \"ext-dest-taveuni-why2.jpg\", \"ext-dest-taveuni-why3.jpg\"],\n    highlights: [\"Waterfall walks\", \"Soft-coral diving\", \"Peaks and lakes\"],\n    goodToKnow: [\n      { icon: \"💵\", title: \"Carry cash for park fees\", detail: \"Bouma costs about FJD 50 and the Lavena Coastal Walk about FJD 35, both cash only. Fees have changed over the years, so confirm locally.\" },\n      { icon: \"🌺\", title: \"Lake Tagimaucia is a long hike\", detail: \"The guided hike takes about eight hours return, and the tagimaucia flowers from October to December.\" },\n      { icon: \"🐠\", title: \"Book Waitabu ahead\", detail: \"Waitabu Marine Park is visited on guided tours that must be arranged in advance, from about FJD 20 to 40 a person.\" },\n    ],\n    bestMonths: [5, 6, 7, 8, 9, 10],\n    bestTimeBlurb: \"{months} suit waterfall hikes and diving the Somosomo Strait. Cyclones can occur Nov to Apr.\",\n  },\n",
+  "  {\n    id: 'yasawa-islands', name: \"Yasawa Islands\", country: \"Fiji\", countryCode: 'FJ', timezone: 'Pacific/Fiji', defaultZoomSpanKm: 100,\n    continent: 'Oceania', coordinates: { latitude: -17.1, longitude: 177.35 },\n    category: 'island', icon: \"🏝️\", rank: 3,\n    tagline: \"Island chain north of the Mamanucas with limestone sea caves and a coral lagoon\",\n    description: \"The Yasawas are an island chain north of the Mamanuca Islands. Sawa-i-Lau has limestone sea caves that visitors swim into, one reached through an underwater passage. Nanuya Lailai has a coral beach known as the Blue Lagoon, near where the 1980 film The Blue Lagoon was shot, and a fish sanctuary to snorkel. Waya Lailai has a peak that visitors climb for sunrise.\",\n    whyVisit: [\"Swim into limestone sea caves\", \"Snorkel a coral fish sanctuary\", \"Climb a volcanic peak for sunrise\"],\n    whyVisitPhotos: [\"ext-dest-yasawa-islands-why1.jpg\", \"ext-dest-yasawa-islands-why2.jpg\", \"ext-dest-yasawa-islands-why3.jpg\"],\n    highlights: [\"Sea caves\", \"Fish sanctuary\", \"Sunrise climb\"],\n    goodToKnow: [\n      { icon: \"🦇\", title: \"Caves are a boat trip\", detail: \"Sawa-i-Lau's caves are reached by boat and swum into, one through an underwater passage.\" },\n      { icon: \"🏖️\", title: \"Blue Lagoon is a day-trip beach\", detail: \"Day trips visit the Blue Lagoon beach on Nanuya Lailai. The original lagoon from the film is privately owned.\" },\n      { icon: \"🥾\", title: \"Climb Waya Lailai at sunrise\", detail: \"Guides are available, or you can go alone. The walk can continue along the island and across the spit to Waya.\" },\n    ],\n    bestMonths: [5, 6, 7, 8, 9, 10],\n    bestTimeBlurb: \"Visit in {months}, the cooler months, for sea caves, snorkelling and island walks. Cyclones can occur Nov to Apr.\",\n  },\n",
+  "  {\n    id: 'suva', name: \"Suva\", country: \"Fiji\", countryCode: 'FJ', timezone: 'Pacific/Fiji', defaultZoomSpanKm: 50,\n    continent: 'Oceania', coordinates: { latitude: -18.1416, longitude: 178.4419 },\n    category: 'city', icon: \"🏛️\", rank: 3,\n    tagline: \"Fiji's capital, with a national museum, a daily market and rainforest pools nearby\",\n    description: \"Suva is Fiji's national capital and largest city, on Viti Levu. The Fiji Museum in Thurston Gardens holds artefacts about 3,700 years old. The municipal market on Harris Road sells fruit and vegetables from Monday to Saturday. Just north of the centre, Colo-i-Suva Forest Reserve has trails, swimming pools, Waisila Falls and birdlife, and a hill walk above Lami climbs to city and harbour views.\",\n    whyVisit: [\"Explore Fiji's history at its national museum\", \"Walk rainforest trails to swimming pools\", \"Browse the daily produce market\"],\n    whyVisitPhotos: [\"\", \"\", \"Suva, Fiji 61.jpg\"],\n    highlights: [\"Fiji's past\", \"Rainforest swims\", \"Market produce\"],\n    goodToKnow: [\n      { icon: \"🥭\", title: \"Market closed Sundays\", detail: \"The produce market on Harris Road runs Monday to Saturday, so plan Sunday for something else.\" },\n      { icon: \"🌳\", title: \"Rainforest is close\", detail: \"Colo-i-Suva Forest Reserve lies just north of central Suva, so it fits easily into a half day.\" },\n      { icon: \"🏛️\", title: \"Museum charges entry\", detail: \"The Fiji Museum in Thurston Gardens has paid entry and suits one to two hours.\" },\n    ],\n    bestMonths: [5, 6, 7, 8, 9, 10],\n    bestTimeBlurb: \"Come in {months}, Suva's driest stretch, for easier walks and waterfall swims. Rain falls all year.\",\n  },\n",
+  "  {\n    id: 'levuka', name: \"Levuka\", country: \"Fiji\", countryCode: 'FJ', timezone: 'Pacific/Fiji', defaultZoomSpanKm: 50,\n    continent: 'Oceania', coordinates: { latitude: -17.684, longitude: 178.84 },\n    category: 'city', icon: \"🏘️\", rank: 3,\n    tagline: \"Fiji's first capital, a World Heritage colonial port town on Ovalau island\",\n    description: \"Levuka is a colonial port town on the east coast of Ovalau, Fiji's first capital and a UNESCO World Heritage site. Visitors climb 199 steps from the Methodist church to Mission Hill's old mission houses for a view over the reef and offshore islands, or hike to the peak above town for the outlook across the Koro Sea. The Levuka Community Centre, a restored 1878 trading store, holds a branch of the Fiji Museum and the town museum. Coral cays such as Leleuvia lie about 45 minutes away by boat, and a guided hike reaches Lovoni village inside Ovalau's volcanic crater.\",\n    whyVisit: [\"Explore Fiji's first colonial capital\", \"Climb above town for reef views\", \"Snorkel off coral cay beaches\"],\n    whyVisitPhotos: [\"BeachStreetLevuka.jpg\", \"ext-dest-levuka-why2.jpg\", \"ext-dest-levuka-why3.jpg\"],\n    highlights: [\"World Heritage port\", \"Reef-view climbs\", \"Coral cays\"],\n    goodToKnow: [\n      { icon: \"🛖\", title: \"Lovoni is a guided visit\", detail: \"Lovoni village is reached on a guided hike with a village tour and a Fijian lunch, from about FJD 120 a person for two guests.\" },\n      { icon: \"🏛️\", title: \"Museum and tourist information\", detail: \"The Fiji Museum branch and the town museum share the Levuka Community Centre with the library and a tourist information booth.\" },\n      { icon: \"⛵\", title: \"Check cay access first\", detail: \"Leleuvia is about 45 minutes by boat. Caqalai's resort says it is closed until further notice, so confirm access before planning.\" },\n    ],\n    bestMonths: [5, 6, 7, 8, 9, 10],\n    bestTimeBlurb: \"Visit in {months} for hikes up the peak and boat trips to the cays. Cyclones can occur Nov to Apr.\",\n  },\n",
+  "  {\n    id: 'vanua-levu', name: \"Vanua Levu\", country: \"Fiji\", countryCode: 'FJ', timezone: 'Pacific/Fiji', defaultZoomSpanKm: 100,\n    continent: 'Oceania', coordinates: { latitude: -16.6, longitude: 179.35 },\n    category: 'island', icon: \"⛵\", rank: 4,\n    tagline: \"Fiji's northern island of yacht anchorages, hot springs and rainforest walks\",\n    description: \"Vanua Levu is a large island in Fiji's north. Savusavu, on its south coast, is the main tourist base, with a yacht club, diving and geothermal hot springs. Waisali Rainforest Reserve, a community-run reserve a 30-minute drive northwest of Savusavu, has walking trails, rare birds and endemic frogs. Labasa, the island's largest town, sits on a river delta in the north and has a large Indo-Fijian community.\",\n    whyVisit: [\"Sail and dive from a harbour town\", \"Spot rare birds in rainforest\", \"Soak in geothermal hot springs\"],\n    whyVisitPhotos: [\"ext-dest-vanua-levu-why1.jpg\", \"\", \"ext-dest-vanua-levu-why3.jpg\"],\n    highlights: [\"Sailing and diving\", \"Rainforest birds\", \"Hot springs\"],\n    goodToKnow: [\n      { icon: \"🌳\", title: \"Waisali entry is cheap\", detail: \"Waisali Rainforest Reserve charges about FJD 3 for adults and FJD 1 for children, and is a 30-minute drive northwest of Savusavu.\" },\n      { icon: \"🚌\", title: \"Two towns, two bases\", detail: \"Savusavu is the main tourist base for diving and yachting, while Labasa is the largest town. Buses link the two.\" },\n    ],\n    bestMonths: [5, 6, 7, 8, 9, 10],\n    bestTimeBlurb: \"Come in {months}, the cooler months, for diving, sailing and rainforest walks. Cyclones can occur Nov to Apr.\",\n  },\n",
+  "  {\n    id: 'rakiraki', name: \"Rakiraki\", country: \"Fiji\", countryCode: 'FJ', timezone: 'Pacific/Fiji', defaultZoomSpanKm: 40,\n    continent: 'Oceania', coordinates: { latitude: -17.36, longitude: 178.17 },\n    category: 'beach', icon: \"🏝️\", rank: 5,\n    tagline: \"Viti Levu's Suncoast, with island diving, sunset beaches and early settlement sites\",\n    description: \"Rakiraki sits on the north coast of Viti Levu, on a strip of land known as the Suncoast. Nananu-i-Ra, a small island reached by boat from Ellington Wharf, has resorts, the One Bay beach and well-known dive sites. On the mainland, the tomb of the 19th-century chief Ratu Udre Udre lies near Vaileka. Navatu Rock stands beside Kings Road in Vitawa village, one of Fiji's oldest settlement sites.\",\n    whyVisit: [\"Dive reefs off a small island\", \"Relax on rainforest-backed beaches\"],\n    whyVisitPhotos: [\"ext-dest-rakiraki-why1.jpg\", \"\"],\n    highlights: [\"Island diving\", \"Sunset beaches\"],\n    goodToKnow: [\n      { icon: \"⛵\", title: \"Boat to Nananu-i-Ra\", detail: \"The island is reached by boat from Ellington Wharf, so plan your transfers around the crossing.\" },\n      { icon: \"🪨\", title: \"Quick stop on Kings Road\", detail: \"Navatu Rock is a roadside look in Vitawa village and Ratu Udre Udre's tomb is a short stop, so combine them.\" },\n    ],\n    bestMonths: [5, 6, 7, 8, 9, 10],\n    bestTimeBlurb: \"Come in {months}, the cooler months, for boat trips and dives. Cyclones can occur Nov to Apr.\",\n  },\n"
+ ],
+ "spots": [
+  {
+   "id": "nadi-1",
+   "name": "Garden of the Sleeping Giant",
+   "key": "Garden of the Sleeping Giant",
+   "line": "{ id: 'nadi-1', destinationId: 'nadi', name: \"Garden of the Sleeping Giant\", icon: \"🌺\", coordinates: { latitude: -17.711619, longitude: 177.469215 }, category: 'nature', bio: \"Orchid garden begun by actor Raymond Burr, with jungle walkways and lily ponds at the foot of the Sabeto Range.\", visitHoursMin: 1, visitHoursMax: 2, costMin: 18, costMax: 18, currency: 'FJD', costBasis: 'entry', ticketUrl: \"https://gosg.com.fj/\" },"
+  },
+  {
+   "id": "nadi-2",
+   "name": "Sri Siva Subramaniya Temple",
+   "key": "Sri Siva Subramaniya Temple",
+   "line": "{ id: 'nadi-2', destinationId: 'nadi', name: \"Sri Siva Subramaniya Temple\", icon: \"🛕\", coordinates: { latitude: -17.807254, longitude: 177.415068 }, category: 'religious', bio: \"Large Dravidian-style Hindu temple at the southern end of Nadi, open to visitors who cover knees and shoulders.\", visitHoursMin: 0.5, visitHoursMax: 1, free: true, costBasis: 'entry' },"
+  },
+  {
+   "id": "nadi-3",
+   "name": "Sabeto Hot Springs and Mud Pool",
+   "key": "Sabeto Hot Springs and Mud Pool",
+   "line": "{ id: 'nadi-3', destinationId: 'nadi', name: \"Sabeto Hot Springs and Mud Pool\", icon: \"♨️\", coordinates: { latitude: -17.71836, longitude: 177.48404 }, category: 'nature', bio: \"Mud bath followed by a circuit of three pools in the Sabeto valley, with massages available.\", visitHoursMin: 1, visitHoursMax: 2, costMin: 30, costMax: 30, currency: 'FJD', costBasis: 'entry' },"
+  },
+  {
+   "id": "nadi-4",
+   "name": "Koroyanitu National Heritage Park",
+   "key": "Koroyanitu National Heritage Park",
+   "line": "{ id: 'nadi-4', destinationId: 'nadi', name: \"Koroyanitu National Heritage Park\", icon: \"🥾\", coordinates: { latitude: -17.667626, longitude: 177.57363 }, category: 'nature', bio: \"Heritage park in the Mount Evans range behind Lautoka and Nadi, with guided hikes and waterfalls reached from Abaca village.\", visitHoursMin: 3, visitHoursMax: 8, costMin: 30, costMax: 30, currency: 'FJD', costBasis: 'park', costPer: \"Per Person\", ticketUrl: \"https://www.fiji.travel/things-to-do/hikes-walks/how-to-hike-koroyanitu-heritage-park\" },"
+  },
+  {
+   "id": "nadi-5",
+   "name": "Viseisei Village",
+   "key": "Viseisei",
+   "line": "{ id: 'nadi-5', destinationId: 'nadi', name: \"Viseisei Village\", wiki: \"Viseisei\", icon: \"🛖\", coordinates: { latitude: -17.68789, longitude: 177.40991 }, category: 'historic', bio: \"Chiefly village near Lautoka, said to be Fiji's oldest settlement, founded where the first Melanesian canoes beached at Vuda Point.\", visitHoursMin: 1, visitHoursMax: 2, costMin: 10, costMax: 10, currency: 'FJD', costBasis: 'entry' },"
+  },
+  {
+   "id": "nadi-6",
+   "name": "Wailoaloa Beach",
+   "key": "Wailoaloa Beach",
+   "line": "{ id: 'nadi-6', destinationId: 'nadi', name: \"Wailoaloa Beach\", icon: \"🏖️\", coordinates: { latitude: -17.764133, longitude: 177.427718 }, category: 'beach', bio: \"A 3 km beach north of Nadi town, lined with resorts and beach clubs.\", visitHoursMin: 0.5, visitHoursMax: 1.5, free: true, costBasis: 'open' },"
+  },
+  {
+   "id": "nadi-7",
+   "name": "Nadi Produce Market",
+   "key": "Nadi Produce Market",
+   "line": "{ id: 'nadi-7', destinationId: 'nadi', name: \"Nadi Produce Market\", icon: \"🥭\", coordinates: { latitude: -17.80302, longitude: 177.416 }, category: 'market', bio: \"Fruit and vegetable market on Hospital Road in Nadi, selling cheap seasonal produce.\", visitHoursMin: 0.5, visitHoursMax: 1, free: true, costBasis: 'open' },"
+  },
+  {
+   "id": "nadi-8",
+   "name": "Nausori Highlands",
+   "key": "Nausori Highlands",
+   "line": "{ id: 'nadi-8', destinationId: 'nadi', name: \"Nausori Highlands\", icon: \"⛰️\", coordinates: { latitude: -17.80315, longitude: 177.58794 }, category: 'nature', bio: \"Dry-zone mountain rainforest in Viti Levu's interior, with villages such as Navala and views, and a window onto Fijian culture.\", visitHoursMin: 3, visitHoursMax: 6, free: true, costBasis: 'open' },"
+  },
+  {
+   "id": "nadi-9",
+   "name": "Lautoka Market",
+   "key": "Lautoka Market",
+   "line": "{ id: 'nadi-9', destinationId: 'nadi', name: \"Lautoka Market\", icon: \"🥭\", coordinates: { latitude: -17.604259, longitude: 177.454189 }, category: 'market', bio: \"Large covered market beside Lautoka's bus station selling fruit, vegetables, spices and kava, with cooked-food stalls outside.\", visitHoursMin: 0.5, visitHoursMax: 1, free: true, costBasis: 'open' },"
+  },
+  {
+   "id": "mamanuca-islands-1",
+   "name": "Monuriki",
+   "key": "Monuriki",
+   "line": "{ id: 'mamanuca-islands-1', destinationId: 'mamanuca-islands', name: \"Monuriki\", wiki: \"Monuriki\", icon: \"🏝️\", coordinates: { latitude: -17.609386, longitude: 177.035149 }, category: 'nature', bio: \"Small uninhabited island where Cast Away was filmed, with white sand beaches and a pine forest, reached by boat.\", visitHoursMin: 1, visitHoursMax: 3, costMin: 160, costMax: 160, currency: 'FJD', costBasis: 'tour' },"
+  },
+  {
+   "id": "mamanuca-islands-2",
+   "name": "Mana Island",
+   "key": "Mana Island (Fiji)",
+   "line": "{ id: 'mamanuca-islands-2', destinationId: 'mamanuca-islands', name: \"Mana Island\", wiki: \"Mana Island (Fiji)\", icon: \"🏝️\", coordinates: { latitude: -17.676105, longitude: 177.111985 }, category: 'beach', bio: \"Resort island with three beach areas, lagoon snorkelling and water sports, and the setting of the Survivor TV series.\", visitHoursMin: 3, visitHoursMax: 8, costMin: 209, costMax: 209, currency: 'FJD', costBasis: 'tour' },"
+  },
+  {
+   "id": "mamanuca-islands-3",
+   "name": "Beachcomber Island",
+   "key": "Beachcomber Island",
+   "line": "{ id: 'mamanuca-islands-3', destinationId: 'mamanuca-islands', name: \"Beachcomber Island\", wiki: \"Beachcomber Island\", icon: \"🏝️\", coordinates: { latitude: -17.654268, longitude: 177.25574 }, category: 'beach', bio: \"Small island resort known as the party island, with snorkelling, a glass-bottom boat and a nightly Bula Dance.\", visitHoursMin: 3, visitHoursMax: 8, costMin: 195, costMax: 195, currency: 'FJD', costBasis: 'tour', ticketUrl: \"https://beachcomberfiji.com/\" },"
+  },
+  {
+   "id": "mamanuca-islands-4",
+   "name": "Treasure Island",
+   "key": "Treasure Island (Fiji)",
+   "line": "{ id: 'mamanuca-islands-4', destinationId: 'mamanuca-islands', name: \"Treasure Island\", wiki: \"Treasure Island (Fiji)\", icon: \"🏝️\", coordinates: { latitude: -17.65403, longitude: 177.26399 }, category: 'beach', bio: \"A marine-reserve island resort off Nadi with a pool, tennis courts, snorkelling and a turtle restoration programme.\", visitHoursMin: 4, visitHoursMax: 7, costMin: 240, costMax: 240, currency: 'FJD', costBasis: 'tour' },"
+  },
+  {
+   "id": "mamanuca-islands-5",
+   "name": "South Sea Island",
+   "key": "South Sea Island",
+   "line": "{ id: 'mamanuca-islands-5', destinationId: 'mamanuca-islands', name: \"South Sea Island\", icon: \"🏝️\", coordinates: { latitude: -17.636497, longitude: 177.18161 }, category: 'beach', bio: \"A tiny island a short catamaran ride from Port Denarau with a saltwater pool, free snorkel gear and a coral viewer submarine.\", visitHoursMin: 3, visitHoursMax: 7, costMin: 245, costMax: 285, currency: 'FJD', costBasis: 'tour', ticketUrl: \"https://southseacruisesfiji.com/day-trips/south-sea-island/\" },"
+  },
+  {
+   "id": "mamanuca-islands-6",
+   "name": "Bounty Island",
+   "key": "Kadavulailai",
+   "line": "{ id: 'mamanuca-islands-6', destinationId: 'mamanuca-islands', name: \"Bounty Island\", wiki: \"Kadavulailai\", icon: \"🏝️\", coordinates: { latitude: -17.67305919, longitude: 177.3083884 }, category: 'beach', bio: \"A private island 30 minutes from Denarau with white sandy beaches, a small resort and snorkelling in a marine reserve.\", visitHoursMin: 4, visitHoursMax: 6, costMin: 205, costMax: 205, currency: 'FJD', costBasis: 'tour' },"
+  },
+  {
+   "id": "mamanuca-islands-7",
+   "name": "Cloudbreak",
+   "key": "Cloudbreak",
+   "line": "{ id: 'mamanuca-islands-7', destinationId: 'mamanuca-islands', name: \"Cloudbreak\", icon: \"🌊\", coordinates: { latitude: -17.88672, longitude: 177.1865 }, category: 'nature', bio: \"A reef wave off Tavarua, one of Fiji's best-known surf breaks, reached by boat from nearby island resorts.\", visitHoursMin: 1, visitHoursMax: 3, free: true, costBasis: 'open' },"
+  },
+  {
+   "id": "coral-coast-1",
+   "name": "Sigatoka Sand Dunes National Park",
+   "key": "Sigatoka Sand Dunes National Park",
+   "line": "{ id: 'coral-coast-1', destinationId: 'coral-coast', name: \"Sigatoka Sand Dunes National Park\", icon: \"🏜️\", coordinates: { latitude: -18.167694, longitude: 177.488097 }, category: 'nature', bio: \"Fiji's first national park, with 20-60 m dunes at the Sigatoka River mouth, two walking trails and Lapita archaeology.\", visitHoursMin: 1, visitHoursMax: 2, costMin: 10, costMax: 10, currency: 'FJD', costBasis: 'park', costPer: \"Adult\", ticketUrl: \"https://nationaltrust.org.fj/ssd/\" },"
+  },
+  {
+   "id": "coral-coast-2",
+   "name": "Natadola Beach",
+   "key": "Natadola Beach",
+   "line": "{ id: 'coral-coast-2', destinationId: 'coral-coast', name: \"Natadola Beach\", icon: \"🏖️\", coordinates: { latitude: -18.103634, longitude: 177.320596 }, category: 'beach', bio: \"White-sand beach on the Coral Coast with shade trees, considered one of Fiji's best and good for horse riding.\", visitHoursMin: 1, visitHoursMax: 3, free: true, costBasis: 'open' },"
+  },
+  {
+   "id": "coral-coast-3",
+   "name": "Beqa Island",
+   "key": "Beqa",
+   "line": "{ id: 'coral-coast-3', destinationId: 'coral-coast', name: \"Beqa Island\", wiki: \"Beqa\", icon: \"🏝️\", coordinates: { latitude: -18.391187, longitude: 178.122767 }, category: 'nature', bio: \"Island 10 km south of Viti Levu with nine villages, five noted for fire-walking, and a few resorts.\", visitHoursMin: 4, visitHoursMax: 8, free: true, costBasis: 'open' },"
+  },
+  {
+   "id": "coral-coast-5",
+   "name": "Navua River",
+   "key": "Navua River",
+   "line": "{ id: 'coral-coast-5', destinationId: 'coral-coast', name: \"Navua River\", icon: \"🚣\", coordinates: { latitude: -18.226581, longitude: 178.164407 }, category: 'nature', bio: \"The Upper Navua is a gorge of black volcanic walls and waterfalls, run on Class II-III rafting day trips.\", visitHoursMin: 6, visitHoursMax: 9, costMin: 439, costMax: 439, currency: 'FJD', costBasis: 'tour', ticketUrl: \"https://riversfiji.com/rafting-upper-navua/\" },"
+  },
+  {
+   "id": "coral-coast-6",
+   "name": "Biausevu Waterfalls",
+   "key": "Biausevu Waterfalls",
+   "line": "{ id: 'coral-coast-6', destinationId: 'coral-coast', name: \"Biausevu Waterfalls\", icon: \"💧\", coordinates: { latitude: -18.18007, longitude: 177.73817 }, category: 'nature', bio: \"A rainforest waterfall on the Coral Coast, reached on foot from Biausevu village.\", visitHoursMin: 1.5, visitHoursMax: 3, costMin: 25, costMax: 25, currency: 'FJD', costBasis: 'entry' },"
+  },
+  {
+   "id": "coral-coast-7",
+   "name": "Tavuni Hill Fort",
+   "key": "Tavuni Hill Fort",
+   "line": "{ id: 'coral-coast-7', destinationId: 'coral-coast', name: \"Tavuni Hill Fort\", icon: \"🏰\", coordinates: { latitude: -18.130218, longitude: 177.541066 }, category: 'historic', bio: \"A semi-restored hill fort built by a Tongan chief above the Sigatoka valley, shown on tours led by Naroro villagers.\", visitHoursMin: 1, visitHoursMax: 1.5, costMin: 12, costMax: 12, currency: 'FJD', costBasis: 'entry', ticketUrl: \"https://www.fiji.travel/places-to-go/coral-coast/places/tavuni-hill-fort\" },"
+  },
+  {
+   "id": "coral-coast-8",
+   "name": "Kula Eco Park",
+   "key": "Kula WILD Adventure Park",
+   "line": "{ id: 'coral-coast-8', destinationId: 'coral-coast', name: \"Kula Eco Park\", wiki: \"Kula WILD Adventure Park\", icon: \"🦜\", coordinates: { latitude: -18.17547, longitude: 177.55554 }, category: 'entertainment', bio: \"Wildlife park on the Coral Coast with forest boardwalks, a reef display, and captive breeding of Fiji's crested iguana.\", visitHoursMin: 2, visitHoursMax: 3, costMin: 70, costMax: 70, currency: 'FJD', costBasis: 'entry', ticketUrl: \"https://fijiwild.com/\" },"
+  },
+  {
+   "id": "taveuni-1",
+   "name": "Tavoro Waterfalls",
+   "key": "Tavoro Waterfalls",
+   "line": "{ id: 'taveuni-1', destinationId: 'taveuni', name: \"Tavoro Waterfalls\", icon: \"💧\", coordinates: { latitude: -16.82734, longitude: -179.87891 }, category: 'nature', bio: \"Three waterfalls with swimming pools in Bouma National Heritage Park, the lowest a short, flat walk from the visitor centre.\", visitHoursMin: 1.5, visitHoursMax: 3, costMin: 50, costMax: 50, currency: 'FJD', costBasis: 'entry', ticketUrl: \"https://ilovetaveuni.com/explore/tours/bouma/\" },"
+  },
+  {
+   "id": "taveuni-2",
+   "name": "Lavena Coastal Walk",
+   "key": "Lavena Coastal Walk",
+   "line": "{ id: 'taveuni-2', destinationId: 'taveuni', name: \"Lavena Coastal Walk\", icon: \"🥾\", coordinates: { latitude: -16.87134, longitude: -179.89651 }, category: 'hike', bio: \"Coastal track from Lavena village past white and black sand beaches to a waterfall, about 5 km each way.\", visitHoursMin: 3, visitHoursMax: 5, costMin: 35, costMax: 35, currency: 'FJD', costBasis: 'entry', ticketUrl: \"https://ilovetaveuni.com/explore/tours/bouma/\" },"
+  },
+  {
+   "id": "taveuni-3",
+   "name": "Des Voeux Peak",
+   "key": "Des Voeux Peak",
+   "line": "{ id: 'taveuni-3', destinationId: 'taveuni', name: \"Des Voeux Peak\", icon: \"⛰️\", coordinates: { latitude: -16.8431863, longitude: -179.9657036 }, category: 'viewpoint', bio: \"Lookout peak at about 1,195 m with views to Lake Tagimoucia and the Lau Group, reached on foot or by 4WD, with good birdwatching.\", visitHoursMin: 3, visitHoursMax: 6, free: true, costBasis: 'open', ticketUrl: \"https://ilovetaveuni.com/explore/tours/tagimoucia/\" },"
+  },
+  {
+   "id": "taveuni-4",
+   "name": "Rainbow Reef",
+   "key": "Rainbow Reef",
+   "line": "{ id: 'taveuni-4', destinationId: 'taveuni', name: \"Rainbow Reef\", wiki: \"Rainbow Reef\", icon: \"🤿\", coordinates: { latitude: -16.777, longitude: 179.9322 }, category: 'nature', bio: \"A 32 km soft-coral reef in the Somosomo Strait with over 30 dive sites, including the Great White Wall.\", visitHoursMin: 3, visitHoursMax: 6, costMin: 462, costMax: 462, currency: 'FJD', costBasis: 'tour' },"
+  },
+  {
+   "id": "taveuni-5",
+   "name": "Waitabu Marine Park",
+   "key": "Waitabu Marine Park",
+   "line": "{ id: 'taveuni-5', destinationId: 'taveuni', name: \"Waitabu Marine Park\", icon: \"🐠\", coordinates: { latitude: -16.81487, longitude: -179.85876 }, category: 'nature', bio: \"Community-run no-take reef protected since 1998, visited on guided snorkelling and cultural tours arranged in advance.\", visitHoursMin: 2, visitHoursMax: 3, costMin: 70, costMax: 100, currency: 'FJD', costBasis: 'tour', ticketUrl: \"https://www.waitabu.org/\" },"
+  },
+  {
+   "id": "taveuni-6",
+   "name": "Lake Tagimaucia",
+   "key": "Lake Tagimaucia",
+   "line": "{ id: 'taveuni-6', destinationId: 'taveuni', name: \"Lake Tagimaucia\", icon: \"🌺\", coordinates: { latitude: -16.8217877, longitude: -179.9548728 }, category: 'nature', bio: \"Crater lake at about 830 m above Somosomo, reached by a long guided hike, where Fiji's national flower grows.\", visitHoursMin: 6, visitHoursMax: 8, costMin: 25, costMax: 25, currency: 'FJD', costBasis: 'tour', ticketUrl: \"https://ilovetaveuni.com/explore/tours/tagimoucia/\" },"
+  },
+  {
+   "id": "taveuni-9",
+   "name": "Waitavala Waterslide",
+   "key": "Waitavala Waterslide",
+   "line": "{ id: 'taveuni-9', destinationId: 'taveuni', name: \"Waitavala Waterslide\", icon: \"💦\", coordinates: { latitude: -16.79588, longitude: -179.99092 }, category: 'nature', bio: \"Natural rock slide on a Taveuni stream where visitors swim in cool water and slide down the smooth rock.\", visitHoursMin: 0.5, visitHoursMax: 1.5, free: true, costBasis: 'open' },"
+  },
+  {
+   "id": "taveuni-10",
+   "name": "Wairiki Mission Church",
+   "key": "Wairiki Mission Church",
+   "line": "{ id: 'taveuni-10', destinationId: 'taveuni', name: \"Wairiki Mission Church\", icon: \"⛪\", coordinates: { latitude: -16.806613, longitude: 179.991006 }, category: 'religious', bio: \"Colonial Romanesque Catholic church on a hill at Wairiki, overlooking the beach of a famed canoe battle against Tongan invaders.\", visitHoursMin: 0.25, visitHoursMax: 0.5, free: true, costBasis: 'entry' },"
+  },
+  {
+   "id": "yasawa-islands-1",
+   "name": "Sawa-i-Lau Caves",
+   "key": "Sawa-i-Lau Caves",
+   "line": "{ id: 'yasawa-islands-1', destinationId: 'yasawa-islands', name: \"Sawa-i-Lau Caves\", icon: \"🦇\", coordinates: { latitude: -16.8503506, longitude: 177.4667286 }, category: 'nature', bio: \"Limestone sea caves on Sawa-i-Lau island, with a skylit first cavern and a second reached by an underwater passage.\", visitHoursMin: 1, visitHoursMax: 2, costMin: 10, costMax: 10, currency: 'FJD', costBasis: 'entry' },"
+  },
+  {
+   "id": "yasawa-islands-2",
+   "name": "Blue Lagoon",
+   "key": "Blue Lagoon (Nanuya Lailai)",
+   "line": "{ id: 'yasawa-islands-2', destinationId: 'yasawa-islands', name: \"Blue Lagoon\", wiki: \"Blue Lagoon (Nanuya Lailai)\", icon: \"🏝️\", coordinates: { latitude: -16.94536, longitude: 177.36921 }, category: 'beach', bio: \"Lagoon in the Yasawa Islands ringed by soft rolling peaks and white sand beaches, with coral reefs to snorkel.\", visitHoursMin: 1, visitHoursMax: 3, free: true, costBasis: 'open' },"
+  },
+  {
+   "id": "yasawa-islands-3",
+   "name": "Nanuya Lailai",
+   "key": "Nanuya Lailai",
+   "line": "{ id: 'yasawa-islands-3', destinationId: 'yasawa-islands', name: \"Nanuya Lailai\", icon: \"🏝️\", coordinates: { latitude: -16.94595, longitude: 177.36868 }, category: 'nature', bio: \"Yasawa island beside the Blue Lagoon, with a walk over the island, snorkelling in a fish sanctuary and a dive shop.\", visitHoursMin: 2, visitHoursMax: 4, free: true, costBasis: 'open' },"
+  },
+  {
+   "id": "yasawa-islands-4",
+   "name": "Waya Lailai",
+   "key": "Waya Lailai",
+   "line": "{ id: 'yasawa-islands-4', destinationId: 'yasawa-islands', name: \"Waya Lailai\", icon: \"🥾\", coordinates: { latitude: -17.33978, longitude: 177.138818 }, category: 'hike', bio: \"Small Yasawa island where a climb to the top gives sunrise views and a walk crosses a spit to Waya.\", visitHoursMin: 2, visitHoursMax: 4, free: true, costBasis: 'open' },"
+  },
+  {
+   "id": "suva-1",
+   "name": "Fiji Museum",
+   "key": "Fiji Museum",
+   "line": "{ id: 'suva-1', destinationId: 'suva', name: \"Fiji Museum\", icon: \"🏛️\", coordinates: { latitude: -18.149702, longitude: 178.425605 }, category: 'museum', bio: \"National museum in Thurston Gardens holding Fijian artefacts up to 3,700 years old, including the canoe Ratu Finau.\", visitHoursMin: 1, visitHoursMax: 2, costMin: 20, costMax: 20, currency: 'FJD', costBasis: 'entry', ticketUrl: \"https://fijimuseum.org.fj/\" },"
+  },
+  {
+   "id": "suva-2",
+   "name": "Colo-i-Suva Forest Reserve",
+   "key": "Colo-i-Suva Forest Reserve",
+   "line": "{ id: 'suva-2', destinationId: 'suva', name: \"Colo-i-Suva Forest Reserve\", wiki: \"Colo-i-Suva Forest Reserve\", icon: \"🌳\", coordinates: { latitude: -18.057049, longitude: 178.385208 }, category: 'nature', bio: \"Rainforest park near Suva with about 4.5 km of trails, natural swimming pools along Waisila Creek and good birdwatching.\", visitHoursMin: 1, visitHoursMax: 3, costMin: 5, costMax: 5, currency: 'FJD', costBasis: 'park', costPer: \"Adult/Day\" },"
+  },
+  {
+   "id": "suva-3",
+   "name": "Suva Municipal Market",
+   "key": "Suva Municipal Market",
+   "line": "{ id: 'suva-3', destinationId: 'suva', name: \"Suva Municipal Market\", icon: \"🥭\", coordinates: { latitude: -18.136354, longitude: 178.42504 }, category: 'market', bio: \"Fruit and vegetable market on Harris Road, south of the bus station, selling Fiji's tropical produce.\", visitHoursMin: 0.5, visitHoursMax: 1, free: true, costBasis: 'open' },"
+  },
+  {
+   "id": "suva-4",
+   "name": "Mount Korobaba",
+   "key": "Mount Korobaba",
+   "line": "{ id: 'suva-4', destinationId: 'suva', name: \"Mount Korobaba\", icon: \"⛰️\", coordinates: { latitude: -18.08575, longitude: 178.382025 }, category: 'viewpoint', bio: \"Steep 400 m hill walk from Lami with 360-degree views of Suva, Beqa Island and the highlands.\", visitHoursMin: 2.5, visitHoursMax: 3.5, free: true, costBasis: 'open' },"
+  },
+  {
+   "id": "levuka-1",
+   "name": "199 Steps (Mission Hill)",
+   "key": "199 Steps (Mission Hill)",
+   "line": "{ id: 'levuka-1', destinationId: 'levuka', name: \"199 Steps (Mission Hill)\", icon: \"🪜\", coordinates: { latitude: -17.6791435, longitude: 178.833312 }, category: 'hike', bio: \"Hike up the 199 steps to Mission Hill for old mission houses and a view over the offshore islands and reef.\", visitHoursMin: 0.5, visitHoursMax: 1, free: true, costBasis: 'open' },"
+  },
+  {
+   "id": "levuka-4",
+   "name": "Lovoni",
+   "key": "Lovoni",
+   "line": "{ id: 'levuka-4', destinationId: 'levuka', name: \"Lovoni\", icon: \"🛖\", coordinates: { latitude: -17.68913, longitude: 178.791875 }, category: 'historic', bio: \"Village in the middle of Ovalau's volcanic crater, visited on a guided hike with a village tour and a Fijian lunch.\", visitHoursMin: 4, visitHoursMax: 6, costMin: 120, costMax: 120, currency: 'FJD', costBasis: 'tour', costPer: \"Per Person\" },"
+  },
+  {
+   "id": "levuka-5",
+   "name": "Leleuvia",
+   "key": "Leleuvia",
+   "line": "{ id: 'levuka-5', destinationId: 'levuka', name: \"Leleuvia\", icon: \"🏝️\", coordinates: { latitude: -17.808232, longitude: 178.721734 }, category: 'beach', bio: \"Small coral cay about 45 minutes by boat from Levuka, with a beach, snorkelling off the shore and day trips.\", visitHoursMin: 3, visitHoursMax: 6, costMin: 180, costMax: 180, currency: 'FJD', costBasis: 'tour', ticketUrl: \"https://www.leleuvia.com/en/\" },"
+  },
+  {
+   "id": "vanua-levu-1",
+   "name": "Savusavu",
+   "key": "Savusavu",
+   "line": "{ id: 'vanua-levu-1', destinationId: 'vanua-levu', name: \"Savusavu\", icon: \"🌴\", coordinates: { latitude: -16.780218, longitude: 179.332896 }, category: 'nature', bio: \"Town on Vanua Levu's south coast with a yacht club at the old Copra Shed, diving and geothermal hot springs.\", visitHoursMin: 1, visitHoursMax: 3, free: true, costBasis: 'open' },"
+  },
+  {
+   "id": "vanua-levu-2",
+   "name": "Waisali Rainforest Reserve",
+   "key": "Waisali Rainforest Reserve",
+   "line": "{ id: 'vanua-levu-2', destinationId: 'vanua-levu', name: \"Waisali Rainforest Reserve\", icon: \"🌳\", coordinates: { latitude: -16.63681, longitude: 179.21221 }, category: 'nature', bio: \"Rainforest reserve northwest of Savusavu, co-managed by its community, with walking trails, rare birds and endemic frogs.\", visitHoursMin: 1, visitHoursMax: 2.5, costMin: 3, costMax: 3, currency: 'FJD', costBasis: 'entry', ticketUrl: \"https://nationaltrust.org.fj/waisali/\" },"
+  },
+  {
+   "id": "vanua-levu-3",
+   "name": "Labasa",
+   "key": "Labasa",
+   "line": "{ id: 'vanua-levu-3', destinationId: 'vanua-levu', name: \"Labasa\", icon: \"🏙️\", coordinates: { latitude: -16.433275, longitude: 179.366485 }, category: 'nature', bio: \"Vanua Levu's largest town, set on a river delta, with a farmers' market and a main street of Indo-Fijian shops and curry houses.\", visitHoursMin: 1, visitHoursMax: 3, free: true, costBasis: 'open' },"
+  },
+  {
+   "id": "rakiraki-1",
+   "name": "Nananu-i-Ra",
+   "key": "Nananu-i-Ra",
+   "line": "{ id: 'rakiraki-1', destinationId: 'rakiraki', name: \"Nananu-i-Ra\", icon: \"🏝️\", coordinates: { latitude: -17.292769, longitude: 178.218884 }, category: 'nature', bio: \"A small island off the Rakiraki coast, reached by chartered boat from the mainland and known for diving and kayaking.\", visitHoursMin: 3, visitHoursMax: 8, free: true, costBasis: 'open' },"
+  },
+  {
+   "id": "rakiraki-3",
+   "name": "Ratu Udre Udre Tomb",
+   "key": "Ratu Udre Udre",
+   "line": "{ id: 'rakiraki-3', destinationId: 'rakiraki', name: \"Ratu Udre Udre Tomb\", wiki: \"Ratu Udre Udre\", icon: \"🪦\", coordinates: { latitude: -17.37398, longitude: 178.1417 }, category: 'historic', bio: \"Tomb of the 19th-century chief Ratu Udre Udre, listed by Guinness as the most prolific cannibal, near Rakiraki.\", visitHoursMin: 0, visitHoursMax: 0.5, free: true, costBasis: 'open' },"
+  },
+  {
+   "id": "rakiraki-4",
+   "name": "Navatu Rock",
+   "key": "Navatu Rock",
+   "line": "{ id: 'rakiraki-4', destinationId: 'rakiraki', name: \"Navatu Rock\", icon: \"🪨\", coordinates: { latitude: -17.3719, longitude: 178.11 }, category: 'landmark', bio: \"Sacred rock by Kings Road at Vitawa village that looks like a man or woman from different angles.\", visitHoursMin: 0, visitHoursMax: 0.25, free: true, costBasis: 'open' },"
+  },
+  {
+   "id": "kadavu-island",
+   "name": "Kadavu Island",
+   "key": "Kadavu Island",
+   "line": "{ id: 'kadavu-island', country: \"Fiji\", countryCode: \"FJ\", continent: \"Oceania\", timezone: \"Pacific/Fiji\", name: \"Kadavu Island\", wiki: \"Kadavu Island\", icon: \"🏝️\", coordinates: { latitude: -19.047994, longitude: 178.3629377 }, category: 'nature', bio: \"Fiji's fourth-largest island, ringed by reef, with rainforest, waterfalls and coastal villages that visitors reach through resorts.\", visitHoursMin: 24, visitHoursMax: 72, free: true, costBasis: 'open' },"
+  },
+  {
+   "id": "great-astrolabe-reef",
+   "name": "Great Astrolabe Reef",
+   "key": "Great Astrolabe Reef",
+   "line": "{ id: 'great-astrolabe-reef', country: \"Fiji\", countryCode: \"FJ\", continent: \"Oceania\", timezone: \"Pacific/Fiji\", name: \"Great Astrolabe Reef\", icon: \"🤿\", coordinates: { latitude: -18.86195, longitude: 178.49844 }, category: 'nature', bio: \"Barrier reef along Kadavu's southern coast with more than 60 recognised dive sites and manta ray snorkelling at Buliya.\", visitHoursMin: 2, visitHoursMax: 8, free: true, costBasis: 'open' },"
+  },
+  {
+   "id": "nabukelevu",
+   "name": "Nabukelevu",
+   "key": "Nabukelevu",
+   "line": "{ id: 'nabukelevu', country: \"Fiji\", countryCode: \"FJ\", continent: \"Oceania\", timezone: \"Pacific/Fiji\", name: \"Nabukelevu\", icon: \"🌋\", coordinates: { latitude: -19.117647, longitude: 177.982267 }, category: 'hike', bio: \"Nabukelevu, also called Mount Washington, is an 805 m lava dome volcano on Kadavu's southwest, last erupted around 1660.\", visitHoursMin: 3, visitHoursMax: 6, free: true, costBasis: 'open' },"
+  },
+  {
+   "id": "navala-village",
+   "name": "Navala Village",
+   "key": "Navala",
+   "line": "{ id: 'navala-village', country: \"Fiji\", countryCode: \"FJ\", continent: \"Oceania\", timezone: \"Pacific/Fiji\", name: \"Navala Village\", wiki: \"Navala\", icon: \"🛖\", coordinates: { latitude: -17.65945, longitude: 177.8128 }, category: 'historic', bio: \"Navala is a Ba Highlands village of over 200 thatched bures, one of the few in Fiji still fully traditional in architecture.\", visitHoursMin: 1, visitHoursMax: 3, costMin: 30, costMax: 40, currency: 'FJD', costBasis: 'entry' },"
+  },
+  {
+   "id": "mount-tomanivi",
+   "name": "Mount Tomanivi",
+   "key": "Mount Tomanivi",
+   "line": "{ id: 'mount-tomanivi', country: \"Fiji\", countryCode: \"FJ\", continent: \"Oceania\", timezone: \"Pacific/Fiji\", name: \"Mount Tomanivi\", icon: \"⛰️\", coordinates: { latitude: -17.614807, longitude: 178.0184986 }, category: 'hike', bio: \"Mount Tomanivi, formerly Mount Victoria, is Fiji's highest peak at 1,324 m, reached by a trail from Navai village.\", visitHoursMin: 4, visitHoursMax: 8, free: true, costBasis: 'open' },"
+  },
+  {
+   "id": "vanua-balavu",
+   "name": "Vanua Balavu",
+   "key": "Vanua Balavu",
+   "line": "{ id: 'vanua-balavu', country: \"Fiji\", countryCode: \"FJ\", continent: \"Oceania\", timezone: \"Pacific/Fiji\", name: \"Vanua Balavu\", icon: \"🏝️\", coordinates: { latitude: -17.23333333, longitude: -178.95 }, category: 'nature', bio: \"Vanua Balavu is the main island of the Northern Lau Group, with hot springs, a reef system and Lomaloma as its main village.\", visitHoursMin: 3, visitHoursMax: 24, free: true, costBasis: 'open' },"
+  },
+  {
+   "id": "lakeba",
+   "name": "Lakeba",
+   "key": "Lakeba",
+   "line": "{ id: 'lakeba', country: \"Fiji\", countryCode: \"FJ\", continent: \"Oceania\", timezone: \"Pacific/Fiji\", name: \"Lakeba\", icon: \"🏝️\", coordinates: { latitude: -18.216856, longitude: -178.793272 }, category: 'nature', bio: \"Lakeba is the Lau Group's provincial capital island and home of the chiefly Vuanirewa clan, with Tongan-influenced culture.\", visitHoursMin: 3, visitHoursMax: 24, free: true, costBasis: 'open' },"
+  },
+  {
+   "id": "vaioa-beach",
+   "name": "Vai'oa Beach",
+   "key": "Vai'oa Beach",
+   "line": "{ id: 'vaioa-beach', country: \"Fiji\", countryCode: \"FJ\", continent: \"Oceania\", timezone: \"Pacific/Fiji\", name: \"Vai'oa Beach\", icon: \"🏖️\", coordinates: { latitude: -12.49492, longitude: 177.02245 }, category: 'beach', bio: \"Vai'oa Beach is one of Rotuma's best beaches, on the island's west side near Solroroa Bluff.\", visitHoursMin: 1, visitHoursMax: 3, free: true, costBasis: 'open' },"
+  },
+  {
+   "id": "oinafa-beach",
+   "name": "Oinafa Beach",
+   "key": "Oinafa Beach",
+   "line": "{ id: 'oinafa-beach', country: \"Fiji\", countryCode: \"FJ\", continent: \"Oceania\", timezone: \"Pacific/Fiji\", name: \"Oinafa Beach\", icon: \"🏖️\", coordinates: { latitude: -12.488959, longitude: 177.124017 }, category: 'beach', bio: \"Oinafa is one of Rotuma's finest beaches, on the island's west side near Solroroa Bluff.\", visitHoursMin: 1, visitHoursMax: 3, free: true, costBasis: 'open' },"
+  }
+ ],
+ "why_files": [
+  "Sri Siva Subramaniya Temple 2, Nadi.jpg",
+  "ext-dest-nadi-why4.jpg",
+  "ext-dest-mamanuca-islands-why1.jpg",
+  "ext-dest-mamanuca-islands-why2.jpg",
+  "ext-dest-mamanuca-islands-why3.jpg",
+  "ext-dest-mamanuca-islands-why4.jpg",
+  "ext-dest-coral-coast-why2.jpg",
+  "ext-dest-coral-coast-why3.jpg",
+  "ext-dest-taveuni-why1.jpg",
+  "ext-dest-taveuni-why2.jpg",
+  "ext-dest-taveuni-why3.jpg",
+  "ext-dest-yasawa-islands-why1.jpg",
+  "ext-dest-yasawa-islands-why2.jpg",
+  "ext-dest-yasawa-islands-why3.jpg",
+  "Suva, Fiji 61.jpg",
+  "BeachStreetLevuka.jpg",
+  "ext-dest-levuka-why2.jpg",
+  "ext-dest-levuka-why3.jpg",
+  "ext-dest-vanua-levu-why1.jpg",
+  "ext-dest-vanua-levu-why3.jpg",
+  "ext-dest-rakiraki-why1.jpg"
+ ],
+ "removed_overrides": [
+  "\"Biausevu Waterfalls\": { x: 0.2, y: 0.35 },",
+  "\"Leleuvia\": { x: 0.5, y: 0.3, zoom: 1.6 },",
+  "\"Monuriki\": { x: 0.65, y: 0.4 },",
+  "\"Mana Island (Fiji)\": { x: 0.5, y: 0.5 },",
+  "\"Beachcomber Island\": { x: 0.5, y: 0.75, zoom: 1.6 },",
+  "\"South Sea Island\": { x: 0.5, y: 0.5, zoom: 1.4 },",
+  "\"Kadavulailai\": { x: 0.5, y: 0.5, zoom: 1.8 },",
+  "\"Sabeto Hot Springs and Mud Pool\": { x: 0.45, y: 0.7, zoom: 1.5 },",
+  "\"Koroyanitu National Heritage Park\": { x: 0.4, y: 0.5, zoom: 1.4 },",
+  "\"Wailoaloa Beach\": { x: 0.6, y: 0.65, zoom: 1.5 },",
+  "\"Great Astrolabe Reef\": { x: 0.5, y: 0.5 },",
+  "\"Nabukelevu\": { x: 0.57, y: 0.5 },",
+  "\"Vanua Balavu\": { x: 0.5, y: 0.5 },",
+  "\"Fiji Museum\": { x: 0.8, y: 0.5, zoom: 1.2 },",
+  "\"Suva Municipal Market\": { x: 0.5, y: 0.5, zoom: 1.3 },",
+  "\"Mount Korobaba\": { x: 0.6, y: 0.6, zoom: 1.5 },",
+  "\"Lavena Coastal Walk\": { x: 0.5, y: 0.4 },",
+  "\"Waitavala Waterslide\": { x: 0.6, y: 0.5 },",
+  "\"Yasawa Islands\": { x: 0.6, y: 0.5 },",
+  "\"Waya Lailai\": { x: 0.6, y: 0.45 },",
+  "\"Blue Lagoon (Nanuya Lailai)\": \"Nanuya Lailai 1.jpg\",",
+  "\"Coral Coast\": \"Crusoe's Resort, Coral Coast, Fiji - panoramio.jpg\",",
+  "\"Sigatoka Sand Dunes National Park\": \"Sigatoka Sand Dunes National Park (7).jpg\",",
+  "\"Navua River\": \"Upper Navua Ramsar Site, Fiji.jpg\",",
+  "\"Tavuni Hill Fort\": \"Fiji-CoralCoast-SigatokaValley-TuvuniHillFort-Vista-FULL.jpg\",",
+  "\"Leleuvia\": \"Leleuvia Islands, Fiji.jpg\",",
+  "\"Monuriki\": \"Monuriki Island 20150108.jpg\",",
+  "\"Beachcomber Island\": \"Beachcomber Island, Fiji (2719625702).jpg\",",
+  "\"Treasure Island (Fiji)\": \"Dji (22666383009).jpg\",",
+  "\"Cloudbreak\": \"Cloudbreak - panoramio.jpg\",",
+  "\"Garden of the Sleeping Giant\": \"Garden of the sleeping giant, Fiji (1).jpg\",",
+  "\"Sri Siva Subramaniya Temple\": \"Sri Siva Subramaniya Temple 7, Nadi.jpg\",",
+  "\"Sabeto Hot Springs and Mud Pool\": \"Sabeto Hot Springs and Mud Pool - 3.jpg\",",
+  "\"Koroyanitu National Heritage Park\": \"Waterfall in Koroyanitu National Heritage Park, Viti Levu, Fiji - August 2016.jpg\",",
+  "\"Wailoaloa Beach\": \"Wailoaloa Beach Viti Levu Fiji (1).jpg\",",
+  "\"Nadi Produce Market\": \"Nadi Local Market (105664881).jpeg\",",
+  "\"Nausori Highlands\": \"Nausori Highlands.jpg\",",
+  "\"Lautoka Market\": \"Lautoka-Market.jpg\",",
+  "\"Nananu-i-Ra\": \"2004.03.02 03 McDonalds Nananu-i-Ra Fiji.jpg\",",
+  "\"Ratu Udre Udre\": \"Udreudre.jpg\",",
+  "\"Navatu Rock\": \"Navatu Rock.jpg\",",
+  "\"Kadavu Island\": \"YaweBeach.jpg\",",
+  "\"Nabukelevu\": \"Uluinabukelevu.jpg\",",
+  "\"Navala\": \"BureNavala2.jpg\",",
+  "\"Fiji Museum\": \"Fiji Museum Clock Tower Suva MatthiasSuessen-7816.jpg\",",
+  "\"Colo-i-Suva Forest Reserve\": \"Colo-i-Suva big waterfall.jpg\",",
+  "\"Suva Municipal Market\": \"UN Women’s Markets for Change Project’s Small Infrastructure Grants Initiative (13680543994).jpg\",",
+  "\"Taveuni\": \"Taveuni, Fiji looking toward Matagi.jpg\",",
+  "\"Wairiki Mission Church\": \"Wairiki Mission.jpg\",",
+  "\"Savusavu\": \"View from Urata Lookout Point, Savusavu, Vanua Levu, Fiji.jpg\",",
+  "\"Yasawa Islands\": \"Beach on Naviti island, Yasawa Islands, Fiji (1) - August 2016.jpg\",",
+  "\"Sawa-i-Lau Caves\": \"Limestone ceiling inside the Sawa-i-Lau Caves, Fiji.jpg\",",
+  "\"Nanuya Lailai\": \"Nanuya Lailai.jpg\",",
+  "\"Waya Lailai\": \"Waya Lailai 1.jpg\",",
+  "\"Nadi\",",
+  "\"Suva\",",
+  "\"Levuka\",",
+  "\"Rakiraki\","
+ ],
+ "removed_external": {
+  "File:ext-dest-coral-coast-why2.jpg": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/ext-dest-coral-coast-why2-jpg-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/ext-dest-coral-coast-why2-jpg.jpg",
+   "ow": 1280,
+   "credit": {
+    "by": "coralcoastdivers.com",
+    "license": "web photo, permission not confirmed",
+    "page": "https://coralcoastdivers.com/shark-diving-in-fijis-beqa-lagoon-a-history-of-adventure-and-conservation/"
+   }
+  },
+  "File:ext-dest-coral-coast-why3.jpg": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/ext-dest-coral-coast-why3-jpg-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/ext-dest-coral-coast-why3-jpg.jpg",
+   "ow": 1600,
+   "credit": {
+    "by": "fijipocketguide.com",
+    "license": "web photo, permission not confirmed",
+    "page": "https://fijipocketguide.com/the-best-places-to-do-white-water-rafting-in-fiji/"
+   }
+  },
+  "Natadola Beach": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/natadola-beach-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/natadola-beach.jpg",
+   "ow": 1280,
+   "credit": {
+    "by": "fiji.travel",
+    "license": "official photo, used with permission",
+    "page": "https://www.fiji.travel/places-to-go/coral-coast/places/natadola-beach"
+   }
+  },
+  "Biausevu Waterfalls": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/biausevu-waterfalls-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/biausevu-waterfalls.jpg",
+   "ow": 1280,
+   "credit": {
+    "by": "fiji.travel",
+    "license": "official photo, used with permission",
+    "page": "https://www.fiji.travel/things-to-do/hikes-walks/fijis-best-waterfalls"
+   }
+  },
+  "Kula WILD Adventure Park": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/kula-wild-adventure-park-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/kula-wild-adventure-park.jpg",
+   "ow": 1099,
+   "credit": {
+    "by": "fiji.travel",
+    "license": "official photo, used with permission",
+    "page": "https://www.fiji.travel/deals-and-offers/experiences/kula-wild-adventure-park"
+   }
+  },
+  "File:ext-dest-levuka-why2.jpg": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/ext-dest-levuka-why2-jpg-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/ext-dest-levuka-why2-jpg.jpg",
+   "ow": 1280,
+   "credit": {
+    "by": "fbcnews.com.fj",
+    "license": "web photo, permission not confirmed",
+    "page": "https://www.fbcnews.com.fj/news/work-underway-to-make-levuka-more-sustainable/"
+   }
+  },
+  "File:ext-dest-levuka-why3.jpg": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/ext-dest-levuka-why3-jpg-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/ext-dest-levuka-why3-jpg.jpg",
+   "ow": 1280,
+   "credit": {
+    "by": "fiji.travel",
+    "license": "official photo, used with permission",
+    "page": "https://www.fiji.travel/things-to-do/snorkelling/best-family-snorkelling-in-fiji"
+   }
+  },
+  "199 Steps (Mission Hill)": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/199-steps-mission-hill-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/199-steps-mission-hill.jpg",
+   "ow": 1280,
+   "credit": {
+    "by": "fiji.travel",
+    "license": "official photo, used with permission",
+    "page": "https://www.fiji.travel/places-to-go/outer-islandslomaiviti-lau/places/mission-hill"
+   }
+  },
+  "Mamanuca Islands": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/mamanuca-islands-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/mamanuca-islands.jpg",
+   "ow": 1600,
+   "credit": {
+    "by": "divergenttravelers.com",
+    "license": "web photo, permission not confirmed",
+    "page": "https://www.divergenttravelers.com/web-stories/mamanuca-islands-fiji-story/"
+   }
+  },
+  "File:ext-dest-mamanuca-islands-why1.jpg": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/ext-dest-mamanuca-islands-why1-jpg-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/ext-dest-mamanuca-islands-why1-jpg.jpg",
+   "ow": 1280,
+   "credit": {
+    "by": "fiji.travel",
+    "license": "official photo, used with permission",
+    "page": "https://www.fiji.travel/things-to-do/snorkelling/the-ultimate-fiji-snorkelling-guide"
+   }
+  },
+  "File:ext-dest-mamanuca-islands-why2.jpg": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/ext-dest-mamanuca-islands-why2-jpg-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/ext-dest-mamanuca-islands-why2-jpg.jpg",
+   "ow": 1920,
+   "credit": {
+    "by": "scottdunn.com",
+    "license": "web photo, permission not confirmed",
+    "page": "https://www.scottdunn.com/us/fiji/places-to-visit/mamanuca-islands"
+   }
+  },
+  "File:ext-dest-mamanuca-islands-why3.jpg": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/ext-dest-mamanuca-islands-why3-jpg-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/ext-dest-mamanuca-islands-why3-jpg.jpg",
+   "ow": 1280,
+   "credit": {
+    "by": "fiji.travel",
+    "license": "official photo, used with permission",
+    "page": "https://www.fiji.travel/things-to-do/surfing/fijis-top-surf-breaks"
+   }
+  },
+  "File:ext-dest-mamanuca-islands-why4.jpg": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/ext-dest-mamanuca-islands-why4-jpg-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/ext-dest-mamanuca-islands-why4-jpg.jpg",
+   "ow": 1280,
+   "credit": {
+    "by": "fiji.travel",
+    "license": "official photo, used with permission",
+    "page": "https://www.fiji.travel/places-to-go/mamanuca-islands/locations/top-things-to-do-in-the-mamanuca-islands"
+   }
+  },
+  "Mana Island (Fiji)": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/mana-island-fiji-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/mana-island-fiji.jpg",
+   "ow": 1230,
+   "credit": {
+    "by": "fiji.travel",
+    "license": "official photo, used with permission",
+    "page": "https://www.fiji.travel/deals-and-offers/accommodations/mana-island-resort-spa-fiji"
+   }
+  },
+  "South Sea Island": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/south-sea-island-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/south-sea-island.jpg",
+   "ow": 1920,
+   "credit": {
+    "by": "southseacruisesfiji.com",
+    "license": "web photo, permission not confirmed",
+    "page": "https://southseacruisesfiji.com/accommodation/"
+   }
+  },
+  "Kadavulailai": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/kadavulailai-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/kadavulailai.jpg",
+   "ow": 1200,
+   "credit": {
+    "by": "travelweekly.com",
+    "license": "web photo, permission not confirmed",
+    "page": "https://www.travelweekly.com/Hotels/Bounty-Island-Fiji"
+   }
+  },
+  "File:ext-dest-nadi-why4.jpg": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/ext-dest-nadi-why4-jpg-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/ext-dest-nadi-why4-jpg.jpg",
+   "ow": 1280,
+   "credit": {
+    "by": "fiji.travel",
+    "license": "official photo, used with permission",
+    "page": "https://www.fiji.travel/things-to-do/hikes-walks/the-best-walks-and-hikes-in-fiji"
+   }
+  },
+  "File:ext-dest-rakiraki-why1.jpg": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/08337771bee483dcb352b84ebd72ba46703f68d9/assets/photos/thumbs/bright-ext-dest-rakiraki-why1-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/08337771bee483dcb352b84ebd72ba46703f68d9/assets/photos/thumbs/bright-ext-dest-rakiraki-why1-1280.jpg",
+   "ow": 1280,
+   "credit": {
+    "by": "fiji.travel (brightened for the app)",
+    "license": "official photo, used with permission",
+    "page": "https://www.fiji.travel/things-to-do/diving/discover-fijis-best-dive-regions"
+   }
+  },
+  "Great Astrolabe Reef": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/great-astrolabe-reef-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/great-astrolabe-reef.jpg",
+   "ow": 1280,
+   "credit": {
+    "by": "fiji.travel",
+    "license": "official photo, used with permission",
+    "page": "https://www.fiji.travel/places-to-go/kadavu-island/locations/exploring-kavadu-s-great-astrolabe-reef"
+   }
+  },
+  "Vanua Balavu": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/vanua-balavu-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/vanua-balavu.jpg",
+   "ow": 1920,
+   "credit": {
+    "by": "oysteryachts.com",
+    "license": "web photo, permission not confirmed",
+    "page": "https://oysteryachts.com/oyster-world-rally/destinations/vanua-balavu/"
+   }
+  },
+  "Mount Tomanivi": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/mount-tomanivi-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/mount-tomanivi.jpg",
+   "ow": 1024,
+   "credit": {
+    "by": "suncoastfiji.org",
+    "license": "web photo, permission not confirmed",
+    "page": "https://www.suncoastfiji.org/experiences/mt-tomaniivi-fijis-highest-mountain/"
+   }
+  },
+  "Mount Korobaba": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/mount-korobaba-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/mount-korobaba.jpg",
+   "ow": 1920,
+   "credit": {
+    "by": "jontynz.com",
+    "license": "web photo, permission not confirmed",
+    "page": "https://jontynz.com/2026/10/19/mt-korobaba/"
+   }
+  },
+  "File:ext-dest-taveuni-why1.jpg": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/08337771bee483dcb352b84ebd72ba46703f68d9/assets/photos/thumbs/bright-ext-dest-taveuni-why1-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/08337771bee483dcb352b84ebd72ba46703f68d9/assets/photos/thumbs/bright-ext-dest-taveuni-why1-1280.jpg",
+   "ow": 1280,
+   "credit": {
+    "by": "fiji.travel (Tourism Fiji) (brightened for the app)",
+    "license": "official photo, used with permission",
+    "page": "https://www.fiji.travel/places-to-go/taveuni-island/locations/chasing-waterfalls-in-taveuni"
+   }
+  },
+  "File:ext-dest-taveuni-why2.jpg": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/ext-dest-taveuni-why2-jpg-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/ext-dest-taveuni-why2-jpg.jpg",
+   "ow": 1764,
+   "credit": {
+    "by": "fiji.travel",
+    "license": "official photo, used with permission",
+    "page": "https://www.fiji.travel/places-to-go/taveuni-island/places/rainbow-reef"
+   }
+  },
+  "File:ext-dest-taveuni-why3.jpg": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/ext-dest-taveuni-why3-jpg-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/ext-dest-taveuni-why3-jpg.jpg",
+   "ow": 1280,
+   "credit": {
+    "by": "Tourism Fiji (fiji.travel)",
+    "license": "official photo, used with permission",
+    "page": "https://www.fiji.travel/places-to-go/taveuni-island/locations/top-things-to-do-in-taveuni"
+   }
+  },
+  "Tavoro Waterfalls": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/tavoro-waterfalls-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/tavoro-waterfalls.jpg",
+   "ow": 1920,
+   "credit": {
+    "by": "ilovetaveuni.com",
+    "license": "web photo, permission not confirmed",
+    "page": "https://ilovetaveuni.com/explore/tours/bouma/"
+   }
+  },
+  "Lavena Coastal Walk": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/lavena-coastal-walk-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/lavena-coastal-walk.jpg",
+   "ow": 1280,
+   "credit": {
+    "by": "fiji.travel",
+    "license": "official photo, used with permission",
+    "page": "https://www.fiji.travel/places-to-go/taveuni-island/locations/how-to-hike-the-lavena-coastal-walk"
+   }
+  },
+  "Des Voeux Peak": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/des-voeux-peak-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/des-voeux-peak.jpg",
+   "ow": 1200,
+   "credit": {
+    "by": "fijipocketguide.com",
+    "license": "web photo, permission not confirmed",
+    "page": "https://fijipocketguide.com/9-best-walks-on-taveuni/"
+   }
+  },
+  "Rainbow Reef": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/rainbow-reef-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/rainbow-reef.jpg",
+   "ow": 1764,
+   "credit": {
+    "by": "fiji.travel",
+    "license": "official photo, used with permission",
+    "page": "https://www.fiji.travel/places-to-go/taveuni-island/places/rainbow-reef"
+   }
+  },
+  "Waitavala Waterslide": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/waitavala-waterslide-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/waitavala-waterslide.jpg",
+   "ow": 1280,
+   "credit": {
+    "by": "fiji.travel",
+    "license": "official photo, used with permission",
+    "page": "https://www.fiji.travel/places-to-go/taveuni-island/places/waitavala-water-slide"
+   }
+  },
+  "Vanua Levu": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/vanua-levu-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/vanua-levu.jpg",
+   "ow": 1920,
+   "credit": {
+    "by": "beta.pleasantholidays.com",
+    "license": "web photo, permission not confirmed",
+    "page": "https://beta.pleasantholidays.com/fiji/vanua-levu"
+   }
+  },
+  "File:ext-dest-vanua-levu-why1.jpg": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/ext-dest-vanua-levu-why1-jpg-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/ext-dest-vanua-levu-why1-jpg.jpg",
+   "ow": 1920,
+   "credit": {
+    "by": "oysteryachts.com",
+    "license": "web photo, permission not confirmed",
+    "page": "https://oysteryachts.com/oyster-world-rally/destinations/savusavu/"
+   }
+  },
+  "File:ext-dest-vanua-levu-why3.jpg": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/ext-dest-vanua-levu-why3-jpg-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/ext-dest-vanua-levu-why3-jpg.jpg",
+   "ow": 1600,
+   "credit": {
+    "by": "hotspringsguides.com",
+    "license": "web photo, permission not confirmed",
+    "page": "https://www.hotspringsguides.com/hot-springs/nakama-hot-springs-fiji"
+   }
+  },
+  "Waisali Rainforest Reserve": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/waisali-rainforest-reserve-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/waisali-rainforest-reserve.jpg",
+   "ow": 1024,
+   "credit": {
+    "by": "fiji-savusavu.com",
+    "license": "web photo, permission not confirmed",
+    "page": "https://fiji-savusavu.com/activities/nature-and-gardens/"
+   }
+  },
+  "File:ext-dest-yasawa-islands-why1.jpg": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/ext-dest-yasawa-islands-why1-jpg-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/ext-dest-yasawa-islands-why1-jpg.jpg",
+   "ow": 1280,
+   "credit": {
+    "by": "fiji.travel",
+    "license": "official photo, used with permission",
+    "page": "https://www.fiji.travel/places-to-go/yasawa-islands/locations/sawa-i-lau-the-heart-of-yasawa-islands"
+   }
+  },
+  "File:ext-dest-yasawa-islands-why2.jpg": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/ext-dest-yasawa-islands-why2-jpg-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/ext-dest-yasawa-islands-why2-jpg.jpg",
+   "ow": 1280,
+   "credit": {
+    "by": "fiji.travel",
+    "license": "official photo, used with permission",
+    "page": "https://www.fiji.travel/things-to-do/snorkelling/best-family-snorkelling-in-fiji"
+   }
+  },
+  "File:ext-dest-yasawa-islands-why3.jpg": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/thumbs/ext-dest-yasawa-islands-why3-jpg-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/eed2f8ae7dcb70da8ed2267b60349db8392de463/assets/photos/ext-dest-yasawa-islands-why3-jpg.jpg",
+   "ow": 1600,
+   "credit": {
+    "by": "fijipocketguide.com",
+    "license": "web photo, permission not confirmed",
+    "page": "https://fijipocketguide.com/7-best-walks-in-the-yasawa-islands/"
+   }
+  },
+  "Nadi Produce Market": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/08337771bee483dcb352b84ebd72ba46703f68d9/assets/photos/thumbs/bright-nadi-produce-market-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/08337771bee483dcb352b84ebd72ba46703f68d9/assets/photos/thumbs/bright-nadi-produce-market-1280.jpg",
+   "ow": 1280,
+   "credit": {
+    "by": "Mj Blanchet (brightened for the app)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Nadi_Local_Market_(105664881).jpeg"
+   }
+  },
+  "Suva Municipal Market": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/08337771bee483dcb352b84ebd72ba46703f68d9/assets/photos/thumbs/bright-suva-municipal-market-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/08337771bee483dcb352b84ebd72ba46703f68d9/assets/photos/thumbs/bright-suva-municipal-market-1280.jpg",
+   "ow": 1280,
+   "credit": {
+    "by": "UN WOMEN Pacific (brightened for the app)",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:UN_Women%E2%80%99s_Markets_for_Change_Project%E2%80%99s_Small_Infrastructure_Grants_Initiative_(13680543994).jpg"
+   }
+  }
+ }
+}
