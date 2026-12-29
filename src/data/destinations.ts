@@ -5971,4 +5971,20 @@ export const DESTINATIONS: Destination[] = [
     bestMonths: [5, 6, 7, 8, 9, 10],
     bestTimeBlurb: "This coast works all year, but {months} is the most pleasant stretch.",
   },
+  {
+    id: 'kadavu', name: "Kadavu", country: "Fiji", countryCode: 'FJ', timezone: 'Pacific/Fiji', defaultZoomSpanKm: 90,
+    continent: 'Oceania', coordinates: { latitude: -18.863793, longitude: 178.400547 },
+    category: 'island', icon: "🤿", rank: 4,
+    tagline: "A forested island of few roads, rare birds and diving on the Great Astrolabe Reef",
+    description: "Kadavu is Fiji's fourth-largest island, a mountainous one south of Viti Levu. About three quarters of its original rainforest survives, home to four bird species found only here. A handful of remote resorts and homestays arrange most outings.",
+    whyVisit: ["Dive the Great Astrolabe Reef", "Snorkel near manta rays", "Hike rainforest to waterfalls"],
+    whyVisitPhotos: ["", "", ""],
+    highlights: ["Astrolabe Reef", "Manta rays", "Rainforest trails"],
+    goodToKnow: [
+      { icon: "💵", title: "No banks here", detail: "Get your Fijian dollars before you fly: Kadavu has no banks." },
+      { icon: "🚤", title: "Arrange your boat pickup", detail: "Most resorts are reached by boat from Vunisea airport. Arrange pickup with your host and allow for delays." },
+    ],
+    bestMonths: [5, 6, 7, 8, 9, 10],
+    bestTimeBlurb: "{months} is drier, and manta sightings are steadiest from June to October.",
+  },
 ];
