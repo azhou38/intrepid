@@ -5922,4 +5922,21 @@ export const DESTINATIONS: Destination[] = [
     bestMonths: [5, 6, 7, 8, 9, 10],
     bestTimeBlurb: "{months} is the dry season, with cooler days and calm seas for diving.",
   },
+  {
+    id: 'levuka', name: "Levuka", country: "Fiji", countryCode: 'FJ', timezone: 'Pacific/Fiji', defaultZoomSpanKm: 20,
+    continent: 'Oceania', coordinates: { latitude: -17.68069, longitude: 178.833399 },
+    category: 'city', icon: "🏛️", rank: 3,
+    tagline: "Fiji's first colonial capital, a weatherboard port town between reef and mountain",
+    description: "Levuka, on the east coast of Ovalau, was the seat of government until it moved to Suva. The town became a UNESCO World Heritage Site in 2013 as a record of the Pacific's late colonial ports. Its Royal Hotel is described as the oldest still-operating hotel in the South Pacific. The Fiji Times was founded here in 1869.",
+    whyVisit: ["Stroll a World Heritage port town", "Climb old steps to sea views", "Trek into the island's volcanic interior"],
+    whyVisitPhotos: ["", "", ""],
+    highlights: ["Heritage streets", "Hilltop lookouts", "Volcanic interior"],
+    goodToKnow: [
+      { icon: "⛴️", title: "Check the crossing first", detail: "It is about 4 hours from Suva by bus and ferry. Sailings change, so confirm before going." },
+      { icon: "💵", title: "Bring cash from Suva", detail: "Town has ATMs, but card payment in smaller places is patchy, so carry enough Fijian cash." },
+      { icon: "🌀", title: "Allow a spare day", detail: "Rough seas or cyclones can disrupt ferries and small planes from November to April, so keep a day in hand." },
+    ],
+    bestMonths: [5, 6, 7, 8, 9, 10],
+    bestTimeBlurb: "Come in {months} for the dry season, easier hill walks and steadier crossings.",
+  },
 ];
