@@ -100,6 +100,7 @@ const PEEK_Y = Math.max(COLLAPSED_Y, (H - BOTTOM_TAB_H) - PEEK_STRIP_H);
 // "bouncy" here given how large a distance these snaps travel.
 const SNAP_CONFIG  = { duration: 280, easing: Easing.out(Easing.cubic) };
 const MOUNT_SLIDE_DELAY_MS = 40;
+const PANELS_FALLBACK_MS = 1000;   // see panelsReady
 const QUICK_CONFIG = { duration: 150, easing: Easing.out(Easing.cubic) };
 
 // Legibility scrim over the hero photo: transparent at the top, darkening toward the bottom.
@@ -1240,9 +1241,10 @@ function DestinationSheet({
   const didMountRef = useRef(false);
   const closingRef = useRef(false);
   const transitionToRef = useRef<(next: SnapState, reason: string) => void>(() => {});
-  // Full-screen panels mount a moment after the sheet does, or at once on heading to full — see
-  // useDeferredMount.
-  const [panelsReady, revealPanels] = useDeferredMount();
+  // Full-screen panels mount once the sheet has slid in (the slide-in's end, below), or at once on heading to full — see
+  // useDeferredMount. On a timer from the mount (300 ms) their render (~25 ms) landed in the middle of the slide-in, which
+  // starts late behind the mount's own render, and dropped frames of it; the timer stays as a fallback.
+  const [panelsReady, revealPanels] = useDeferredMount(PANELS_FALLBACK_MS);
   // Scrolls the content back to its top on the UI thread, over a fixed 220ms — finishing before the sheet settles at
   // half-screen (SNAP_CONFIG, 280ms), so it never still looks like it's scrolling once the sheet has landed. (The
   // ScrollView's own animated scrollTo has a fixed, longer duration of its own.)
@@ -1311,7 +1313,7 @@ function DestinationSheet({
     // are the ones the UI thread spends building this sheet's views (and starting the camera move), so starting at once
     // let that work swallow the fast part of the slide and it looked like lag. Closing has no such frame, and was smooth.
     if (reason !== 'mount') hidePeekSV.value = 0;   // any later snap (to peek included) shows the strip normally
-    if (reason === 'mount') slideAnim.value = withDelay(MOUNT_SLIDE_DELAY_MS, withTiming(target, SNAP_CONFIG, finished => { if (finished) hidePeekSV.value = 0; }));
+    if (reason === 'mount') slideAnim.value = withDelay(MOUNT_SLIDE_DELAY_MS, withTiming(target, SNAP_CONFIG, finished => { if (finished) { hidePeekSV.value = 0; runOnJS(revealPanels)(); } }));
     else if (reason !== 'userUI') slideAnim.value = withTiming(target, SNAP_CONFIG);
   };
 

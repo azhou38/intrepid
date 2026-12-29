@@ -755,6 +755,9 @@ const PEEK_STRIP_H = 90;
 // — the sheet reports its new snap on the same tick it starts its own timing, so matching the
 // duration is what makes the map track the sheet rather than trail it.
 const SHEET_SNAP_MS = 280;
+// How long holdRegionForSlide holds the camera's position back from a tap: until the new sheet has slid in (measured, its
+// slide ends 550-630 ms after the tap: the mount's render, the start delay and the slide).
+const SLIDE_HOLD_MS = 620;
 // How long after a sheet starts settling from a drag its React-side bookkeeping here waits (see handleSheetSnapStateChange):
 // a MapScreen re-render committed while the sheet is still moving costs the sheet a frame.
 const SHEET_SETTLE_MS = 400;
@@ -1941,6 +1944,14 @@ export default function MapScreen({ onMapReady }: { onMapReady?: () => void } = 
   // the destination has. The move is a short pan at the same zoom, so the pins don't need re-planning on the way; the
   // map idle at its end sets the region, as does the fallback below if no idle comes.
   const regionHoldUntilRef = useRef(0);
+  // A sheet sliding in or out for a selection change (a pin tap, a back): the camera's position reaches React once the slide
+  // is over, as it does after a drag (sheetMotion.ts). Each camera frame re-rendered the whole screen (20-70 ms of JS, its
+  // commit landing on the UI thread), which dropped frames of the slide: measured in the simulator, most of the country
+  // sheet's rise on a back and a few frames of every pin tap's slide-in. The pins don't need it meanwhile: each of these
+  // moves plans them for where the camera is going (the tap and back plans).
+  const holdRegionForSlide = useCallback((ms: number) => {
+    regionHoldUntilRef.current = Math.max(regionHoldUntilRef.current, Date.now() + ms);
+  }, []);
   const regionHoldFlushRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   // Guards the south-limit glide-back (see handleCameraChanged) so the correction's own
   // animation frames — which briefly still report an out-of-bounds south edge while
@@ -4439,6 +4450,7 @@ const destItems = useMemo((): DestItem[] =>
     // CountrySheet is suppressed by the !selectedDest guard on its render condition.
     lastCountryPressRef.current = Date.now(); // prevent auto-dismiss during destination zoom
     if (zoomTimerRef.current) { clearTimeout(zoomTimerRef.current); zoomTimerRef.current = null; }
+    holdRegionForSlide(SLIDE_HOLD_MS);
     prevRegionRef.current = regionRef.current;
     prevCountryRef.current = selectedCountry;
     dropCountryIfForeign(dest.country);
@@ -4591,6 +4603,7 @@ const destItems = useMemo((): DestItem[] =>
     // First, so the tap is felt at once (it came after the selection's bookkeeping, at the end of this handler).
     if (!hapticDone) Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     cameraHoldUntilRef.current = Date.now() + SPOT_CAMERA_DELAY_MS;
+    holdRegionForSlide(SLIDE_HOLD_MS);
     // Tapping a pin (rather than swiping the carousel) leaves any near context: a destination's spot then opens in that
     // destination's own context, and a standalone one starts its own near context.
     nearCtxRef.current = null;
@@ -4952,6 +4965,7 @@ const destItems = useMemo((): DestItem[] =>
     const from: NavSel = { country: selectedCountryRef.current?.countryCode ?? null, dest: selectedDestRef.current?.id ?? null, spot: selectedSpotRef.current?.id ?? null };
     navTargetRef.current = { from, to: { country: cluster.countryCode, dest: null, spot: null }, country: cluster, dest: null };
     setSheetOverride({ cluster });
+    holdRegionForSlide(COUNTRY_MOUNT_SLIDE_DELAY_MS + COUNTRY_BACK_SLIDE_MS + 60);
     runCameraAfterPins(() => fitCountryDefaultView(cluster, 'flyTo', 'topHalf'));
     // The selection change waits until the country sheet has slid up (its delay and COUNTRY_BACK_SLIDE_MS): its render
     // (~150 ms, the whole screen) landed in the middle of the slide and stuttered it. The sheet and the pins already show
@@ -5116,6 +5130,7 @@ const destItems = useMemo((): DestItem[] =>
     // (see its own comment) — a tap must still open collapsed even mid-momentum.
     setCountryInitialSnap(openPeeked ? 'peek' : undefined);
     setSheetSnapState(openPeeked || isFingerDraggingMap() ? 'peek' : 'collapsed');
+    if (!opts?.cameraStarted) holdRegionForSlide(SLIDE_HOLD_MS);   // a back's is held from its tap
     // The back tap's follow-up (cameraStarted) is silent: the tap itself already gave the haptic.
     if (!opts?.cameraStarted) Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     // The camera starts once the map has drawn the selection (its border highlight, its pins), not at the tap: started at
@@ -5160,6 +5175,7 @@ const destItems = useMemo((): DestItem[] =>
     if (sheetExitingRef.current) return;
     if (sheetSnapStateRef.current === 'full' && !fromFull) { action(); return; }
     sheetExitingRef.current = true;
+    holdRegionForSlide(SHEET_EXIT_MS + 40);
     if (sheetKindRef.current) {
       sheetExitActionRef.current = action;
       sheetExitSV.value = sheetExitSV.value + 1;
