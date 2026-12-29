@@ -35,6 +35,10 @@ type Props = {
   subject?: Subject;
   frame?: AnimatedFrame;
   fadeMs?: number;
+  // A smaller copy of the same photo that is probably already loaded (a spot's carousel card, 960 px): shown over the
+  // blurhash while this larger one loads, so a hero opened from that card is sharp at once instead of blurred for the
+  // second or two the full-size download takes. expo-image serves it from its memory cache, so it costs nothing.
+  lowRes?: string;
 };
 type Inner = Omit<Props, 'source' | 'resizeMode'> & { remote?: string; uri?: string; fit: 'cover' | 'contain' | 'fill' | 'none'; placeholder: Placeholder | null };
 
@@ -178,7 +182,7 @@ function FramedImage({ instant, onLoad, style, subject, frame, remote, uri, plac
 }
 
 // `fadeMs`: a slower, gentler fade (ease in and out) than the default quick one, for a photo arriving over a dark tile.
-function BoxImage({ instant, onLoad, style, subject, fadeMs, remote, uri, fit, placeholder }: Inner) {
+function BoxImage({ instant, onLoad, style, subject, fadeMs, remote, uri, fit, placeholder, lowRes }: Inner) {
   const opacity = useSharedValue(instant && !subject ? 1 : 0);
   const animStyle = useAnimatedStyle(() => ({ opacity: opacity.value }));
   const [box, setBox] = useState<{ w: number; h: number } | null>(null);
@@ -224,9 +228,16 @@ function BoxImage({ instant, onLoad, style, subject, fadeMs, remote, uri, fit, p
     <View
       style={[style as any, { overflow: 'hidden' }]}
       pointerEvents="none"
-      onLayout={subject || placeholder ? ev => { const { width, height } = ev.nativeEvent.layout; setBox({ w: width, h: height }); } : undefined}
+      onLayout={subject || placeholder || lowRes ? ev => { const { width, height } = ev.nativeEvent.layout; setBox({ w: width, h: height }); } : undefined}
     >
       {placeholder && <PlaceholderImage placeholder={placeholder} rect={placeholderRect} />}
+      {lowRes && lowRes !== uri && fit === 'cover' && (
+        <ExpoImage
+          source={{ uri: lowRes }}
+          style={natural && box ? subjectCoverRect(box.w, box.h, natural.w, natural.h, subject) : placeholderRect}
+          contentFit="cover" cachePolicy="memory-disk"
+        />
+      )}
       {image(placed ? subjectCoverRect(box!.w, box!.h, natural!.w, natural!.h, subject) : StyleSheet.absoluteFill)}
     </View>
   );

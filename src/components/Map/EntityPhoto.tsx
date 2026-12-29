@@ -17,7 +17,7 @@ import type { Subject } from '../../utils/subjectCrop';
 // this small component, so a photo arriving re-renders only the photo, never the sheet around it.
 export default function EntityPhoto({
   cacheKey, cache, load, instant, scrim, placeholderColor, resizeMode = 'cover', style = StyleSheet.absoluteFill,
-  subject, fallback, frame, fadeMs,
+  subject, fallback, frame, fadeMs, lowRes,
 }: {
   cacheKey: string;                                   // identifies the entity (and is the photoCache key)
   cache: Map<string, string>;
@@ -35,6 +35,8 @@ export default function EntityPhoto({
   frame?: AnimatedFrame;
   // A slower, gentler fade-in for a photo that loads (see FadeInImage).
   fadeMs?: number;
+  // A smaller copy already on screen elsewhere, shown while this one loads (see FadeInImage).
+  lowRes?: string;
 }) {
   const cached = cache.get(cacheKey) ?? null;
   const [loaded, setLoaded] = useState<{ key: string; url: string } | null>(null);
@@ -61,7 +63,7 @@ export default function EntityPhoto({
   return (
     <>
       {/* keyed by entity: a fresh instance (and fresh fade state) per photo, never one image swapped in place */}
-      <FadeInImage key={cacheKey} instant={instant ?? meta.current.hit} source={{ uri: url }} style={style} resizeMode={resizeMode} subject={resizeMode === 'cover' ? subject : undefined} frame={resizeMode === 'cover' ? frame : undefined} fadeMs={fadeMs} />
+      <FadeInImage key={cacheKey} instant={instant ?? meta.current.hit} source={{ uri: url }} style={style} resizeMode={resizeMode} subject={resizeMode === 'cover' ? subject : undefined} frame={resizeMode === 'cover' ? frame : undefined} fadeMs={fadeMs} lowRes={lowRes} />
       {scrim ? <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: scrim }]} /> : null}
     </>
   );

@@ -40,6 +40,7 @@ import { fitNameSizeExact, breakNameLinesExact } from '../../utils/fitNameFontSi
 import { photoSubject } from '../../utils/subjectCrop';
 import { titleStatGap } from '../../utils/titleStatGap';
 import FadeInImage from './FadeInImage';
+import { Image as ExpoImage } from 'expo-image';
 import SpotCard from './SpotCard';
 import { sheetPose } from './sheetPose';
 import EntityPhoto from './EntityPhoto';
@@ -54,6 +55,8 @@ import {
 } from './sheetShared';
 
 const { height: H, width: W } = Dimensions.get('window');
+// How long a carousel card must stay the active one before its full-size hero photo is fetched (see activeCardPhoto).
+const HERO_PREFETCH_SETTLE_MS = 500;
 
 const heroNameSize = (name: string) => {
   const fontSize = heroFontSize(name, [34, 29, 25, 21], W - 48);
@@ -732,6 +735,17 @@ function SpotSheet({
   // prefetch already kicked off.
   const activePhotoKey = `spot_${activeSpot.id}`;
   const loadActivePhoto = () => getOrFetchWikiThumbnail(activePhotoKey, photoCache, spotPhotoTitle(activeSpot), HEADER_PX);
+  // The carousel card's photo (960 px, CarouselCard), already loaded by the time the sheet is swiped up: the hero shows
+  // it while its own full-size copy (a separate, larger download) loads, rather than the blurhash.
+  const activeCardPhoto = thumbCache.get(`spotcard_${activeSpot.id}`);
+  // And the full-size copy itself is fetched once a card has been the active one for a moment, so a swipe up usually
+  // finds it ready. Not for every card swiped past: only one the user stops on.
+  useEffect(() => {
+    const t = setTimeout(() => {
+      loadActivePhoto().then(u => { if (u) ExpoImage.prefetch(u, 'memory-disk').catch(() => {}); });
+    }, HERO_PREFETCH_SETTLE_MS);
+    return () => clearTimeout(t);
+  }, [activeSpot.id]);
 
   // Reset tab whenever the focused spot changes. (This used to sit at the end of the photo effect, after an early
   // return for a cached photo — so the tab only reset when the photo happened not to be cached.)
@@ -1438,7 +1452,7 @@ isVisited ? (
             and then the content over it while the photo stays put, dimming as it is covered. */}
         <View pointerEvents="none" style={[st.heroBackdrop, { height: HERO_H - insets.bottom }]}>
               <EntityPhoto
-                cacheKey={activePhotoKey} cache={photoCache} load={loadActivePhoto}
+                cacheKey={activePhotoKey} cache={photoCache} load={loadActivePhoto} lowRes={activeCardPhoto}
                 subject={photoSubject(spotPhotoTitle(activeSpot))}
                 fallback={<PatternPlaceholder seed={activeSpot.id} idPrefix="spotHeroPat" />}
               />
@@ -1703,7 +1717,7 @@ isVisited ? (
           style={[st.peekStrip, peekOpacityStyle]}
         >
           <Pressable style={StyleSheet.absoluteFill} onPress={() => { if (isPressBlocked?.()) return; snapToCollapsedRef.current(); }}>
-            <EntityPhoto instant placeholderColor="#111827" cacheKey={activePhotoKey} cache={photoCache} load={loadActivePhoto} subject={photoSubject(spotPhotoTitle(activeSpot))} fallback={<PatternPlaceholder seed={activeSpot.id} idPrefix="spotPeekPat" />} />
+            <EntityPhoto instant placeholderColor="#111827" cacheKey={activePhotoKey} cache={photoCache} load={loadActivePhoto} lowRes={activeCardPhoto} subject={photoSubject(spotPhotoTitle(activeSpot))} fallback={<PatternPlaceholder seed={activeSpot.id} idPrefix="spotPeekPat" />} />
             <View pointerEvents="none" style={st.peekScrim} />
             <View pointerEvents="none" style={st.peekPillRow}>
               <View style={st.peekPill} />
