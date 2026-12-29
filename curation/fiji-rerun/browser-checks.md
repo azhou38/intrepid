@@ -13,3 +13,4 @@
 - Momi Battery: one of six WWII gun batteries; no price.
 - Great Astrolabe Reef: "more than 60 dive sites".
 - Map points (fiji.travel): Tavuni -18.13120,177.54083 (matches OSM within ~110 m); Momi -17.89345,177.26968; temple -17.80704,177.41553; mud pool -17.71713,177.48422; Tavoro -16.82627,-179.87256; Des Voeux -16.84184,-179.96008; Levuka Museum -17.68449,178.83562; Mission Hill -17.68123,178.83247; Astrolabe -18.85212,178.56514.
+- Pacific Harbour Beach (fiji.travel): "Some areas are reserved for guests at The Pearl Resort, Uprising Beach Resort and Ultiqa Beach Resort but the public sections—with picnic spots and showers—are perfect for day-trippers at just a small entry fee." No amount given.

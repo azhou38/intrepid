@@ -60,3 +60,6 @@
 - Pins retry: 13 upgraded (4 HIGH), 20 LOW; no point: Civa Pearl Farm, Levuka Peak Trail. Savulelele moved 5.8 km to Suncoast tourism board's Google point
 - Destinations batch 2 (nadi, taveuni, vanua-levu, suncoast): done; suncoast category → nature
 - HOLD candidates (cannot apply: no cost or no pin): Treasure Island (no price), Lake Tagimaucia (no price), Levuka Museum (status + price), Civa Pearl Farm (no pin), Levuka Peak Trail (no pin)
+- Quill pacific-harbour: Damodar FJD 20–90 tour (third-party; current show lists no fire-walking), Navua rafting 439–459 (resellers; maybe 2019). Pacific Harbour Beach: fiji.travel confirms "a small entry fee" for public sections, amount unknown → HOLD unless an amount is found (not free)
+- Copy drafts done for all 4 groups + simple. Colo-i-Suva (suva-2) marked HOLD by writer (closed for weather May 2026, no reopening notice; forestry.gov.fj BLOCKED/unreachable)
+- Savulelele (suncoast-2) is priced FJD 50 entry incl. guide (research said free: fix). Vanua Levu reason 3 (Natewa Bay dolphins) has no spot — photo risk, spare reason: pearl farm
