@@ -5905,4 +5905,21 @@ export const DESTINATIONS: Destination[] = [
     bestMonths: [5, 6, 7, 8, 9, 10],
     bestTimeBlurb: "Come in {months} for drier trails, clearer diving and a chance of passing humpbacks.",
   },
+  {
+    id: 'vanua-levu', name: "Vanua Levu", country: "Fiji", countryCode: 'FJ', timezone: 'Pacific/Fiji', defaultZoomSpanKm: 100,
+    continent: 'Oceania', coordinates: { latitude: -16.737533, longitude: 179.254951 },
+    category: 'island', icon: "🏝️", rank: 3,
+    tagline: "Coral reefs, steaming hot springs and yachts on Fiji's second-largest island",
+    description: "Vanua Levu lies north of Viti Levu. In Savusavu, a small bayside town, villagers have long used the hot springs to cook food. Labasa, the largest town, is a sugar centre with a large Indian community. Pearls are farmed in Savusavu Bay, where visitors can tour a working farm.",
+    whyVisit: ["Dive among soft coral gardens", "Watch steam rise from hot springs", "Look for spinner dolphins"],
+    whyVisitPhotos: ["", "", ""],
+    highlights: ["Coral reefs", "Hot springs", "Spinner dolphins"],
+    goodToKnow: [
+      { icon: "✈️", title: "Fly or take the ferry", detail: "Flights from Nadi and Suva land at Savusavu and Labasa. Ferries are much slower, about 12 hours from Suva." },
+      { icon: "🌿", title: "Bring kava to villages", detail: "Offer kava as a sevusevu gift when you visit, dress modestly and take your hat off." },
+      { icon: "⛪", title: "Shop before the weekend", detail: "Many shops close on Sunday, and some on Saturday for the Sabbath, so buy supplies beforehand." },
+    ],
+    bestMonths: [5, 6, 7, 8, 9, 10],
+    bestTimeBlurb: "{months} is the dry season, with cooler days and calm seas for diving.",
+  },
 ];
