@@ -2242,7 +2242,7 @@ export default function MapScreen({ onMapReady }: { onMapReady?: () => void } = 
   const crumbFrozenRef = useRef(false);
   const frozenCrumbFadeRef = useRef(false);   // a fadeCrumbForNewSelection is running (it unfreezes when done)
   const crumbFadeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [frozenCrumb, setFrozenCrumb] = useState<{ name: string; country: string; countryCode: string; standalone: boolean } | null>(null);
+  const [frozenCrumb, setFrozenCrumb] = useState<{ name: string; country: string; countryCode: string; standalone: boolean; countryOnly?: boolean } | null>(null);
   const worldPillScale  = useMemo(() => worldPillAnim.interpolate({ inputRange: [0, 1], outputRange: [0.88, 1] }), []);
   const breadcrumbScale = useMemo(() => breadcrumbAnim.interpolate({ inputRange: [0, 1], outputRange: [0.88, 1] }), []);
   // The breadcrumbs' return arrows. Nothing about them changes the layout: animating the arrow's width (0→20 pt) laid the
@@ -3188,7 +3188,7 @@ const destItems = useMemo((): DestItem[] =>
 
   // What the breadcrumb names as "where you are": the selected destination under its country, or — for a standalone spot
   // (and its district carousel), which has no destination — its country alone (`standalone`), with no second segment.
-  const crumb = (() => {
+  const crumb = ((): { name: string; country: string; countryCode: string; standalone: boolean; countryOnly?: boolean } | null => {
     if (selectedSpot && (!selectedSpot.destinationId || nearCtx)) {
       const countryCode = spotCountryCode(selectedSpot), country = spotCountry(selectedSpot);
       return countryCode && country ? { name: selectedSpot.name, country, countryCode, standalone: true } : null;
@@ -3197,14 +3197,22 @@ const destItems = useMemo((): DestItem[] =>
   })();
   const crumbRef = useRef(crumb);
   crumbRef.current = crumb;
+  // With only a country selected there is no `crumb` (the bar shows the country's own black pill), so a freeze must
+  // keep the country itself (`countryOnly`): freezing `null` let the new destination's crumb show mid-fade, a flash of
+  // "Country | Destination" when a destination was tapped from the country sheet at bottom-screen.
+  const crumbCountryRef = useRef(selectedCountry);
+  crumbCountryRef.current = selectedCountry;
   const shownCrumb = frozenCrumb ?? crumb;
+  const crumbCountry = shownCrumb?.countryOnly ? shownCrumb : selectedCountry;
   // Fades the breadcrumb out as it is (see crumbFrozenRef) when another destination is tapped while it shows at
   // bottom-screen: the new destination opens at half-screen, where there is none. Snapping it off, or easing it out while
   // it already named the new destination and its arrow reset, read as a flash. Then its inputs are set for half-screen.
   const fadeCrumbForNewSelection = useCallback(() => {
     frozenCrumbFadeRef.current = true;
     crumbFrozenRef.current = true;
-    setFrozenCrumb(crumbRef.current);
+    const c = crumbCountryRef.current;
+    setFrozenCrumb(crumbRef.current
+      ?? (c ? { name: '', country: c.country, countryCode: c.countryCode, standalone: false, countryOnly: true } : null));
     sheetCollapsedSV.value = withTiming(1, { duration: CRUMB_SWAP_FADE_MS, easing: Easing.out(Easing.quad) });
     // Ended by a timer, not the fade's own callback: the new sheet reports its half-screen snap as it mounts, which
     // restarts sheetCollapsedSV's animation, so that callback ran unfinished and the breadcrumb stayed frozen on the old
@@ -6931,7 +6939,7 @@ const destItems = useMemo((): DestItem[] =>
                 <Text style={styles.breadcrumbTxtLight}>{shownCrumb.country}</Text>
               </View>
             </Pressable>
-          ) : shownCrumb ? (
+          ) : shownCrumb && !shownCrumb.countryOnly ? (
             /* Destination view: single white pill (fixed height) so black segment overflows below */
             <View style={styles.breadcrumbPillWhite} onLayout={e => { crumbWidthSV.value = e.nativeEvent.layout.width; }}>
               <Reanimated.View pointerEvents="none" style={[styles.crumbWhiteBg, { right: CRUMB_ARROW_SLOT }, destCrumbLeft]} />
@@ -6958,7 +6966,7 @@ const destItems = useMemo((): DestItem[] =>
                 </Reanimated.View>
               </Pressable>
             </View>
-          ) : (
+          ) : crumbCountry ? (
             /* Country view: black pill — arrow slides in when user pans/zooms away */
             <Pressable
               style={styles.breadcrumbPillBlack}
@@ -6975,15 +6983,15 @@ const destItems = useMemo((): DestItem[] =>
                 <View style={styles.bcFlagCircle}>
                   <View style={styles.bcFlagClip}>
                     <FlagImage
-                      code={selectedCountry!.countryCode}
+                      code={crumbCountry.countryCode}
                       style={styles.bcFlagImg}
                     />
                   </View>
                 </View>
-                <Text style={styles.breadcrumbTxtLight}>{selectedCountry!.country}</Text>
+                <Text style={styles.breadcrumbTxtLight}>{crumbCountry.country}</Text>
               </Reanimated.View>
             </Pressable>
-          )}
+          ) : null}
         </Animated.View>
         </Reanimated.View>
       )}
