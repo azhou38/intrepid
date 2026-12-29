@@ -816,14 +816,30 @@ export default function ProfileScreen() {
 // All three are stacked at the top of their box, laid out once and kept that way, so a switch changes only which one is
 // opaque and the box's height (moving a level in or out of the page's flow laid both out again, ~60 ms on a long list).
 // Until the shown level's height is known (`measured`), it sits in the flow to give the box its height.
-// A level's grid and list, both kept mounted once built: the one not shown is taken out of the layout (display none), so a
-// toggle re-renders neither (their elements are memoised by the screen) and only lays the shown one out again.
+// A level's grid and list, both kept mounted and laid out once built, stacked at the top of their box like the levels
+// (LevelPane): the one not shown is see-through and takes no taps, and the box takes the shown one's height. A toggle
+// re-renders neither (their elements are memoised by the screen) and changes only two styles and the box's height. The
+// hidden one used to be out of the layout (display none), which on iOS also takes its views off the screen, so every
+// toggle rebuilt the whole grid or list natively (every tile, row and photo view) before it could show.
 function ViewSwitch({ view, grid, list }: { view: ExploredView; grid: React.ReactNode; list: React.ReactNode }) {
+  const [heights, setHeights] = useState<Record<ExploredView, number>>({ grid: 0, list: 0 });
+  const measured = heights[view] > 0;
+  const layer = (v: ExploredView, node: React.ReactNode) => {
+    if (node == null) return null;
+    const shown = v === view;
+    return (
+      <View key={v} style={[(!shown || measured) && styles.levelStacked, !shown && styles.levelHidden]} pointerEvents={shown ? 'auto' : 'none'}
+        onLayout={e => { const h = Math.round(e.nativeEvent.layout.height); setHeights(c => (c[v] === h ? c : { ...c, [v]: h })); }}
+        accessibilityElementsHidden={!shown} importantForAccessibility={shown ? 'auto' : 'no-hide-descendants'}>
+        {node}
+      </View>
+    );
+  };
   return (
-    <>
-      {grid != null && <View style={view === 'grid' ? undefined : styles.viewHidden}>{grid}</View>}
-      {list != null && <View style={view === 'list' ? undefined : styles.viewHidden}>{list}</View>}
-    </>
+    <View style={measured ? { height: heights[view] } : undefined}>
+      {layer('grid', grid)}
+      {layer('list', list)}
+    </View>
   );
 }
 function LevelPane({ mode, shown, measured, onHeight, children }: {
@@ -1486,7 +1502,6 @@ const FADE = 36;
 const TABS_H = 36;
 
 const styles = StyleSheet.create({
-  viewHidden: { display: 'none' },
   container: { flex: 1, backgroundColor: '#F9FAFB' },
   // The levels, stacked at the top of their box (LevelPane); the ones not chosen are see-through.
   levelStacked: { position: 'absolute', top: 0, left: 0, right: 0 },
