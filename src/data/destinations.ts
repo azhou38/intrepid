@@ -5837,4 +5837,21 @@ export const DESTINATIONS: Destination[] = [
     bestMonths: [5, 6, 7, 8, 9, 10],
     bestTimeBlurb: "Visit in {months} for the dry season, with little rain and comfortable temperatures.",
   },
+  {
+    id: 'yasawa-islands', name: "Yasawa Islands", country: "Fiji", countryCode: 'FJ', timezone: 'Pacific/Fiji', defaultZoomSpanKm: 100,
+    continent: 'Oceania', coordinates: { latitude: -17.106131, longitude: 177.296259 },
+    category: 'island', icon: "⛰️", rank: 2,
+    tagline: "Island-hop a rugged volcanic chain of beaches, villages and snorkelling reefs",
+    description: "The Yasawas are about 20 mountainous islands stretching more than 80 km north-east from off Lautoka. The daily Yasawa Flyer from Port Denarau links small resorts and village lodges up the chain. The group stayed closed to land-based tourism until 1987.",
+    whyVisit: ["Snorkel alongside manta rays in season", "Swim into the Sawa-i-Lau limestone caves", "Climb island ridges for views down the chain", "Hop between beaches and clear lagoons"],
+    whyVisitPhotos: ["", "", "", ""],
+    highlights: ["Manta rays", "Limestone caves", "Ridge views", "Island hopping"],
+    goodToKnow: [
+      { icon: "💵", title: "Bring cash", detail: "There are no ATMs in the Yasawas, and homestays and some resorts take cash only." },
+      { icon: "⛴️", title: "Book the boat ahead", detail: "The Yasawa Flyer runs once daily each way and can take 2 to 6 hours. Book ahead and leave a buffer before an international flight." },
+      { icon: "🍽️", title: "Flag dietary needs early", detail: "Meals are usually a compulsory extra with nowhere else to eat, so tell the kitchen about allergies on arrival." },
+    ],
+    bestMonths: [5, 6, 7, 8, 9, 10],
+    bestTimeBlurb: "Come in {months} for drier weather and the manta ray feeding season.",
+  },
 ];
