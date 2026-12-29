@@ -1,0 +1,1524 @@
+{
+ "checked": "2026-12-29",
+ "claims": {
+  "mamanuca-islands-1": [
+   {
+    "text": "Small uninhabited island where Cast Away was filmed, with white sand beaches and a pine forest, reached by boat.",
+    "source": "https://en.wikipedia.org/wiki/Monuriki",
+    "status": "supported",
+    "fix": null,
+    "field": "bio current",
+    "fit": "pass"
+   },
+   {
+    "text": "Uninhabited island where Cast Away was filmed, with white beaches and rare crested iguanas.",
+    "source": "https://en.wikipedia.org/wiki/Monuriki",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v1",
+    "fit": "pass"
+   },
+   {
+    "text": "The Cast Away film island: an uninhabited volcanic islet with white sand and a coral reef.",
+    "source": "https://en.wikipedia.org/wiki/Monuriki",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v2",
+    "fit": "pass"
+   },
+   {
+    "text": "Visit by boat the uninhabited, reef-ringed island where Tom Hanks filmed Cast Away.",
+    "source": "https://en.wikipedia.org/wiki/Monuriki",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v3",
+    "fit": "pass"
+   },
+   {
+    "text": "FJD 137 (costMin, tour)",
+    "source": "https://matamanoa.com/excursion-rates/",
+    "status": "supported",
+    "fix": "Matamanoa resort guests tour only (Apr 2026-Mar 2028).",
+    "field": "price"
+   },
+   {
+    "text": "FJD 239 (costMax, tour)",
+    "source": "https://www.bookme.co.nz/things-to-do/fiji-islands-viti-levu-mamanucas/activity/south-sea-cruises-seaspray-day-sailing-adventure-full-day-cruise/2971",
+    "status": "unsupported",
+    "fix": "Undated reseller price for Seaspray, which South Sea Cruises no longer lists (its page 404s). Use 137/137, or get the Cruisin Fiji adult fare in a browser.",
+    "field": "price"
+   },
+   {
+    "text": "ticketUrl null",
+    "source": "several operators",
+    "status": "supported",
+    "fix": null,
+    "field": "ticketUrl"
+   }
+  ],
+  "mamanuca-islands-2": [
+   {
+    "text": "Resort island with three beach areas, lagoon snorkelling and water sports, and the setting of the Survivor TV series.",
+    "source": "https://southseacruisesfiji.com/day-trips/mana-island-resort/ ; https://en.wikipedia.org/wiki/Mana_Island_(Fiji)",
+    "status": "supported",
+    "fix": null,
+    "field": "bio current",
+    "fit": "pass"
+   },
+   {
+    "text": "Resort island with three beach areas, lagoon snorkelling and a starring role in TV's Survivor.",
+    "source": "https://southseacruisesfiji.com/day-trips/mana-island-resort/ ; https://en.wikipedia.org/wiki/Mana_Island_(Fiji)",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v1",
+    "fit": "pass"
+   },
+   {
+    "text": "Take a catamaran from Port Denarau to three beaches and a snorkelling lagoon where Survivor filmed.",
+    "source": "https://southseacruisesfiji.com/day-trips/mana-island-resort/ ; https://en.wikipedia.org/wiki/Mana_Island_(Fiji)",
+    "status": "unsupported",
+    "fix": "Survivor filmed on the island/Mamanucas, not in \"a snorkelling lagoon\". End: \"...three beaches and lagoon snorkelling on the island where Survivor filmed.\"",
+    "field": "bio v2",
+    "fit": "pass"
+   },
+   {
+    "text": "FJD 339 adult day trip (tour)",
+    "source": "https://southseacruisesfiji.com/day-trips/mana-island-resort/",
+    "status": "supported",
+    "fix": null,
+    "field": "price"
+   },
+   {
+    "text": "https://southseacruisesfiji.com/day-trips/mana-island-resort/",
+    "source": "https://southseacruisesfiji.com/day-trips/mana-island-resort/",
+    "status": "supported",
+    "fix": null,
+    "field": "ticketUrl"
+   }
+  ],
+  "mamanuca-islands-3": [
+   {
+    "text": "Small island resort known as the party island, with snorkelling, a glass-bottom boat and a nightly Bula Dance.",
+    "source": "https://beachcomberfiji.com/about/ ; https://beachcomberfiji.com/experiences/activities/day-trips-to-beachcomber-island/",
+    "status": "unsupported",
+    "fix": "\"Party island\", nightly Bula Dance and glass-bottom boat are old (Wikivoyage 2022); operator says it was \"once\" a party island. Use variant 1 or 2.",
+    "field": "bio current",
+    "fit": "pass"
+   },
+   {
+    "text": "Small resort island near Nadi with snorkelling in a marine sanctuary and a turtle project.",
+    "source": "https://beachcomberfiji.com/about/ ; https://beachcomberfiji.com/experiences/activities/day-trips-to-beachcomber-island/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v1",
+    "fit": "pass"
+   },
+   {
+    "text": "A tiny island day trip from Port Denarau for snorkelling, turtle feeding and a barbecue lunch.",
+    "source": "https://beachcomberfiji.com/about/ ; https://beachcomberfiji.com/experiences/activities/day-trips-to-beachcomber-island/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v2",
+    "fit": "pass"
+   },
+   {
+    "text": "FJD 249 (tour)",
+    "source": "https://beachcomberislandresort85.rezdy.com/",
+    "status": "supported",
+    "fix": "\"From\" price.",
+    "field": "price"
+   },
+   {
+    "text": "https://beachcomberfiji.com/",
+    "source": "https://beachcomberfiji.com/",
+    "status": "supported",
+    "fix": null,
+    "field": "ticketUrl"
+   }
+  ],
+  "mamanuca-islands-4": [
+   {
+    "text": "A marine-reserve island resort off Nadi with a pool, tennis courts, snorkelling and a turtle restoration programme.",
+    "source": "https://nakelotreasure.com/sustainability ; https://en.wikivoyage.org/wiki/Mamanuca_Islands",
+    "status": "unsupported",
+    "fix": "Pool and tennis courts rest only on the Wikivoyage listing; marine reserve and turtles confirmed. Prefer a variant.",
+    "field": "bio current",
+    "fit": "pass"
+   },
+   {
+    "text": "Tiny coral cay with one resort, a no-take marine reserve and a hawksbill turtle programme.",
+    "source": "https://nakelotreasure.com/sustainability ; https://en.wikivoyage.org/wiki/Mamanuca_Islands",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v1",
+    "fit": "pass"
+   },
+   {
+    "text": "A single-resort islet where you can snorkel a protected reef straight off the beach.",
+    "source": "https://nakelotreasure.com/sustainability ; https://en.wikivoyage.org/wiki/Mamanuca_Islands",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v2",
+    "fit": "pass"
+   },
+   {
+    "text": "draft FJD 240 (tour); research: none",
+    "source": "https://nakelotreasure.com/the-resort",
+    "status": "unverifiable",
+    "fix": "UNRESOLVED: no day-trip price anywhere (only transfer from FJD 195 one way, valid to 31 Mar 2027). Remove 240; owner to confirm day visitors are admitted and the price. The spot has neither price nor free.",
+    "field": "price"
+   },
+   {
+    "text": "https://nakelotreasure.com/",
+    "source": "https://nakelotreasure.com/",
+    "status": "supported",
+    "fix": "Title names the resort; body is script-rendered.",
+    "field": "ticketUrl"
+   }
+  ],
+  "mamanuca-islands-5": [
+   {
+    "text": "A tiny island a short catamaran ride from Port Denarau with a saltwater pool, free snorkel gear and a coral viewer submarine.",
+    "source": "https://southseacruisesfiji.com/day-trips/south-sea-island/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio current",
+    "fit": "pass"
+   },
+   {
+    "text": "Tiny island a short catamaran ride from Denarau, with a saltwater pool and coral viewing boat.",
+    "source": "https://southseacruisesfiji.com/day-trips/south-sea-island/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v1",
+    "fit": "pass"
+   },
+   {
+    "text": "A speck of an island near Port Denarau for day trips of snorkelling, kayaking and pool time.",
+    "source": "https://southseacruisesfiji.com/day-trips/south-sea-island/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v2",
+    "fit": "pass"
+   },
+   {
+    "text": "FJD 245-285 adult half/full day (tour)",
+    "source": "https://southseacruisesfiji.com/day-trips/south-sea-island/",
+    "status": "supported",
+    "fix": "Standard to 31 Mar 2027; 255-295 from 1 Apr 2027.",
+    "field": "price"
+   },
+   {
+    "text": "https://southseacruisesfiji.com/day-trips/south-sea-island/",
+    "source": "https://southseacruisesfiji.com/day-trips/south-sea-island/",
+    "status": "supported",
+    "fix": null,
+    "field": "ticketUrl"
+   }
+  ],
+  "mamanuca-islands-6": [
+   {
+    "text": "A private island 30 minutes from Denarau with white sandy beaches, a small resort and snorkelling in a marine reserve.",
+    "source": "https://serenityisland.com.fj/island-day-trip ; https://en.wikivoyage.org/wiki/Mamanuca_Islands",
+    "status": "unsupported",
+    "fix": "Operator day trip leaves from Vuda Marina (about 25 min), not \"30 minutes from Denarau\". Use a variant.",
+    "field": "bio current",
+    "fit": "pass"
+   },
+   {
+    "text": "Low private island with a marine reserve and turtle pond, a short boat ride from Vuda Marina.",
+    "source": "https://serenityisland.com.fj/island-day-trip ; https://en.wikivoyage.org/wiki/Mamanuca_Islands",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v1",
+    "fit": "pass"
+   },
+   {
+    "text": "Boat out from Vuda Marina to a small sandy island for reef snorkelling and young turtles.",
+    "source": "https://serenityisland.com.fj/island-day-trip ; https://en.wikivoyage.org/wiki/Mamanuca_Islands",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v2",
+    "fit": "pass"
+   },
+   {
+    "text": "FJD 145-175 adult half/full day (tour)",
+    "source": "https://serenityisland.com.fj/island-day-trip",
+    "status": "supported",
+    "fix": "Replaces draft 205.",
+    "field": "price"
+   },
+   {
+    "text": "https://serenityisland.com.fj/island-day-trip",
+    "source": "https://serenityisland.com.fj/island-day-trip",
+    "status": "supported",
+    "fix": "Page says \"Serenity Island\" (48 acres, matching Bounty in Wikivoyage), not \"Bounty\".",
+    "field": "ticketUrl"
+   }
+  ],
+  "mamanuca-islands-7": [
+   {
+    "text": "A reef wave off Tavarua, one of Fiji's best-known surf breaks, reached by boat from nearby island resorts.",
+    "source": "https://en.wikipedia.org/wiki/Tavarua",
+    "status": "supported",
+    "fix": null,
+    "field": "bio current",
+    "fit": "pass"
+   },
+   {
+    "text": "A powerful left-hand wave breaking over coral reef off Tavarua, reached by surfers by boat.",
+    "source": "https://en.wikipedia.org/wiki/Tavarua",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v1",
+    "fit": "pass"
+   },
+   {
+    "text": "Renowned among surfers, this long-famed reef break lies about a mile off Tavarua island.",
+    "source": "https://en.wikipedia.org/wiki/Tavarua",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v2",
+    "fit": "pass"
+   },
+   {
+    "text": "free, open",
+    "source": "https://www.rnz.co.nz/news/world/580430/surfers-will-pay-to-ride-fiji-s-world-class-breaks-after-repeal-of-surf-access-law",
+    "status": "unverifiable",
+    "fix": "UNRESOLVED: government moved in Nov 2025 to repeal the free-access decree; whether the bill passed and a fee now applies is unconfirmed.",
+    "field": "price"
+   }
+  ],
+  "mamanuca-islands-8": [
+   {
+    "text": "A day-pass beach club island near Nadi with snorkelling, kayaks and an infinity pool.",
+    "source": "https://southseacruisesfiji.com/day-trips/malamala-beach-club/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio current",
+    "fit": "pass"
+   },
+   {
+    "text": "Private islet beach club near Port Denarau, with an infinity pool, snorkelling and kayaks.",
+    "source": "https://southseacruisesfiji.com/day-trips/malamala-beach-club/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v1",
+    "fit": "pass"
+   },
+   {
+    "text": "Spend the day at a beach club on an islet small enough to stroll around in about 20 minutes.",
+    "source": "https://southseacruisesfiji.com/day-trips/malamala-beach-club/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v2",
+    "fit": "pass"
+   },
+   {
+    "text": "FJD 185-215 half/full day pass (tour)",
+    "source": "https://www.malamalabeachclub.com/price ; https://southseacruisesfiji.com/day-trips/malamala-beach-club/",
+    "status": "supported",
+    "fix": null,
+    "field": "price"
+   },
+   {
+    "text": "https://www.malamalabeachclub.com/",
+    "source": "https://www.malamalabeachclub.com/",
+    "status": "supported",
+    "fix": null,
+    "field": "ticketUrl"
+   }
+  ],
+  "mamanuca-islands-9": [
+   {
+    "text": "A small Mamanuca island with snorkelling straight off the beach, reached on a day trip.",
+    "source": "https://southseacruisesfiji.com/day-trips/castaway-island-resort/ ; https://en.wikipedia.org/wiki/Castaway_Island",
+    "status": "supported",
+    "fix": null,
+    "field": "bio current",
+    "fit": "pass"
+   },
+   {
+    "text": "Resort island off Malolo with coral snorkelling straight from the beach, open to day trips.",
+    "source": "https://southseacruisesfiji.com/day-trips/castaway-island-resort/ ; https://en.wikipedia.org/wiki/Castaway_Island",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v1",
+    "fit": "pass"
+   },
+   {
+    "text": "A day trip from Port Denarau brings reef snorkelling, pools and kayaks on this resort island.",
+    "source": "https://southseacruisesfiji.com/day-trips/castaway-island-resort/ ; https://en.wikipedia.org/wiki/Castaway_Island",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v2",
+    "fit": "pass"
+   },
+   {
+    "text": "FJD 369 adult day trip (tour)",
+    "source": "https://southseacruisesfiji.com/day-trips/castaway-island-resort/",
+    "status": "supported",
+    "fix": null,
+    "field": "price"
+   },
+   {
+    "text": "https://southseacruisesfiji.com/day-trips/castaway-island-resort/",
+    "source": "https://southseacruisesfiji.com/day-trips/castaway-island-resort/",
+    "status": "supported",
+    "fix": null,
+    "field": "ticketUrl"
+   }
+  ],
+  "mamanuca-islands-10": [
+   {
+    "text": "The largest Malolo Group island, with village life, reef snorkelling and walks to high views.",
+    "source": "https://en.wikipedia.org/wiki/Malolo ; https://maloloisland.com/activities/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio current",
+    "fit": "pass"
+   },
+   {
+    "text": "Largest of the Mamanucas, with two villages, reef snorkelling and a walk to a wartime fort.",
+    "source": "https://en.wikipedia.org/wiki/Malolo ; https://maloloisland.com/activities/",
+    "status": "unsupported",
+    "fix": "Source says the summit is the site of an old WWII American fort: \"a walk to a wartime fort site\".",
+    "field": "bio v1",
+    "fit": "pass"
+   },
+   {
+    "text": "Walk up Uluisilo for views over the Mamanucas, then snorkel this big island's fringing reef.",
+    "source": "https://en.wikipedia.org/wiki/Malolo ; https://maloloisland.com/activities/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v2",
+    "fit": "pass"
+   },
+   {
+    "text": "free, open",
+    "source": "https://en.wikipedia.org/wiki/Malolo",
+    "status": "supported",
+    "fix": "No island fee found; boat fare is transport.",
+    "field": "price"
+   }
+  ],
+  "mamanuca-islands-11": [
+   {
+    "text": "A long, thin Mamanuca island where a pottery village welcomes day visitors for a kava ceremony.",
+    "source": "https://www.roughguides.com/fiji/mamanucas-yasawa-islands/ ; https://www.tokorikidiving.com/village-school-visit",
+    "status": "supported",
+    "fix": null,
+    "field": "bio current",
+    "fit": "pass"
+   },
+   {
+    "text": "Long, thin island whose village is renowned for pottery, visited on trips from nearby resorts.",
+    "source": "https://www.roughguides.com/fiji/mamanucas-yasawa-islands/ ; https://www.tokorikidiving.com/village-school-visit",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v1",
+    "fit": "pass"
+   },
+   {
+    "text": "Meet a pottery-making village and share kava on a guided visit to this narrow, knolled island.",
+    "source": "https://www.roughguides.com/fiji/mamanucas-yasawa-islands/ ; https://www.tokorikidiving.com/village-school-visit",
+    "status": "supported",
+    "fix": "Minor: operator page says visitors watch the kava ceremony; \"watch a kava ceremony\" is safer than \"share kava\".",
+    "field": "bio v2",
+    "fit": "pass"
+   },
+   {
+    "text": "free, open",
+    "source": "https://www.tokorikidiving.com/village-school-visit",
+    "status": "unverifiable",
+    "fix": "No village fee found either way; the only price is a resort-run visit at FJD 120 (boat included).",
+    "field": "price"
+   }
+  ],
+  "nadi-1": [
+   {
+    "text": "Orchid garden begun by actor Raymond Burr, with jungle walkways and lily ponds at the foot of the Sabeto Range.",
+    "source": "https://gosg.com.fj/ ; https://en.wikivoyage.org/wiki/Nadi",
+    "status": "supported",
+    "fix": null,
+    "field": "bio current",
+    "fit": "pass"
+   },
+   {
+    "text": "Orchid gardens begun by actor Raymond Burr, with jungle walks and lily ponds below the hills.",
+    "source": "https://gosg.com.fj/ ; https://en.wikivoyage.org/wiki/Nadi",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v1",
+    "fit": "pass"
+   },
+   {
+    "text": "Stroll among orchids and lily ponds at the foot of the Sabeto Range, started by Raymond Burr.",
+    "source": "https://gosg.com.fj/ ; https://en.wikivoyage.org/wiki/Nadi",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v2",
+    "fit": "pass"
+   },
+   {
+    "text": "FJD 35 adult (entry)",
+    "source": "https://gosg.com.fj/prices/",
+    "status": "supported",
+    "fix": "Replaces draft 18.",
+    "field": "price"
+   },
+   {
+    "text": "https://gosg.com.fj/",
+    "source": "https://gosg.com.fj/",
+    "status": "supported",
+    "fix": null,
+    "field": "ticketUrl"
+   }
+  ],
+  "nadi-2": [
+   {
+    "text": "Large Dravidian-style Hindu temple at the southern end of Nadi, open to visitors who cover knees and shoulders.",
+    "source": "https://en.wikivoyage.org/wiki/Nadi ; https://en.wikipedia.org/wiki/Nadi",
+    "status": "supported",
+    "fix": null,
+    "field": "bio current",
+    "fit": "pass"
+   },
+   {
+    "text": "Dravidian-style Hindu temple in Nadi, among the biggest in the Southern Hemisphere.",
+    "source": "https://en.wikivoyage.org/wiki/Nadi ; https://en.wikipedia.org/wiki/Nadi",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v1",
+    "fit": "pass"
+   },
+   {
+    "text": "Nadi's landmark Hindu temple, built in Dravidian style at the southern end of town.",
+    "source": "https://en.wikivoyage.org/wiki/Nadi ; https://en.wikipedia.org/wiki/Nadi",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v2",
+    "fit": "pass"
+   },
+   {
+    "text": "FJD 5 (entry)",
+    "source": "https://sacredplacesindia.com/world-hindu-temples/fiji/sri-siva-subramaniya-nadi",
+    "status": "unverifiable",
+    "fix": "A fee exists (Tourism Fiji, browser read; Land and Sea Tours) but the amount 5 is from a third-party site only. Wikivoyage (old) says free, donations. Keep as approximate or owner confirms.",
+    "field": "price"
+   },
+   {
+    "text": "ticketUrl null",
+    "source": "no official temple site found",
+    "status": "supported",
+    "fix": null,
+    "field": "ticketUrl"
+   }
+  ],
+  "nadi-3": [
+   {
+    "text": "Mud bath followed by a circuit of three pools in the Sabeto valley, with massages available.",
+    "source": "https://en.wikivoyage.org/wiki/Nadi ; https://sabetohotspringandmudpool.com/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio current",
+    "fit": "pass"
+   },
+   {
+    "text": "Coat yourself in mud, let it dry in the sun, then rinse off in three pools below the hills.",
+    "source": "https://en.wikivoyage.org/wiki/Nadi ; https://sabetohotspringandmudpool.com/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v1",
+    "fit": "pass"
+   },
+   {
+    "text": "A mud bath and three geothermal pools at the foot of the Sabeto Range, with massages too.",
+    "source": "https://en.wikivoyage.org/wiki/Nadi ; https://sabetohotspringandmudpool.com/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v2",
+    "fit": "pass"
+   },
+   {
+    "text": "FJD 20-30 (entry)",
+    "source": "https://sabetohotspringandmudpool.com/ ; https://hotspringsabetofijiandtours.com/product/sabeto-hotspring-mudpool-entry-only/ ; OSM way/1192604003 charge=30 FJD",
+    "status": "supported",
+    "fix": "Approximate: sellers disagree (20, 23, 30); none verifiable as operator.",
+    "field": "price"
+   },
+   {
+    "text": "ticketUrl null",
+    "source": "no verifiable operator site",
+    "status": "supported",
+    "fix": "sabetohotspringandmudpool.com calls itself a booking gateway.",
+    "field": "ticketUrl"
+   }
+  ],
+  "nadi-5": [
+   {
+    "text": "Chiefly village near Lautoka, said to be Fiji's oldest settlement, founded where the first Melanesian canoes beached at Vuda Point.",
+    "source": "https://en.wikipedia.org/wiki/Viseisei ; https://www.fbcnews.com.fj/news/viseisei-village-generates-10000-monthly-from-tourism/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio current",
+    "fit": "pass"
+   },
+   {
+    "text": "Chiefly village at Vuda Point, by tradition Fiji's oldest settlement, with village guides.",
+    "source": "https://en.wikipedia.org/wiki/Viseisei ; https://www.fbcnews.com.fj/news/viseisei-village-generates-10000-monthly-from-tourism/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v1",
+    "fit": "pass"
+   },
+   {
+    "text": "Where tradition says Fiji's first canoes landed, a chiefly village that welcomes visitors.",
+    "source": "https://en.wikipedia.org/wiki/Viseisei ; https://www.fbcnews.com.fj/news/viseisei-village-generates-10000-monthly-from-tourism/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v2",
+    "fit": "pass"
+   },
+   {
+    "text": "FJD 10 (entry)",
+    "source": "https://www.fbcnews.com.fj/news/viseisei-village-generates-10000-monthly-from-tourism/",
+    "status": "supported",
+    "fix": null,
+    "field": "price"
+   },
+   {
+    "text": "ticketUrl null",
+    "source": "village-run, no site found",
+    "status": "supported",
+    "fix": null,
+    "field": "ticketUrl"
+   }
+  ],
+  "nadi-6": [
+   {
+    "text": "A 3 km beach north of Nadi town, lined with resorts and beach clubs.",
+    "source": "https://en.wikivoyage.org/wiki/Nadi (3 km, north of town, resorts and beach clubs; listing updated 2017)",
+    "status": "supported",
+    "fix": null,
+    "field": "bio current",
+    "fit": "pass"
+   },
+   {
+    "text": "free, open (placement)",
+    "source": "curation/fiji-rerun/fiji-travel-pages.md (best public beaches)",
+    "status": "supported",
+    "fix": null,
+    "field": "price"
+   }
+  ],
+  "nadi-8": [
+   {
+    "text": "Dry-zone mountain rainforest in Viti Levu's interior, with villages such as Navala and views, and a window onto Fijian culture.",
+    "source": "https://en.wikipedia.org/wiki/Nausori_Highlands ; https://en.wikivoyage.org/wiki/Nadi",
+    "status": "supported",
+    "fix": null,
+    "field": "bio current",
+    "fit": "pass"
+   },
+   {
+    "text": "Sparsely settled uplands east of Nadi, with dry mountain forest and traditional villages.",
+    "source": "https://en.wikipedia.org/wiki/Nausori_Highlands ; https://en.wikivoyage.org/wiki/Nadi",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v1",
+    "fit": "pass"
+   },
+   {
+    "text": "Head into Viti Levu's interior for mountain views, rare dry forest and village life.",
+    "source": "https://en.wikipedia.org/wiki/Nausori_Highlands ; https://en.wikivoyage.org/wiki/Nadi",
+    "status": "unsupported",
+    "fix": "\"Rare\" is not in the source (it says national significance). Drop \"rare\".",
+    "field": "bio v2",
+    "fit": "pass"
+   },
+   {
+    "text": "free, open",
+    "source": "https://en.wikivoyage.org/wiki/Nadi",
+    "status": "supported",
+    "fix": null,
+    "field": "price"
+   }
+  ],
+  "nadi-10": [
+   {
+    "text": "A resort island beside Nadi with a marina, waterfront dining, a waterpark and golf.",
+    "source": "https://en.wikipedia.org/wiki/Denarau_Island ; https://en.wikivoyage.org/wiki/Denarau",
+    "status": "supported",
+    "fix": null,
+    "field": "bio current",
+    "fit": "pass"
+   },
+   {
+    "text": "Resort island by Nadi with golf, waterfront dining and the marina for outer island boats.",
+    "source": "https://en.wikipedia.org/wiki/Denarau_Island ; https://en.wikivoyage.org/wiki/Denarau",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v1",
+    "fit": "pass"
+   },
+   {
+    "text": "Cross the causeway to resorts, restaurants and the port where island boats set out.",
+    "source": "https://en.wikipedia.org/wiki/Denarau_Island ; https://en.wikivoyage.org/wiki/Denarau",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v2",
+    "fit": "pass"
+   },
+   {
+    "text": "free, open",
+    "source": "https://en.wikipedia.org/wiki/Denarau_Island",
+    "status": "supported",
+    "fix": null,
+    "field": "price"
+   },
+   {
+    "text": "https://denarau.com/",
+    "source": "https://denarau.com/",
+    "status": "supported",
+    "fix": null,
+    "field": "ticketUrl"
+   }
+  ],
+  "yasawa-islands-1": [
+   {
+    "text": "Limestone sea caves on Sawa-i-Lau island, with a skylit first cavern and a second reached by an underwater passage.",
+    "source": "https://www.fijitravel.org/posts/sawa-i-lau-caves/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio current",
+    "fit": "pass"
+   },
+   {
+    "text": "Swim in a skylit limestone cavern, then duck through an underwater passage to an inner cave.",
+    "source": "https://www.fijitravel.org/posts/sawa-i-lau-caves/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v1",
+    "fit": "pass"
+   },
+   {
+    "text": "Limestone island caves with a sunlit swimming pool and a hidden chamber reached underwater.",
+    "source": "https://www.fijitravel.org/posts/sawa-i-lau-caves/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v2",
+    "fit": "pass"
+   },
+   {
+    "text": "FJD 35 (entry)",
+    "source": "https://agaaga.khoolbrew.ca/index.php/2025/04/16/swimming-at-sawa-i-lau-limestone-caves/",
+    "status": "supported",
+    "fix": "Approximate: one 2025 visitor account; replaces draft 10.",
+    "field": "price"
+   },
+   {
+    "text": "ticketUrl null",
+    "source": "village-managed, no site",
+    "status": "supported",
+    "fix": null,
+    "field": "ticketUrl"
+   }
+  ],
+  "yasawa-islands-2": [
+   {
+    "text": "Lagoon in the Yasawa Islands ringed by soft rolling peaks and white sand beaches, with coral reefs to snorkel.",
+    "source": "none; https://www.roughguides.com/fiji/mamanucas-yasawa-islands/",
+    "status": "unverifiable",
+    "fix": "\"Soft rolling peaks\" traced to no source. Minimal: \"Turquoise lagoon by Nacula and Nanuya, with beaches and snorkelling, known from the 1980 film The Blue Lagoon.\" Also placement wiki \"Blue Lagoon (Nanuya Lailai)\" does not exist.",
+    "field": "bio current",
+    "fit": "pass"
+   },
+   {
+    "text": "free, open (placement)",
+    "source": "none",
+    "status": "unverifiable",
+    "fix": "No source either way; no research shard.",
+    "field": "price"
+   }
+  ],
+  "yasawa-islands-5": [
+   {
+    "text": "A channel near Drawaqa where snorkellers can swim with manta rays from about May to October.",
+    "source": "https://www.barefootmantafiji.com/fiji-manta-rays",
+    "status": "supported",
+    "fix": null,
+    "field": "bio current",
+    "fit": "pass"
+   },
+   {
+    "text": "Snorkel a narrow channel between Drawaqa and Naviti where manta rays feed from May to October.",
+    "source": "https://www.barefootmantafiji.com/fiji-manta-rays",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v1",
+    "fit": "pass"
+   },
+   {
+    "text": "Manta rays gather to feed in this channel off Drawaqa from May to October, sightings permitting.",
+    "source": "https://www.barefootmantafiji.com/fiji-manta-rays",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v2",
+    "fit": "pass"
+   },
+   {
+    "text": "free, open",
+    "source": "https://www.barefootmantafiji.com/fiji-manta-rays",
+    "status": "supported",
+    "fix": "Follows the run brief (reef, no reserve fee). Orchestrator note: in practice a paid guided snorkel is needed (Barefoot FJD 109 for its guests; South Sea day trip FJD 445), so \"open\" is debatable.",
+    "field": "price"
+   }
+  ],
+  "yasawa-islands-6": [
+   {
+    "text": "A rugged Yasawa island with ridge walks, beaches and trails running between its villages.",
+    "source": "https://www.fijitravel.org/posts/waya-island-guide/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio current",
+    "fit": "pass"
+   },
+   {
+    "text": "Rugged island with a steep guided ridge climb, wide island views and the village of Yalobi.",
+    "source": "https://www.fijitravel.org/posts/waya-island-guide/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v1",
+    "fit": "pass"
+   },
+   {
+    "text": "Scramble up a Waya ridge with a guide for views over the southern Yasawas and Mamanucas.",
+    "source": "https://www.fijitravel.org/posts/waya-island-guide/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v2",
+    "fit": "pass"
+   },
+   {
+    "text": "free, open",
+    "source": "https://en.wikivoyage.org/wiki/Yasawa_Islands",
+    "status": "supported",
+    "fix": null,
+    "field": "price"
+   }
+  ],
+  "yasawa-islands-7": [
+   {
+    "text": "The largest Yasawa island, with secluded beaches, villages and manta ray snorkelling nearby.",
+    "source": "https://en.wikipedia.org/wiki/Naviti ; https://www.roughguides.com/fiji/mamanucas-yasawa-islands/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio current",
+    "fit": "pass"
+   },
+   {
+    "text": "The largest Yasawa, a volcanic island of villages and resorts with manta rays off its south.",
+    "source": "https://en.wikipedia.org/wiki/Naviti ; https://www.roughguides.com/fiji/mamanucas-yasawa-islands/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v1",
+    "fit": "pass"
+   },
+   {
+    "text": "A big volcanic Yasawa island with several resorts and a manta ray passage at its southern end.",
+    "source": "https://en.wikipedia.org/wiki/Naviti ; https://www.roughguides.com/fiji/mamanucas-yasawa-islands/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v2",
+    "fit": "pass"
+   },
+   {
+    "text": "free, open (draft costs null)",
+    "source": "https://en.wikivoyage.org/wiki/Yasawa_Islands",
+    "status": "supported",
+    "fix": null,
+    "field": "price"
+   }
+  ],
+  "yasawa-islands-8": [
+   {
+    "text": "A northern Yasawa island known for the beach at Oarsman's Bay and calm swimming water.",
+    "source": "https://en.wikipedia.org/wiki/Nacula ; https://fijipocketguide.com/7-best-beaches-in-the-yasawa-islands/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio current",
+    "fit": "pass"
+   },
+   {
+    "text": "Hilly northern island with four villages, snorkelling lagoons and the beach at Oarsman's Bay.",
+    "source": "https://en.wikipedia.org/wiki/Nacula ; https://fijipocketguide.com/7-best-beaches-in-the-yasawa-islands/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v1",
+    "fit": "pass"
+   },
+   {
+    "text": "Swim from Oarsman's Bay on a hilly Yasawa island fringed with beaches and snorkelling lagoons.",
+    "source": "https://en.wikipedia.org/wiki/Nacula ; https://fijipocketguide.com/7-best-beaches-in-the-yasawa-islands/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v2",
+    "fit": "pass"
+   },
+   {
+    "text": "free, open",
+    "source": "https://en.wikivoyage.org/wiki/Yasawa_Islands",
+    "status": "supported",
+    "fix": null,
+    "field": "price"
+   }
+  ],
+  "yasawa-islands-9": [
+   {
+    "text": "A small, steep southern Yasawa island with walking tracks and reef snorkelling off its beaches.",
+    "source": "https://fijipocketguide.com/7-best-walks-in-the-yasawa-islands/ ; https://www.barefootkuatafiji.com/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio current",
+    "fit": "pass"
+   },
+   {
+    "text": "Small craggy island with a 45-minute return summit walk and snorkelling with reef sharks.",
+    "source": "https://fijipocketguide.com/7-best-walks-in-the-yasawa-islands/ ; https://www.barefootkuatafiji.com/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v1",
+    "fit": "pass"
+   },
+   {
+    "text": "Climb to Kuata's grassy summit under the cliffs, then snorkel its marine sanctuary.",
+    "source": "https://fijipocketguide.com/7-best-walks-in-the-yasawa-islands/ ; https://www.barefootkuatafiji.com/",
+    "status": "supported",
+    "fix": null,
+    "field": "bio v2",
+    "fit": "pass"
+   },
+   {
+    "text": "FJD 279 (costMin, tour)",
+    "source": "https://southseacruisesfiji.com/day-trips/barefoot-kuata-island-resort/",
+    "status": "unsupported",
+    "fix": "Page price is \"valid until 31 March 2025\" (expired) and the product is not in the current day-trips list. Current: FJD 399 Marine Conservation day trip or FJD 445 Snorkel With Sharks. Use 399-445.",
+    "field": "price"
+   },
+   {
+    "text": "FJD 399 (costMax, tour)",
+    "source": "https://southseacruisesfiji.com/day-trips/barefoot-kuata-marine-conservation-experience/",
+    "status": "supported",
+    "fix": "Valid to 31 Mar 2028.",
+    "field": "price"
+   },
+   {
+    "text": "https://southseacruisesfiji.com/day-trips/barefoot-kuata-island-resort/",
+    "source": "https://southseacruisesfiji.com/day-trips/barefoot-kuata-island-resort/",
+    "status": "unsupported",
+    "fix": "Loads but shows an expired (2025) product. Use https://southseacruisesfiji.com/day-trips/barefoot-kuata-marine-conservation-experience/ (or https://www.barefootkuatafiji.com/).",
+    "field": "ticketUrl"
+   }
+  ],
+  "mamanuca-islands": [
+   {
+    "text": "Palm-fringed islets and coral reefs, a short boat ride west of Nadi",
+    "source": "https://en.wikipedia.org/wiki/Mamanuca_Islands ; https://en.wikivoyage.org/wiki/Mamanuca_Islands ; https://southseacruisesfiji.com/resort-transfers/ ; /faq/",
+    "status": "supported",
+    "fix": null,
+    "field": "tagline v1"
+   },
+   {
+    "text": "Little reef-ringed islands off Nadi, made for day trips, snorkelling and surf",
+    "source": "https://en.wikipedia.org/wiki/Mamanuca_Islands ; https://en.wikivoyage.org/wiki/Mamanuca_Islands ; https://southseacruisesfiji.com/resort-transfers/ ; /faq/",
+    "status": "supported",
+    "fix": null,
+    "field": "tagline v2"
+   },
+   {
+    "text": "Sandy islets and clear reefs off Nadi, including the island from Cast Away",
+    "source": "https://en.wikipedia.org/wiki/Mamanuca_Islands ; https://en.wikivoyage.org/wiki/Mamanuca_Islands ; https://southseacruisesfiji.com/resort-transfers/ ; /faq/",
+    "status": "supported",
+    "fix": null,
+    "field": "tagline v3"
+   },
+   {
+    "text": "The Mamanucas are about 20 small volcanic islands off western Viti Levu, south of the Yasawas. Palm-fringed beaches and coral reefs draw people to snorkel, sail, kayak and dive. Stay at an island resort or cross for the day from Port Denarau. Uninhabited Monuriki is the island seen in the film Cast Away.",
+    "source": "https://en.wikipedia.org/wiki/Mamanuca_Islands ; https://en.wikivoyage.org/wiki/Mamanuca_Islands ; https://southseacruisesfiji.com/resort-transfers/ ; /faq/",
+    "status": "supported",
+    "fix": null,
+    "field": "description v1"
+   },
+   {
+    "text": "Scattered west of Nadi, the Mamanucas are small volcanic islands, some of which disappear at high tide. Resorts and villages sit among sandy beaches, coral reefs and clear water. Boats from Port Denarau make island day trips easy. The Cast Away film island, Monuriki, is one of the group.",
+    "source": "https://en.wikipedia.org/wiki/Mamanuca_Islands ; https://en.wikivoyage.org/wiki/Mamanuca_Islands ; https://southseacruisesfiji.com/resort-transfers/ ; /faq/",
+    "status": "supported",
+    "fix": null,
+    "field": "description v2"
+   },
+   {
+    "text": "Snorkel coral reefs straight off the beach [Reef snorkelling]",
+    "source": "https://en.wikipedia.org/wiki/Mamanuca_Islands ; https://en.wikivoyage.org/wiki/Mamanuca_Islands ; https://southseacruisesfiji.com/resort-transfers/ ; /faq/",
+    "status": "supported",
+    "fix": null,
+    "field": "whyVisit v1"
+   },
+   {
+    "text": "Sail out to tiny islands for the day [Island day trips]",
+    "source": "https://en.wikipedia.org/wiki/Mamanuca_Islands ; https://en.wikivoyage.org/wiki/Mamanuca_Islands ; https://southseacruisesfiji.com/resort-transfers/ ; /faq/",
+    "status": "supported",
+    "fix": null,
+    "field": "whyVisit v1"
+   },
+   {
+    "text": "See the Cast Away island, Monuriki [Cast Away island]",
+    "source": "https://en.wikipedia.org/wiki/Mamanuca_Islands ; https://en.wikivoyage.org/wiki/Mamanuca_Islands ; https://southseacruisesfiji.com/resort-transfers/ ; /faq/",
+    "status": "supported",
+    "fix": null,
+    "field": "whyVisit v1"
+   },
+   {
+    "text": "Surf powerful waves over offshore reefs [Reef surf breaks]",
+    "source": "https://en.wikipedia.org/wiki/Mamanuca_Islands ; https://en.wikivoyage.org/wiki/Mamanuca_Islands ; https://southseacruisesfiji.com/resort-transfers/ ; /faq/",
+    "status": "supported",
+    "fix": null,
+    "field": "whyVisit v1"
+   },
+   {
+    "text": "Snorkel clear water over coral reefs [Coral reefs]",
+    "source": "https://en.wikipedia.org/wiki/Mamanuca_Islands ; https://en.wikivoyage.org/wiki/Mamanuca_Islands ; https://southseacruisesfiji.com/resort-transfers/ ; /faq/",
+    "status": "supported",
+    "fix": null,
+    "field": "whyVisit v2"
+   },
+   {
+    "text": "Hop to sandy islets from Port Denarau [Sandy islets]",
+    "source": "https://en.wikipedia.org/wiki/Mamanuca_Islands ; https://en.wikivoyage.org/wiki/Mamanuca_Islands ; https://southseacruisesfiji.com/resort-transfers/ ; /faq/",
+    "status": "supported",
+    "fix": null,
+    "field": "whyVisit v2"
+   },
+   {
+    "text": "Visit Monuriki, the Cast Away island [Film island]",
+    "source": "https://en.wikipedia.org/wiki/Mamanuca_Islands ; https://en.wikivoyage.org/wiki/Mamanuca_Islands ; https://southseacruisesfiji.com/resort-transfers/ ; /faq/",
+    "status": "supported",
+    "fix": null,
+    "field": "whyVisit v2"
+   },
+   {
+    "text": "Ride the reef break at Cloudbreak [Cloudbreak surf]",
+    "source": "https://en.wikipedia.org/wiki/Mamanuca_Islands ; https://en.wikivoyage.org/wiki/Mamanuca_Islands ; https://southseacruisesfiji.com/resort-transfers/ ; /faq/",
+    "status": "supported",
+    "fix": null,
+    "field": "whyVisit v2"
+   },
+   {
+    "text": "Wear easy-off shoes: Most resorts have no jetty, so small boats take you ashore and you may get wet feet. Wear shoes that slip off easily.",
+    "source": "https://en.wikipedia.org/wiki/Mamanuca_Islands ; https://en.wikivoyage.org/wiki/Mamanuca_Islands ; https://southseacruisesfiji.com/resort-transfers/ ; /faq/",
+    "status": "supported",
+    "fix": null,
+    "field": "goodToKnow v1"
+   },
+   {
+    "text": "Check in before sailing: Resort boats leave Port Denarau, about 20 minutes from Nadi Airport. South Sea Cruises passengers check in 30 minutes early.",
+    "source": "https://en.wikipedia.org/wiki/Mamanuca_Islands ; https://en.wikivoyage.org/wiki/Mamanuca_Islands ; https://southseacruisesfiji.com/resort-transfers/ ; /faq/",
+    "status": "supported",
+    "fix": null,
+    "field": "goodToKnow v1"
+   },
+   {
+    "text": "Dress for village visits: In villages, remove hats and sunglasses and cover shoulders and knees. Keep swimwear for the resort islands.",
+    "source": "https://en.wikipedia.org/wiki/Mamanuca_Islands ; https://en.wikivoyage.org/wiki/Mamanuca_Islands ; https://southseacruisesfiji.com/resort-transfers/ ; /faq/",
+    "status": "supported",
+    "fix": null,
+    "field": "goodToKnow v1"
+   },
+   {
+    "text": "Expect a wet landing: With no jetty at most resorts, you transfer by small boat. Choose footwear you can slip off.",
+    "source": "https://en.wikipedia.org/wiki/Mamanuca_Islands ; https://en.wikivoyage.org/wiki/Mamanuca_Islands ; https://southseacruisesfiji.com/resort-transfers/ ; /faq/",
+    "status": "supported",
+    "fix": null,
+    "field": "goodToKnow v2"
+   },
+   {
+    "text": "Protect the coral: Wear sunblock, and never walk on or touch the coral while you snorkel.",
+    "source": "https://en.wikipedia.org/wiki/Mamanuca_Islands ; https://en.wikivoyage.org/wiki/Mamanuca_Islands ; https://southseacruisesfiji.com/resort-transfers/ ; /faq/",
+    "status": "unsupported",
+    "fix": "Source gives sunblock as sun protection, not coral protection; under this title it misleads. \"Never walk on or touch the coral while you snorkel.\"",
+    "field": "goodToKnow v2"
+   },
+   {
+    "text": "Cover up in villages: Take off your hat and sunglasses and cover shoulders and knees. Swimwear belongs at the resorts.",
+    "source": "https://en.wikipedia.org/wiki/Mamanuca_Islands ; https://en.wikivoyage.org/wiki/Mamanuca_Islands ; https://southseacruisesfiji.com/resort-transfers/ ; /faq/",
+    "status": "supported",
+    "fix": null,
+    "field": "goodToKnow v2"
+   },
+   {
+    "text": "{months} is the dry season, with less rain, comfortable warmth and clearer water.",
+    "source": "https://beqalagoonresort.com/blog/what-is-the-best-time-to-dive-in-fiji-scuba-diving-in-fiji/ ; https://www.roughguides.com/articles/best-time-to-visit-fiji/ ; https://en.wikipedia.org/wiki/Nadi",
+    "status": "supported",
+    "fix": null,
+    "field": "bestTimeBlurb v1"
+   },
+   {
+    "text": "Visit in {months} for drier days, calmer seas and the season's surf swells.",
+    "source": "https://beqalagoonresort.com/blog/what-is-the-best-time-to-dive-in-fiji-scuba-diving-in-fiji/ ; https://www.roughguides.com/articles/best-time-to-visit-fiji/ ; https://en.wikipedia.org/wiki/Nadi",
+    "status": "supported",
+    "fix": null,
+    "field": "bestTimeBlurb v2"
+   },
+   {
+    "text": "[5, 6, 7, 8, 9, 10]",
+    "source": "https://www.roughguides.com/articles/best-time-to-visit-fiji/",
+    "status": "supported",
+    "fix": null,
+    "field": "bestMonths"
+   }
+  ],
+  "nadi": [
+   {
+    "text": "Fiji's western gateway, with a Hindu temple, mud pools and island boats",
+    "source": "https://en.wikipedia.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Fiji",
+    "status": "supported",
+    "fix": null,
+    "field": "tagline v1"
+   },
+   {
+    "text": "Temple, orchid gardens and mud baths on the doorstep of Fiji's islands",
+    "source": "https://en.wikipedia.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Fiji",
+    "status": "supported",
+    "fix": null,
+    "field": "tagline v2"
+   },
+   {
+    "text": "Where many Fiji trips begin, between green ranges and boats to the islands",
+    "source": "https://en.wikipedia.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Fiji",
+    "status": "supported",
+    "fix": null,
+    "field": "tagline v3"
+   },
+   {
+    "text": "Nadi is Fiji's third-largest city, on the sugar cane and tourism side of western Viti Levu. Its airport, chosen for a drier climate than Suva's, is the country's main point of entry. Visitors see the Sri Siva Subramaniya Temple and soak in mud pools below the Sabeto Range. Boats from nearby Port Denarau head to the Mamanuca and Yasawa islands.",
+    "source": "https://en.wikipedia.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Fiji",
+    "status": "supported",
+    "fix": null,
+    "field": "description v1"
+   },
+   {
+    "text": "Most international arrivals in Fiji land just outside Nadi, a city on the west side of Viti Levu. The area has one of the Southern Hemisphere's biggest Hindu temples, orchid gardens and geothermal mud baths. Daily ferries from Port Denarau make it the jumping-off point for the islands.",
+    "source": "https://en.wikipedia.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Fiji",
+    "status": "supported",
+    "fix": null,
+    "field": "description v2"
+   },
+   {
+    "text": "Sail out to the Mamanuca and Yasawa islands [Island boats]",
+    "source": "https://en.wikipedia.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Fiji",
+    "status": "supported",
+    "fix": null,
+    "field": "whyVisit v1"
+   },
+   {
+    "text": "Soak in warm mud and geothermal pools [Mud baths]",
+    "source": "https://en.wikipedia.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Fiji",
+    "status": "supported",
+    "fix": null,
+    "field": "whyVisit v1"
+   },
+   {
+    "text": "Visit a great Dravidian-style Hindu temple [Hindu temple]",
+    "source": "https://en.wikipedia.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Fiji",
+    "status": "supported",
+    "fix": null,
+    "field": "whyVisit v1"
+   },
+   {
+    "text": "Catch boats to the offshore islands [Island gateway]",
+    "source": "https://en.wikipedia.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Fiji",
+    "status": "supported",
+    "fix": null,
+    "field": "whyVisit v2"
+   },
+   {
+    "text": "Stroll orchid gardens below forested ranges [Orchid gardens]",
+    "source": "https://en.wikipedia.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Fiji",
+    "status": "supported",
+    "fix": null,
+    "field": "whyVisit v2"
+   },
+   {
+    "text": "Admire the Sri Siva Subramaniya Temple [Temple architecture]",
+    "source": "https://en.wikipedia.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Fiji",
+    "status": "supported",
+    "fix": null,
+    "field": "whyVisit v2"
+   },
+   {
+    "text": "Cover up at the temple: Cover shoulders and knees at the Sri Siva Subramaniya Temple. A sarong or shawl is lent if you arrive in shorts.",
+    "source": "https://en.wikipedia.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Fiji",
+    "status": "supported",
+    "fix": null,
+    "field": "goodToKnow v1"
+   },
+   {
+    "text": "Agree taxi fares first: Settle the fare before getting in, and ask your hotel what a typical trip should cost.",
+    "source": "https://en.wikipedia.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Fiji",
+    "status": "supported",
+    "fix": null,
+    "field": "goodToKnow v1"
+   },
+   {
+    "text": "Take care after dark: Petty theft and scams happen. Avoid wandering around town after nightfall and watch your pockets.",
+    "source": "https://en.wikipedia.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Fiji",
+    "status": "supported",
+    "fix": null,
+    "field": "goodToKnow v1"
+   },
+   {
+    "text": "Dress for the temple: Shoulders and knees must be covered inside; the temple can lend you a wrap.",
+    "source": "https://en.wikipedia.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Fiji",
+    "status": "supported",
+    "fix": null,
+    "field": "goodToKnow v2"
+   },
+   {
+    "text": "Negotiate taxi fares: Agree a price before you set off. Your hotel can tell you what is reasonable.",
+    "source": "https://en.wikipedia.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Fiji",
+    "status": "supported",
+    "fix": null,
+    "field": "goodToKnow v2"
+   },
+   {
+    "text": "Watch for scams: Keep an eye on your belongings and avoid walking around town late at night.",
+    "source": "https://en.wikipedia.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Nadi ; https://en.wikivoyage.org/wiki/Fiji",
+    "status": "supported",
+    "fix": null,
+    "field": "goodToKnow v2"
+   },
+   {
+    "text": "{months} brings cooler, less humid days and little rain, though crowds peak too.",
+    "source": "https://beqalagoonresort.com/blog/what-is-the-best-time-to-dive-in-fiji-scuba-diving-in-fiji/ ; https://www.roughguides.com/articles/best-time-to-visit-fiji/ ; https://en.wikipedia.org/wiki/Nadi",
+    "status": "supported",
+    "fix": null,
+    "field": "bestTimeBlurb v1"
+   },
+   {
+    "text": "Come in {months}, the dry season, when Nadi is cooler and far less rainy.",
+    "source": "https://beqalagoonresort.com/blog/what-is-the-best-time-to-dive-in-fiji-scuba-diving-in-fiji/ ; https://www.roughguides.com/articles/best-time-to-visit-fiji/ ; https://en.wikipedia.org/wiki/Nadi",
+    "status": "supported",
+    "fix": null,
+    "field": "bestTimeBlurb v2"
+   },
+   {
+    "text": "[5, 6, 7, 8, 9, 10]",
+    "source": "https://www.roughguides.com/articles/best-time-to-visit-fiji/",
+    "status": "supported",
+    "fix": null,
+    "field": "bestMonths"
+   }
+  ],
+  "yasawa-islands": [
+   {
+    "text": "A chain of steep volcanic islands with bright beaches and manta ray waters",
+    "source": "https://en.wikipedia.org/wiki/Yasawa_Islands ; https://en.wikivoyage.org/wiki/Yasawa_Islands ; https://fijipocketguide.com/the-guide-to-the-yasawa-islands-on-a-budget/",
+    "status": "supported",
+    "fix": null,
+    "field": "tagline v1"
+   },
+   {
+    "text": "Mountainous islands and reef lagoons, hopped by daily catamaran from Nadi",
+    "source": "https://en.wikipedia.org/wiki/Yasawa_Islands ; https://en.wikivoyage.org/wiki/Yasawa_Islands ; https://fijipocketguide.com/the-guide-to-the-yasawa-islands-on-a-budget/",
+    "status": "supported",
+    "fix": null,
+    "field": "tagline v2"
+   },
+   {
+    "text": "Island-hop a rugged volcanic chain of beaches, villages and snorkelling reefs",
+    "source": "https://en.wikipedia.org/wiki/Yasawa_Islands ; https://en.wikivoyage.org/wiki/Yasawa_Islands ; https://fijipocketguide.com/the-guide-to-the-yasawa-islands-on-a-budget/",
+    "status": "supported",
+    "fix": null,
+    "field": "tagline v3"
+   },
+   {
+    "text": "The Yasawas are about 20 mountainous volcanic islands stretching more than 80 km north-east from off Lautoka. The daily Yasawa Flyer from Port Denarau links small resorts and village lodges up the chain. People come to climb to high viewpoints, snorkel and dive. The group stayed closed to land-based tourism until 1987.",
+    "source": "https://en.wikipedia.org/wiki/Yasawa_Islands ; https://en.wikivoyage.org/wiki/Yasawa_Islands ; https://fijipocketguide.com/the-guide-to-the-yasawa-islands-on-a-budget/",
+    "status": "supported",
+    "fix": null,
+    "field": "description v1"
+   },
+   {
+    "text": "This volcanic chain in western Fiji rises steeply from the sea, with peaks of up to several hundred metres. Travellers island-hop by catamaran from Port Denarau and stay in small resorts or village-run lodges. Days go on ridge walks, reefs and, in season, manta rays.",
+    "source": "https://en.wikipedia.org/wiki/Yasawa_Islands ; https://en.wikivoyage.org/wiki/Yasawa_Islands ; https://fijipocketguide.com/the-guide-to-the-yasawa-islands-on-a-budget/",
+    "status": "supported",
+    "fix": null,
+    "field": "description v2"
+   },
+   {
+    "text": "Snorkel alongside manta rays in season [Manta rays]",
+    "source": "https://en.wikipedia.org/wiki/Yasawa_Islands ; https://en.wikivoyage.org/wiki/Yasawa_Islands ; https://fijipocketguide.com/the-guide-to-the-yasawa-islands-on-a-budget/",
+    "status": "supported",
+    "fix": null,
+    "field": "whyVisit v1"
+   },
+   {
+    "text": "Swim into the Sawa-i-Lau limestone caves [Limestone caves]",
+    "source": "https://en.wikipedia.org/wiki/Yasawa_Islands ; https://en.wikivoyage.org/wiki/Yasawa_Islands ; https://fijipocketguide.com/the-guide-to-the-yasawa-islands-on-a-budget/",
+    "status": "supported",
+    "fix": null,
+    "field": "whyVisit v1"
+   },
+   {
+    "text": "Climb island ridges for views down the chain [Ridge views]",
+    "source": "https://en.wikipedia.org/wiki/Yasawa_Islands ; https://en.wikivoyage.org/wiki/Yasawa_Islands ; https://fijipocketguide.com/the-guide-to-the-yasawa-islands-on-a-budget/",
+    "status": "supported",
+    "fix": null,
+    "field": "whyVisit v1"
+   },
+   {
+    "text": "Hop between beaches and clear lagoons [Island hopping]",
+    "source": "https://en.wikipedia.org/wiki/Yasawa_Islands ; https://en.wikivoyage.org/wiki/Yasawa_Islands ; https://fijipocketguide.com/the-guide-to-the-yasawa-islands-on-a-budget/",
+    "status": "supported",
+    "fix": null,
+    "field": "whyVisit v1"
+   },
+   {
+    "text": "Watch manta rays feed from May to October [Feeding mantas]",
+    "source": "https://en.wikipedia.org/wiki/Yasawa_Islands ; https://en.wikivoyage.org/wiki/Yasawa_Islands ; https://fijipocketguide.com/the-guide-to-the-yasawa-islands-on-a-budget/",
+    "status": "supported",
+    "fix": null,
+    "field": "whyVisit v2"
+   },
+   {
+    "text": "Explore the caves of Sawa-i-Lau [Sea caves]",
+    "source": "https://en.wikipedia.org/wiki/Yasawa_Islands ; https://en.wikivoyage.org/wiki/Yasawa_Islands ; https://fijipocketguide.com/the-guide-to-the-yasawa-islands-on-a-budget/",
+    "status": "supported",
+    "fix": null,
+    "field": "whyVisit v2"
+   },
+   {
+    "text": "Hike rugged volcanic ridges [Volcanic ridges]",
+    "source": "https://en.wikipedia.org/wiki/Yasawa_Islands ; https://en.wikivoyage.org/wiki/Yasawa_Islands ; https://fijipocketguide.com/the-guide-to-the-yasawa-islands-on-a-budget/",
+    "status": "supported",
+    "fix": null,
+    "field": "whyVisit v2"
+   },
+   {
+    "text": "Swim from beaches on quiet islands [Island beaches]",
+    "source": "https://en.wikipedia.org/wiki/Yasawa_Islands ; https://en.wikivoyage.org/wiki/Yasawa_Islands ; https://fijipocketguide.com/the-guide-to-the-yasawa-islands-on-a-budget/",
+    "status": "supported",
+    "fix": null,
+    "field": "whyVisit v2"
+   },
+   {
+    "text": "Bring cash: There are no ATMs in the Yasawas, and homestays and some resorts take cash only.",
+    "source": "https://en.wikipedia.org/wiki/Yasawa_Islands ; https://en.wikivoyage.org/wiki/Yasawa_Islands ; https://fijipocketguide.com/the-guide-to-the-yasawa-islands-on-a-budget/",
+    "status": "supported",
+    "fix": null,
+    "field": "goodToKnow v1"
+   },
+   {
+    "text": "Book the boat ahead: The Yasawa Flyer runs once a day each way. Book ahead and allow a mainland buffer before an international flight.",
+    "source": "https://en.wikipedia.org/wiki/Yasawa_Islands ; https://en.wikivoyage.org/wiki/Yasawa_Islands ; https://fijipocketguide.com/the-guide-to-the-yasawa-islands-on-a-budget/",
+    "status": "supported",
+    "fix": null,
+    "field": "goodToKnow v1"
+   },
+   {
+    "text": "Flag dietary needs early: Meals are usually a compulsory extra with nowhere else to eat, so tell the kitchen about allergies on arrival.",
+    "source": "https://en.wikipedia.org/wiki/Yasawa_Islands ; https://en.wikivoyage.org/wiki/Yasawa_Islands ; https://fijipocketguide.com/the-guide-to-the-yasawa-islands-on-a-budget/",
+    "status": "supported",
+    "fix": null,
+    "field": "goodToKnow v1"
+   },
+   {
+    "text": "No ATMs here: Withdraw what you need on the mainland, as some places to stay accept only cash.",
+    "source": "https://en.wikipedia.org/wiki/Yasawa_Islands ; https://en.wikivoyage.org/wiki/Yasawa_Islands ; https://fijipocketguide.com/the-guide-to-the-yasawa-islands-on-a-budget/",
+    "status": "supported",
+    "fix": null,
+    "field": "goodToKnow v2"
+   },
+   {
+    "text": "One boat a day: The trip out can take 2 to 5 hours. Book your landing ahead and don't cut it fine before flying home.",
+    "source": "https://en.wikipedia.org/wiki/Yasawa_Islands ; https://en.wikivoyage.org/wiki/Yasawa_Islands ; https://fijipocketguide.com/the-guide-to-the-yasawa-islands-on-a-budget/",
+    "status": "unsupported",
+    "fix": "Kuata is 1h45 and the far north can take 5-6 hours: \"can take about 2 to 6 hours\".",
+    "field": "goodToKnow v2"
+   },
+   {
+    "text": "Respect village custom: Bring kava as a sevusevu gift, cover shoulders and knees, and remove your hat in villages.",
+    "source": "https://en.wikipedia.org/wiki/Yasawa_Islands ; https://en.wikivoyage.org/wiki/Yasawa_Islands ; https://fijipocketguide.com/the-guide-to-the-yasawa-islands-on-a-budget/",
+    "status": "supported",
+    "fix": null,
+    "field": "goodToKnow v2"
+   },
+   {
+    "text": "{months} is drier, and manta rays feed in the channel between Drawaqa and Naviti.",
+    "source": "https://beqalagoonresort.com/blog/what-is-the-best-time-to-dive-in-fiji-scuba-diving-in-fiji/ ; https://www.roughguides.com/articles/best-time-to-visit-fiji/ ; https://en.wikipedia.org/wiki/Nadi",
+    "status": "supported",
+    "fix": null,
+    "field": "bestTimeBlurb v1"
+   },
+   {
+    "text": "Come in {months} for drier weather and the manta ray feeding season.",
+    "source": "https://beqalagoonresort.com/blog/what-is-the-best-time-to-dive-in-fiji-scuba-diving-in-fiji/ ; https://www.roughguides.com/articles/best-time-to-visit-fiji/ ; https://en.wikipedia.org/wiki/Nadi",
+    "status": "supported",
+    "fix": null,
+    "field": "bestTimeBlurb v2"
+   },
+   {
+    "text": "[5, 6, 7, 8, 9, 10]",
+    "source": "https://www.roughguides.com/articles/best-time-to-visit-fiji/",
+    "status": "supported",
+    "fix": null,
+    "field": "bestMonths"
+   }
+  ]
+ },
+ "fit": {
+  "mamanuca-islands-1": {
+   "bio current": "pass",
+   "bio v1": "pass",
+   "bio v2": "pass",
+   "bio v3": "pass"
+  },
+  "mamanuca-islands-2": {
+   "bio current": "pass",
+   "bio v1": "pass",
+   "bio v2": "pass"
+  },
+  "mamanuca-islands-3": {
+   "bio current": "pass",
+   "bio v1": "pass",
+   "bio v2": "pass"
+  },
+  "mamanuca-islands-4": {
+   "bio current": "pass",
+   "bio v1": "pass",
+   "bio v2": "pass"
+  },
+  "mamanuca-islands-5": {
+   "bio current": "pass",
+   "bio v1": "pass",
+   "bio v2": "pass"
+  },
+  "mamanuca-islands-6": {
+   "bio current": "pass",
+   "bio v1": "pass",
+   "bio v2": "pass"
+  },
+  "mamanuca-islands-7": {
+   "bio current": "pass",
+   "bio v1": "pass",
+   "bio v2": "pass"
+  },
+  "mamanuca-islands-8": {
+   "bio current": "pass",
+   "bio v1": "pass",
+   "bio v2": "pass"
+  },
+  "mamanuca-islands-9": {
+   "bio current": "pass",
+   "bio v1": "pass",
+   "bio v2": "pass"
+  },
+  "mamanuca-islands-10": {
+   "bio current": "pass",
+   "bio v1": "pass",
+   "bio v2": "pass"
+  },
+  "mamanuca-islands-11": {
+   "bio current": "pass",
+   "bio v1": "pass",
+   "bio v2": "pass"
+  },
+  "nadi-1": {
+   "bio current": "pass",
+   "bio v1": "pass",
+   "bio v2": "pass"
+  },
+  "nadi-2": {
+   "bio current": "pass",
+   "bio v1": "pass",
+   "bio v2": "pass"
+  },
+  "nadi-3": {
+   "bio current": "pass",
+   "bio v1": "pass",
+   "bio v2": "pass"
+  },
+  "nadi-5": {
+   "bio current": "pass",
+   "bio v1": "pass",
+   "bio v2": "pass"
+  },
+  "nadi-6": {
+   "bio current": "pass"
+  },
+  "nadi-8": {
+   "bio current": "pass",
+   "bio v1": "pass",
+   "bio v2": "pass"
+  },
+  "nadi-10": {
+   "bio current": "pass",
+   "bio v1": "pass",
+   "bio v2": "pass"
+  },
+  "yasawa-islands-1": {
+   "bio current": "pass",
+   "bio v1": "pass",
+   "bio v2": "pass"
+  },
+  "yasawa-islands-2": {
+   "bio current": "pass"
+  },
+  "yasawa-islands-5": {
+   "bio current": "pass",
+   "bio v1": "pass",
+   "bio v2": "pass"
+  },
+  "yasawa-islands-6": {
+   "bio current": "pass",
+   "bio v1": "pass",
+   "bio v2": "pass"
+  },
+  "yasawa-islands-7": {
+   "bio current": "pass",
+   "bio v1": "pass",
+   "bio v2": "pass"
+  },
+  "yasawa-islands-8": {
+   "bio current": "pass",
+   "bio v1": "pass",
+   "bio v2": "pass"
+  },
+  "yasawa-islands-9": {
+   "bio current": "pass",
+   "bio v1": "pass",
+   "bio v2": "pass"
+  },
+  "mamanuca-islands": {
+   "tagline v1": "pass",
+   "tagline v2": "pass",
+   "tagline v3": "pass",
+   "blurb v1": "pass",
+   "blurb v2": "pass"
+  },
+  "nadi": {
+   "tagline v1": "pass",
+   "tagline v2": "pass",
+   "tagline v3": "pass",
+   "blurb v1": "pass",
+   "blurb v2": "pass"
+  },
+  "yasawa-islands": {
+   "tagline v1": "pass",
+   "tagline v2": "pass",
+   "tagline v3": "pass",
+   "blurb v1": "pass",
+   "blurb v2": "pass"
+  }
+ }
+}
