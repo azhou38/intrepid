@@ -36,3 +36,20 @@ the judge decides.
 - things-to-do/thrilling/unforgettable-river-adventures-in-fiji: Navua River tubing; Upper Navua rafting; Salt Lake (Savusavu); Sigatoka River jetboat; bilibili rides
 - things-to-do/wildlife/fijis-birdwatching-hotspots: Taveuni; Savusavu; Kadavu
 - things-to-do/thrilling/off-the-beaten-track-islands-fiji: Suva; Suncoast; Beqa; Savusavu; Macuata; Taveuni; Kadavu; Lomaiviti & Ovalau (Levuka); Lau Islands
+
+## fiji.travel "places" pages (from the site's sitemap, read in the in-app browser 2026-12-29)
+Each is a Tourism Fiji place page (a counted source). Path: /places-to-go/<area>/places/<slug>. Restaurants, cafés, resorts, spas and operators omitted.
+
+- nadi: sailors-beach, wailoaloa-beach, sri-siva-subramaniya-swami-temple, mudpool-bath (Sabeto), the-sleeping-giant-zip, bulaccino-organic-farm-tour
+- denurau-island: big-bula-waterpark, port-denarau-marina-shopping
+- mamanuca-islands: (resort pages only)
+- yasawa-islands: sawa-i-lau-caves, swim-with-manta-rays, hiking-in-yasawa
+- coral-coast: natadola-beach, maui-bay-beach, cuvu-beach, biausevu-waterfall, tavuni-hill-fort, momi-battery-historic-park, sigatoka-markets
+- pacific-harbour: pacific-harbour-beach, the-horse-sanctuary, diving-the-beqa-lagoon, terratrek-waterfall-tour
+- suva-and-surrounds: fiji-museum, colo-i-suva, food-and-handicraft-markets, nasilai-beach, guided-walking-tour
+- suncoast: nananu-i-ra-island-escape, snorkeling-at-volivoli-beach, cultural-exploration-in-navala, savulelele-waterfall-adventure, church-of-st-francis-xavier (Naiserelagi), diving-in-bligh-waters, waitika-bee-farm-tours
+- kadavu-island: the-great-astrolabe-reef, swim-with-manta-rays, hiking, track-rare-birds
+- taveuni-island: bouma-falls, tavoro-waterfall, lavena-coast, wainibau-waterfall, des-voeux-peak-tagimoucia, rainbow-reef, somosomo-strait, waitavala-water-slide
+- vanua-levu: flora-tropica-gardens, naag-mandir, natewa-bay, salt-lake, pearl-farm
+- outer-islandslomaiviti-lau: levuka-unesco-world-heritage-site-, beach-street, deed-of-cession, sacred-heart-church (Levuka), bishop-s-tomb, levuka-museum, mission-hill, masonic-lodge, levuka-public-school, ovalau-club, royal-hotel, dolphin-watching-at-moon-reef (Moon Reef, off Tailevu: "home to a large pod of spinner dolphins … likeliest spot to view them year-round")
+Not on fiji.travel: Magic Waterfalls, Frigates Passage, Matuku, Gun Rock.

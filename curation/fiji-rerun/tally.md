@@ -1,3 +1,25 @@
 - Lomaiviti/Lau/Rotuma additions: 29/11/10; fiji.travel 403 (needs browser)
 - Vanua Levu additions: 54; fiji.travel Taveuni/Vanua Levu pages 403; Waisali Rainforest reported closed
 - Wikivoyage has no page for Navua, Mana Island, Malolo, Ba (Fiji), Tavua, Beqa (checked: missing, not unresolved)
+- 724 Wikipedia-category members set aside as not places (people, sports events: no coordinates on Wikipedia or Wikidata, no visitor source): curation/fiji-rerun/not-a-place.json
+- Moturiki Island: Wikipedia matched Moturiki Island, New Zealand; coordinates dropped (needs a pin from OSM)
+- Sunset Strip: Wikipedia match is the Los Angeles street (91k views) — judge must not score it on those views
+- Score filter: 456 candidates → 40 auto-keep, 14 auto-reject, 402 marginal
+- Lau judged: 4 keep (Bay of Islands, Fulaga, Lakeba, Vanua Balavu), 5 review (Cicia, Tubou, Lakeba Limestone Caves, Namaka Hot Springs and Burial Caves, Lomaloma to Southern Tip Walk), 30 reject; audit 0/3 disagree
+- Recall gap Lau: Matuku (surfing; fijipocketguide.com) not enumerated — add to the proposer as a late candidate for judging
+- UNRESOLVED Lau: rosiefijicruises.com 403 (operator page, not used against Sawana/Lomaloma)
+- Lomaiviti judged: 12 keep, 13 review, 23 reject; audit 0/5. Duplicate pairs (Leleuvia, Lovoni, Naigani, Moturiki): kept entries lack wiki/coords held by rejected twins — proposer must carry them over
+- Recall gaps Lomaiviti: Gun Rock (Levuka; Fiji Pocket Guide, Fiji Guide), Bishop's Tomb at Cawaci (fiji.travel) — late candidates
+- Status unconfirmed: Ovalau Club (cyclone repairs), Levuka Museum (reopening; kept), Yanuca Lailai / Lost Island (review)
+- Kadavu judged: 8 keep, 14 review, 22 reject; audit 0/4. Kept "Kadavu" has disambiguation title/no coords — use "Kadavu Island" twin's wiki/coords/views
+- Kadavu notes wrong: Malumu Bay is on Beqa (central region); Daku Beach near western tip
+- Recall gaps Kadavu (Fiji Pocket Guide walks): Vatalutu Island trails, Naikorokoro Cascades, One Mile Beach — late candidates; Vunisea Market trading days unconfirmed
+- West: merge-verdicts exit 2 (Botanical Gardens script keep — views are the generic article). Judge re-running on every script decision. Sunset Strip → reject (LA views; resort strip). Fix wiki: Sri Siva Subramaniya Swami Temple → "Sri Siva Subramaniya Temple". Moon Reef is off Tailevu (central). West review: Hot Glass Fiji, Ba, Global Girmit Museum, Moon Reef, Ecotrax
+- Central: merge-verdicts exit 2 (Nausori, Navua script keep, judge reject as gateway towns). Judge re-running on all + told gateways go to review per COVERAGE. Rejected closed: Sovi Basin (no recreational access), Waisali Rainforest (closed; on Vanua Levu)
+- NEEDS BROWSER (fiji.travel 403): Moon Reef page, Magic Waterfalls, Frigates Passage; Sacred Heart Cathedral (review) lacks guide mention
+- Browser check done: Moon Reef IS a fiji.travel place page (counted). Magic Waterfalls, Frigates Passage not on fiji.travel. Tivua deal page = Captain Cook Cruises day sail (operator). fiji.travel place list saved in fiji-travel-pages.md
+- West final (full pass): 19 keep, 6 review, 33 reject. Exit 2 remains only because the audit file counts the Botanical Gardens disagreement; every candidate has an agent verdict — accepted
+- Mamanucas: 11 keep, 9 review (Malolo Lailai, Tivua Island, Tokoriki, Malolo Sandbar, Cloud 9, Malolo Barrier Reef, Supermarket dive site, Salamander Wreck, B26 Wreck), 27 reject; audit 0/3. Lonely Planet Mamanuca URLs redirect to Fiji overview (UNRESOLVED, not evidence against)
+- Central final (full pass): 15 keep, 19 review, 58 reject. Script keeps → review: Navua, Rakiraki (gateways), Orchid Island Cultural Centre (open status unconfirmed; views are another Orchid Island). Nausori keep (gateway town, low rank)
+- Yasawas: 7 keep, 4 review, 12 reject; Rotuma: 7 keep, 2 review, 15 reject; audits 0 differ. LP Yasawa URLs redirect to generic page; discoverfiji.fijiairways.com Rotuma page failed (UNRESOLVED, not used against)
+- Recall gaps Rotuma: Mamfiri volcanic vent (LP, Wikivoyage), freshwater swimming springs near Oinafa (LP) — late candidates
