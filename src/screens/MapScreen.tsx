@@ -1099,7 +1099,6 @@ const CAMERA_DEFAULT_SETTINGS = { centerCoordinate: [10, 20] as [number, number]
 // letting the grow/shrink animation target an exact pixel value instead of an unmeasured
 // 'auto'. Closed height is exactly MAP_PILL_BTN (a true circle); open height adds the
 // divider + two option rows beneath it.
-const GRID_VIEW_REGION_HOLD_MS = 1200;   // see handleGoToListView: past the sheet's slide-up and the camera's move
 const CRUMB_PILL_H        = 40;   // the breadcrumb pill's height (see styles.breadcrumbPillWhite)
 const CRUMB_SWAP_FADE_MS  = 200;  // the breadcrumb fading out as it was, on a new selection or an X close (see crumbFrozenRef)
 const MAP_PILL_BTN        = 44;   // also the pill's fixed width throughout
@@ -1333,9 +1332,6 @@ const SPOT_PHOTO_ZOOM_BY_ID = earlySpotZoomTable(SPOT_PHOTO_EARLY_SEPARATION_PX,
 // viewport — so the map never loses a spot, it only stops paying for a photo MarkerView on every one of them.
 const SHEET_HOLD_MAX_MS = 60;    // see holdSheetUntilCamera: the destination sheet rises while the spot sheet is still sliding away
 const BACK_CAMERA_DELAY_MS = 220;   // spot back to its destination: the zoom-out starts once the spot sheet has slid away
-// "Grid view" from a spot: the camera jumps to the destination's view once the full-screen destination sheet covers the map
-// (its 40 ms mount delay and 280 ms slide, with a margin), so the jump's renders come after the slide (see handleCloseSpotToDestination).
-const GRID_CAMERA_DELAY_MS = 450;
 const SHEET_HOLD_RELEASE_ZOOM = 0.6;   // see handleCameraChanged: how near its target a close's zoom-out releases the next sheet
 // A spot pin tap: the zoom-in starts once the spot sheet's slide-in is ~60% through (it mounts a commit, ~0.1 s, after the
 // tap). Its ease-out has covered nearly all its distance by then and only settles, so a camera move no longer stutters it;
@@ -1862,14 +1858,8 @@ export default function MapScreen({ onMapReady }: { onMapReady?: () => void } = 
     () => pillHandoverSV.value >= 1,
     (done, prev) => { if (done && prev === false) runOnJS(syncPillsShown)(); },
   );
-  // One-shot mount hints for DestinationSheet, set right before it (re)mounts so it can open
-  // straight to a specific tab/snap point (e.g. the spot carousel's "list view" button).
-  // Cleared again immediately after — DestinationSheet only reads these in its initial
-  // useState, so clearing on the next render doesn't affect the already-mounted instance.
-  const [destInitialTab,  setDestInitialTab ] = useState<'spots' | undefined>(undefined);
-  const [destInitialSnap, setDestInitialSnap] = useState<'full' | 'collapsed' | undefined>(undefined);
-  // One-shot mount hint for CountrySheet, same idea as destInitialTab/destInitialSnap above
-  // — set right before it (re)mounts so DestinationSheet's collapsed-carousel "List" button
+  // One-shot mount hint for CountrySheet (DestinationSheet reads these only in its initial useState, so clearing them on
+  // the next render doesn't affect the mounted instance) — set right before it (re)mounts so DestinationSheet's collapsed-carousel "List" button
   // can reopen it straight on the Destinations tab.
   const [countryInitialTab, setCountryInitialTab] = useState<'destinations' | undefined>(undefined);
   // Same idea again — lets swiping down from DestinationSheet's own collapsed carousel land
@@ -4770,11 +4760,9 @@ const destItems = useMemo((): DestItem[] =>
   }, [showBreadcrumb, fitDestinationDefaultView, isZoomedOutBeyond, releaseHeldSelection, beginClosePlan, destDefaultCamera, beginProgrammaticCameraMove, holdSheetUntilCamera, afterSheetSlideIn]);
 
   // Closing the spot sheet INTO its parent destination sheet (still selected), re-centering
-  // the camera on the destination's default zoomed-in view. `toCollapsed` (set when this
-  // fires from a swipe-down while the spot carousel was itself collapsed) lands the
-  // destination sheet in its own collapsed view too. Only ever called for deliberate
-  // upward navigation — the provenance router below decides whether "close" means this.
-  const handleCloseSpotToDestination = useCallback((toCollapsed?: boolean, landOnFull?: boolean) => {
+  // the camera on the destination's default zoomed-in view (the destination sheet opens at half-screen). Only ever called
+  // for deliberate upward navigation — the provenance router below decides whether "close" means this.
+  const handleCloseSpotToDestination = useCallback(() => {
     // Deliberate upward move from a laterally-entered spot: the destination inherits the
     // lateral provenance, so its own X pill zooms out to the country's default view instead
     // of reopening a country sheet the user never visited.
@@ -4783,12 +4771,9 @@ const destItems = useMemo((): DestItem[] =>
     setSelectedSpot(null);
     setSpotFocusId(null);
     setMapState('context');
-    if (toCollapsed) setDestInitialSnap('collapsed');
-    // Synchronous reset — see handleMarkerPress's own comment for why. Mirrors whatever
-    // snap state the remounting DestinationSheet will actually open to: 'full' only for
-    // handleGoToListView's landOnFull case (which also sets destInitialSnap='full' itself,
-    // just as React state — this ref needs the answer synchronously, before that commits).
-    setSheetSnapState(landOnFull ? 'full' : 'collapsed');
+    // Synchronous reset — see handleMarkerPress's own comment for why. Mirrors the snap state the remounting
+    // DestinationSheet opens to.
+    setSheetSnapState('collapsed');
     // Always lands on the destination's default view, however far out the user has zoomed —
     // this is deliberate upward navigation ("‹ Destination"), not the bare-X close
     // isZoomedOutBeyond's stay-put rule is for.
@@ -4811,15 +4796,6 @@ const destItems = useMemo((): DestItem[] =>
       suppressDestReturnPromptTimerRef.current = setTimeout(() => { suppressDestReturnPromptRef.current = false; }, 650 + BACK_CAMERA_DELAY_MS);
       // Neither snap this can land on leaves the bottom-screen strip showing, so 'topHalf'.
       setDestHomeToDefault(selectedDest, 'topHalf');
-      // "Grid view" (landOnFull) ends with the map hidden behind the full-screen sheet: nothing to watch, so the sheet slides
-      // straight up over the spot sheet, as "Map view"'s swap does, and the camera jumps to the destination's view once it
-      // is covered (GRID_CAMERA_DELAY_MS). Flying there in view held the sheet back until the zoom was under way, and the
-      // flight's renders landed in the middle of its slide, which then took 0.7 s and stuttered.
-      if (landOnFull) {
-        cameraHoldUntilRef.current = Date.now() + GRID_CAMERA_DELAY_MS;
-        fitDestinationDefaultView(selectedDest, 'none', 'topHalf', 0);
-        return;
-      }
       // Plan the pins at the view this lands on from the tap, as an X close does (see beginBackPlan) — only when it zooms out.
       const target = destDefaultCamera(selectedDest, 'topHalf').zoom;
       if (target < camZoomRef.current - ZOOM_EPSILON) {
@@ -4837,21 +4813,9 @@ const destItems = useMemo((): DestItem[] =>
   // Spot close/back, provenance-routed: entered from the destination → return to it;
   // entered laterally (map tap at spot zoom, or search) → back to the map as it was.
   const handleCloseSpot = useCallback((toCollapsed?: boolean) => {
-    if (spotOrigin === 'destination') handleCloseSpotToDestination(toCollapsed);
+    if (spotOrigin === 'destination') handleCloseSpotToDestination();
     else handleCloseSpotToDestinationView();
   }, [spotOrigin, handleCloseSpotToDestination, handleCloseSpotToDestinationView]);
-
-  // "Grid view" from the spot carousel — swap it for the destination sheet, opened straight
-  // to its full-screen Spots grid rather than the usual collapsed compact card. Always a
-  // deliberate move INTO the destination, so it bypasses the provenance router.
-  const handleGoToListView = useCallback(() => {
-    // The destination sheet opens at full screen, covering the map: the camera's move to the destination reaches React once,
-    // after it, rather than re-rendering the hidden map's layers every frame under the sheet's slide-up (see regionHoldUntilRef).
-    regionHoldUntilRef.current = Date.now() + GRID_VIEW_REGION_HOLD_MS;
-    setDestInitialTab('spots');
-    setDestInitialSnap('full');
-    handleCloseSpotToDestination(undefined, true);
-  }, [handleCloseSpotToDestination]);
 
   // Same one-shot clearing for CountrySheet's mount hints.
   useEffect(() => {
@@ -6333,16 +6297,6 @@ const destItems = useMemo((): DestItem[] =>
   // instead of being dropped and re-mounted as an outgoing copy (a second destination sheet mount, ~100 ms, in the
   // busiest commit of the swap). Same element position and key, so React keeps the instance.
   const liveDestSheet = mapState !== 'world' && !!effDest && !effSpot && !destAfterCamera;
-  // One-shot: clear the destination sheet's mount hints (see their declaration) once it has mounted with them, so a later,
-  // unrelated mount doesn't inherit them. NOT right after they are set: when the camera has to zoom out first the sheet is
-  // held back (destAfterCamera), and clearing them at once had it mount later with no hint, opening to half-screen instead
-  // of the full-screen Spots grid. Also dropped when no destination is selected any more (closed before it mounted).
-  useEffect(() => {
-    if ((liveDestSheet || !selectedDest) && (destInitialTab || destInitialSnap)) {
-      setDestInitialTab(undefined);
-      setDestInitialSnap(undefined);
-    }
-  }, [liveDestSheet, selectedDest, destInitialTab, destInitialSnap]);
   const destLeavesInPlace = !liveDestSheet && leavingSheetRef.current?.kind === 'dest' && !!leavingSheetRef.current.dest && leavingSheetRef.current.liveKey !== undefined;
   // The same for the spot sheet, when a spot's sheet gives way to a destination's or a country's (back to the destination).
   const liveSpotSheet = !!selectedSpot && !!spotFocusId;
@@ -7136,8 +7090,6 @@ const destItems = useMemo((): DestItem[] =>
           enterFromPrevious={newSheetEnterFromPrevious}
           mapGestureAtSV={mapGestureAtSV}
           onSnapStateChange={destSheetOnSnapStateChange}
-          initialTab={destInitialTab}
-          initialSnap={destInitialSnap}
         />
       )}
 
@@ -7173,8 +7125,7 @@ const destItems = useMemo((): DestItem[] =>
           mapGestureAtSV={mapGestureAtSV}
           onSnapStateChange={handleSheetSnapStateChange}
           // A standalone spot has no destination sheet to open a list in.
-          // While leaving, the header keeps its back chevron and "Grid view" (inert): dropping them re-laid it out as it slid.
-          onGoToList={liveSpotSheet ? (selectedSpot!.destinationId && !nearCtx ? handleGoToListView : undefined) : leavingSpot!.dest && !leavingSpot!.nearLabel ? noop : undefined}
+          // While leaving, the header keeps its back chevron (inert): dropping it re-laid the header out as it slid.
           onTitlePress={liveSpotSheet ? (selectedDest && !nearCtx ? handleUpNav : undefined) : leavingSpot!.dest && !leavingSpot!.nearLabel ? noop : undefined}
           collapseSignal={collapseSheetSignal}
         />

@@ -33,7 +33,7 @@ import { Gesture, GestureDetector, ScrollView } from 'react-native-gesture-handl
 // drag down from full-screen saw a stale offset, held the sheet still, then jumped it to the finger once JS caught up.
 const SheetScrollView = Reanimated.createAnimatedComponent(ScrollView);
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { X, Check, Calendar, MapPin, Camera, Pencil, Plus, ChevronRight, ChevronDown, Map } from 'lucide-react-native';
+import { X, Check, Calendar, MapPin, Camera, Pencil, Plus, ChevronRight, ChevronDown } from 'lucide-react-native';
 import { useStore, useVisitIndex } from '../../store';
 import { destinationTripsOf, removeDestinationMessage, visitedSpotsIn } from '../../utils/visitStatus';
 import { showVisitToast } from './VisitToast';
@@ -100,7 +100,6 @@ const PEEK_Y = Math.max(COLLAPSED_Y, (H - BOTTOM_TAB_H) - PEEK_STRIP_H);
 // "bouncy" here given how large a distance these snaps travel.
 const SNAP_CONFIG  = { duration: 280, easing: Easing.out(Easing.cubic) };
 const MOUNT_SLIDE_DELAY_MS = 40;
-const SIDE_PANELS_WAIT_MS = 450;   // see sidePanelsOn   // see transitionTo: the slide-in waits out the mount frame
 const QUICK_CONFIG = { duration: 150, easing: Easing.out(Easing.cubic) };
 
 // Legibility scrim over the hero photo: transparent at the top, darkening toward the bottom.
@@ -461,9 +460,7 @@ function WhenToVisitCard({ destination, onOpenClimateDetail }: {
   );
 }
 
-// ── Spots panel — full grid of a destination's spots, with a
-// button that jumps into the sliding spot carousel (SpotSheet, via onSelectSpot), which
-// already receives the destination's full spot list regardless of which spot is passed.
+// ── Spots panel — full grid of a destination's spots; a card opens the sliding spot carousel (SpotSheet, via onSelectSpot).
 // One grid card with its own stable press handler, so a memoized SpotCard is not re-rendered by a new inline callback.
 const GridSpotCard = React.memo(function GridSpotCard({ spot, onSelectSpot }: { spot: Spot; onSelectSpot?: (spot: Spot) => void }) {
   const onPress = useCallback(() => onSelectSpot?.(spot), [onSelectSpot, spot]);
@@ -476,8 +473,8 @@ const GridSpotCard = React.memo(function GridSpotCard({ spot, onSelectSpot }: { 
 // The first batch is what full screen shows under the header (three rows); a little later (SPOT_GRID_WAIT_MS, once a sheet
 // opening straight to full screen has slid up) it fills the screen, and after that cards are added only as the content is
 // scrolled toward them (SPOT_GRID_AHEAD of them past the bottom of the screen). Building every card in the background
-// (Melbourne's or Sydney's 80-odd, ~8 ms each) kept the JS thread busy for one to two seconds after each "Grid view", and
-// toggling Grid view / Map view a few times piled that work up until the sheets stuttered.
+// (Melbourne's or Sydney's 80-odd, ~8 ms each) kept the JS thread busy for one to two seconds after each opening, and
+// opening it a few times in a row piled that work up until the sheets stuttered.
 const SPOT_GRID_FIRST = 6;
 const SPOT_GRID_WAIT_MS = 400;
 const SPOT_GRID_AHEAD = 1.0;   // screen heights of cards built past the bottom of the screen
@@ -489,13 +486,6 @@ const SpotsPanel = React.memo(function SpotsPanel({ spots, onSelectSpot, scrollY
   const { shown, onGridLayout } = useLazyGrid({ count: spots.length, first: SPOT_GRID_FIRST, scrollY: scrollYSV, waitMs: SPOT_GRID_WAIT_MS, ahead: SPOT_GRID_AHEAD });
   return (
     <View style={{ gap: 16 }}>
-      {spots.length > 0 && (
-        <Pressable style={st.mapViewBtn} onPress={() => onSelectSpot?.(spots[0])} hitSlop={6}>
-          <Map size={14} color="#6B7280" />
-          <Text style={st.mapViewBtnTxt}>Map view</Text>
-        </Pressable>
-      )}
-
       {spots.length > 0 ? (
         <View style={st.spotsGrid} onLayout={e => onGridLayout(e.nativeEvent.layout.height)}>
           {spots.slice(0, shown).map(spot => (
@@ -626,11 +616,6 @@ interface Props {
   pillHandoverSV?: SharedValue<number>;
   // How far this sheet is toward full screen (0 at half-screen or below, 1 at full), for the "← Country" pill's fade.
   pillFullSV?: SharedValue<number>;
-  // Mount-time only — lets a caller open straight to a specific tab/snap point (e.g. the
-  // spot carousel's "list view" button reopening this sheet full-screen on the Spots tab).
-  // Ignored on subsequent destination switches, which always reset to the defaults below.
-  initialTab?: Tab;
-  initialSnap?: SnapState;
   // Bump this (e.g. an incrementing counter) to imperatively collapse the sheet from the
   // parent — used by the back pill's down-arrow while the sheet is full-screen.
   collapseSignal?: number;
@@ -673,7 +658,7 @@ interface Props {
 
 function DestinationSheet({
   destination, onClose, onExpand, onCollapse, onSelectSpot, onCollapsedTopChange,
-  onSnapStateChange, pillOffsetSV, pillOwnerSV, pillOwnerId, pillNextOwnerSV, pillHandoverSV, pillFullSV, initialTab, initialSnap,
+  onSnapStateChange, pillOffsetSV, pillOwnerSV, pillOwnerId, pillNextOwnerSV, pillHandoverSV, pillFullSV,
   collapseSignal, peekSignal, peekSV, exitSignal, exitSV, onExitDone, mapGestureAtSV, isMapInteracting, isPressBlocked, enterFromPrevious, leaving, leaveNow, leaveEarlySV, onExited,
 }: Props) {
   const insets            = useSafeAreaInsets();
@@ -728,28 +713,17 @@ function DestinationSheet({
     [spots],
   );
 
-  // Collapsed (bottom-screen carousel) is the default view whenever a destination is
-  // selected — callers only pass initialSnap explicitly for the other case (e.g. the spot
-  // carousel's "list view" button wants 'full').
-  const resolvedInitialSnap: SnapState = initialSnap ?? 'collapsed';
+  // The sheet always opens at half-screen (or peeking, during a map gesture: see the mount effect).
+  const resolvedInitialSnap: SnapState = 'collapsed';
   // Non-visited destinations have no "My Visit" tab — About and Spots only.
   const TAB_ORDER: Tab[] = useMemo(() => isVisited ? ['visit', 'about', 'spots'] : ['about', 'spots'], [isVisited]);
   const defaultTab: Tab = isVisited ? 'visit' : 'about';
-  const startTab: Tab = (initialTab && TAB_ORDER.includes(initialTab)) ? initialTab : defaultTab;
+  const startTab: Tab = defaultTab;
   const [activeTab,     setActiveTab    ] = useState<Tab>(startTab);
   // The Spots tab's grid (Sydney: 84 photo cards, added a few per frame) is mounted the first time it can be seen: the
   // sheet at full screen, or the Spots tab opened. Mounted with the other panels, it kept the sheet and the map busy for
   // about 2.5 s after every destination tap, right through the sheet's slide-in and the camera move.
-  const [spotsPanelOn, setSpotsPanelOn] = useState(startTab === 'spots');
-  // The About and My Visit panels, off screen beside the Spots panel when the sheet opens straight to full screen on Spots
-  // ("Grid view" from a spot), mount once it has slid up (SIDE_PANELS_WAIT_MS): in the opening render they made it
-  // ~85 ms heavier, all of it before the sheet could start to move.
-  const [sidePanelsOn, setSidePanelsOn] = useState(!(resolvedInitialSnap === 'full' && startTab === 'spots'));
-  useEffect(() => {
-    if (sidePanelsOn) return;
-    const t = setTimeout(() => setSidePanelsOn(true), SIDE_PANELS_WAIT_MS);
-    return () => clearTimeout(t);
-  }, [sidePanelsOn]);
+  const [spotsPanelOn, setSpotsPanelOn] = useState(false);
 
   // Derive visits from store, carrying the old destination-level photos/notes/spots onto
   // the synthesized legacy entry so a pre-redesign visit still shows its content as its
@@ -1068,7 +1042,7 @@ function DestinationSheet({
     requestShadowSync();   // the settle skipped the shadow tree: see shadowSync.tsx
   }, []);
   const slideAnim    = useSharedValue(enterFromPrevious ? (sheetPose.get() ?? CLOSE_POS) : CLOSE_POS);
-  const lastPos      = useSharedValue(resolvedInitialSnap === 'full' ? FULL_POS : COLLAPSED_Y);
+  const lastPos      = useSharedValue(COLLAPSED_Y);
   // The vertical scroll offset at which the inline tab bar's top edge reaches the very top
   // of the sheet — i.e. exactly where it should hand off to the pinned overlay copy. Measured
   // via onLayout (below) rather than computed from HERO_H/insets, since the tab bar's own
@@ -1268,7 +1242,7 @@ function DestinationSheet({
   const transitionToRef = useRef<(next: SnapState, reason: string) => void>(() => {});
   // Full-screen panels mount a moment after the sheet does, or at once on heading to full — see
   // useDeferredMount.
-  const [panelsReady, revealPanels] = useDeferredMount(undefined, resolvedInitialSnap === 'full' && !leaving);
+  const [panelsReady, revealPanels] = useDeferredMount();
   // Scrolls the content back to its top on the UI thread, over a fixed 220ms — finishing before the sheet settles at
   // half-screen (SNAP_CONFIG, 280ms), so it never still looks like it's scrolling once the sheet has landed. (The
   // ScrollView's own animated scrollTo has a fixed, longer duration of its own.)
@@ -1342,8 +1316,7 @@ function DestinationSheet({
   };
 
   // Slide in on mount — collapsed (bottom-screen carousel) by default whenever a destination is selected, unless
-  // initialSnap requests otherwise (e.g. the spot carousel's "list view" button wants 'full'), or the map is being
-  // interacted with, in which case it comes in already out of the way.
+  // the map is being interacted with, in which case it comes in already out of the way.
   useLayoutEffect(() => {
     if (leaving) {
       closingRef.current = true;
@@ -1352,7 +1325,7 @@ function DestinationSheet({
       });
       return;
     }
-    const mountSnap = resolvedInitialSnap === 'full' ? 'full' : isMapInteracting?.() ? 'peek' : 'collapsed';
+    const mountSnap = isMapInteracting?.() ? 'peek' : 'collapsed';
     if (mountSnap === 'peek') hidePeekSV.value = 0;
     transitionToRef.current(mountSnap, 'mount');
   }, []);
@@ -1401,7 +1374,7 @@ function DestinationSheet({
   // A different destination was selected while this sheet is up (it isn't remounted). Go straight to the snap it
   // should be in now — half-screen for an ordinary tap, but peeked if the user is mid map gesture, so the
   // selection change can't fight the gesture that's already holding the sheet out of the way. Not the first mount
-  // (handled above, which also applies initialSnap/initialTab).
+  // (handled above).
   useLayoutEffect(() => {
     if (!didMountRef.current) { didMountRef.current = true; return; }
     transitionToRef.current(isMapInteracting?.() ? 'peek' : 'collapsed', 'selectionChange');
@@ -1456,7 +1429,7 @@ function DestinationSheet({
       if (prev === null || cur === prev) return;
       exitingSV.value = true;
       runOnJS(markExiting)();
-      // From above half-screen (full screen: "Map view" from the spot grid) the slide is twice as long, so it gets longer too.
+      // From above half-screen (full screen: a spot opened from the spot grid) the slide is twice as long, so it gets longer too.
       const exitMs = slideAnim.value < COLLAPSED_Y - 1 ? 280 : 180;
       hidePeekSV.value = 1; slideAnim.value = withTiming(CLOSE_POS, { duration: exitMs, easing: Easing.in(Easing.cubic) }, () => { runOnJS(exitDone)(); });
     },
@@ -1938,7 +1911,7 @@ function DestinationSheet({
                         new one (or editing/deleting a specific one) only ever touches that
                         single module's own card; every sibling module is copied through
                         untouched. Shared with CountrySheet/SpotSheet — see VisitCardList. */}
-                    {sidePanelsOn && <VisitCardList
+                    <VisitCardList
                       defaultTitle={`${destination.name} Trip`}
                       visits={localVisits}
                       onEditVisit={setEditingVisitModule}
@@ -1950,7 +1923,7 @@ function DestinationSheet({
                       }}
                       selectorLabel={spots.length > 0 ? 'Spots Visited' : undefined}
                       selectorItems={spots.length > 0 ? spotSelectorItems : undefined}
-                    />}
+                    />
 
                   </Reanimated.View>
                   )}
@@ -1960,7 +1933,6 @@ function DestinationSheet({
                     style={[st.slidePanel, panelShiftFor('about')]}
                     onLayout={e => measurePanel('about', e.nativeEvent.layout.height)}
                   >
-                    {sidePanelsOn && (<>
                     <AboutPanel
                       destination={destination} spots={spots}
                       onSelectSpot={onSelectSpot}
@@ -1970,10 +1942,9 @@ function DestinationSheet({
                       whyScrollRef={whyScrollRef}
                     />
                     <AIContentNote />
-                    </>)}
                   </Reanimated.View>
 
-                  {/* ── SPOTS PANEL — full grid, map-view button ── */}
+                  {/* ── SPOTS PANEL — full grid ── */}
                   <Reanimated.View
                     style={[st.slidePanel, panelShiftFor('spots')]}
                     onLayout={e => measurePanel('spots', e.nativeEvent.layout.height)}
@@ -2310,10 +2281,6 @@ const st = StyleSheet.create({
   // Bordered pill, same shape/sizing as the spot carousel's own List button (SpotSheet's
   // carListBtn/carListBtnTxt) — mirrored so the two "jump to the other view" controls read
   // as the same affordance wherever they show up.
-  mapViewBtn:      { flexDirection:'row', alignItems:'center', gap:4,
-                     alignSelf:'flex-end', paddingHorizontal:8, paddingVertical:5,
-                     borderRadius:8, borderWidth:1, borderColor:'#E5E7EB' },
-  mapViewBtnTxt:   { fontSize:12.5, fontWeight:'600', color:'#6B7280' },
   // Same padding the country sheet's destination grid has: room above and below for the cards' shadows.
   spotsGrid:       { flexDirection:'row', flexWrap:'wrap', gap:GRID_GAP, paddingTop:4, paddingBottom:16 },
   gridEmptyTxt:    { fontSize:14, color:'#9CA3AF', textAlign:'center', paddingVertical:24 },

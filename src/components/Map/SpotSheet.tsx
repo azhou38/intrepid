@@ -23,7 +23,7 @@ import type { SharedValue } from 'react-native-reanimated';
 import { pillBottomForSheet } from '../../utils/navTransitions';
 import Svg, { Defs, LinearGradient as SvgLinearGradient, Stop, Rect } from 'react-native-svg';
 import PatternPlaceholder from './PatternPlaceholder';
-import { Check, Clock, ChevronUp, ChevronDown, ChevronLeft, ChevronRight, LayoutGrid, Plus,
+import { Check, Clock, ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Plus,
          ExternalLink, Ticket, Globe, Image as ImageIcon } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 import { useStore, useVisitIndex } from '../../store';
@@ -427,9 +427,6 @@ interface Props {
   // has finished (see MapScreen.closeWithSheetExit).
   exitSV?: SharedValue<number>;
   onExitDone?: () => void;
-  // "Grid view" — swaps this carousel for the destination sheet's full-screen Spots grid,
-  // which is often easier to scan than swiping card-by-card.
-  onGoToList?: () => void;
   // Tapping the carousel's destination title goes back to that destination's sheet (it replaces the "← Destination" pill).
   onTitlePress?: () => void;
   // Bump this to imperatively collapse from the parent — used by the shared back pill's
@@ -440,7 +437,7 @@ interface Props {
 
 function SpotSheet({
   spots, focusSpotId, destination, nearLabel, nearEyebrow, onClose, onExpand, onCollapse, onActiveSpotChange, onCollapsedTopChange,
-  pillOffsetSV, pillOwnerSV, pillOwnerId, pillNextOwnerSV, pillHandoverSV, pillFullSV, onSnapStateChange, peekSignal, peekSV, exitSignal, exitSV, onExitDone, mapGestureAtSV, isMapInteracting, isPressBlocked, enterFromPrevious, leaving, leaveNow, onExited, onGoToList, onTitlePress, collapseSignal,
+  pillOffsetSV, pillOwnerSV, pillOwnerId, pillNextOwnerSV, pillHandoverSV, pillFullSV, onSnapStateChange, peekSignal, peekSV, exitSignal, exitSV, onExitDone, mapGestureAtSV, isMapInteracting, isPressBlocked, enterFromPrevious, leaving, leaveNow, onExited, onTitlePress, collapseSignal,
 }: Props) {
   const insets       = useSafeAreaInsets();
   const saveSpotVisited = useStore(s => s.saveSpotVisited);
@@ -889,7 +886,7 @@ function SpotSheet({
   // Full-screen panels mount a moment after the sheet does, or at once on heading to full — see
   // useDeferredMount.
   // Not once the sheet is leaving (leaveNow, leaving): its deferred work (panels, carousel widening) landed on the next
-  // sheet's slide-in ("Grid view" a second after opening a spot: two 50-85 ms renders under the destination sheet's rise).
+  // sheet's slide-in (two 50-85 ms renders under the next sheet's rise).
   const [panelsReady, revealPanels] = useDeferredMount(SPOT_PANEL_MOUNT_DELAY_MS, false, !!leaveNow || !!leaving);
   // Set once an upward drag has asked for the full-screen content (see the pan's onUpdate), so it asks only once per drag.
   const revealAskedSV = useSharedValue(false);
@@ -1627,16 +1624,6 @@ isVisited ? (
               )}
             </View>
             {spots.length > 1 && <Text style={st.carCounter}>{activeIndex + 1} / {spots.length}</Text>}
-            {!!onGoToList && (
-              <Pressable
-                style={st.carListBtn}
-                onPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); onGoToList(); }}
-                hitSlop={8}
-              >
-                <LayoutGrid size={14} color="#6B7280" />
-                <Text style={st.carListBtnTxt}>Grid view</Text>
-              </Pressable>
-            )}
           </View>
 
           {/* flex:1 (new) — rather than sizing itself off content and leaving the exact
@@ -1992,10 +1979,6 @@ const st = StyleSheet.create({
   // The chevron sits 2 pt further left than the title (-10 vs -8); the extra right margin keeps the title where it was.
   carDestChevron: { marginLeft: -2, marginRight: 3 },
   carCounter: { fontSize: 13, fontWeight: '700', color: '#9CA3AF', marginLeft: 12 },
-  carListBtn:    { flexDirection: 'row', alignItems: 'center', gap: 4,
-                   marginLeft: 12, paddingHorizontal: 8, paddingVertical: 5,
-                   borderRadius: 8, borderWidth: 1, borderColor: '#E5E7EB' },
-  carListBtnTxt: { fontSize: 12.5, fontWeight: '600', color: '#6B7280' },
 
   // Carousel card — portrait layout: a full-width image forming the top half, a plain white
   // content column (name, time/cost, blurb) forming the bottom half. The border lives on
