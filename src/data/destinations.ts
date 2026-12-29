@@ -5939,4 +5939,20 @@ export const DESTINATIONS: Destination[] = [
     bestMonths: [5, 6, 7, 8, 9, 10],
     bestTimeBlurb: "Come in {months} for the dry season, easier hill walks and steadier crossings.",
   },
+  {
+    id: 'pacific-harbour', name: "Pacific Harbour", country: "Fiji", countryCode: 'FJ', timezone: 'Pacific/Fiji', defaultZoomSpanKm: 50,
+    continent: 'Oceania', coordinates: { latitude: -18.238151, longitude: 178.076328 },
+    category: 'nature', icon: "🚣", rank: 4,
+    tagline: "Fiji's adventure capital, for shark dives, river rafting and trips to Beqa",
+    description: "Pacific Harbour is a resort town on Viti Levu's south coast, about an hour west of Suva. Inland, the Upper Navua Gorge narrows to barely 5 m between black volcanic walls over 40 m high. Offshore, a barrier reef about 30 km long protects Beqa Lagoon.",
+    whyVisit: ["Dive with sharks in Beqa Lagoon", "Raft through rainforest river gorges", "Boat out to Beqa's island villages"],
+    whyVisitPhotos: ["", "", ""],
+    highlights: ["Shark dives", "Gorge rafting", "Island villages"],
+    goodToKnow: [
+      { icon: "📅", title: "Book trips ahead", detail: "Shark dives and river trips run through operators, so book in advance instead of just turning up." },
+      { icon: "🦈", title: "Shark mating season", detail: "Dives run all year, but bull sharks may be seen less in November and December, their mating season." },
+    ],
+    bestMonths: [5, 6, 7, 8, 9, 10],
+    bestTimeBlurb: "Dive in {months} for clearer water and calmer boat crossings to the reefs.",
+  },
 ];
