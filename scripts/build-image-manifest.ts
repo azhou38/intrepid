@@ -26,7 +26,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve as resolvePath } from 'node:path';
 import { DESTINATIONS } from '../src/data/destinations';
-import { SPOTS, spotPhotoTitle } from '../src/data/spots';
+import { SPOTS, spotPhotoTitle, spotCountry } from '../src/data/spots';
 import { NO_PHOTO, WIKI_IMAGE_OVERRIDES } from '../src/data/imageOverrides';
 import { manifestKey, buildThumbUrl, THUMB_STEPS, type ManifestEntry } from '../src/utils/imageUrl';
 import { checkCuratedHeaders, checkHeaderDimensions } from './destination-header-policy';
@@ -95,15 +95,48 @@ async function queryPages(host: string, props: string, titles: string[], size: n
 
 interface Hit { source: string; file: string }
 
-async function viaSearch(query: string): Promise<Hit | null> {
+// ── Right place, right country ──────────────────────────────────────────────────────────────────────────────────
+// A bare name is not a place: "Horsham" is the English town, "Lorne" a TV producer, "Portland" Oregon, "Ararat" the
+// mountain in Turkey. Every destination and spot photo found by a Wikipedia lookup (an article's lead image, not a
+// hand-picked override) must come from an article about the place itself: the article's coordinates are within
+// PLACE_RADIUS_KM of the place's pin, or, for an article with no coordinates, its introduction names the place's
+// country. An exact-title article that fails falls through to a search for "<name>, <country>", and a search result
+// must pass the same test. A place nothing passes for gets no photo rather than another place's (IMAGES.md, check 1).
+type Place = { country: string; lat: number; lon: number };
+const PLACE_RADIUS_KM = 200;
+const placeOf = new Map<string, Place>();
+for (const d of DESTINATIONS) if (!placeOf.has(d.name)) placeOf.set(d.name, { country: d.country, lat: d.coordinates.latitude, lon: d.coordinates.longitude });
+for (const s of SPOTS) {
+  const t = spotPhotoTitle(s);
+  const country = spotCountry(s);
+  if (country && !placeOf.has(t)) placeOf.set(t, { country, lat: s.coordinates.latitude, lon: s.coordinates.longitude });
+}
+const km = (a: number, b: number, c: number, d: number) => {
+  const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(x));
+};
+// Whether a Wikipedia page (with prop=coordinates and, where it has none, prop=extracts) is about `place`.
+function inPlace(page: any, place: Place | undefined): boolean {
+  if (!place) return true;                                 // a country's own name: nothing to confuse it with
+  const co = page?.coordinates?.[0];
+  if (co) return km(place.lat, place.lon, co.lat, co.lon) <= PLACE_RADIUS_KM;
+  return typeof page?.extract === 'string' && page.extract.includes(place.country);
+}
+// The search query for a place: its name followed by its country ("Horsham, Australia"), never the bare name.
+const placeQuery = (title: string, place: Place | undefined, context?: string) =>
+  [title, context, place && !title.includes(place.country) && context !== place.country ? place.country : undefined].filter(Boolean).join(', ');
+const EXTRACT = 'exintro=1&explaintext=1&exchars=600';
+
+async function viaSearch(query: string, place: Place | undefined): Promise<Hit | null> {
   const data = await getJson(
     `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}` +
-    `&gsrlimit=5&prop=pageimages&piprop=thumbnail|name&format=json&pithumbsize=${TEMPLATE_WIDTH}&origin=*`);
+    `&gsrlimit=5&prop=pageimages|coordinates|extracts&piprop=thumbnail|name&colimit=max&exlimit=max&${EXTRACT}` +
+    `&format=json&pithumbsize=${TEMPLATE_WIDTH}&origin=*`);
   const pages = data?.query?.pages;
   if (!pages) return null;
   // Results come back keyed by page id, not in relevance order — re-sort by the API's own `index`.
   const ordered = (Object.values(pages) as any[]).sort((a, b) => (a?.index ?? 0) - (b?.index ?? 0));
-  for (const p of ordered) if (p?.thumbnail?.source && p?.pageimage) return { source: p.thumbnail.source, file: p.pageimage };
+  for (const p of ordered) if (p?.thumbnail?.source && p?.pageimage && inPlace(p, place)) return { source: p.thumbnail.source, file: p.pageimage };
   return null;
 }
 
@@ -198,7 +231,7 @@ async function main() {
   const sigOf = (key: string): string => {
     if (key.startsWith('File:')) return 'f';
     const o = overrides[lookups.get(key)?.title ?? key];
-    return o ? `o:${o}` : 'd';
+    return o ? `o:${o}` : 'd:place';   // d:place = default lead image, checked to be the right place (inPlace)
   };
   const OUT = process.env.MANIFEST_OUT ?? resolvePath(process.cwd(), 'src/data/imageManifest.json');
   const SIGS = resolvePath(process.cwd(), 'scripts/image-manifest.sigs.json');
@@ -239,15 +272,22 @@ async function main() {
   }
   console.log(`A. overrides: ${byTitle.size}/${overrideTitles.length} resolved`);
 
-  // B. Exact article title, batched, for everything the overrides didn't settle.
+  // B. Exact article title, batched, for everything the overrides didn't settle, kept only when the article is about the
+  //    place itself (inPlace): the bare title "Horsham" is the English town, not Horsham in Victoria.
   const exactTitles = titles.filter(t => !byTitle.has(t));
   const exactPages = await queryPages(
-    'en.wikipedia.org', `prop=pageimages&piprop=thumbnail|name&pithumbsize=${TEMPLATE_WIDTH}`, exactTitles, BATCH);
+    'en.wikipedia.org', `prop=pageimages|coordinates&piprop=thumbnail|name&colimit=max&pithumbsize=${TEMPLATE_WIDTH}`, exactTitles, BATCH);
+  const noCoords = exactTitles.filter(t => { const p = exactPages.get(t); return p?.thumbnail && !p?.coordinates && placeOf.has(t); });
+  const extracts = await queryPages('en.wikipedia.org', `prop=extracts&exlimit=max&${EXTRACT}`, noCoords, 20);
+  const wrongPlace: string[] = [];
   for (const t of exactTitles) {
     const p = exactPages.get(t);
-    if (p?.thumbnail?.source && p?.pageimage) byTitle.set(t, { source: p.thumbnail.source, file: p.pageimage });
+    if (!p?.thumbnail?.source || !p?.pageimage) continue;
+    if (!inPlace({ ...p, extract: extracts.get(t)?.extract }, placeOf.get(t))) { wrongPlace.push(t); continue; }
+    byTitle.set(t, { source: p.thumbnail.source, file: p.pageimage });
   }
-  console.log(`B. exact title: ${exactTitles.filter(t => byTitle.has(t)).length}/${exactTitles.length} resolved`);
+  console.log(`B. exact title: ${exactTitles.filter(t => byTitle.has(t)).length}/${exactTitles.length} resolved`
+    + (wrongPlace.length ? `; ${wrongPlace.length} articles were another place, searched with the country instead` : ''));
 
   // C. Full-text search for what's still unresolved, one query per (title, context) the app actually makes.
   const hitFor = new Map<string, Hit>();                  // manifest key -> hit
@@ -260,7 +300,7 @@ async function main() {
   let searched = 0;
   for (const key of needSearch) {
     const { title, context } = lookups.get(key)!;
-    const hit = await viaSearch(context ? `${title} ${context}` : title);
+    const hit = await viaSearch(placeQuery(title, placeOf.get(title), context), placeOf.get(title));
     if (hit) hitFor.set(key, hit);
     if (++searched % 10 === 0) console.log(`  search ${searched}/${needSearch.length}`);
   }
@@ -359,6 +399,7 @@ async function main() {
   console.log(`\nDone in ${Math.round((Date.now() - started) / 1000)}s. Wrote ${Object.keys(entries).length} of ${keys.length} entries `
     + `(${reused.size} reused, ${Object.keys(entries).length - reused.size} looked up).`);
   console.log(`No photo found for ${missing.length}:`, missing);
+  if (wrongPlace.length) console.log(`Exact-title articles rejected as another place (${wrongPlace.length}):`, wrongPlace);
   console.log(`URLs that failed verification: ${bad.length}`, bad.slice(0, 20));
   if (headerProblems.length) {
     console.warn(`\nDestination header images to review (${headerProblems.length}):`);

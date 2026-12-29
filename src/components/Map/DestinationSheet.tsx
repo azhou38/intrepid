@@ -291,11 +291,23 @@ function WhyCard({ id, reason, children }: { id: string; reason: string; childre
   );
 }
 
+// The "Why visit" reasons the sheet shows: only those with a photo, in their own order (the strongest photographed reason
+// first), and none at all when fewer than two have one: a single card is not a list of reasons, and a reason with no photo is
+// left out rather than shown as an empty card (IMAGES.md, "Why visit" photos). `i` is the reason's index in whyVisit.
+const WHY_MIN_SHOWN = 2;
+export function shownWhyVisit(destination: Destination): { reason: string; file: string; i: number }[] {
+  const shown = (destination.whyVisit ?? [])
+    .map((reason, i) => ({ reason, file: destination.whyVisitPhotos?.[i] ?? '', i }))
+    .filter(r => !!r.file);
+  return shown.length >= WHY_MIN_SHOWN ? shown : [];
+}
+
 function WhyVisitCarousel({ destination, scrollRef }: {
   destination: Destination;
   scrollRef?: React.RefObject<ScrollView | null>;
 }) {
-  const reasons = destination.whyVisit ?? [];
+  const shown = useMemo(() => shownWhyVisit(destination), [destination]);
+  const reasons = shown.map(r => r.reason);
   const snapOffsets = whySnapOffsets(reasons.length);
   // Opens on the middle card (centered), with the first and last peeking in on either side.
   const initialX = snapOffsets[Math.floor(reasons.length / 2)] ?? 0;
@@ -313,20 +325,17 @@ function WhyVisitCarousel({ destination, scrollRef }: {
       contentContainerStyle={st.whyRow}
     >
       {/* The #1 reason sits in the middle slot, where the carousel opens (see centeredOrder). */}
-      {centeredOrder(reasons.length).map(i => {
-        const reason = reasons[i];
-        const file = destination.whyVisitPhotos?.[i];
+      {centeredOrder(shown.length).map(k => {
+        const { reason, file, i } = shown[k];
         return (
           <WhyCard key={i} id={`${destination.id}-${i}`} reason={reason}>
-            {file && (
-              <EntityPhoto
-                cacheKey={`why_${destination.id}_${i}`}
-                cache={photoCache}
-                load={() => fetchCommonsPhoto(file, 960)}
-                placeholderColor="#E5E7EB"
-                subject={photoSubject(`File:${file}`)}
-              />
-            )}
+            <EntityPhoto
+              cacheKey={`why_${destination.id}_${i}`}
+              cache={photoCache}
+              load={() => fetchCommonsPhoto(file, 960)}
+              placeholderColor="#E5E7EB"
+              subject={photoSubject(`File:${file}`)}
+            />
           </WhyCard>
         );
       })}
@@ -515,16 +524,17 @@ function AboutPanel({
 }) {
   // The spots people actually look up, most popular first: 2–10 of them depending on how popular this destination's spots are.
   const popularSpots = useMemo(() => popularSpotsOf(spots), [spots]);
+  const hasWhy = useMemo(() => shownWhyVisit(destination).length > 0, [destination]);
   return (
     <View style={st.aboutStack}>
-      {(!!destination.whyVisit || !!destination.description) && (
+      {(hasWhy || !!destination.description) && (
         <View style={[st.section, st.aboutFirstSection]}>
-          {!!destination.whyVisit && (
+          {hasWhy && (
             <Text style={st.plainSectionHeader}>WHY VISIT {destination.name.toUpperCase()}?</Text>
           )}
           {/* Unbounded — bleeds to the panel's own edges rather than being clipped inside a box,
               so cards scroll in from the screen edge, not a box edge. */}
-          {!!destination.whyVisit && <WhyVisitCarousel destination={destination} scrollRef={whyScrollRef} />}
+          {hasWhy && <WhyVisitCarousel destination={destination} scrollRef={whyScrollRef} />}
           {!!destination.description && (
             <View style={st.glanceStack}>
               <Text style={[st.aboutTxt, st.glanceDescription]}>{destination.description}</Text>

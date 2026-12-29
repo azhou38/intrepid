@@ -166,8 +166,8 @@ async function build(country: string | undefined, withSpots: boolean, auto: bool
     const slots: Slot[] = [];
     if (!overrides[d.name]) {
       const qs = isTown(d)
-        ? [`${d.name} ${d.country} panorama`, `${d.name} skyline`, `${d.name} ${d.country}`]
-        : [`${d.name} ${d.country} landscape`, `${d.name} panorama`, `${d.name} ${d.country}`];
+        ? [`${d.name} ${d.country} panorama`, `${d.name} ${d.country} skyline`, `${d.name} ${d.country}`]   // never the bare name:
+        : [`${d.name} ${d.country} landscape`, `${d.name} ${d.country} panorama`, `${d.name} ${d.country}`]; // "Horsham" is in England
       slots.push({
         key: `header:${d.name}`, kind: 'header', ref: d.name, label: 'Header',
         hint: isTown(d)
@@ -181,7 +181,7 @@ async function build(country: string | undefined, withSpots: boolean, auto: bool
         const topic = d.highlights?.[i] ?? d.whyVisit[i];
         slots.push({
           key: `why:${d.id}:${i}`, kind: 'why', ref: d.id, index: i, label: `Why visit ${i + 1}`, hint: d.whyVisit[i],
-          candidates: await candidates('why', [`${topic} ${d.name}`, `${topic} ${d.country}`, d.whyVisit[i]]),
+          candidates: await candidates('why', [`${topic} ${d.name} ${d.country}`, `${topic} ${d.country}`, `${d.whyVisit[i]} ${d.country}`]),
         });
       }
     }
@@ -189,7 +189,7 @@ async function build(country: string | undefined, withSpots: boolean, auto: bool
       for (const s of SPOTS.filter(s => s.destinationId === d.id && !overrides[spotPhotoTitle(s)])) {
         slots.push({
           key: `spot:${spotPhotoTitle(s)}`, kind: 'spot', ref: spotPhotoTitle(s), label: s.name, hint: `${s.bio} (optional — "Automatic" keeps the Wikipedia lead photo)`,
-          candidates: await candidates('spot', [`${s.name} ${d.name}`, s.name]),
+          candidates: await candidates('spot', [`${s.name} ${d.name} ${d.country}`, `${s.name} ${d.country}`]),
         });
       }
     }

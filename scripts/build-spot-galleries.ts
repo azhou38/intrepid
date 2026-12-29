@@ -25,7 +25,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { resolve as resolvePath } from 'node:path';
 import jpeg from 'jpeg-js';
-import { SPOTS, spotPhotoTitle, spotCountryCode } from '../src/data/spots';
+import { SPOTS, spotPhotoTitle, spotCountryCode, spotCountry } from '../src/data/spots';
 import { BAD_CATEGORY, BAD_TITLE, colourStats } from './photo-checks';
 
 const arg = (f: string) => { const i = process.argv.indexOf(f); return i > 0 ? process.argv[i + 1] : undefined; };
@@ -71,23 +71,32 @@ async function pageViews(title: string): Promise<number | null> {
 const countFor = (views: number | null) =>
   views === null ? 2 : views >= 100_000 ? 10 : views >= 30_000 ? 8 : views >= 10_000 ? 6 : views >= 3_000 ? 5 : views >= 1_000 ? 4 : 3;
 
-async function resolvedTitle(title: string): Promise<{ title: string; qid?: string } | null> {
-  const pp = await api('en.wikipedia.org', { action: 'query', prop: 'pageprops', ppprop: 'wikibase_item', redirects: '1', titles: title });
+// The spot's article, only when it is about the spot itself: an article whose coordinates are more than 200 km from the pin is a
+// namesake elsewhere ("Horsham" is the English town), and its views and Commons category are not the spot's (IMAGES.md, check 1).
+async function resolvedTitle(title: string, pin?: { latitude: number; longitude: number }): Promise<{ title: string; qid?: string } | null> {
+  const pp = await api('en.wikipedia.org', { action: 'query', prop: 'pageprops|coordinates', ppprop: 'wikibase_item', redirects: '1', titles: title });
   const p = pp?.query?.pages?.[0];
-  return p && !p.missing ? { title: p.title, qid: p.pageprops?.wikibase_item } : null;
+  if (!p || p.missing) return null;
+  const co = p.coordinates?.[0];
+  if (pin && co) {
+    const r = Math.PI / 180, x = Math.sin((co.lat - pin.latitude) * r / 2) ** 2
+      + Math.cos(pin.latitude * r) * Math.cos(co.lat * r) * Math.sin((co.lon - pin.longitude) * r / 2) ** 2;
+    if (12742 * Math.asin(Math.sqrt(x)) > 200) { console.log(`  "${title}" is another place (article ${co.lat},${co.lon})`); return null; }
+  }
+  return { title: p.title, qid: p.pageprops?.wikibase_item };
 }
 
-async function commonsCategory(spotId: string, title: string, name: string): Promise<string | null> {
+async function commonsCategory(spotId: string, title: string, name: string, pin?: { latitude: number; longitude: number }, country?: string): Promise<string | null> {
   const pinned = read(CATS)?.[spotId]; if (pinned) return pinned;
   // Wikipedia → Wikidata → P373 (the Commons category).
-  const qid = (await resolvedTitle(title))?.qid;
+  const qid = (await resolvedTitle(title, pin))?.qid;
   if (qid) {
     const wd = await get(`https://www.wikidata.org/w/api.php?action=wbgetclaims&format=json&entity=${qid}&property=P373`);
     const j: any = wd ? await wd.json().catch(() => null) : null;
     const v = j?.claims?.P373?.[0]?.mainsnak?.datavalue?.value;
     if (v) return `Category:${v}`;
   }
-  const s = await api('commons.wikimedia.org', { action: 'query', list: 'search', srnamespace: '14', srsearch: name, srlimit: '5' });
+  const s = await api('commons.wikimedia.org', { action: 'query', list: 'search', srnamespace: '14', srsearch: country && !name.includes(country) ? `${name}, ${country}` : name, srlimit: '5' });
   return s?.query?.search?.[0]?.title ?? null;
 }
 
@@ -169,7 +178,7 @@ async function main() {
     const title = spotPhotoTitle(s);
     const heroFile = manifest[title]?.credit?.page?.match(/File:([^?#]+)/)?.[1];
     const hero = heroFile ? decodeURIComponent(heroFile).replace(/_/g, ' ') : undefined;
-    const art = await resolvedTitle(title);
+    const art = await resolvedTitle(title, s.coordinates);
     const views = art ? await pageViews(art.title) : null;      // page views of the resolved article (a redirect has almost none)
     // A spot that is only a redirect to a broader article ("Centre of New Zealand" → Nelson) borrows that article's views, which
     // overstate it: cap it at 4. A spot with no article can have its count set by hand in scripts/spot-gallery-counts.json.
@@ -180,7 +189,7 @@ async function main() {
     // credit and licence. Non-Commons photos are used only when Commons has too few good ones (IMAGES.md).
     const picks: (string | { local: string; w: number; credit: any })[] | undefined = read(PICKS)?.[s.id];
     if (candOut) {
-      const cat = await commonsCategory(s.id, title, s.name);
+      const cat = await commonsCategory(s.id, title, s.name, s.coordinates, spotCountry(s));
       let photos: Photo[] = [];
       if (cat) {
         photos = await photosFor(await candidates(cat), new Set<string>(exclude[s.id] ?? []), hero);

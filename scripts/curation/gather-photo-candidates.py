@@ -128,6 +128,38 @@ def dest_spots(did):
     return out
 def reason_words(text):
     return {w for w in re.findall(r"[a-z]{4,}", (text or '').lower()) if w not in REASON_STOP}
+# ── Right place, right country (IMAGES.md, check 1) ──────────────────────────────────────────────────────────────────
+# A bare name is not a place: "Horsham" is the English town, "Lorne" a TV producer, "Portland" Oregon. Every search is the
+# place's name followed by its country (place_query), and a Wikipedia article is used (its lead image, its Commons category)
+# only when it is about the place itself: its coordinates are within PLACE_RADIUS_M of the place's pin, or, with no
+# coordinates, its introduction names the country (resolve_wiki). An exact title that fails is replaced by the first search
+# hit for "<name>, <country>" that passes; with none, the slot gets no Wikipedia candidates rather than another place's.
+PLACE_RADIUS_M = 200_000
+def place_query(name, country):
+    return name if not country or country.lower() in name.lower() else f'{name}, {country}'
+def wiki_in_place(page, country, coords):
+    co = (page.get('coordinates') or [None])[0]
+    if co and coords: return hav(coords, (co['lat'], co['lon'])) <= PLACE_RADIUS_M
+    return bool(country) and country in (page.get('extract') or '')
+_RESOLVED = {}
+def resolve_wiki(title, country, coords, unresolved):
+    """The English Wikipedia title for this place, checked to be the place itself; None when no article passes."""
+    key = (title, country, coords)
+    if key in _RESOLVED: return _RESOLVED[key]
+    props = {'prop': 'coordinates|extracts', 'colimit': 'max', 'exintro': 1, 'explaintext': 1, 'exchars': 600, 'exlimit': 'max',
+             'redirects': 1, 'format': 'json', 'formatversion': 2, 'action': 'query'}
+    st, d = api_json('https://en.wikipedia.org/w/api.php?' + urllib.parse.urlencode({**props, 'titles': title}))
+    if d is None: unresolved.append(f'wikipedia page of "{title}": HTTP {st}'); return None
+    pages = [p for p in d.get('query', {}).get('pages', []) if not p.get('missing')]
+    out = pages[0]['title'] if pages and wiki_in_place(pages[0], country, coords) else None
+    if not out:
+        st, d = api_json('https://en.wikipedia.org/w/api.php?' + urllib.parse.urlencode(
+            {**props, 'generator': 'search', 'gsrsearch': place_query(title, country), 'gsrlimit': 5}))
+        hits = sorted((d or {}).get('query', {}).get('pages', []), key=lambda p: p.get('index', 0))
+        out = next((p['title'] for p in hits if wiki_in_place(p, country, coords)), None)
+        if out != title: print(f'  wiki: "{title}" is another place; using {out!r}')
+    _RESOLVED[key] = out
+    return out
 def subjects_for(did, i, reason):
     """The places reason number `i` of destination `did` is about: the recorded ones, else the best-matching spots."""
     rec = (WHY_SUBJECTS.get(did) or [])
@@ -162,7 +194,7 @@ def wiki_subjects(reason, did):
     find near the destination (an article with coordinates within 100 km of it, other than the destination itself)."""
     d = destination(did)
     if not d or not d['coords'] or not reason: return []
-    q = ' '.join(sorted(reason_words(reason))) + ' ' + d['name']
+    q = place_query(' '.join(sorted(reason_words(reason))) + ' ' + d['name'], d['country'])
     st, r = api_json('https://en.wikipedia.org/w/api.php?' + urllib.parse.urlencode({'action': 'query', 'list': 'search', 'srsearch': q, 'srlimit': 8, 'format': 'json', 'formatversion': 2}))
     titles = [x['title'] for x in (r or {}).get('query', {}).get('search', []) if x['title'].lower() != d['name'].lower()]
     if not titles: return []
@@ -173,10 +205,10 @@ def wiki_subjects(reason, did):
         co = (pg or {}).get('coordinates', [None])[0]
         if co and hav(d['coords'], (co['lat'], co['lon'])) <= 100_000: out.append({'name': re.sub(r'\s*\([^)]*\)$', '', t), 'wiki': t, 'coords': (co['lat'], co['lon'])})
     return out
-def subject_extras(subj, unresolved):
+def subject_extras(subj, unresolved, country=None):
     """Commons category members and the Chinese-language title for one subject (Wikipedia → Wikidata → Commons category)."""
     cat, zh = None, None
-    st, d = api_json('https://en.wikipedia.org/w/api.php?' + urllib.parse.urlencode({'action': 'query', 'prop': 'pageprops|langlinks', 'ppprop': 'wikibase_item', 'lllang': 'zh', 'redirects': 1, 'titles': subj['wiki'], 'format': 'json', 'formatversion': 2}))
+    st, d = api_json('https://en.wikipedia.org/w/api.php?' + urllib.parse.urlencode({'action': 'query', 'prop': 'pageprops|langlinks', 'ppprop': 'wikibase_item', 'lllang': 'zh', 'redirects': 1, 'titles': subj['wiki'], 'format': 'json', 'formatversion': 2})) if subj['wiki'] else (None, {})
     if d is None: unresolved.append(f'wikipedia page of "{subj["wiki"]}": HTTP {st}'); return None, None
     for p in d.get('query', {}).get('pages', []):
         zh = (p.get('langlinks') or [{}])[0].get('title') or zh
@@ -189,7 +221,7 @@ def subject_extras(subj, unresolved):
             cat = p373 or (e.get('sitelinks', {}).get('commonswiki', {}).get('title') or '').replace('Category:', '') or None
     if not cat:
         # no Wikipedia article or Wikidata link: look for a Commons category of that name ("Yancheng Ruins" has about 40 photos)
-        st, d = commons({'action': 'query', 'list': 'search', 'srsearch': subj['name'], 'srnamespace': 14, 'srlimit': 5})
+        st, d = commons({'action': 'query', 'list': 'search', 'srsearch': place_query(subj['name'], country), 'srnamespace': 14, 'srlimit': 5})
         ws = name_words(subj['name'])
         for r in (d or {}).get('query', {}).get('search', []):
             t = r['title'].replace('Category:', '')
@@ -227,16 +259,17 @@ def slot_context(sl):
         if not s: return None
         d = destination(s['dest']) if s['dest'] else None
         quals = [x for x in [d and d['name'], s['country'] or (d and d['country'])] if x]
-        return {'type': 'spot', 'name': s['name'], 'wiki': s['wiki'] or s['name'], 'coords': s['coords'], 'quals': quals, 'reason': None}
+        country = s['country'] or (d and d['country'])
+        return {'type': 'spot', 'name': s['name'], 'wiki': s['wiki'] or s['name'], 'coords': s['coords'], 'quals': quals, 'reason': None, 'country': country}
     did, _, part = rest.partition(':')
     d = destination(did)
     if not d: return None
     if part.startswith('why'):
         i = int(part[3:]) - 1
         reason = d['why'][i] if i < len(d['why']) else None
-        return {'type': 'why', 'name': d['name'], 'wiki': d['name'], 'coords': d['coords'], 'quals': [d['country']], 'reason': reason,
+        return {'type': 'why', 'name': d['name'], 'wiki': d['name'], 'coords': d['coords'], 'quals': [d['country']], 'reason': reason, 'country': d['country'],
                 'subjects': subjects_for(did, i, reason)}
-    return {'type': 'header', 'name': d['name'], 'wiki': d['name'], 'coords': d['coords'], 'quals': [d['country']], 'reason': None}
+    return {'type': 'header', 'name': d['name'], 'wiki': d['name'], 'coords': d['coords'], 'quals': [d['country']], 'reason': None, 'country': d['country']}
 
 STOP = {'the', 'of', 'and', 'national', 'park', 'beach', 'reserve', 'lookout', 'point', 'head', 'bay', 'mount', 'lake', 'river', 'falls', 'island', 'big', 'new', 'old', 'north', 'south', 'east', 'west', 'museum', 'gallery', 'garden', 'gardens', 'walk', 'track', 'trail', 'town', 'village', 'house', 'hill', 'nature'}
 def name_words(name):
@@ -254,10 +287,11 @@ def apify_token():
     return None
 
 def google_query(ctx):
-    where = ' '.join(q for q in ctx['quals'] if q and q.lower() not in ctx['name'].lower())
+    c = ctx.get('country')
+    where = ' '.join(q for q in ctx['quals'] if q and q != c and q.lower() not in ctx['name'].lower())
     subj = [x['name'] for x in ctx.get('subjects') or []][:2]
     what = ' '.join(subj) + ' ' + ctx['name'] if subj else f"{ctx['reason']} {ctx['name']}" if ctx['reason'] else ctx['name']   # a why-visit photo is searched by its subject
-    return f'{what} {where}'.strip()
+    return place_query(f'{what} {where}'.strip(), c)   # always ends with the country: "Horsham, Australia
 
 def google_results(queries, unresolved):
     """{query: [result]} from the cache (30 days), with one Apify call for the queries not cached. Billed per image."""
@@ -318,10 +352,11 @@ def gather(sl, ctx, maxn, unresolved, google=None):
     titles, origin = [], {}
     def add(t, src):
         if t not in origin: titles.append(t); origin[t] = src
-    # 1. The Wikipedia lead image.
-    st, d = api_json('https://en.wikipedia.org/w/api.php?' + urllib.parse.urlencode({'action': 'query', 'prop': 'pageimages', 'piprop': 'name', 'redirects': 1, 'titles': ctx['wiki'], 'format': 'json', 'formatversion': 2}))
-    if d is None: unresolved.append(f'wikipedia lead image: HTTP {st}')
-    else:
+    # 1. The Wikipedia lead image, of the article about this place (resolve_wiki), never of a namesake elsewhere.
+    wiki = resolve_wiki(ctx['wiki'], ctx.get('country'), ctx['coords'], unresolved)
+    st, d = api_json('https://en.wikipedia.org/w/api.php?' + urllib.parse.urlencode({'action': 'query', 'prop': 'pageimages', 'piprop': 'name', 'redirects': 1, 'titles': wiki, 'format': 'json', 'formatversion': 2})) if wiki else (None, None)
+    if wiki and d is None: unresolved.append(f'wikipedia lead image: HTTP {st}')
+    elif d:
         for p in d.get('query', {}).get('pages', []):
             if p.get('pageimage'): add(p['pageimage'].replace('_', ' '), 'wikipedia-lead')
     # 2. Commons geosearch (spots) and name searches.
@@ -331,8 +366,10 @@ def gather(sl, ctx, maxn, unresolved, google=None):
         else:
             for g in d.get('query', {}).get('geosearch', []): add(g['title'][5:], 'commons-geo')
     base = ctx['reason'] or ctx['name']
-    queries = [f'"{ctx["name"]}" {q}' for q in ctx['quals'][:2]] + [f'"{ctx["name"]}"']
-    if ctx['reason']: queries.insert(0, f'{ctx["name"]} {ctx["reason"]}')
+    # every name search carries the country (a bare "Horsham" finds West Sussex); a destination qualifier is added to it
+    c = ctx.get('country')
+    queries = [place_query(f'"{ctx["name"]}" {q}' if q != c else f'"{ctx["name"]}"', c) for q in ctx['quals'][:2]] or [place_query(f'"{ctx["name"]}"', c)]
+    if ctx['reason']: queries.insert(0, place_query(f'{ctx["name"]} {ctx["reason"]}', c))
     for q in queries:
         st, d = commons({'action': 'query', 'list': 'search', 'srsearch': q + ' filetype:bitmap', 'srnamespace': 6, 'srlimit': 20})
         if d is None: unresolved.append(f'commons search "{q}": HTTP {st}'); continue
@@ -341,7 +378,9 @@ def gather(sl, ctx, maxn, unresolved, google=None):
     #    subject's pin, its Commons category, and name searches in English and in Chinese.
     cat_titles = set()
     for sj in ctx.get('subjects') or []:
-        st, d = api_json('https://en.wikipedia.org/w/api.php?' + urllib.parse.urlencode({'action': 'query', 'prop': 'pageimages', 'piprop': 'name', 'redirects': 1, 'titles': sj['wiki'], 'format': 'json', 'formatversion': 2}))
+        sj = {**sj, 'wiki': resolve_wiki(sj['wiki'], ctx.get('country'), sj.get('coords') or ctx['coords'], unresolved)}
+        if not sj['wiki']: sj['wiki'] = None
+        st, d = api_json('https://en.wikipedia.org/w/api.php?' + urllib.parse.urlencode({'action': 'query', 'prop': 'pageimages', 'piprop': 'name', 'redirects': 1, 'titles': sj['wiki'], 'format': 'json', 'formatversion': 2})) if sj['wiki'] else (None, None)
         for p in (d or {}).get('query', {}).get('pages', []):
             if p.get('pageimage'): add(p['pageimage'].replace('_', ' '), 'subject-lead')
         if sj.get('coords'):
@@ -349,12 +388,12 @@ def gather(sl, ctx, maxn, unresolved, google=None):
             if d is None: unresolved.append(f'commons geosearch for "{sj["name"]}": HTTP {st}')
             else:
                 for g in d.get('query', {}).get('geosearch', []): add(g['title'][5:], 'commons-geo')
-        cat, zh = subject_extras(sj, unresolved)
+        cat, zh = subject_extras(sj, unresolved, ctx.get('country')) if sj['wiki'] or sj.get('recorded') else (None, None)
         if cat:
             for t in category_files(cat):
                 add(t, 'commons-category')
                 if sj.get('recorded'): cat_titles.add(t)   # a recorded subject's category names the place; a guessed one only adds candidates
-        for q in [f'"{sj["name"]}"'] + ([zh] if zh else []):
+        for q in [place_query(f'"{sj["name"]}"', ctx.get('country'))] + ([zh] if zh else []):
             st, d = commons({'action': 'query', 'list': 'search', 'srsearch': q + ' filetype:bitmap', 'srnamespace': 6, 'srlimit': 20})
             if d is None: unresolved.append(f'commons search "{q}": HTTP {st}'); continue
             for r in d.get('query', {}).get('search', []): add(r['title'][5:], 'commons-search')
