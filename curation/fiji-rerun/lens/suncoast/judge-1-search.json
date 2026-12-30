@@ -92,5 +92,33 @@
    "x": 0.2,
    "y": 0.5
   }
+ },
+ "dest:suncoast:why1": {
+  "choice": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_diving-the-bligh-waters.jpg",
+  "reason": "Tourism Fiji photo from its Diving in Bligh Waters page: diver beside orange soft coral and anthias; 1.6:1 crop at x 0.65 keeps coral and diver. File page is 403 to scripts, place rests on the page URL and banner name.",
+  "hero_crop": {
+   "x": 0.65,
+   "y": 0.5
+  },
+  "candidates": [
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_diving-the-bligh-waters.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Tourism Fiji photo from its Diving in Bligh Waters page: diver beside orange soft coral and anthias; 1.6:1 crop at x 0.65 keeps coral and diver. File page is 403 to scripts, place rests on the page URL and banner name."
+   },
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_bligh-water.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Also passes (soft coral reef), but no diver; second choice for a dive reason."
+   }
+  ]
  }
 }

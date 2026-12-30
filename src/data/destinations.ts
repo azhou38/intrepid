@@ -5810,7 +5810,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "Palm-fringed islets and coral reefs, a short boat ride west of Nadi",
     description: "The Mamanucas are about 20 small volcanic islands off western Viti Levu, south of the Yasawas. Some of the smallest disappear at high tide, while larger ones hold villages and resorts. Stay on an island or cross for the day from Port Denarau to snorkel, sail, kayak and dive.",
     whyVisit: ["Snorkel coral reefs straight off the beach", "Sail out to tiny islands for the day", "See the Cast Away island, Monuriki", "Surf powerful waves over offshore reefs"],
-    whyVisitPhotos: ["", "", "", ""],
+    whyVisitPhotos: ["ext-dest-mamanuca-islands-why1.jpg", "Malamala Island Fiji.jpg", "Monuriki Island 20150108.jpg", "Cloudbreak - panoramio.jpg"],
     highlights: ["Reef snorkelling", "Island day trips", "Cast Away island", "Reef surf breaks"],
     goodToKnow: [
       { icon: "🩴", title: "Wear easy-off shoes", detail: "Most resorts have no jetty, so small boats take you ashore and you may get wet feet. Wear shoes that slip off easily." },
@@ -5827,7 +5827,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "Beach resorts, tall dunes and hill forts along the road from Sigatoka to Suva",
     description: "The Coral Coast runs along the south of Viti Levu, with resorts strung along the shore and on islets just off it. Sigatoka, its hub town, sits in farming country nicknamed the Salad Bowl of Fiji. In the dunes at the Sigatoka River mouth, burials about 2,600 years old and Lapita pottery have been found.",
     whyVisit: ["Swim from white-sand beaches", "Climb the Sigatoka sand dunes", "Explore hill forts and wartime guns", "Walk through rainforest to village waterfalls"],
-    whyVisitPhotos: ["", "", "", ""],
+    whyVisitPhotos: ["ext-fiji-natadola-beach.jpg", "Sigatoka Sand Dunes National Park (7).jpg", "ext-dest-coral-coast-why3.jpg", ""],
     highlights: ["White-sand beaches", "Coastal dunes", "Forts and guns", "Village waterfalls"],
     goodToKnow: [
       { icon: "🌿", title: "Dress for village visits", detail: "Cover up, take off hats and sunglasses, and keep swimwear for the beach. Bring kava if you visit on your own." },
@@ -5844,7 +5844,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "Island-hop a rugged volcanic chain of beaches, villages and snorkelling reefs",
     description: "The Yasawas are about 20 mountainous islands stretching more than 80 km north-east from off Lautoka. The daily Yasawa Flyer from Port Denarau links small resorts and village lodges up the chain. The group stayed closed to land-based tourism until 1987.",
     whyVisit: ["Snorkel alongside manta rays in season", "Swim into the Sawa-i-Lau limestone caves", "Climb island ridges for views down the chain", "Hop between beaches and clear lagoons"],
-    whyVisitPhotos: ["", "", "", ""],
+    whyVisitPhotos: ["Manta rays, Naviti island, Yasawa, Fiji (1) - August 2016.jpg", "ext-dest-yasawa-islands-why1.jpg", "ext-dest-yasawa-islands-why3.jpg", "Nacula beach oarsman.JPG"],
     highlights: ["Manta rays", "Limestone caves", "Ridge views", "Island hopping"],
     goodToKnow: [
       { icon: "💵", title: "Bring cash", detail: "There are no ATMs in the Yasawas, and homestays and some resorts take cash only." },
@@ -5861,7 +5861,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "Where many Fiji trips begin, between green ranges and boats to the islands",
     description: "Nadi is Fiji's third-largest city, on the sugar cane and tourism side of western Viti Levu. Its airport, chosen for a drier climate than Suva's, is the country's main point of entry. The Sabeto Range rises nearby, with orchid gardens and mud pools at its foot.",
     whyVisit: ["Sail out to the Mamanuca and Yasawa islands", "Soak in warm mud and geothermal pools", "Visit a great Dravidian-style Hindu temple"],
-    whyVisitPhotos: ["", "", ""],
+    whyVisitPhotos: ["ext-dest-nadi-why1.jpg", "", "Sri Siva Subramaniya Temple 7, Nadi.jpg"],
     highlights: ["Island boats", "Mud baths", "Hindu temple"],
     goodToKnow: [
       { icon: "🛕", title: "Cover up at the temple", detail: "Cover shoulders and knees at the Sri Siva Subramaniya Temple. A sarong or shawl is lent if you arrive in shorts." },
@@ -5878,7 +5878,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "Fiji's capital, where colonial landmarks meet a deep harbour and steep peaks",
     description: "Suva is Fiji's largest city and main port, on a hilly peninsula in south-east Viti Levu. It took over from Levuka as capital after a decision in 1877. The city has no good beach, so swimmers head to Pacific Harbour.",
     whyVisit: ["Explore Fiji's past at the national museum", "Browse produce and kava at busy markets", "Stroll past colonial landmarks and gardens"],
-    whyVisitPhotos: ["", "", ""],
+    whyVisitPhotos: ["USP Bure MatthiasSuessen-8736.jpg", "ext-fiji-suva-municipal-market.jpg", "GPH Suva MatthiasSuessen-7906.jpg"],
     highlights: ["National museum", "Market stalls", "Colonial landmarks"],
     goodToKnow: [
       { icon: "☔", title: "Pack for rain", detail: "About 3,000 mm of rain falls a year, so keep an umbrella or light jacket handy." },
@@ -5895,7 +5895,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "Fiji's Garden Island, with rainforest waterfalls above soft coral reefs",
     description: "Taveuni is a rugged island rising steeply just off Vanua Levu, with much of its rainforest protected. The mongoose was never introduced here, so birds lost from the main islands still thrive. The rare tagimaucia flower grows by a crater lake high in the mountains.",
     whyVisit: ["Dive soft coral reefs", "Swim beneath rainforest waterfalls", "Hike wild rainforest coastline"],
-    whyVisitPhotos: ["", "", ""],
+    whyVisitPhotos: ["ext-dest-taveuni-why1.jpg", "ext-dest-taveuni-why1.jpg", "ext-fiji-lavena-coastal-walk.jpg"],
     highlights: ["Soft coral", "Rainforest waterfalls", "Coastal hiking"],
     goodToKnow: [
       { icon: "✈️", title: "Reserve small planes early", detail: "Flights to Matei use small planes with tight baggage limits. Reserve early, above all from June to September." },
@@ -5912,7 +5912,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "Coral reefs, steaming hot springs and yachts on Fiji's second-largest island",
     description: "Vanua Levu lies north of Viti Levu. In Savusavu, a small bayside town, villagers have long used the hot springs to cook food. Labasa, the largest town, is a sugar centre with a large Indian community. Pearls are farmed in Savusavu Bay, where visitors can tour a working farm.",
     whyVisit: ["Dive among soft coral gardens", "Watch steam rise from hot springs", "Look for spinner dolphins"],
-    whyVisitPhotos: ["", "", ""],
+    whyVisitPhotos: ["ext-dest-vanua-levu-why1.jpg", "ext-dest-vanua-levu-why3.jpg", ""],
     highlights: ["Coral reefs", "Hot springs", "Spinner dolphins"],
     goodToKnow: [
       { icon: "✈️", title: "Fly or take the ferry", detail: "Flights from Nadi and Suva land at Savusavu and Labasa. Ferries are much slower, about 12 hours from Suva." },
@@ -5929,7 +5929,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "Fiji's first colonial capital, a weatherboard port town between reef and mountain",
     description: "Levuka, on the east coast of Ovalau, was the seat of government until it moved to Suva. The town became a UNESCO World Heritage Site in 2013 as a record of the Pacific's late colonial ports. Its Royal Hotel is described as the oldest still-operating hotel in the South Pacific. The Fiji Times was founded here in 1869.",
     whyVisit: ["Stroll a World Heritage port town", "Climb old steps to sea views", "Trek into the island's volcanic interior"],
-    whyVisitPhotos: ["", "", ""],
+    whyVisitPhotos: ["BeachStreetLevuka.jpg", "ext-fiji-199-steps-mission-hill.jpg", "Ovalau.jpg"],
     highlights: ["Heritage streets", "Hilltop lookouts", "Volcanic interior"],
     goodToKnow: [
       { icon: "⛴️", title: "Check the crossing first", detail: "It is about 4 hours from Suva by bus and ferry. Sailings change, so confirm before going." },
@@ -5946,7 +5946,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "Fiji's adventure capital, for shark dives, river rafting and trips to Beqa",
     description: "Pacific Harbour is a resort town on Viti Levu's south coast, about an hour west of Suva. Inland, the Upper Navua Gorge narrows to barely 5 m between black volcanic walls over 40 m high. Offshore, a barrier reef about 30 km long protects Beqa Lagoon.",
     whyVisit: ["Dive with sharks in Beqa Lagoon", "Raft through rainforest river gorges", "Boat out to Beqa's island villages"],
-    whyVisitPhotos: ["", "", ""],
+    whyVisitPhotos: ["ext-dest-coral-coast-why2.jpg", "Upper Navua Ramsar Site, Fiji.jpg", ""],
     highlights: ["Shark dives", "Gorge rafting", "Island villages"],
     goodToKnow: [
       { icon: "📅", title: "Book trips ahead", detail: "Shark dives and river trips run through operators, so book in advance instead of just turning up." },
@@ -5962,7 +5962,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "Drier skies, reef diving and old legends along Viti Levu's northern shore",
     description: "The Suncoast is the north coast of Viti Levu around Rakiraki, about halfway between Nadi and Suva on the Kings Road. The central highlands shelter it from much of the rain. Navatu Rock marks one of Fiji's oldest settlements, with pottery dated to 1000 BC.",
     whyVisit: ["Dive soft coral in the Bligh Water", "Escape to quiet island beaches", "Discover legends of chiefs and spirits"],
-    whyVisitPhotos: ["", "", ""],
+    whyVisitPhotos: ["ext-dest-suncoast-why1.jpg", "2004.03.02 03 McDonalds Nananu-i-Ra Fiji.jpg", "Navatu Rock.jpg"],
     highlights: ["Reef diving", "Island beaches", "Ancient legends"],
     goodToKnow: [
       { icon: "💵", title: "Bring cash", detail: "Rakiraki has a bank ATM, but carry enough cash as cards may not be taken outside town." },
@@ -5978,7 +5978,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "A forested island of few roads, rare birds and diving on the Great Astrolabe Reef",
     description: "Kadavu is Fiji's fourth-largest island, a mountainous one south of Viti Levu. About three quarters of its original rainforest survives, home to four bird species found only here. A handful of remote resorts and homestays arrange most outings.",
     whyVisit: ["Dive the Great Astrolabe Reef", "Snorkel near manta rays", "Hike rainforest to waterfalls"],
-    whyVisitPhotos: ["", "", ""],
+    whyVisitPhotos: ["ext-fiji-great-astrolabe-reef.jpg", "ext-dest-kadavu-why2.jpg", ""],
     highlights: ["Astrolabe Reef", "Manta rays", "Rainforest trails"],
     goodToKnow: [
       { icon: "💵", title: "No banks here", detail: "Get your Fijian dollars before you fly: Kadavu has no banks." },
