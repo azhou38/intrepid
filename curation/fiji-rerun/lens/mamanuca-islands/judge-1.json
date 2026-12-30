@@ -1,0 +1,303 @@
+{
+ "dest:mamanuca-islands:header": {
+  "choice": "keep-current",
+  "reason": "Island resort under a green hill with reef water in front (matches Castaway Island aerials); wide and clear. 1600 px wide.",
+  "candidates": [
+   {
+    "file": "mamanuca-islands.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Island resort under a green hill with reef water in front (matches Castaway Island aerials); wide and clear. 1600 px wide."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.5,
+   "y": 0.45
+  }
+ },
+ "dest:mamanuca-islands:why1": {
+  "choice": "none: no passing photo of reef snorkelling proven to be in the Mamanucas",
+  "reason": "Commons has only anemone, fish and sailing shots. The prior snorkeller-and-turtle photo comes from a Fiji-wide snorkelling guide (fiji.travel page blocked, HTTP 403), so the place is unproven.",
+  "candidates": [
+   {
+    "file": "prior:File:ext-dest-mamanuca-islands-why1.jpg",
+    "right_place": false,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Nothing shows it is a Mamanuca reef; source is a Fiji-wide guide and the page could not be opened."
+   },
+   {
+    "file": "Magnificent Sea Anemone, Mana Island, Fiji imported from iNaturalist photo 258772878.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Close-up of an anemone and clownfish, not snorkelling a reef."
+   }
+  ]
+ },
+ "dest:mamanuca-islands:why2": {
+  "choice": "Malamala Island Fiji.jpg",
+  "reason": "Tiny day-trip islet seen from the arrival boat at the end of its jetty (file page: Malamala, 2025). Wide, bright; 1.6:1 card keeps the whole island. Shared with the Malamala spot.",
+  "candidates": [
+   {
+    "file": "Malamala Island Fiji.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Right place (description and geotag), a tiny island reached by boat."
+   },
+   {
+    "file": "Beachcomber Island, Fiji (2719625702).jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Also passes, but the island is small under a big sky."
+   }
+  ],
+  "hero_crop": "ok"
+ },
+ "dest:mamanuca-islands:why3": {
+  "choice": "Monuriki Island 20150108.jpg",
+  "reason": "Monuriki peak and beach from the water, sharp and colourful. Shared with the Monuriki spot.",
+  "candidates": [
+   {
+    "file": "Monuriki Island 20150108.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "File page and category Beaches of Monuriki; 2015 colour photo."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.75,
+   "y": 0.45
+  }
+ },
+ "dest:mamanuca-islands:why4": {
+  "choice": "Cloudbreak - panoramio.jpg",
+  "reason": "Surfer on the Cloudbreak barrel off Tavarua (geotag, category Surfing in Fiji). Open licence beats the prior official surf photo. Shared with the Cloudbreak spot.",
+  "candidates": [
+   {
+    "file": "Cloudbreak - panoramio.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Right place, powerful reef wave, wave is the focus."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.4,
+   "y": 0.5
+  }
+ },
+ "spot:mamanuca-islands-1": {
+  "choice": "keep-current",
+  "reason": "Monuriki beach and peak (Commons category Beaches of Monuriki). Peak sits right of centre.",
+  "candidates": [
+   {
+    "file": "Monuriki Island 20150108.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Monuriki beach and peak (Commons category Beaches of Monuriki). Peak sits right of centre."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.75,
+   "y": 0.45
+  }
+ },
+ "spot:mamanuca-islands-2": {
+  "choice": "none: current photo rejected (Resort venue, not the island. Lead for search: Commons \"Mana Island.jpg\" (CC BY-SA 4.0, geotagged panorama, island recognisable in a square crop at x )",
+  "reason": "Resort venue, not the island. Lead for search: Commons \"Mana Island.jpg\" (CC BY-SA 4.0, geotagged panorama, island recognisable in a square crop at x 0.68).",
+  "candidates": [
+   {
+    "file": "mana-island-fiji.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Pool and resort building; the island itself is not shown."
+   }
+  ],
+  "decision": "reject"
+ },
+ "spot:mamanuca-islands-7": {
+  "choice": "keep-current",
+  "reason": "Surfer on the Cloudbreak wave; geotagged, in Surfing in Fiji and Tavarua Island categories.",
+  "candidates": [
+   {
+    "file": "Cloudbreak - panoramio.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Surfer on the Cloudbreak wave; geotagged, in Surfing in Fiji and Tavarua Island categories."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.4,
+   "y": 0.5
+  }
+ },
+ "spot:mamanuca-islands-5": {
+  "choice": "keep-current",
+  "reason": "Drone view of the whole tiny islet with its huts and beach, clear at thumbnail size (operator page).",
+  "candidates": [
+   {
+    "file": "south-sea-island.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Drone view of the whole tiny islet with its huts and beach, clear at thumbnail size (operator page)."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.5,
+   "y": 0.45,
+   "zoom": 1.4
+  }
+ },
+ "spot:mamanuca-islands-3": {
+  "choice": "keep-current",
+  "reason": "Whole island with its resort building seen from the sea (2007). Zoom trims the big sky.",
+  "candidates": [
+   {
+    "file": "Beachcomber Island, Fiji (2719625702).jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Whole island with its resort building seen from the sea (2007). Zoom trims the big sky."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.5,
+   "y": 0.62,
+   "zoom": 1.5
+  }
+ },
+ "spot:mamanuca-islands-8": {
+  "choice": "Malamala Island Fiji.jpg",
+  "reason": "Malamala islet and jetty from the arrival boat; description and geotag match. Jetty centred in the square.",
+  "candidates": [
+   {
+    "file": "Malamala Island Fiji.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Right place, island clearly shown."
+   }
+  ],
+  "hero_crop": "ok"
+ },
+ "spot:mamanuca-islands-9": {
+  "choice": "prior:File:ext-dest-mamanuca-islands-why4.jpg",
+  "reason": "Castaway Island resort, beach and hill; matches the captioned Castaway Island aerial on southseacruisesfiji.com/destinations/castaway-island/ (same restaurant deck and roofs). The header also shows this island (different file, same destination).",
+  "candidates": [
+   {
+    "file": "prior:File:ext-dest-mamanuca-islands-why4.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Official fiji.travel photo, 1280 px; resort sits right of centre."
+   },
+   {
+    "file": "Plectorhinchus vittatus 231372881.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Fish close-up."
+   },
+   {
+    "file": "Tropical Blooms (105663159).jpeg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Flower close-up."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.66,
+   "y": 0.5
+  }
+ },
+ "spot:mamanuca-islands-11": {
+  "choice": "Yanuya shoreline.jpg",
+  "reason": "Yanuya beach and rock shelf with a hill behind (CC BY, geotag 411 m from the pin, 2009 Seaspray day trip).",
+  "candidates": [
+   {
+    "file": "Yanuya shoreline.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Named Yanuya and geotagged on the island; bright colour photo."
+   },
+   {
+    "file": "Taken from Tokoriki.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Distant island strip, tiny in a square crop."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.4,
+   "y": 0.5
+  }
+ },
+ "spot:mamanuca-islands-6": {
+  "choice": "keep-current",
+  "reason": "Aerial of the whole islet in its reef (from a Bounty Island hotel page); zoom needed so it is not lost in sea.",
+  "candidates": [
+   {
+    "file": "kadavulailai.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Aerial of the whole islet in its reef (from a Bounty Island hotel page); zoom needed so it is not lost in sea."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.43,
+   "y": 0.53,
+   "zoom": 1.8
+  }
+ }
+}

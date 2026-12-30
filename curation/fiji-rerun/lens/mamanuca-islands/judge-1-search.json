@@ -1,0 +1,80 @@
+{
+ "spot:mamanuca-islands-10": {
+  "choice": "https://southseacruisesfiji.com/wp-content/uploads/2024/03/Malolo-Aerial-2023-20-scaled.jpg",
+  "reason": "Malolo's forested hill, beach, jetty and lagoon, from the Malolo Island Resort page; hill and jetty sit inside the square. 2048 px. Permission not confirmed (flagged).",
+  "candidates": [
+   {
+    "file": "https://southseacruisesfiji.com/wp-content/uploads/2024/03/Malolo-Aerial-2023-20-scaled.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Island shore and hill, clear at thumbnail size."
+   },
+   {
+    "file": "https://southseacruisesfiji.com/wp-content/uploads/2024/03/Beach-and-reef-1.jpeg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Also passes; used for dest why1 instead so the two slots differ."
+   }
+  ],
+  "hero_crop": "ok"
+ },
+ "spot:mamanuca-islands-2": {
+  "choice": "https://southseacruisesfiji.com/wp-content/uploads/2023/08/mana.jpg",
+  "reason": "Real drone view of Mana Island's beach, resort, reef and interior, from the Mana Island Resort page; square crop keeps beach, resort and sea. Permission not confirmed (flagged).",
+  "candidates": [
+   {
+    "file": "https://southseacruisesfiji.com/wp-content/uploads/2023/08/Mana-aerial.png",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": false,
+    "verdict": "fail",
+    "reason": "Looks AI-upscaled or regenerated (painterly foliage and clouds, smeared detail; 1792x1008); cannot tell it is an unaltered photograph."
+   },
+   {
+    "file": "https://southseacruisesfiji.com/wp-content/uploads/2023/08/mana.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Genuine aerial of the island; saturated but real."
+   }
+  ],
+  "hero_crop": "ok"
+ },
+ "dest:mamanuca-islands:why1": {
+  "choice": "https://southseacruisesfiji.com/wp-content/uploads/2024/03/Beach-and-reef-1.jpeg",
+  "reason": "Snorkellers in clear water over dark reef patches directly off Malolo's beach; y 0.65 keeps the lower pair in the 1.6:1 card. Small figures and modest reef detail, but it shows the reason. Permission not confirmed (flagged).",
+  "candidates": [
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/learn-to-dive.jpg",
+    "right_place": false,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Four scuba divers standing in the water fill the frame: people are the subject, no reef or snorkelling; place not proven (Mamanuca things-to-do page only)."
+   },
+   {
+    "file": "https://southseacruisesfiji.com/wp-content/uploads/2024/03/Beach-and-reef-1.jpeg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Beach, snorkellers and reef shallows at a Mamanuca island."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.5,
+   "y": 0.65
+  }
+ }
+}

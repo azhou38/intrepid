@@ -1,0 +1,133 @@
+{
+ "group": "nadi",
+ "generated": "2026-12-29T12:09:01.934Z",
+ "slots": [
+  {
+   "slot": "dest:nadi:header",
+   "key": "Nadi",
+   "current": {
+    "file": "Nadi.jpg",
+    "source": "Wikipedia lead image"
+   },
+   "status": "search",
+   "flags": [
+    "pre-filter: 800px wide, minimum 960 for a header"
+   ]
+  },
+  {
+   "slot": "dest:nadi:why1",
+   "key": "File:",
+   "current": null,
+   "status": "search",
+   "flags": [
+    "no photo"
+   ]
+  },
+  {
+   "slot": "dest:nadi:why2",
+   "key": "File:",
+   "current": null,
+   "status": "search",
+   "flags": [
+    "no photo"
+   ]
+  },
+  {
+   "slot": "dest:nadi:why3",
+   "key": "File:",
+   "current": null,
+   "status": "search",
+   "flags": [
+    "no photo"
+   ]
+  },
+  {
+   "slot": "spot:nadi-2",
+   "key": "Sri Siva Subramaniya Temple",
+   "current": {
+    "file": "Sri Siva Subramaniya Temple 7, Nadi.jpg",
+    "source": "Wikipedia lead image"
+   },
+   "status": "confirm",
+   "flags": [
+    "audit sample: the script proved this one; judge it blind"
+   ],
+   "proof": [
+    "geotag 30 m from the pin; a name word is in the title, description or categories; 5036 px; colour ok"
+   ]
+  },
+  {
+   "slot": "spot:nadi-1",
+   "key": "Garden of the Sleeping Giant",
+   "current": {
+    "file": "Garden of the sleeping giant, Fiji (1).jpg",
+    "source": "Wikipedia lead image"
+   },
+   "status": "proven",
+   "flags": [],
+   "proof": [
+    "geotag 99 m from the pin; a name word is in the title, description or categories; 4000 px; colour ok"
+   ]
+  },
+  {
+   "slot": "spot:nadi-3",
+   "key": "Sabeto Hot Springs and Mud Pool",
+   "current": {
+    "file": "Sabeto Hot Springs and Mud Pool - 3.jpg",
+    "source": "Wikipedia lead image"
+   },
+   "status": "proven",
+   "flags": [],
+   "proof": [
+    "geotag 119 m from the pin; a name word is in the title, description or categories; 5184 px; colour ok"
+   ]
+  },
+  {
+   "slot": "spot:nadi-10",
+   "key": "Denarau Island",
+   "current": null,
+   "status": "search",
+   "flags": [
+    "no photo"
+   ]
+  },
+  {
+   "slot": "spot:nadi-8",
+   "key": "Nausori Highlands",
+   "current": {
+    "file": "Nausori Highlands.jpg",
+    "source": "Wikipedia lead image"
+   },
+   "status": "confirm",
+   "flags": [],
+   "proof": [
+    "no geotag: a judge must look"
+   ]
+  },
+  {
+   "slot": "spot:nadi-6",
+   "key": "Wailoaloa Beach",
+   "current": {
+    "file": "Wailoaloa Beach Viti Levu Fiji (1).jpg",
+    "source": "Wikipedia lead image"
+   },
+   "status": "confirm",
+   "flags": [],
+   "proof": [
+    "geotag 996 m from the pin: a judge must look"
+   ]
+  },
+  {
+   "slot": "spot:nadi-5",
+   "key": "Viseisei",
+   "current": {
+    "file": "VitiLevu2021OSM.png",
+    "source": "Wikipedia lead image"
+   },
+   "status": "search",
+   "flags": [
+    "pre-filter: category: OpenStreetMap maps of Fiji"
+   ]
+  }
+ ]
+}

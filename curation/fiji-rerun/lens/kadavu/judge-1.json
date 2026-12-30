@@ -1,0 +1,129 @@
+{
+ "dest:kadavu:why1": {
+  "choice": "prior:Great Astrolabe Reef",
+  "reason": "Diver among sea fans on the reef: shows diving the Great Astrolabe Reef. Shared with the reef spot.",
+  "candidates": [
+   {
+    "file": "prior:Great Astrolabe Reef",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Official fiji.travel photo (diver is at the left, so subject x 0.35)."
+   },
+   {
+    "file": "Kadavu and Great Astrolabe Reef.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Island and lagoon view; no diving."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.35,
+   "y": 0.5
+  }
+ },
+ "dest:kadavu:why2": {
+  "choice": "none: only an island view from Commons; no manta photo of Kadavu",
+  "reason": "No manta photo.",
+  "candidates": [
+   {
+    "file": "Kadavu and Great Astrolabe Reef.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "No manta rays or snorkelling."
+   }
+  ]
+ },
+ "dest:kadavu:why3": {
+  "choice": "none: no rainforest trail or waterfall photo",
+  "reason": "Nothing shows the reason.",
+  "candidates": [
+   {
+    "file": "Uluinabukelevu.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Mountain seen from the sea; no rainforest hike or waterfall."
+   },
+   {
+    "file": "YaweBeach.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Beach."
+   },
+   {
+    "file": "Vunisea.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Grassy hill behind a roof, not rainforest or waterfall."
+   },
+   {
+    "file": "Ingo Kühl \"Tongoni Trommel\".jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": false,
+    "verdict": "fail",
+    "reason": "Painting."
+   }
+  ]
+ },
+ "spot:great-astrolabe-reef": {
+  "choice": "keep-current",
+  "reason": "Sea fans and whip corals on the reef (fiji.travel Great Astrolabe Reef page); square crop at x 0.35 also keeps the diver.",
+  "candidates": [],
+  "hero_crop": {
+   "x": 0.35,
+   "y": 0.5
+  }
+ },
+ "spot:kadavu-2": {
+  "choice": "none: the only candidate is an underwater coral close-up, a stand-in for Dravuni island",
+  "reason": "Stand-in.",
+  "candidates": [
+   {
+    "file": "Delicate branching corals in the lagoon at Dravuni Island, Fiji. (35116978524).jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Coral close-up; the island and its hill are not visible."
+   }
+  ]
+ },
+ "spot:kadavu-5": {
+  "choice": "none: candidate is Bau Island (ÎleBau.jpg), not Daku Beach",
+  "reason": "Wrong place.",
+  "candidates": [
+   {
+    "file": "ÎleBau.jpg",
+    "right_place": false,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Wrong place."
+   }
+  ]
+ },
+ "_notes": [
+  "dest:kadavu:header has no candidates (searcher). Lead: YaweBeach.jpg (2048 px, on the why3 sheet, Kadavu category) may qualify; not judged for the header."
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "dest:nadi:why1": {
+  "choice": "none: no good photo of boats heading to the Mamanuca or Yasawa islands (Denarau resort, marina and pool shots only)",
+  "reason": "Nothing shows the island trip well.",
+  "candidates": [
+   {
+    "file": "Captain Cook Cruises Fiji (3696462635).jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Sunset cruise leaving Denarau seen between a closed umbrella, palm trunks and loungers; the boat is small and the Mamanuca/Yasawa islands are not shown."
+   },
+   {
+    "file": "Low Clouds (6753819237).jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Grey view across the marina to the mainland ranges; no islands or island trip."
+   },
+   {
+    "file": "Sheraton Denarau poolside view.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Hotel pool; the reason is sailing out."
+   }
+  ]
+ },
+ "dest:nadi:why2": {
+  "choice": "Mudpool.jpg",
+  "reason": "Shows a soaking pool at Sabeto clearly. Plain rather than spectacular; a better official photo would be an upgrade.",
+  "hero_crop": {
+   "x": 0.5,
+   "y": 0.65
+  },
+  "candidates": [
+   {
+    "file": "Mudpool.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Sabeto mud pool (file page: natural mud pool, geotagged at the springs); pool and steps fill the 1.6:1 crop at y 0.65. 1536 px wide."
+   },
+   {
+    "file": "Sabeto Hot Springs and Mud Pool - 6.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Attractive grounds, but the pool is a small patch at the left."
+   },
+   {
+    "file": "Sabeto Hot Springs and Mud Pool - 3.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "The 72 C source pool with a prominent 'not for dipping' sign; contradicts soaking."
+   },
+   {
+    "file": "Mud Wrap.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Posing bathers are the main subject."
+   }
+  ]
+ },
+ "dest:nadi:why3": {
+  "choice": "Sri Siva Subramaniya Temple 7, Nadi.jpg",
+  "reason": "Full front of the painted Dravidian gopuram; same file as the temple spot (allowed sharing).",
+  "hero_crop": "ok",
+  "candidates": [
+   {
+    "file": "Sri Siva Subramaniya Temple 7, Nadi.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Geotagged at the temple; whole gopuram and entrance, centred, bright."
+   },
+   {
+    "file": "Sri Siva Subramaniya Temple, Nadi.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Temple is small at the end of a long path; weaker at card size."
+   }
+  ]
+ },
+ "spot:nadi-2": {
+  "choice": "keep-current",
+  "reason": "Temple front, sharp and bright; square crop keeps the whole tower.",
+  "hero_crop": "ok",
+  "candidates": [
+   {
+    "file": "Sri Siva Subramaniya Temple 7, Nadi.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Geotag and file page match the temple."
+   }
+  ]
+ },
+ "spot:nadi-8": {
+  "choice": "keep-current",
+  "reason": "Wide view over the ridged Nausori uplands; file page names the Nausori Highlands. Dated 2000 with strong film colour, but a real colour landscape.",
+  "hero_crop": "ok",
+  "candidates": [
+   {
+    "file": "Nausori Highlands.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Uploader's description and Viti Levu category; no geotag."
+   }
+  ]
+ },
+ "spot:nadi-6": {
+  "choice": "keep-current",
+  "reason": "Sand, surf line and palms of Wailoaloa; needs the zoomed subject point to cut the sky.",
+  "hero_crop": {
+   "x": 0.6,
+   "y": 0.65,
+   "zoom": 1.5
+  },
+  "candidates": [
+   {
+    "file": "Wailoaloa Beach Viti Levu Fiji (1).jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "File page and geotag (about 1 km along the 3 km beach) match; zoom 1.5 crop checked."
+   }
+  ]
+ },
+ "spot:nadi-10": {
+  "choice": "Denarau Island in Fiji, 2013.jpg",
+  "reason": "Ground-level Denarau resort beachfront with palms and loungers; taken on the island.",
+  "hero_crop": {
+   "x": 0.45,
+   "y": 0.5
+  },
+  "candidates": [
+   {
+    "file": "Denarau Island in Fiji, 2013.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "File page: taken on Denarau Island, February 2013; crop at x 0.45 checked. CC BY 3.0, 3128 px."
+   },
+   {
+    "file": "Denarau Island, Fiji, 2013 (4).jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Recognisable as the whole island, but an aerial from a plane window, not the visitor's ground-level view."
+   },
+   {
+    "file": "Sheraton Denarau poolside view.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Reads as one hotel's pool rather than the island."
+   },
+   {
+    "file": "IPAMS 2024 Closing Ceremony (8603441).jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Military seminar indoors."
+   }
+  ]
+ }
+}

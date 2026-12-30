@@ -1,0 +1,204 @@
+{
+ "dest:taveuni:header": {
+  "choice": "keep-current",
+  "reason": "Wide Taveuni coast over reef and sea, file page says Taveuni looking toward Matagi; colour, sharp, 5262 px. Square crop keeps palm, flowers and sea.",
+  "candidates": [],
+  "hero_crop": "ok"
+ },
+ "dest:taveuni:why1": {
+  "choice": "none: Commons offers only fish close-ups and one soft-coral macro; the only reef scene (prior why2) carries a photographer's watermark",
+  "candidates": [
+   {
+    "file": "Epinephelus howlandi 245278653.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Grouper close-up; animal is the focus."
+   },
+   {
+    "file": "FIji (3302347250).jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "(spot-13 sheet) Macro of a soft coral and brittle star on black; not a reef view."
+   },
+   {
+    "file": "prior:File:ext-dest-taveuni-why2.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Good wide reef and diver, official Tourism Fiji, but watermarked 'Jen M. Piepkorn Photography' bottom left (the 1.6:1 crop would hide it; the file itself fails the no-watermark rule)."
+   }
+  ]
+ },
+ "dest:taveuni:why2": {
+  "choice": "prior:File:ext-dest-taveuni-why1.jpg",
+  "reason": "Rainforest waterfall and pool framed by forest (Tourism Fiji, Taveuni page); sharp, 1280 px, falls central in the 1.6:1 crop. Official photo preferred over the web Tavoro one.",
+  "candidates": [
+   {
+    "file": "prior:File:ext-dest-taveuni-why1.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Waterfall, pool and rainforest; shows the reason."
+   }
+  ],
+  "hero_crop": "ok"
+ },
+ "dest:taveuni:why3": {
+  "choice": "prior:Lavena Coastal Walk",
+  "reason": "Wild Lavena coast: forest, waterfalls and boulder shore (Tourism Fiji); 1280 px; boat is small and central in the 1.6:1 crop, falls inside. Shared with spot taveuni-2. Prior why3 (mountain) does not show coastline.",
+  "candidates": [
+   {
+    "file": "prior:Lavena Coastal Walk",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Shows the rainforest coast the walk follows."
+   },
+   {
+    "file": "prior:File:ext-dest-taveuni-why3.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Misty forested mountain, no coastline."
+   }
+  ],
+  "hero_crop": "ok"
+ },
+ "spot:taveuni-1": {
+  "choice": "keep-current",
+  "reason": "Tavoro waterfall and pool, sharp; the seated couple are secondary. Web photo, permission not confirmed (flag).",
+  "candidates": [],
+  "hero_crop": {
+   "x": 0.55,
+   "y": 0.5
+  }
+ },
+ "spot:taveuni-2": {
+  "choice": "keep-current",
+  "reason": "Lavena coast with waterfall meeting the shore; square crop (30-70% width) holds falls, palms and boat. Shared with why3.",
+  "candidates": [],
+  "hero_crop": {
+   "x": 0.47,
+   "y": 0.5
+  }
+ },
+ "spot:taveuni-4": {
+  "choice": "none: current photo rejected (Right subject (reef with diver, Tourism Fiji Rainbow Reef page) but a photographer's watermark 'Jen M. Piepkorn Photography' is burnt into the bottom )",
+  "failed_check": "every-photo rule: watermark",
+  "reason": "Right subject (reef with diver, Tourism Fiji Rainbow Reef page) but a photographer's watermark 'Jen M. Piepkorn Photography' is burnt into the bottom left. Searcher: find an unwatermarked Rainbow Reef photo, which can also fill why1.",
+  "candidates": [],
+  "decision": "reject"
+ },
+ "spot:taveuni-9": {
+  "choice": "keep-current",
+  "reason": "Person riding the rock slide, the slide itself clear; official Tourism Fiji, 1280 px. Square crop at x 0.65 centres the chute.",
+  "candidates": [],
+  "hero_crop": {
+   "x": 0.65,
+   "y": 0.5
+  }
+ },
+ "spot:taveuni-10": {
+  "choice": "keep-current",
+  "reason": "Wairiki Mission church with the mountain behind; file page: Wairiki Mission, Taveuni. 2003 colour. Crop x 0.65 centres the church.",
+  "candidates": [],
+  "hero_crop": {
+   "x": 0.65,
+   "y": 0.5
+  }
+ },
+ "spot:taveuni-3": {
+  "choice": "none: Commons gives only birds; prior photo is a low-elevation sea view (coconut palms), not from the 1,195 m peak",
+  "candidates": [
+   {
+    "file": "Fiji Whiteeye deVoeux jun08.JPG",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Bird close-up."
+   },
+   {
+    "file": "Ptilinopus victor 728672825.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Bird close-up."
+   },
+   {
+    "file": "prior:Des Voeux Peak",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Source page places it under Des Voeux Peak (file name 'Des-Voeux-View'), but coconut and banana palms show it was taken low on the climb, not the peak or its view. Web photo."
+   }
+  ]
+ },
+ "spot:taveuni-11": {
+  "choice": "TodayYesterday.jpg",
+  "reason": "Taken from the dest why2 sheet: the 180th meridian sign on Taveuni (file description and categories confirm), CC BY-SA 2.5, 978x997, colour. A visitor stands in the gap but the sign is the subject.",
+  "candidates": [
+   {
+    "file": "TodayYesterday.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "The named meridian sign, recognisable at thumbnail size."
+   },
+   {
+    "file": "Polynesian flying fox (Pteropus tonganus) in flight Taveuni 3.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Bats: spot-11 sheet holds only flying foxes."
+   }
+  ],
+  "hero_crop": "ok"
+ },
+ "spot:taveuni-13": {
+  "choice": "none: only underwater fish and coral close-ups geotagged nearby; none shows Beverley Beach",
+  "candidates": [
+   {
+    "file": "Lutjanus kasmira 463737756.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Underwater fish on coral, not the beach."
+   },
+   {
+    "file": "FIji (3302348328).jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Clownfish close-up."
+   }
+  ]
+ }
+}

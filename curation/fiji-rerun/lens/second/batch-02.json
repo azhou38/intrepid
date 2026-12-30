@@ -1,0 +1,860 @@
+{
+ "batch": 2,
+ "slots": [
+  {
+   "id": "pacific-harbour|spot:pacific-harbour-3",
+   "group": "pacific-harbour",
+   "slot": "spot:pacific-harbour-3",
+   "kind": "spot",
+   "key": "Damodar Arts Village",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/pacific-harbour__spot-pacific-harbour-3.jpg",
+   "judge_this": {
+    "n": 2,
+    "file": "Arts Center, Pacific Harbour, Fiji - panoramio.jpg",
+    "first_choice": "Arts Center, Pacific Harbour, Fiji - panoramio.jpg"
+   },
+   "candidates": [
+    {
+     "n": 2,
+     "file": "Arts Center, Pacific Harbour, Fiji - panoramio.jpg",
+     "licence": "CC BY-SA 3.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "standalone|spot:bay-of-islands-vanua-balavu",
+   "group": "standalone",
+   "slot": "spot:bay-of-islands-vanua-balavu",
+   "kind": "spot",
+   "key": "Bay of Islands",
+   "current": {
+    "file": "Hole in the Rock, Paihia, Bay of Islands.jpg",
+    "source": "imageOverrides.ts"
+   },
+   "sheet": "curation/fiji-rerun/lens/second/sheets/standalone__spot-bay-of-islands-vanua-balavu.jpg",
+   "judge_this": {
+    "n": 1,
+    "file": "prior:Vanua Balavu",
+    "first_choice": "prior:Vanua Balavu"
+   },
+   "candidates": [
+    {
+     "n": 1,
+     "file": "prior:Vanua Balavu",
+     "licence": "web photo, permission not confirmed",
+     "notes": [
+      "licence: licence as recorded",
+      "the card shows 58% of the photo: check the subject is in the crop"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "standalone|spot:mount-batilamu-trail",
+   "group": "standalone",
+   "slot": "spot:mount-batilamu-trail",
+   "kind": "spot",
+   "key": "Mount Batilamu Trail",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/standalone__spot-mount-batilamu-trail.jpg",
+   "judge_this": {
+    "n": 3,
+    "file": "Abaca village seen from the slopes of Mount Batilamu, Koroyanitu National Heritage Park, Viti Levu, Fiji - August 2016.jpg",
+    "first_choice": "Abaca village seen from the slopes of Mount Batilamu, Koroyanitu National Heritage Park, Viti Levu, Fiji - August 2016.jpg"
+   },
+   "candidates": [
+    {
+     "n": 3,
+     "file": "Abaca village seen from the slopes of Mount Batilamu, Koroyanitu National Heritage Park, Viti Levu, Fiji - August 2016.jpg",
+     "licence": "CC BY-SA 4.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "standalone|spot:lautoka",
+   "group": "standalone",
+   "slot": "spot:lautoka",
+   "kind": "spot",
+   "key": "Lautoka",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/standalone__spot-lautoka.jpg",
+   "judge_this": {
+    "n": 1,
+    "file": "Lautoka-Vitogo-Parade.jpg",
+    "first_choice": "Lautoka-Vitogo-Parade.jpg"
+   },
+   "candidates": [
+    {
+     "n": 1,
+     "file": "Lautoka-Vitogo-Parade.jpg",
+     "licence": "CC BY-SA 4.0",
+     "notes": [
+      "licence: licence as recorded",
+      "the card shows 45% of the photo: check the subject is in the crop"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "suncoast|dest:suncoast:why1",
+   "group": "suncoast",
+   "slot": "dest:suncoast:why1",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/suncoast__dest-suncoast-why1.jpg",
+   "judge_this": {
+    "n": 1,
+    "file": "prior:File:ext-dest-rakiraki-why1.jpg",
+    "first_choice": "prior:File:ext-dest-rakiraki-why1.jpg"
+   },
+   "candidates": [
+    {
+     "n": 1,
+     "file": "prior:File:ext-dest-rakiraki-why1.jpg",
+     "licence": "official photo, used with permission",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "suncoast|dest:suncoast:why2",
+   "group": "suncoast",
+   "slot": "dest:suncoast:why2",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/suncoast__dest-suncoast-why2.jpg",
+   "judge_this": {
+    "n": 7,
+    "file": "2004.03.02 03 McDonalds Nananu-i-Ra Fiji.jpg",
+    "first_choice": "2004.03.02 03 McDonalds Nananu-i-Ra Fiji.jpg"
+   },
+   "candidates": [
+    {
+     "n": 7,
+     "file": "2004.03.02 03 McDonalds Nananu-i-Ra Fiji.jpg",
+     "licence": "CC BY-SA 3.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "suncoast|dest:suncoast:why3",
+   "group": "suncoast",
+   "slot": "dest:suncoast:why3",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/suncoast__dest-suncoast-why3.jpg",
+   "judge_this": {
+    "n": 15,
+    "file": "Navatu Rock.jpg",
+    "first_choice": "Navatu Rock.jpg"
+   },
+   "candidates": [
+    {
+     "n": 15,
+     "file": "Navatu Rock.jpg",
+     "licence": "CC BY-SA 4.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "suncoast|spot:rakiraki-4",
+   "group": "suncoast",
+   "slot": "spot:rakiraki-4",
+   "kind": "spot",
+   "key": "Navatu Hill",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/suncoast__spot-rakiraki-4.jpg",
+   "judge_this": {
+    "n": 1,
+    "file": "Navatu Rock.jpg",
+    "first_choice": "Navatu Rock.jpg"
+   },
+   "candidates": [
+    {
+     "n": 1,
+     "file": "Navatu Rock.jpg",
+     "licence": "CC BY-SA 4.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "suncoast|spot:rakiraki-3",
+   "group": "suncoast",
+   "slot": "spot:rakiraki-3",
+   "kind": "spot",
+   "key": "Udre Udre",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/suncoast__spot-rakiraki-3.jpg",
+   "judge_this": {
+    "n": 1,
+    "file": "Udreudre.jpg",
+    "first_choice": "Udreudre.jpg"
+   },
+   "candidates": [
+    {
+     "n": 1,
+     "file": "Udreudre.jpg",
+     "licence": "CC0",
+     "notes": [
+      "licence: licence as recorded",
+      "the card shows 56% of the photo: check the subject is in the crop"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "suncoast|spot:suncoast-2",
+   "group": "suncoast",
+   "slot": "spot:suncoast-2",
+   "kind": "spot",
+   "key": "Savulelele Waterfall",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/suncoast__spot-suncoast-2.jpg",
+   "judge_this": {
+    "n": 1,
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_savulelele-waterfall.jpg",
+    "first_choice": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_savulelele-waterfall.jpg"
+   },
+   "candidates": [
+    {
+     "n": 1,
+     "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_savulelele-waterfall.jpg",
+     "licence": "official photo, used with permission",
+     "notes": [
+      "licence: licence as recorded",
+      "below the brightness floor: will be brightened",
+      "the card shows 41% of the photo: check the subject is in the crop"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "suva|dest:suva:why1",
+   "group": "suva",
+   "slot": "dest:suva:why1",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/suva__dest-suva-why1.jpg",
+   "judge_this": {
+    "n": 3,
+    "file": "USP Bure MatthiasSuessen-8736.jpg",
+    "first_choice": "USP Bure MatthiasSuessen-8736.jpg"
+   },
+   "candidates": [
+    {
+     "n": 3,
+     "file": "USP Bure MatthiasSuessen-8736.jpg",
+     "licence": "CC BY-SA 3.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "suva|dest:suva:why2",
+   "group": "suva",
+   "slot": "dest:suva:why2",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/suva__dest-suva-why2.jpg",
+   "judge_this": {
+    "n": 15,
+    "file": "prior:Suva Municipal Market",
+    "first_choice": "prior:Suva Municipal Market"
+   },
+   "candidates": [
+    {
+     "n": 15,
+     "file": "prior:Suva Municipal Market",
+     "licence": "CC BY-SA 2.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "suva|dest:suva:why3",
+   "group": "suva",
+   "slot": "dest:suva:why3",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/suva__dest-suva-why3.jpg",
+   "judge_this": {
+    "n": 4,
+    "file": "GPH Suva MatthiasSuessen-7906.jpg",
+    "first_choice": "GPH Suva MatthiasSuessen-7906.jpg"
+   },
+   "candidates": [
+    {
+     "n": 4,
+     "file": "GPH Suva MatthiasSuessen-7906.jpg",
+     "licence": "CC BY-SA 3.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "suva|spot:suva-5",
+   "group": "suva",
+   "slot": "spot:suva-5",
+   "kind": "spot",
+   "key": "Thurston Gardens",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/suva__spot-suva-5.jpg",
+   "judge_this": {
+    "n": 4,
+    "file": "Thurston Garden Clock Tower Suva MatthiasSuessen-7811.jpg",
+    "first_choice": "Thurston Garden Clock Tower Suva MatthiasSuessen-7811.jpg"
+   },
+   "candidates": [
+    {
+     "n": 4,
+     "file": "Thurston Garden Clock Tower Suva MatthiasSuessen-7811.jpg",
+     "licence": "CC BY-SA 3.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "suva|spot:suva-6",
+   "group": "suva",
+   "slot": "spot:suva-6",
+   "kind": "spot",
+   "key": "Nausori",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/suva__spot-suva-6.jpg",
+   "judge_this": {
+    "n": 1,
+    "file": "Nausori Town.jpg",
+    "first_choice": "Nausori Town.jpg"
+   },
+   "candidates": [
+    {
+     "n": 1,
+     "file": "Nausori Town.jpg",
+     "licence": "CC BY-SA 4.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "taveuni|dest:taveuni:why1",
+   "group": "taveuni",
+   "slot": "dest:taveuni:why1",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/taveuni__dest-taveuni-why1.jpg",
+   "judge_this": {
+    "n": 2,
+    "file": "https://images.squarespace-cdn.com/content/v1/5e4b2f37f328ca61e2bd0049/1583186781515-M7CG228RHD1FZ45UZJD0/rainbow+reef+5.jpg",
+    "first_choice": "https://images.squarespace-cdn.com/content/v1/5e4b2f37f328ca61e2bd0049/1583186781515-M7CG228RHD1FZ45UZJD0/rainbow+reef+5.jpg"
+   },
+   "candidates": [
+    {
+     "n": 2,
+     "file": "https://images.squarespace-cdn.com/content/v1/5e4b2f37f328ca61e2bd0049/1583186781515-M7CG228RHD1FZ45UZJD0/rainbow+reef+5.jpg",
+     "licence": "official photo, permission not confirmed",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "taveuni|dest:taveuni:why2",
+   "group": "taveuni",
+   "slot": "dest:taveuni:why2",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/taveuni__dest-taveuni-why2.jpg",
+   "judge_this": {
+    "n": 15,
+    "file": "prior:File:ext-dest-taveuni-why1.jpg",
+    "first_choice": "prior:File:ext-dest-taveuni-why1.jpg"
+   },
+   "candidates": [
+    {
+     "n": 15,
+     "file": "prior:File:ext-dest-taveuni-why1.jpg",
+     "licence": "official photo, used with permission",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "taveuni|dest:taveuni:why3",
+   "group": "taveuni",
+   "slot": "dest:taveuni:why3",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/taveuni__dest-taveuni-why3.jpg",
+   "judge_this": {
+    "n": 5,
+    "file": "prior:Lavena Coastal Walk",
+    "first_choice": "prior:Lavena Coastal Walk"
+   },
+   "candidates": [
+    {
+     "n": 5,
+     "file": "prior:Lavena Coastal Walk",
+     "licence": "official photo, used with permission",
+     "notes": [
+      "licence: licence as recorded",
+      "below the brightness floor: will be brightened"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "taveuni|spot:taveuni-4",
+   "group": "taveuni",
+   "slot": "spot:taveuni-4",
+   "kind": "spot",
+   "key": "Rainbow Reef",
+   "current": {
+    "file": "rainbow-reef.jpg",
+    "source": "Wikipedia lead image"
+   },
+   "sheet": "curation/fiji-rerun/lens/second/sheets/taveuni__spot-taveuni-4.jpg",
+   "judge_this": {
+    "n": 2,
+    "file": "https://images.squarespace-cdn.com/content/v1/5e4b2f37f328ca61e2bd0049/1583186781515-M7CG228RHD1FZ45UZJD0/rainbow+reef+5.jpg",
+    "first_choice": "https://images.squarespace-cdn.com/content/v1/5e4b2f37f328ca61e2bd0049/1583186781515-M7CG228RHD1FZ45UZJD0/rainbow+reef+5.jpg"
+   },
+   "candidates": [
+    {
+     "n": 2,
+     "file": "https://images.squarespace-cdn.com/content/v1/5e4b2f37f328ca61e2bd0049/1583186781515-M7CG228RHD1FZ45UZJD0/rainbow+reef+5.jpg",
+     "licence": "official photo, permission not confirmed",
+     "notes": [
+      "licence: licence as recorded",
+      "the card shows 60% of the photo: check the subject is in the crop"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "taveuni|spot:taveuni-3",
+   "group": "taveuni",
+   "slot": "spot:taveuni-3",
+   "kind": "spot",
+   "key": "De Voeux Peak",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/taveuni__spot-taveuni-3.jpg",
+   "judge_this": {
+    "n": 3,
+    "file": "https://ilovetaveuni.com/wp-content/uploads/2021/09/De-Voeux-Peak-Taveuni.jpg",
+    "first_choice": "https://ilovetaveuni.com/wp-content/uploads/2021/09/De-Voeux-Peak-Taveuni.jpg"
+   },
+   "candidates": [
+    {
+     "n": 3,
+     "file": "https://ilovetaveuni.com/wp-content/uploads/2021/09/De-Voeux-Peak-Taveuni.jpg",
+     "licence": "web photo, permission not confirmed",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "taveuni|spot:taveuni-11",
+   "group": "taveuni",
+   "slot": "spot:taveuni-11",
+   "kind": "spot",
+   "key": "180th Meridian",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/taveuni__spot-taveuni-11.jpg",
+   "judge_this": {
+    "n": 5,
+    "file": "TodayYesterday.jpg",
+    "first_choice": "TodayYesterday.jpg"
+   },
+   "candidates": [
+    {
+     "n": 5,
+     "file": "TodayYesterday.jpg",
+     "licence": "CC BY-SA 2.5",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vanua-levu|dest:vanua-levu:why1",
+   "group": "vanua-levu",
+   "slot": "dest:vanua-levu:why1",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/vanua-levu__dest-vanua-levu-why1.jpg",
+   "judge_this": {
+    "n": 2,
+    "file": "https://www.noxoma.com/wp-content/uploads/2026/08/Namea-16-2048x1366.jpg",
+    "first_choice": "https://www.noxoma.com/wp-content/uploads/2026/08/Namea-16-2048x1366.jpg"
+   },
+   "candidates": [
+    {
+     "n": 2,
+     "file": "https://www.noxoma.com/wp-content/uploads/2026/08/Namea-16-2048x1366.jpg",
+     "licence": "web photo, permission not confirmed",
+     "notes": [
+      "licence: licence as recorded",
+      "below the brightness floor: will be brightened"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vanua-levu|dest:vanua-levu:why2",
+   "group": "vanua-levu",
+   "slot": "dest:vanua-levu:why2",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/vanua-levu__dest-vanua-levu-why2.jpg",
+   "judge_this": {
+    "n": 15,
+    "file": "prior:File:ext-dest-vanua-levu-why3.jpg",
+    "first_choice": "prior:File:ext-dest-vanua-levu-why3.jpg"
+   },
+   "candidates": [
+    {
+     "n": 15,
+     "file": "prior:File:ext-dest-vanua-levu-why3.jpg",
+     "licence": "web photo, permission not confirmed",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vanua-levu|spot:vanua-levu-4",
+   "group": "vanua-levu",
+   "slot": "spot:vanua-levu-4",
+   "kind": "spot",
+   "key": "Namena Marine Reserve",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/vanua-levu__spot-vanua-levu-4.jpg",
+   "judge_this": {
+    "n": 2,
+    "file": "https://www.noxoma.com/wp-content/uploads/2026/08/Namea-16-2048x1366.jpg",
+    "first_choice": "https://www.noxoma.com/wp-content/uploads/2026/08/Namea-16-2048x1366.jpg"
+   },
+   "candidates": [
+    {
+     "n": 2,
+     "file": "https://www.noxoma.com/wp-content/uploads/2026/08/Namea-16-2048x1366.jpg",
+     "licence": "web photo, permission not confirmed",
+     "notes": [
+      "licence: licence as recorded",
+      "below the brightness floor: will be brightened"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vanua-levu|spot:vanua-levu-5",
+   "group": "vanua-levu",
+   "slot": "spot:vanua-levu-5",
+   "kind": "spot",
+   "key": "Nakama Hot Springs",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/vanua-levu__spot-vanua-levu-5.jpg",
+   "judge_this": {
+    "n": 3,
+    "file": "prior:File:ext-dest-vanua-levu-why3.jpg",
+    "first_choice": "prior:File:ext-dest-vanua-levu-why3.jpg"
+   },
+   "candidates": [
+    {
+     "n": 3,
+     "file": "prior:File:ext-dest-vanua-levu-why3.jpg",
+     "licence": "web photo, permission not confirmed",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vanua-levu|spot:vanua-levu-9",
+   "group": "vanua-levu",
+   "slot": "spot:vanua-levu-9",
+   "kind": "spot",
+   "key": "J. Hunter Pearl Farm",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/vanua-levu__spot-vanua-levu-9.jpg",
+   "judge_this": {
+    "n": 2,
+    "file": "https://fijipocketguide.com/wp-content/uploads/2021/08/J-Hunter-Pearl-Farm-Tour-1-CREDIT-Fiji-Pocket-Guide-.jpg",
+    "first_choice": "https://fijipocketguide.com/wp-content/uploads/2021/08/J-Hunter-Pearl-Farm-Tour-1-CREDIT-Fiji-Pocket-Guide-.jpg"
+   },
+   "candidates": [
+    {
+     "n": 2,
+     "file": "https://fijipocketguide.com/wp-content/uploads/2021/08/J-Hunter-Pearl-Farm-Tour-1-CREDIT-Fiji-Pocket-Guide-.jpg",
+     "licence": "web photo, permission not confirmed",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yasawa-islands|dest:yasawa-islands:why1",
+   "group": "yasawa-islands",
+   "slot": "dest:yasawa-islands:why1",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/yasawa-islands__dest-yasawa-islands-why1.jpg",
+   "judge_this": {
+    "n": 12,
+    "file": "Manta rays, Naviti island, Yasawa, Fiji (1) - August 2016.jpg",
+    "first_choice": "Manta rays, Naviti island, Yasawa, Fiji (1) - August 2016.jpg"
+   },
+   "candidates": [
+    {
+     "n": 12,
+     "file": "Manta rays, Naviti island, Yasawa, Fiji (1) - August 2016.jpg",
+     "licence": "CC BY-SA 4.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yasawa-islands|dest:yasawa-islands:why2",
+   "group": "yasawa-islands",
+   "slot": "dest:yasawa-islands:why2",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/yasawa-islands__dest-yasawa-islands-why2.jpg",
+   "judge_this": {
+    "n": 4,
+    "file": "prior:File:ext-dest-yasawa-islands-why1.jpg",
+    "first_choice": "prior:File:ext-dest-yasawa-islands-why1.jpg"
+   },
+   "candidates": [
+    {
+     "n": 4,
+     "file": "prior:File:ext-dest-yasawa-islands-why1.jpg",
+     "licence": "official photo, used with permission",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yasawa-islands|dest:yasawa-islands:why3",
+   "group": "yasawa-islands",
+   "slot": "dest:yasawa-islands:why3",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/yasawa-islands__dest-yasawa-islands-why3.jpg",
+   "judge_this": {
+    "n": 15,
+    "file": "prior:File:ext-dest-yasawa-islands-why3.jpg",
+    "first_choice": "prior:File:ext-dest-yasawa-islands-why3.jpg"
+   },
+   "candidates": [
+    {
+     "n": 15,
+     "file": "prior:File:ext-dest-yasawa-islands-why3.jpg",
+     "licence": "web photo, permission not confirmed",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yasawa-islands|dest:yasawa-islands:why4",
+   "group": "yasawa-islands",
+   "slot": "dest:yasawa-islands:why4",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/yasawa-islands__dest-yasawa-islands-why4.jpg",
+   "judge_this": {
+    "n": 2,
+    "file": "Nacula beach oarsman.JPG",
+    "first_choice": "Nacula beach oarsman.JPG"
+   },
+   "candidates": [
+    {
+     "n": 2,
+     "file": "Nacula beach oarsman.JPG",
+     "licence": "CC BY 2.5",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yasawa-islands|spot:yasawa-islands-5",
+   "group": "yasawa-islands",
+   "slot": "spot:yasawa-islands-5",
+   "kind": "spot",
+   "key": "Manta Ray Channels",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/yasawa-islands__spot-yasawa-islands-5.jpg",
+   "judge_this": {
+    "n": 5,
+    "file": "Manta rays, Naviti island, Yasawa, Fiji (1) - August 2016.jpg",
+    "first_choice": "Manta rays, Naviti island, Yasawa, Fiji (1) - August 2016.jpg"
+   },
+   "candidates": [
+    {
+     "n": 5,
+     "file": "Manta rays, Naviti island, Yasawa, Fiji (1) - August 2016.jpg",
+     "licence": "CC BY-SA 4.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yasawa-islands|spot:yasawa-islands-6",
+   "group": "yasawa-islands",
+   "slot": "spot:yasawa-islands-6",
+   "kind": "spot",
+   "key": "Waya Island",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/yasawa-islands__spot-yasawa-islands-6.jpg",
+   "judge_this": {
+    "n": 5,
+    "file": "Waya Island coast.jpg",
+    "first_choice": "Waya Island coast.jpg"
+   },
+   "candidates": [
+    {
+     "n": 5,
+     "file": "Waya Island coast.jpg",
+     "licence": "CC BY 2.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yasawa-islands|spot:yasawa-islands-7",
+   "group": "yasawa-islands",
+   "slot": "spot:yasawa-islands-7",
+   "kind": "spot",
+   "key": "Naviti",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/yasawa-islands__spot-yasawa-islands-7.jpg",
+   "judge_this": {
+    "n": 1,
+    "file": "Beach on Naviti island, Yasawa Islands, Fiji (1) - August 2016.jpg",
+    "first_choice": "Beach on Naviti island, Yasawa Islands, Fiji (1) - August 2016.jpg"
+   },
+   "candidates": [
+    {
+     "n": 1,
+     "file": "Beach on Naviti island, Yasawa Islands, Fiji (1) - August 2016.jpg",
+     "licence": "CC BY-SA 4.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yasawa-islands|spot:yasawa-islands-8",
+   "group": "yasawa-islands",
+   "slot": "spot:yasawa-islands-8",
+   "kind": "spot",
+   "key": "Nacula",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/yasawa-islands__spot-yasawa-islands-8.jpg",
+   "judge_this": {
+    "n": 1,
+    "file": "Nacula beach oarsman.JPG",
+    "first_choice": "Nacula beach oarsman.JPG"
+   },
+   "candidates": [
+    {
+     "n": 1,
+     "file": "Nacula beach oarsman.JPG",
+     "licence": "CC BY 2.5",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yasawa-islands|spot:yasawa-islands-9",
+   "group": "yasawa-islands",
+   "slot": "spot:yasawa-islands-9",
+   "kind": "spot",
+   "key": "Kuata",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/yasawa-islands__spot-yasawa-islands-9.jpg",
+   "judge_this": {
+    "n": 1,
+    "file": "Fidschi 222 rw.jpg",
+    "first_choice": "Fidschi 222 rw.jpg"
+   },
+   "candidates": [
+    {
+     "n": 1,
+     "file": "Fidschi 222 rw.jpg",
+     "licence": "CC BY-SA 3.0 de",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,166 @@
+{
+ "spot:vanua-levu-8": {
+  "choice": "none: only find is a 960x540 composite whose sides are blurred padding; the real photo is about 500 px wide, under the size floor",
+  "candidates": [
+   {
+    "file": "https://www.fijitimes.com.fj/wp-content/uploads/2022/03/275451934_479139997089233_6650691233928372172_n.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Temple rock interior, but blurred padding leaves about 500 px of real photo (floor 960)."
+   }
+  ]
+ },
+ "dest:vanua-levu:header": {
+  "choice": "none: both finds are 2.4:1 banners (header needs aspect 0.6-2.0)",
+  "candidates": [
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/landscape_get-your-adventure-on.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Drone view of a boat on a mangrove channel: 2.4:1, aerial, not identifiably Vanua Levu as an island."
+   },
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/landscape_visit-the-salt-lake.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Salt Lake scene, fine but 2.4:1 and 530 px tall; fails header shape."
+   }
+  ]
+ },
+ "dest:vanua-levu:why1": {
+  "choice": "https://www.noxoma.com/wp-content/uploads/2026/08/Namea-16-2048x1366.jpg",
+  "reason": "Pink soft coral with red gorgonian fans on a Namena reef; no watermark, 2048 px, subject central. Shared with spot vanua-levu-4. Permission not confirmed.",
+  "candidates": [
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/landscape_go-diving.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Freediver in a reef gap is the focus; no soft coral."
+   },
+   {
+    "file": "https://www.noxoma.com/wp-content/uploads/2026/08/Namea-16-2048x1366.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Soft coral garden, the reason exactly."
+   },
+   {
+    "file": "https://www.noxoma.com/wp-content/uploads/2026/08/Namea-6-2048x1366.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Also passes (gorgonians and anthias), but subject sits far left and fluffy soft coral is absent."
+   }
+  ],
+  "hero_crop": "ok"
+ },
+ "spot:vanua-levu-4": {
+  "choice": "https://www.noxoma.com/wp-content/uploads/2026/08/Namea-16-2048x1366.jpg",
+  "reason": "Boldest reef subject, central in the square crop and clear at thumbnail size; Namena article on the operator blog. Shared with dest why1 (same destination). Permission not confirmed.",
+  "candidates": [
+   {
+    "file": "https://www.noxoma.com/wp-content/uploads/2026/08/Namea-6-2048x1366.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Passes; subject left of centre with much open blue, weaker than find 2."
+   },
+   {
+    "file": "https://www.noxoma.com/wp-content/uploads/2026/08/Namea-16-2048x1366.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Pink soft coral and fans, strong at thumbnail size."
+   },
+   {
+    "file": "https://www.noxoma.com/wp-content/uploads/2026/08/Namea-14-1536x1025.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Passes; diver small but noticeable, darker."
+   }
+  ],
+  "hero_crop": "ok"
+ },
+ "dest:vanua-levu:why3": {
+  "choice": "none: the only find is children at a boat rail with one faint dolphin; the people are the focus",
+  "candidates": [
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/landscape_track-dolphins-in-natewa-bay.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Three children dominate the frame; dolphin small and dim; 2.4:1 banner, 530 px tall."
+   }
+  ]
+ },
+ "spot:vanua-levu-9": {
+  "choice": "https://fijipocketguide.com/wp-content/uploads/2021/08/J-Hunter-Pearl-Farm-Tour-1-CREDIT-Fiji-Pocket-Guide-.jpg",
+  "reason": "Inside the J. Hunter farm shed: technician grafting at the bench with trays of pearl oysters. Zoomed crop on the left removes the guide and visitor so the farm itself is the subject. Permission not confirmed.",
+  "candidates": [
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/landscape_visit-a-pearl-farm.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Close-up of hands holding a pearl; could be any pearl farm, not the place."
+   },
+   {
+    "file": "https://fijipocketguide.com/wp-content/uploads/2021/08/J-Hunter-Pearl-Farm-Tour-1-CREDIT-Fiji-Pocket-Guide-.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Real farm workshop; passes only with the zoomed crop (uncropped, the two people dominate)."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.15,
+   "y": 0.62,
+   "zoom": 1.3
+  }
+ },
+ "spot:vanua-levu-1": {
+  "choice": "none: searcher found no candidates",
+  "candidates": []
+ },
+ "spot:vanua-levu-3": {
+  "choice": "none: searcher found no candidates",
+  "candidates": []
+ },
+ "spot:vanua-levu-6": {
+  "choice": "none: searcher found no candidates",
+  "candidates": []
+ },
+ "spot:vanua-levu-7": {
+  "choice": "none: searcher found no candidates",
+  "candidates": []
+ }
+}

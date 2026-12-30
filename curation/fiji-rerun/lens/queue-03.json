@@ -1,0 +1,254 @@
+[
+ {
+  "slot": "dest:pacific-harbour:why3",
+  "kind": "reject",
+  "region": "fiji-viti-levu-central",
+  "destination": "pacific-harbour",
+  "failed_check": null,
+  "why": "Lagoon beach at a resort; no village or boat.",
+  "name": "Pacific Harbour",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "wikipedia-lead": 1,
+    "commons-category": 2,
+    "commons-search": 11,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://riversfiji.com/rafting-upper-navua/",
+    "https://www.damodaryatulauvillage.com.fj/"
+   ]
+  },
+  "what_to_show": "why-visit photo for the reason \"Boat out to Beqa's island villages\" (subject: {'spots': ['coral-coast-3']})"
+ },
+ {
+  "slot": "dest:suncoast:header",
+  "kind": "empty",
+  "region": "fiji-viti-levu-central",
+  "destination": "suncoast",
+  "why": "gather script found no candidates",
+  "name": "Suncoast",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": []
+  },
+  "what_to_show": "header: a wide, spectacular view of Suncoast (nature)"
+ },
+ {
+  "slot": "spot:suncoast-1",
+  "kind": "empty",
+  "region": "fiji-viti-levu-central",
+  "destination": "suncoast",
+  "why": "gather script found no candidates",
+  "name": "Church of St Francis Xavier",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.lonelyplanet.com/points-of-interest/st-francis-xavier-church/1413067",
+    "https://www.suncoastfiji.org/experiences/church-black-christ/"
+   ]
+  },
+  "category": "religious",
+  "coordinates": {
+   "latitude": -17.469661,
+   "longitude": 178.22789
+  },
+  "what_to_show": "Hillside church of 1917 where Jean Charlot's 1962 mural shows a Black Christ above the altar."
+ },
+ {
+  "slot": "spot:suncoast-2",
+  "kind": "empty",
+  "region": "fiji-viti-levu-central",
+  "destination": "suncoast",
+  "why": "gather script found no candidates",
+  "name": "Savulelele Waterfall",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.suncoastfiji.org/experiences/savulelele-waterfall-nabalasere-village/",
+    "https://www.talanoa-treks-fiji.com/waterfall-and-cave-diy-options/"
+   ]
+  },
+  "category": "hike",
+  "coordinates": {
+   "latitude": -17.590824,
+   "longitude": 178.08808
+  },
+  "what_to_show": "Swim at a waterfall 1.5 km on foot from Nabalesere village; arrange ahead, no Sunday visits."
+ },
+ {
+  "slot": "spot:mamanuca-islands-10",
+  "kind": "empty",
+  "region": "fiji-mamanucas",
+  "destination": "mamanuca-islands",
+  "why": "gather script found no candidates",
+  "name": "Malolo Island",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://maloloisland.com/activities/",
+    "https://southseacruisesfiji.com/day-trips/malolo-island-resort/"
+   ]
+  },
+  "category": "nature",
+  "coordinates": {
+   "latitude": -17.749485,
+   "longitude": 177.168907
+  },
+  "what_to_show": "Walk up Uluisilo for views over the Mamanucas, then snorkel this big island's fringing reef."
+ },
+ {
+  "slot": "spot:mamanuca-islands-2",
+  "kind": "empty",
+  "region": "fiji-mamanucas",
+  "destination": "mamanuca-islands",
+  "why": "gather script found no candidates",
+  "name": "Mana Island",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {},
+   "official_pages": [
+    "https://southseacruisesfiji.com/day-trips/mana-island-resort/",
+    "https://southseacruisesfiji.com/day-trips/mana-island-resort/"
+   ]
+  },
+  "category": "beach",
+  "coordinates": {
+   "latitude": -17.672946,
+   "longitude": 177.104229
+  },
+  "what_to_show": "Resort island with three beach areas, lagoon snorkelling and a starring role in TV's Survivor."
+ },
+ {
+  "slot": "dest:mamanuca-islands:why1",
+  "kind": "reject",
+  "region": "fiji-mamanucas",
+  "destination": "mamanuca-islands",
+  "failed_check": null,
+  "why": "Nothing shows it is a Mamanuca reef; source is a Fiji-wide guide and the page could not be opened.",
+  "name": "Mamanuca Islands",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "subject-lead": 1,
+    "commons-geo": 7,
+    "commons-search": 3,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://southseacruisesfiji.com/day-trips/mana-island-resort/",
+    "https://beachcomberfiji.com/",
+    "https://southseacruisesfiji.com/day-trips/south-sea-island/",
+    "https://serenityisland.com.fj/island-day-trip",
+    "https://www.malamalabeachclub.com/",
+    "https://southseacruisesfiji.com/day-trips/castaway-island-resort/"
+   ]
+  },
+  "what_to_show": "why-visit photo for the reason \"Snorkel coral reefs straight off the beach\" (subject: {'spots': ['mamanuca-islands-9', 'mamanuca-islands-2']})"
+ },
+ {
+  "slot": "spot:yasawa-islands-2",
+  "kind": "empty",
+  "region": "fiji-yasawas",
+  "destination": "yasawa-islands",
+  "why": "gather script found no candidates",
+  "name": "Blue Lagoon",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {},
+   "official_pages": [
+    "https://www.bluelagooncruises.com/about/fiji-islands-people/blue-lagoon"
+   ]
+  },
+  "category": "beach",
+  "coordinates": {
+   "latitude": -16.943347,
+   "longitude": 177.368097
+  },
+  "what_to_show": "A Yasawa Islands lagoon ringed by rolling peaks and white sand, with coral reefs to snorkel."
+ },
+ {
+  "slot": "spot:taveuni-5",
+  "kind": "empty",
+  "region": "fiji-vanua-levu",
+  "destination": "taveuni",
+  "why": "gather script found no candidates",
+  "name": "Waitabu Marine Park",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.waitabu.org/",
+    "https://www.waitabu.org/",
+    "https://www.waitabu.org/planning-your-visit/"
+   ]
+  },
+  "category": "nature",
+  "coordinates": {
+   "latitude": -16.814873,
+   "longitude": -179.858757
+  },
+  "what_to_show": "Snorkel with village guides over a reef that Waitabu has kept as a no-take zone since 1998."
+ },
+ {
+  "slot": "spot:taveuni-4",
+  "kind": "empty",
+  "region": "fiji-vanua-levu",
+  "destination": "taveuni",
+  "why": "gather script found no candidates",
+  "name": "Rainbow Reef",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {},
+   "official_pages": [
+    "https://saltdiverfiji.com/guided-dives",
+    "https://www.theremoteresort.com/dive-rainbow-reef"
+   ]
+  },
+  "category": "nature",
+  "coordinates": {
+   "latitude": -16.777,
+   "longitude": 179.9322
+  },
+  "what_to_show": "A soft coral reef in the Somosomo Strait with over 20 dive sites, including the Great White Wall."
+ }
+]
