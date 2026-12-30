@@ -55,6 +55,10 @@ Rotuma's header has only a 7:1 strip.
 
 Please send a photo for any of these you have. A why-visit photo fills a hidden reason card. Rotuma needs two before its section shows.
 
+## Brightened
+
+Ten dark photos were lifted with brighten-apply.py and checked by eye: Great Astrolabe Reef (spot and why-visit), Namena Marine Reserve (spot and Vanua Levu why-visit), Lavena Coastal Walk (spot and why-visit), Navua River, Upper Navua Ramsar Site, Biausevu Waterfalls, Savulelele Waterfall.
+
 ## Approved photos blocked from download
 
 None. Every photo that passed both judges was downloaded and committed. That includes 16 non-Commons photos, pinned at commit 35e97af9.
