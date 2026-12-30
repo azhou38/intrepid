@@ -77,3 +77,20 @@
 - Lens first judge (10 judges, 147 slots): prior photos from the previous run chosen for 20 slots; Coral Coast audit sample (Tavuni Hill Fort) rejected blind, so photo-prove.py was too lenient there (no other Coral Coast slot skipped the judge). Rejects include Blue Lagoon (current photo was Iceland's Blue Lagoon spa), Rainbow Reef (watermark), Suva header (one building), Coral Coast header (aerial of one resort), Mana Island (resort pool), Vanua Levu header (blurred), Labasa (one building), Savusavu (little town).
 - Search queue: 62 slots (39 empty, 23 rejected); 7 Haiku searchers on research leads (official/operator pages) + fiji.travel browser harvest (22 slots, official "used with permission") + Oneta Resort browser (manta photo, permission not confirmed). Blocked pages not opened: denarau.com (Denarau, not Nadi town), frommers.com (guide), riversfiji.com, damodaryatulauvillage.com.fj, serenityisland.com.fj, theremoteresort.com.
 - Processing fixes for this run: lens-triage overwrote the standalone group per region (rebuilt); judges' "prior:" and cross-slot picks are copied into candidates.json (lens/add_picks.py); build-search-queue duplicated standalone slots per region (deduped).
+
+## Coordinate audit (audit-spot-coordinates.ts --country FJ --max-m 100): 51 of 97 flagged, all decided
+- Moved: Nananu-i-Ra (rakiraki-1) from offshore (in water) onto the island, at OSM's place=island node.
+- Correct in water: Cloudbreak, Manta Ray Channels, Rainbow Reef, Waitabu Marine Park, Beqa Lagoon, Frigates Passage, Great Astrolabe Reef, Kavala Bay, Navua River, Blue Lagoon, Split Rock (a snorkel rock off the beach, sourced GPS).
+- Kept on the shoreline (Mapbox's water layer is coarse there): Cuvu Beach (OSM natural=beach), Beverley Beach and Daku Beach (OSM coastline points; Daku has no named beach feature, owner to check), Thurston Gardens (OSM park on the Suva waterfront).
+- Fulaga: OSM island centroid, which falls in its lagoon; kept since the lagoon is what the bio describes. Owner may prefer a village point.
+- Far from Wikipedia, but pinned at their own visitor point or OSM feature (Wikipedia rounds): islands (Monuriki, Mana, Castaway, Yanuya, Bounty, Waya, Naviti, Kuata, Ono, Dravuni, Leleuvia, Naigani, Makogai, Ovalau, Beqa, Malolo, Nacula); Lakeba (Tubou village), Vanua Balavu (Lomaloma village); towns at OSM place nodes (Sigatoka, Labasa, Lautoka, Nausori, Navua, Lovoni, Viseisei, Denarau); Colo-i-Suva (trailhead car park), Koroyanitu (Abaca Visitor Centre), Mount Tomanivi (hike midpoint), Tavoro Waterfalls (the first fall, not OSM's middle fall), Sigatoka Sand Dunes (visitor centre, not the park centroid), South Sea Island (OSM hotel on the island; Wikipedia's point is 15 km off).
+- Bay of Islands (Vanua Balavu): the audit matched New Zealand's article by name; not a real flag.
+
+## Ticket links not found (lint no-ticket, 15 spots)
+- No site exists (village-run or no operator): Tavuni Hill Fort, Biausevu Waterfalls, Sri Siva Subramaniya Temple, Viseisei Village, Navala Village, Savulelele Waterfall, Mount Tomanivi, Sawa-i-Lau Caves, Tavoro Waterfalls, Lavena Coastal Walk, Vuadomo Waterfall, Lovoni.
+- Sabeto Hot Springs and Mud Pool: several sites claim to be the operator; none could be confirmed.
+- Unreachable from here and from the in-app browser (timed out, may need a VPN): Colo-i-Suva Forest Park (forestry.gov.fj), Namena Marine Reserve (namena.org).
+
+## Fixes in verification
+- Blue Lagoon was sharing Iceland's Blue Lagoon photo (same key). It now has wiki "Nanuya Lailai" (the island the lagoon lies off, article 300 m from the pin), whose lead photo shows the lagoon.
+- Reworded three reasons to start with a verb the lint knows: "Explore beaches and clear lagoons by boat" (Yasawa), "Visit Beqa's island villages by boat" (Pacific Harbour), "Relax on quiet island beaches" (Suncoast). Same meaning; photos unchanged.

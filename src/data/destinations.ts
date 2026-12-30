@@ -5843,7 +5843,7 @@ export const DESTINATIONS: Destination[] = [
     category: 'island', icon: "⛰️", rank: 2,
     tagline: "Island-hop a rugged volcanic chain of beaches, villages and snorkelling reefs",
     description: "The Yasawas are about 20 mountainous islands stretching more than 80 km north-east from off Lautoka. The daily Yasawa Flyer from Port Denarau links small resorts and village lodges up the chain. The group stayed closed to land-based tourism until 1987.",
-    whyVisit: ["Snorkel alongside manta rays in season", "Swim into the Sawa-i-Lau limestone caves", "Climb island ridges for views down the chain", "Hop between beaches and clear lagoons"],
+    whyVisit: ["Snorkel alongside manta rays in season", "Swim into the Sawa-i-Lau limestone caves", "Climb island ridges for views down the chain", "Explore beaches and clear lagoons by boat"],
     whyVisitPhotos: ["Manta rays, Naviti island, Yasawa, Fiji (1) - August 2016.jpg", "ext-dest-yasawa-islands-why1.jpg", "ext-dest-yasawa-islands-why3.jpg", "Nacula beach oarsman.JPG"],
     highlights: ["Manta rays", "Limestone caves", "Ridge views", "Island hopping"],
     goodToKnow: [
@@ -5945,7 +5945,7 @@ export const DESTINATIONS: Destination[] = [
     category: 'nature', icon: "🚣", rank: 4,
     tagline: "Fiji's adventure capital, for shark dives, river rafting and trips to Beqa",
     description: "Pacific Harbour is a resort town on Viti Levu's south coast, about an hour west of Suva. Inland, the Upper Navua Gorge narrows to barely 5 m between black volcanic walls over 40 m high. Offshore, a barrier reef about 30 km long protects Beqa Lagoon.",
-    whyVisit: ["Dive with sharks in Beqa Lagoon", "Raft through rainforest river gorges", "Boat out to Beqa's island villages"],
+    whyVisit: ["Dive with sharks in Beqa Lagoon", "Raft through rainforest river gorges", "Visit Beqa's island villages by boat"],
     whyVisitPhotos: ["ext-dest-coral-coast-why2.jpg", "Upper Navua Ramsar Site, Fiji.jpg", ""],
     highlights: ["Shark dives", "Gorge rafting", "Island villages"],
     goodToKnow: [
@@ -5961,7 +5961,7 @@ export const DESTINATIONS: Destination[] = [
     category: 'nature', icon: "🌞", rank: 4,
     tagline: "Drier skies, reef diving and old legends along Viti Levu's northern shore",
     description: "The Suncoast is the north coast of Viti Levu around Rakiraki, about halfway between Nadi and Suva on the Kings Road. The central highlands shelter it from much of the rain. Navatu Rock marks one of Fiji's oldest settlements, with pottery dated to 1000 BC.",
-    whyVisit: ["Dive soft coral in the Bligh Water", "Escape to quiet island beaches", "Discover legends of chiefs and spirits"],
+    whyVisit: ["Dive soft coral in the Bligh Water", "Relax on quiet island beaches", "Discover legends of chiefs and spirits"],
     whyVisitPhotos: ["ext-dest-suncoast-why1.jpg", "2004.03.02 03 McDonalds Nananu-i-Ra Fiji.jpg", "Navatu Rock.jpg"],
     highlights: ["Reef diving", "Island beaches", "Ancient legends"],
     goodToKnow: [
