@@ -80,6 +80,9 @@ const COMPACT_H   = Math.max(0, (H - BOTTOM_TAB_H) - COLLAPSED_Y);
 // needs to be so the tab bar (including its bottom underline) fits fully within the fixed
 // collapsed visible window instead of being cut off at its edge. See heroAnimStyle.
 const TAB_BAR_TUCK = 24;
+// The content's top gap above the first heading (st.content's top padding plus st.aboutFirstSection's margin), closed at
+// full screen on a sheet with only the About tab (see aboutPullHSV).
+const ABOUT_FULL_PULL = 16 + 8;
 // Peek — slid down further than collapsed, so only a thin strip of the hero image (with the
 // destination's name) sticks up above the tab bar. Entered automatically (not by user drag)
 // whenever the map itself is panned/zoomed, so the sheet gets out of the way while still
@@ -1062,20 +1065,28 @@ function DestinationSheet({
   const aboutOnly = TAB_ORDER.length < 2;
   const aboutRowHSV = useSharedValue(51);
   const aboutBarHSV = useSharedValue(51);
+  const aboutPullHSV = useSharedValue(0);
   useAnimatedReaction(
     () => aboutOnly
       ? Math.round(interpolate(slideAnim.value, [FULL_POS, FULL_POS + 60], [TAB_BAR_TUCK + 1, aboutRowHSV.value], Extrapolation.CLAMP))
       : -1,
-    (h, prev) => { if (h >= 0 && h !== prev) aboutBarHSV.value = h; },
+    (h, prev) => {
+      if (h < 0 || h === prev) return;
+      aboutBarHSV.value = h;
+      // The content's top gap (its padding plus the first section's margin) closes over the same stretch, so at full
+      // screen the first heading sits just below the hero rather than a whole gap lower.
+      const span = aboutRowHSV.value - (TAB_BAR_TUCK + 1);
+      aboutPullHSV.value = span <= 0 ? 0 : -ABOUT_FULL_PULL * (1 - (h - (TAB_BAR_TUCK + 1)) / span);
+    },
     [aboutOnly],
   );
+  const aboutPullStyle = useAnimatedStyle(() => ({ marginTop: aboutPullHSV.value }));
   const aboutBarStyle = useAnimatedStyle(() => ({ height: aboutBarHSV.value }));
-  // The label fades with the shrink: the bar's top TAB_BAR_TUCK sits over the hero, so at full screen the label would
-  // otherwise still show there.
-  const aboutInnerStyle = useAnimatedStyle(() => {
-    const span = aboutRowHSV.value - (TAB_BAR_TUCK + 1);
-    return { opacity: span <= 0 ? 1 : Math.min(1, Math.max(0, (aboutBarHSV.value - (TAB_BAR_TUCK + 1)) / span)) };
-  });
+  // The label fades over the sheet's whole way from half screen to full (opacity only, so no layout): gone at full
+  // screen, where the bar's top TAB_BAR_TUCK still sits over the hero.
+  const aboutInnerStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(slideAnim.value, [FULL_POS, COLLAPSED_Y], [0, 1], Extrapolation.CLAMP),
+  }));
 
   // Hero height animates CONTINUOUSLY with the drag — one single element that grows from
   // its collapsed-height crop up to its full height (fullHeroH), rather than a separate
@@ -1814,8 +1825,8 @@ function DestinationSheet({
             above — so a horizontal swipe on the header never risks being read as a tab
             switch. */}
         <GestureDetector gesture={tabSwipeGesture}>
-        <View
-          style={{ flexGrow: 1, backgroundColor: 'white', paddingBottom: insets.bottom + 55 }}
+        <Reanimated.View
+          style={[{ flexGrow: 1, backgroundColor: 'white', paddingBottom: insets.bottom + 55 }, aboutOnly && aboutPullStyle]}
         >
           {/* ── CONTENT ────────────────────────────────────────────────── */}
           <View style={st.content}>
@@ -1871,7 +1882,7 @@ function DestinationSheet({
             )}
 
           </View>
-        </View>
+        </Reanimated.View>
         </GestureDetector>{/* end tab-swipe gesture wrapper */}
         </SheetScrollView>
         </Reanimated.View>
