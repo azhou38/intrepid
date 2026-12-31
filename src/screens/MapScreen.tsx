@@ -639,14 +639,22 @@ const destTierStyle = (tier: string, on: boolean, snap = false) => {
   return st;
 };
 
-// The selected pin's halo in a tier: shown, hidden and faded exactly as that tier's pins are (destTierStyle).
+// The selected pin's halo in a tier: shown, hidden and faded exactly as that tier's pins are (destTierStyle), at
+// `strength` of the pins' opacity. In satellite view it is SATELLITE_HALO_STRENGTH: the imagery makes it stand out more.
+// A zoom expression can't be wrapped in a multiplication (Mapbox wants ['zoom'] at the top), so the scale goes into its
+// output stops instead.
+const SATELLITE_HALO_STRENGTH = 0.7;
+const scaleOpacity = (v: any, k: number): any =>
+  typeof v === 'number' ? v * k
+    : Array.isArray(v) && v[0] === 'interpolate' ? [...v.slice(0, 3), ...v.slice(3).map((x: any, i: number) => (i % 2 ? x * k : x))]
+    : v;
 const haloTierStyleCache = new Map<string, any>();
-const haloTierStyle = (tier: string, on: boolean) => {
-  const key = `${tier}|${on ? 1 : 0}`;
+const haloTierStyle = (tier: string, on: boolean, strength = 1) => {
+  const key = `${tier}|${on ? 1 : 0}|${strength}`;
   let st = haloTierStyleCache.get(key);
   if (!st) {
     const pin = destTierStyle(tier, on);
-    st = { ...SELECTED_HALO_STYLE, iconOpacity: pin.iconOpacity, iconOpacityTransition: pin.iconOpacityTransition };
+    st = { ...SELECTED_HALO_STYLE, iconOpacity: scaleOpacity(pin.iconOpacity, strength), iconOpacityTransition: pin.iconOpacityTransition };
     haloTierStyleCache.set(key, st);
   }
   return st;
@@ -4579,7 +4587,7 @@ const destItems = useMemo((): DestItem[] =>
                 id={`destSelectedHalo-${tier || 'ungated'}`}
                 aboveLayerID={i === 0 ? 'destStampCircles' : `destSelectedHalo-${all[i - 1] || 'ungated'}`}
                 filter={['all', ['==', ['get', 'tier'], tier], ['==', ['get', 'id'], haloDestId], ['!=', ['get', 'img'], '']] as any}
-                style={haloTierStyle(tier, destTierOn(tier))}
+                style={haloTierStyle(tier, destTierOn(tier), mapType === 'satellite' ? SATELLITE_HALO_STRENGTH : 1)}
               />
             )),
             ...destTierOrder().map((tier, i, all) => (
