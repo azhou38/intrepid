@@ -119,6 +119,7 @@ import CountrySheet, { COUNTRY_MOUNT_SLIDE_DELAY_MS } from '../components/Map/Co
 import ExploreSheet from '../components/Map/ExploreSheet';
 import { pumpTimeouts } from '../utils/pumpedTimeout';
 import { thumbCache, photoCache, fetchWikiThumbnail, prefetchWikiThumbnail, HEADER_PX } from '../utils/photoCache';
+import SelectedDestHalo from '../components/Map/SelectedDestHalo';
 import DestPinImages, { DEST_PIN_SIZE, destPinImageName, type DestPinImageSpec } from '../components/Map/DestPinImages';
 
 const VISITED_COLOR  = '#10B981';
@@ -4544,6 +4545,10 @@ const destItems = useMemo((): DestItem[] =>
               />
             ))}
           </MapboxGL.ShapeSource>
+        )}
+        {/* The selected destination's pin: a glow and a pulsing ring under it (SelectedDestHalo), below the lowest pin layer. */}
+        {nativeDestPins && selectedDest && (
+          <SelectedDestHalo dest={selectedDest} belowLayerID={`destPhotoSymbols-${destTierOrder()[0] || 'ungated'}`} />
         )}
 
         {/* All MarkerViews require the map style to be loaded before Mapbox can
