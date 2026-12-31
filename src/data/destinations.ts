@@ -5976,7 +5976,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "Samoa's main island of ocean swimming holes, waterfalls and reef-fringed beaches",
     description: "Upolu is home to the capital, Apia, and most of Samoa's people. Reefs fringe the island, while its hilly interior holds tropical forest and numerous waterfalls. Robert Louis Stevenson settled at Vailima, just south of Apia, and is buried on Mount Vaea above his house. Small islands such as Manono, which has no cars or roads, lie a short boat ride offshore.",
     whyVisit: ["Swim in To Sua Ocean Trench", "Snorkel off beaches and small islands", "Cool off in waterfalls and cave pools", "Visit Robert Louis Stevenson's home"],
-    whyVisitPhotos: ["", "", "", ""],
+    whyVisitPhotos: ["To Sua Ocean Trench.jpg", "Coral scene on Palolo Deep Apia Samoa.jpg", "Piula Cave Pool, Upolu island, Samoa.jpg", "The Samoan Home of Robert Louis Stevenson (30595201572).jpg"],
     highlights: ["Ocean swimming hole", "Reef snorkelling", "Waterfalls and pools", "Stevenson's Vailima"],
     goodToKnow: [
       { icon: "⛪", title: "Sunday is a rest day", detail: "Most shops and businesses close on Sundays, and visitors should not walk through villages that day." },
@@ -5993,7 +5993,7 @@ export const DESTINATIONS: Destination[] = [
     tagline: "Samoa's quieter big island of lava fields, blowholes and village life",
     description: "Savaiʻi is the larger and less developed of Samoa's two main islands, with villages linked by a sealed road around its coast. The shore shifts between black volcanic sand, white beaches and cliffs. Lava fields left by Mount Matavanu's eruptions of 1905 to 1911 can be visited, and the Pulemelei mound is the largest ancient structure in the Samoan Islands. Traditional village life remains strong here.",
     whyVisit: ["Walk across old lava fields", "Watch seawater burst from blowholes", "See Samoa's largest ancient mound"],
-    whyVisitPhotos: ["", "", ""],
+    whyVisitPhotos: ["ext-dest-savaii-why1.jpg", "Blowholes Savai'i 2009.jpg", ""],
     highlights: ["Volcanic lava fields", "Coastal blowholes", "Pulemelei mound"],
     goodToKnow: [
       { icon: "⛴️", title: "Plan around the ferry", detail: "The crossing from Mulifanua to Salelologa takes 1 hr 15 min, with up to five sailings a day from 06:00 to 16:00." },

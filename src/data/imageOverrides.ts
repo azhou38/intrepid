@@ -15,6 +15,9 @@
 // Keyed like the image manifest: a destination's name (its header), a spot's photo key (spotPhotoTitle: its `wiki` title,
 // else its name), `File:<Commons file>` for a why-visit photo. IMAGES.md ("Keeping the subject in the crop") says when.
 export const PHOTO_SUBJECT: Record<string, { x?: number; y?: number; zoom?: number }> = {
+  "Upolu": { x: 0.6, y: 0.52, zoom: 1.3 },
+  "Savaiʻi": { x: 0.4, y: 0.55, zoom: 1.3 },
+  "File:Blowholes Savai'i 2009.jpg": { x: 0.5, y: 0.62 },
   "Anmatjere Man": { x: 0.6, y: 0.35 },
   "Harry Butler (aviator)": { x: 0.6, y: 0.55 },
   "Aarhus Cathedral": { y: 0.35 },
@@ -926,6 +929,8 @@ export const PHOTO_SUBJECT: Record<string, { x?: number; y?: number; zoom?: numb
 };
 
 export const WIKI_IMAGE_OVERRIDES: Record<string, string> = {
+  "Upolu": "West on Lalomanu beach Taufua Beach Fales Samoa.jpg",
+  "Savaiʻi": "South east coast Savai'i island - Samoa 2009.jpg",
   // Downtown skyline in front of the snow-capped San Gabriel Mountains — the city, not the Hollywood sign.
   "Los Angeles": "LA Skyline Mountains2.jpg",
   "Rovaniemi": "Santa Claus Village (5306867729).jpg",
