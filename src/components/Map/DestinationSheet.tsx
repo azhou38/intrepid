@@ -468,9 +468,10 @@ function WhenToVisitCard({ destination, onOpenClimateDetail }: {
 
 // ── About panel (shared by visited "About" tab + non-visited view) ────────────
 function AboutPanel({
-  destination, onOpenClimateDetail, whyScrollRef,
+  destination, onOpenClimateDetail, whyScrollRef, noTabs,
 }: {
   destination: Destination;
+  noTabs?: boolean;
   onOpenClimateDetail?: () => void;
   whyScrollRef?: React.RefObject<ScrollView | null>;
 }) {
@@ -478,7 +479,7 @@ function AboutPanel({
   return (
     <View style={st.aboutStack}>
       {(hasWhy || !!destination.description) && (
-        <View style={[st.section, st.aboutFirstSection]}>
+        <View style={[st.section, !noTabs && st.aboutFirstSection]}>
           {/* Shown with or without the photo carousel: a destination with no "Why visit" photos still heads its description. */}
           <Text style={st.plainSectionHeader}>WHY VISIT {destination.name.toUpperCase()}?</Text>
           {/* Unbounded — bleeds to the panel's own edges rather than being clipped inside a box,
@@ -700,6 +701,8 @@ function DestinationSheet({
   // Derived indicator position for the tab bar underline — evenly spaced by tab count
   // Moved with a transform, not `left`: a layout change every frame of the slide re-laid-out the whole sheet.
   const tabBarWSV = useSharedValue(W);
+  // With About alone: how far the content is pulled up under the see-through part of the tab bar's space (see TAB BAR).
+  const [bareTabGap, setBareTabGap] = useState(54 - TAB_BAR_TUCK);
   // A destination not yet visited has a single tab (About): interpolate needs two points, so the underline just stays put.
   const tabIndicatorStyle = useAnimatedStyle(() => ({
     transform: [{ translateX: TAB_ORDER.length < 2 ? 0 : interpolate(
@@ -1758,15 +1761,30 @@ function DestinationSheet({
           {/* White behind the tab bar's rounded top corners once pinned under the bar. */}
           <Reanimated.View pointerEvents="none" style={[st.tabCornerFill, { top: COMPACT_BAR_H }, compactBarStyle]} />
           {/* ── TAB BAR — tabs shown only when there is more than one (visited: My Visit + About). With About alone the bar
-              keeps its full height as plain white, with the row laid out invisibly so the height matches exactly. */}
-          <View
-            style={[st.tabBar, { marginTop: 0 }, TAB_ORDER.length < 2 && st.tabBarBare]}
-            onLayout={e => { tabBarHAnim.value = e.nativeEvent.layout.height; tabBarWSV.value = e.nativeEvent.layout.width; }}
-          >
-            {TAB_ORDER.length > 1 ? renderTabBarRow() : (
-              <View pointerEvents="none" style={st.tabRowHidden}>{renderTabBarRow()}</View>
-            )}
-          </View>
+              keeps its full height (the row laid out invisibly, so the half-screen sheet crops the hero exactly as it does
+              with tabs), but only its rounded white top over the hero is drawn: the rest is see-through, and the content is
+              pulled up under it (bareTabGap), so the first heading sits just below the hero and shows at half screen. */}
+          {TAB_ORDER.length > 1 ? (
+            <View
+              style={[st.tabBar, { marginTop: 0 }]}
+              onLayout={e => { tabBarHAnim.value = e.nativeEvent.layout.height; tabBarWSV.value = e.nativeEvent.layout.width; }}
+            >
+              {renderTabBarRow()}
+            </View>
+          ) : (
+            <View
+              pointerEvents="none"
+              style={[st.tabBar, st.tabBarBare]}
+              onLayout={e => {
+                const h = e.nativeEvent.layout.height;
+                tabBarHAnim.value = h; tabBarWSV.value = e.nativeEvent.layout.width;
+                setBareTabGap(Math.max(0, h - TAB_BAR_TUCK));
+              }}
+            >
+              <View style={st.tabBarBareCap} />
+              <View style={st.tabRowHidden}>{renderTabBarRow()}</View>
+            </View>
+          )}
         </View>
 
         {/* Tab swipe handler wraps only the tab bar row + content below it — NOT the hero
@@ -1774,10 +1792,11 @@ function DestinationSheet({
             switch. */}
         <GestureDetector gesture={tabSwipeGesture}>
         <View
-          style={{ flexGrow: 1, backgroundColor: 'white', paddingBottom: insets.bottom + 55 }}
+          style={{ flexGrow: 1, backgroundColor: 'white', paddingBottom: insets.bottom + 55,
+                   marginTop: TAB_ORDER.length < 2 ? -bareTabGap : 0 }}
         >
           {/* ── CONTENT ────────────────────────────────────────────────── */}
-          <View style={st.content}>
+          <View style={[st.content, TAB_ORDER.length < 2 && st.contentNoTabs]}>
 
             {/* An outgoing copy (leaving) only ever rests at half-screen or peek, where these panels
                 sit below the visible part of the sheet — so it skips them, keeping the copy cheap to
@@ -1821,6 +1840,7 @@ function DestinationSheet({
                       destination={destination}
                       onOpenClimateDetail={() => setShowClimateDetail(true)}
                       whyScrollRef={whyScrollRef}
+                      noTabs={TAB_ORDER.length < 2}
                     />
                     <AIContentNote />
                   </Reanimated.View>
@@ -2033,9 +2053,11 @@ const st = StyleSheet.create({
     overflow: 'hidden',
   },
   // The tab bar with only About: no tabs, just the rounded white top over the hero's bottom edge.
-  // The tab bar with only About: same height, plain white — its bottom border is kept but white, so the height matches
-  // and no line shows.
-  tabBarBare: { borderBottomColor: 'white' },
+  // The tab bar with only About: same height, see-through (border kept for the height, but clear), with only its rounded
+  // white top drawn, one point taller than the tuck so it overlaps the content's top edge and no seam shows.
+  tabBarBare: { marginTop: 0, backgroundColor: 'transparent', borderBottomColor: 'transparent' },
+  tabBarBareCap: { position: 'absolute', top: 0, left: 0, right: 0, height: TAB_BAR_TUCK + 1, backgroundColor: 'white',
+                   borderTopLeftRadius: 24, borderTopRightRadius: 24 },
   tabRowHidden: { flex: 1, flexDirection: 'row', opacity: 0 },
   // Fixed copy of tabBar shown once scrolling passes the inline one — flat top (no
   // marginTop/radius carried over, since it's not tucked under the hero here) and a touch
@@ -2063,6 +2085,8 @@ const st = StyleSheet.create({
 
   // Content area
   content:        { backgroundColor:'white', padding:16, gap:16 },
+  // With About alone, the first heading sits just below the hero (see TAB BAR).
+  contentNoTabs:  { paddingTop: 0 },
 
   // Tab slide track
   slideTrack: { overflow:'hidden', marginHorizontal:-16, width:W },
