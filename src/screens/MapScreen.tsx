@@ -731,8 +731,8 @@ const MAP_TYPES: { key: MapStyleKey; label: string }[] = [
 // The native destination pin: its photo image (DestPinImages) centred on the coordinate, the name hanging below it.
 // Pins never overlap one another (lower symbolSortKey wins); a name that would collide is dropped while its pin stays
 // (textOptional), and returns once there is room. Mapbox fades both in and out as placements change.
-// The selected destination's pin gets a halo behind it: a white glow edged by a soft dark shadow, or for a visited
-// destination a glow in the visited ring's green (the pin feature's `vis`). It is a symbol in the pins' own source rather than a circle layer: Mapbox re-tiles a source as the
+// The selected destination's pin gets a halo behind it: a white glow, or for a visited destination a glow in the
+// visited ring's green (the pin feature's `vis`), both fading out from the pin's edge. It is a symbol in the pins' own source rather than a circle layer: Mapbox re-tiles a source as the
 // camera zooms, and a circle vanished for a frame or two while the new tiles came in, so the halo flickered on every
 // zoom-out; symbols are carried across tiles like the pins themselves. The images (assets/map/selected-halo*.png) are
 // drawn at 3x, 37.5 pt in radius (17 pt beyond the pin), with their strength baked in.
