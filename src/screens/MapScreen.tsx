@@ -114,7 +114,7 @@ import CircleFlag from '../components/CircleFlag';
 import PinPhoto from '../components/Map/PinPhoto';
 import { VisitToastHost } from '../components/Map/VisitToast';
 import { photoSubject } from '../utils/subjectCrop';
-import { computeSearchResults, computeSuggestions, SearchResultRows, toRecentSearch, type SearchResult } from '../components/Map/SearchResults';
+import { computeSearchResults, SEARCH_PLACEHOLDER, computeSuggestions, SearchResultRows, toRecentSearch, type SearchResult } from '../components/Map/SearchResults';
 import CountrySheet, { COUNTRY_MOUNT_SLIDE_DELAY_MS } from '../components/Map/CountrySheet';
 import ExploreSheet from '../components/Map/ExploreSheet';
 import { pumpTimeouts } from '../utils/pumpedTimeout';
@@ -4723,7 +4723,7 @@ const destItems = useMemo((): DestItem[] =>
             <TextInput
               ref={searchInputRef}
               style={styles.searchInput}
-              placeholder="Search countries and destinations"
+              placeholder={SEARCH_PLACEHOLDER}
               placeholderTextColor="#9CA3AF"
               value={searchQuery}
               onChangeText={setSearchQuery}

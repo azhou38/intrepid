@@ -14,7 +14,7 @@ import { thumbCache, fetchWikiThumbnail } from '../../utils/photoCache';
 // a generic prompt. Static data, so computed once.
 const COUNTRY_COUNT = new Set(DESTINATIONS.map(d => d.countryCode)).size;
 export const SEARCH_PLACEHOLDER =
-  `Search ${COUNTRY_COUNT} countries, ${DESTINATIONS.length} destinations`;
+  `Search ${COUNTRY_COUNT} countries and ${DESTINATIONS.length} destinations`;
 
 export type SearchResult =
   | { type: 'country';     country: string; countryCode: string }
