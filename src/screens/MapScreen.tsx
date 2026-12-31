@@ -1147,7 +1147,8 @@ export default function MapScreen({ onMapReady }: { onMapReady?: () => void } = 
   const [mapReady, setMapReady] = useState(false);
   const [mapState,       setMapState      ] = useState<MapState>('world');
   const [selectedDest, setSelectedDest] = useState<Destination | null>(null);
-  // A destination whose halo the X has already taken away while its close is still running (handleCloseToMap). Cleared
+  // A destination whose halo the X or the back pill has already taken away while its close is still running
+  // (handleCloseToMap, handleUpNav). Cleared
   // once nothing is selected, so opening it again brings the halo back.
   const [haloOffFor, setHaloOffFor] = useState<string | null>(null);
   useEffect(() => { if (!selectedDest && haloOffFor) setHaloOffFor(null); }, [selectedDest, haloOffFor]);
@@ -3396,7 +3397,8 @@ const destItems = useMemo((): DestItem[] =>
     if (sheetExitingRef.current) return;
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     // Going out a level: the sheet slides all the way off, then the parent's rises.
-    if (selectedDest) { startCountryBackZoom(); closeWithSheetExit(() => handleCloseDestinationSheetToCountry(), true); }
+    // The selected pin's halo goes at the tap, as with X (handleCloseToMap).
+    if (selectedDest) { setHaloOffFor(selectedDest.id); startCountryBackZoom(); closeWithSheetExit(() => handleCloseDestinationSheetToCountry(), true); }
   }, [selectedDest, handleCloseDestinationSheetToCountry, closeWithSheetExit, startCountryBackZoom]);
   // The X pill: close to the map (the sheet slides off first, then the camera steps back; see the *View closes).
   // The zoom an X close will fly out to (the same rules as the close handlers), or null where the camera stays put.
