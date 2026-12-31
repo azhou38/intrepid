@@ -731,16 +731,18 @@ const MAP_TYPES: { key: MapStyleKey; label: string }[] = [
 // The native destination pin: its photo image (DestPinImages) centred on the coordinate, the name hanging below it.
 // Pins never overlap one another (lower symbolSortKey wins); a name that would collide is dropped while its pin stays
 // (textOptional), and returns once there is room. Mapbox fades both in and out as placements change.
-// The selected destination's pin gets a soft amber halo behind it (amber, not the visited green, so it reads differently
-// from a visited pin). It is a symbol in the pins' own source rather than a circle layer: Mapbox re-tiles a source as the
+// The selected destination's pin gets a halo behind it: a white glow edged by a soft dark shadow, or for a visited
+// destination a glow in the visited ring's green (the pin feature's `vis`). It is a symbol in the pins' own source rather than a circle layer: Mapbox re-tiles a source as the
 // camera zooms, and a circle vanished for a frame or two while the new tiles came in, so the halo flickered on every
-// zoom-out; symbols are carried across tiles like the pins themselves. The image (assets/map/selected-halo.png) is a
-// #F59E0B disc drawn at 3x, 37.5 pt in radius, solid to 35% of the radius and fading out smoothly to the edge.
-const SELECTED_HALO_IMAGES = { selectedDestHalo: require('../../assets/map/selected-halo.png') };
+// zoom-out; symbols are carried across tiles like the pins themselves. The images (assets/map/selected-halo*.png) are
+// drawn at 3x, 37.5 pt in radius (17 pt beyond the pin), with their strength baked in.
+const SELECTED_HALO_IMAGES = {
+  selectedDestHalo: require('../../assets/map/selected-halo.png'),
+  selectedDestHaloVisited: require('../../assets/map/selected-halo-visited.png'),
+};
 const SELECTED_HALO_STYLE: any = {
-  iconImage: 'selectedDestHalo',
+  iconImage: ['case', ['==', ['get', 'vis'], 1], 'selectedDestHaloVisited', 'selectedDestHalo'],
   iconSize: 1 / 3,
-  iconOpacity: 0.52,
   iconAllowOverlap: true,
   iconIgnorePlacement: true,
   iconPitchAlignment: 'viewport',
@@ -4121,7 +4123,7 @@ const destItems = useMemo((): DestItem[] =>
       const coordinates = [dest.coordinates.longitude, dest.coordinates.latitude];
       features.push({
         type: 'Feature', id: dest.id, geometry: { type: 'Point', coordinates },
-        properties: { id: dest.id, img, label: '', sort: destSortKey(dest.id), tier: planTier(destPhotoPlan.fadeTier.get(dest.id) ?? '') },
+        properties: { id: dest.id, img, vis: visited ? 1 : 0, label: '', sort: destSortKey(dest.id), tier: planTier(destPhotoPlan.fadeTier.get(dest.id) ?? '') },
       });
       const nameTier = destPhotoPlan.nameTier.get(dest.id);
       if (nameTier !== undefined) features.push({
@@ -4545,7 +4547,7 @@ const destItems = useMemo((): DestItem[] =>
               pressDest(id);
             }}
           >
-            {/* The selected destination's pin: a soft amber halo under it (SELECTED_HALO_STYLE), below every pin layer. One
+            {/* The selected destination's pin: a halo under it (SELECTED_HALO_STYLE), below every pin layer. One
                 array with the tier layers, as ShapeSource takes. */}
             {[
             <MapboxGL.SymbolLayer
