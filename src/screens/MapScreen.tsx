@@ -980,6 +980,7 @@ const COUNTRY_BACK_SLIDE_MS = 400;
 const COUNTRY_BACK_ZOOM_MS = 700;    // "← Country": the zoom-out, from the tap (startCountryBackZoom)   // "← Country": the country sheet's slide-in, a little slower than the usual 280 ms
 const CAMERA_AFTER_PINS_MIN_MS = 80;    // see runCameraAfterPins: an idle sooner than this predates the new pin data
 const CAMERA_AFTER_PINS_MAX_MS = 400;
+const COUNTRY_ZOOM_ESTIMATE_MARGIN = 0.45;   // see countryTargetZoom
 const ZOOM_IN_TIER_MAX_MS = 2500;   // zoomInTierRef's safety net, if no idle ends it
 const ZOOM_IN_TIER_MIN_MS = 300;    // an idle sooner than this after the tap comes before its flight   // its safety net: the camera goes anyway
 // Returns the SAME Set/array instance as last time whenever its contents haven't changed. The
@@ -2765,7 +2766,8 @@ const destItems = useMemo((): DestItem[] =>
   // estimate from the country's bounds (the same 90% fit, in mercator). Only a look-ahead target for the pin planning while
   // the camera flies there (see planZoomTargetRef), so an estimate is enough: a target the camera never quite reaches is
   // cleared by the map idle when it lands.
-  const countryTargetZoom = useCallback((cluster: CountryCluster): number | null => {
+  // `side` says which way a miss is safe: a zoom-in's look-ahead must not overshoot (see the margin below).
+  const countryTargetZoom = useCallback((cluster: CountryCluster, side: 'nearest' | 'under' = 'nearest'): number | null => {
     const mapViewH = mapViewHRef.current || (H - BOTTOM_TAB_H);
     const cached = countryCamCacheRef.current[`${cluster.countryCode}:topHalf`];
     if (cached && cached.mapH === mapViewH) return cached.zoom;
@@ -2792,7 +2794,11 @@ const destItems = useMemo((): DestItem[] =>
     // whole top half, the estimate overshot by ~0.25 zoom, so pins gated in between came on at the tap and went off at idle.
     const winH = Math.max(40, H / 2 - (insets.top + 8));
     const zLat = Math.log2((winH * 0.9 * 2 * Math.PI) / (512 * latSpan));
-    return Math.min(zLng, zLat);
+    // The fit itself measures on Mapbox's globe, which this flat estimate overshoots (Australia: 2.61 against a real 2.36).
+    // For a zoom-in's look-ahead an overshoot is what hurts: pins gated between the two would come on at the tap and go
+    // off again when the camera lands. Short of it is harmless (those pins come on mid-flight, as the camera passes
+    // them), so 'under' pulls the estimate back by a margin wider than the globe's error.
+    return Math.min(zLng, zLat) - (side === 'under' ? COUNTRY_ZOOM_ESTIMATE_MARGIN : 0);
   }, [insets.top]);
 
   // Destination equivalent of fitCountryDefaultView, and much simpler for two reasons: a
@@ -3384,7 +3390,7 @@ const destItems = useMemo((): DestItem[] =>
     // once, the flight's own tile loading kept the highlight waiting until the camera had landed. A short wait at most
     // (runCameraAfterPins: the map's next idle, or CAMERA_AFTER_PINS_MAX_MS).
     if (!opts?.cameraStarted) {
-      const target = openPeeked ? null : countryTargetZoom(cluster);
+      const target = openPeeked ? null : countryTargetZoom(cluster, 'under');
       if (target !== null) beginZoomInTier(cluster.countryCode, target); else endZoomInTier();
       runCameraAfterPins(() => fitCountryDefaultView(cluster, cameraMode, openPeeked ? 'full' : 'topHalf'));
     }
