@@ -2771,13 +2771,29 @@ const destItems = useMemo((): DestItem[] =>
     if (cached && cached.mapH === mapViewH) return cached.zoom;
     const b = getCountryBounds(cluster.countryCode);
     if (!b) return null;
-    const lngSpan = Math.max(1e-6, b.ne.longitude - b.sw.longitude);
     const mercY = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
-    const latSpan = Math.max(1e-6, mercY(b.ne.latitude) - mercY(b.sw.latitude));
+    let lngSpan = b.ne.longitude - b.sw.longitude;
+    let latSpan = mercY(b.ne.latitude) - mercY(b.sw.latitude);
+    // The fit frames the country's outline when it has one (fitWindow's `points`), often well inside its box (Tonga, Fiji).
+    const outline = getCountryOutline(cluster.countryCode);
+    if (outline && outline.length > 1) {
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      for (const [lng, lat] of outline) {
+        x0 = Math.min(x0, lng); x1 = Math.max(x1, lng);
+        const y = mercY(lat); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      }
+      if (x1 - x0 <= lngSpan) lngSpan = x1 - x0;   // a wider span means the outline wraps the antimeridian: keep the box
+      if (y1 - y0 <= latSpan) latSpan = y1 - y0;
+    }
+    lngSpan = Math.max(1e-6, lngSpan);
+    latSpan = Math.max(1e-6, latSpan);
     const zLng = Math.log2((SCREEN_W_GLOBAL * 0.9 * 360) / (512 * lngSpan));
-    const zLat = Math.log2(((H / 2) * 0.9 * 2 * Math.PI) / (512 * latSpan));
+    // The same window fitCountryDefaultView frames 'topHalf' in: below the status bar down to the sheet's top. Sized as the
+    // whole top half, the estimate overshot by ~0.25 zoom, so pins gated in between came on at the tap and went off at idle.
+    const winH = Math.max(40, H / 2 - (insets.top + 8));
+    const zLat = Math.log2((winH * 0.9 * 2 * Math.PI) / (512 * latSpan));
     return Math.min(zLng, zLat);
-  }, []);
+  }, [insets.top]);
 
   // Destination equivalent of fitCountryDefaultView, and much simpler for two reasons: a
   // destination is a POINT rather than a bounding box, so there's nothing to size — the zoom
