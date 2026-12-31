@@ -33,7 +33,7 @@ import { Gesture, GestureDetector, ScrollView } from 'react-native-gesture-handl
 // drag down from full-screen saw a stale offset, held the sheet still, then jumped it to the finger once JS caught up.
 const SheetScrollView = Reanimated.createAnimatedComponent(ScrollView);
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { X, Check, Calendar, Camera, Pencil, Plus, ChevronRight, ChevronDown } from 'lucide-react-native';
+import { X, Check, Calendar, Camera, Pencil, Plus, ChevronRight, ChevronDown, ChevronUp } from 'lucide-react-native';
 import { useStore, useVisitIndex } from '../../store';
 import { destinationTripsOf, removeDestinationMessage } from '../../utils/visitStatus';
 import { showVisitToast } from './VisitToast';
@@ -468,10 +468,9 @@ function WhenToVisitCard({ destination, onOpenClimateDetail }: {
 
 // ── About panel (shared by visited "About" tab + non-visited view) ────────────
 function AboutPanel({
-  destination, onOpenClimateDetail, whyScrollRef, noTabs,
+  destination, onOpenClimateDetail, whyScrollRef,
 }: {
   destination: Destination;
-  noTabs?: boolean;
   onOpenClimateDetail?: () => void;
   whyScrollRef?: React.RefObject<ScrollView | null>;
 }) {
@@ -479,7 +478,7 @@ function AboutPanel({
   return (
     <View style={st.aboutStack}>
       {(hasWhy || !!destination.description) && (
-        <View style={[st.section, !noTabs && st.aboutFirstSection]}>
+        <View style={[st.section, st.aboutFirstSection]}>
           {/* Shown with or without the photo carousel: a destination with no "Why visit" photos still heads its description. */}
           <Text style={st.plainSectionHeader}>WHY VISIT {destination.name.toUpperCase()}?</Text>
           {/* Unbounded — bleeds to the panel's own edges rather than being clipped inside a box,
@@ -1759,8 +1758,8 @@ function DestinationSheet({
           {/* White behind the tab bar's rounded top corners once pinned under the bar. */}
           <Reanimated.View pointerEvents="none" style={[st.tabCornerFill, { top: COMPACT_BAR_H }, compactBarStyle]} />
           {/* ── TAB BAR — shown only when there is more than one tab (visited: My Visit + About). With About alone, just
-              its white rounded top stays, tucked over the hero's bottom edge, so the half-screen sheet shows the hero with
-              a thin white strip at its foot. */}
+              the bar keeps its full height and shows "About <name>" with a chevron: up while the sheet can still be pulled up,
+              down once it is full screen, so the half-screen sheet invites a swipe. */}
           {TAB_ORDER.length > 1 ? (
             <View
               style={[st.tabBar, { marginTop: 0 }]}
@@ -1771,9 +1770,16 @@ function DestinationSheet({
           ) : (
             <View
               pointerEvents="none"
-              style={[st.tabBar, st.tabBarBare]}
+              style={[st.tabBar, { marginTop: 0 }]}
               onLayout={e => { tabBarHAnim.value = e.nativeEvent.layout.height; tabBarWSV.value = e.nativeEvent.layout.width; }}
-            />
+            >
+              <View style={st.aboutLabelRow}>
+                <Text style={st.aboutLabelTxt} numberOfLines={1}>About {destination.name}</Text>
+                {snapStateReact === 'full'
+                  ? <ChevronDown size={17} color="#6B7280" strokeWidth={2.4} />
+                  : <ChevronUp size={17} color="#6B7280" strokeWidth={2.4} />}
+              </View>
+            </View>
           )}
         </View>
 
@@ -1785,7 +1791,7 @@ function DestinationSheet({
           style={{ flexGrow: 1, backgroundColor: 'white', paddingBottom: insets.bottom + 55 }}
         >
           {/* ── CONTENT ────────────────────────────────────────────────── */}
-          <View style={[st.content, TAB_ORDER.length < 2 && st.contentNoTabs]}>
+          <View style={st.content}>
 
             {/* An outgoing copy (leaving) only ever rests at half-screen or peek, where these panels
                 sit below the visible part of the sheet — so it skips them, keeping the copy cheap to
@@ -1829,7 +1835,6 @@ function DestinationSheet({
                       destination={destination}
                       onOpenClimateDetail={() => setShowClimateDetail(true)}
                       whyScrollRef={whyScrollRef}
-                      noTabs={TAB_ORDER.length < 2}
                     />
                     <AIContentNote />
                   </Reanimated.View>
@@ -2041,10 +2046,10 @@ const st = StyleSheet.create({
     zIndex: 1,
     overflow: 'hidden',
   },
-  // The tab bar with only About: no tabs, just the rounded white top over the hero's bottom edge. One point taller than
-  // the tuck, and pulled back by one, so it overlaps the content below: without the tab bar's border on that seam, a
-  // hairline of the hero photo showed through it while the sheet moved.
-  tabBarBare: { marginTop: 0, height: TAB_BAR_TUCK + 1, marginBottom: -1, borderBottomWidth: 0 },
+  // The tab bar with only About: "About <name>" and a chevron, centred, as tall as a tab (tabBtn's padding, tabBtnTxt's size).
+  aboutLabelRow: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
+                   paddingVertical: 15, paddingHorizontal: 24 },
+  aboutLabelTxt: { fontSize: 15, fontWeight: '600', color: '#111827', flexShrink: 1 },
   // Fixed copy of tabBar shown once scrolling passes the inline one — flat top (no
   // marginTop/radius carried over, since it's not tucked under the hero here) and a touch
   // of shadow so it visually separates from the content sliding underneath it.
@@ -2071,8 +2076,6 @@ const st = StyleSheet.create({
 
   // Content area
   content:        { backgroundColor:'white', padding:16, gap:16 },
-  // With About alone, the first heading sits just below the hero (see TAB BAR).
-  contentNoTabs:  { paddingTop: 0 },
 
   // Tab slide track
   slideTrack: { overflow:'hidden', marginHorizontal:-16, width:W },
