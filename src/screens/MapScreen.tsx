@@ -1147,6 +1147,11 @@ export default function MapScreen({ onMapReady }: { onMapReady?: () => void } = 
   const [mapReady, setMapReady] = useState(false);
   const [mapState,       setMapState      ] = useState<MapState>('world');
   const [selectedDest, setSelectedDest] = useState<Destination | null>(null);
+  // A destination whose halo the X has already taken away while its close is still running (handleCloseToMap). Cleared
+  // once nothing is selected, so opening it again brings the halo back.
+  const [haloOffFor, setHaloOffFor] = useState<string | null>(null);
+  useEffect(() => { if (!selectedDest && haloOffFor) setHaloOffFor(null); }, [selectedDest, haloOffFor]);
+  const haloDestId = selectedDest && selectedDest.id !== haloOffFor ? selectedDest.id : '';
   // Exact distance from the screen bottom to the top of the destination compact card,
   // reported live by DestinationSheet once it measures itself — lets the back-nav pill
   // reproduce the same real gap above it, rather than guessing a fixed offset that drifts
@@ -3435,6 +3440,8 @@ const destItems = useMemo((): DestItem[] =>
     if (sheetExitingRef.current) return;
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     fadeCrumbForClose();
+    // The selected pin's halo goes at the tap, not when the zoom-out lands and the selection clears.
+    if (selectedDest) setHaloOffFor(selectedDest.id);
     const close = selectedDest ? handleCloseDestinationToCountryView
       : handleCloseCountry;
     // Where every X close lands: nothing selected. The pins plan for that from the tap (navTargetRef, at the target zoom
@@ -4569,7 +4576,7 @@ const destItems = useMemo((): DestItem[] =>
                 key={`halo-${tier || 'ungated'}`}
                 id={`destSelectedHalo-${tier || 'ungated'}`}
                 aboveLayerID={i === 0 ? 'destStampCircles' : `destSelectedHalo-${all[i - 1] || 'ungated'}`}
-                filter={['all', ['==', ['get', 'tier'], tier], ['==', ['get', 'id'], selectedDest?.id ?? ''], ['!=', ['get', 'img'], '']] as any}
+                filter={['all', ['==', ['get', 'tier'], tier], ['==', ['get', 'id'], haloDestId], ['!=', ['get', 'img'], '']] as any}
                 style={haloTierStyle(tier, destTierOn(tier))}
               />
             )),
