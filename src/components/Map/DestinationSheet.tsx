@@ -81,7 +81,7 @@ const COMPACT_H   = Math.max(0, (H - BOTTOM_TAB_H) - COLLAPSED_Y);
 // collapsed visible window instead of being cut off at its edge. See heroAnimStyle.
 const TAB_BAR_TUCK = 24;
 // The content's top gap above the first heading (st.content's top padding plus st.aboutFirstSection's margin), closed at
-// full screen on a sheet with only the About tab (see aboutPullHSV).
+// full screen on a sheet with only the About tab (see aboutPullStyle).
 const ABOUT_FULL_PULL = 16 + 8;
 // Peek — slid down further than collapsed, so only a thin strip of the hero image (with the
 // destination's name) sticks up above the tab bar. Entered automatically (not by user drag)
@@ -1057,36 +1057,22 @@ function DestinationSheet({
   // pre-layout guess so the very first collapsed frame isn't off before onLayout fires.
   const tabBarHAnim = useSharedValue(54);
 
-  // The "About <name>" bar a destination with only the About tab shows (see TAB BAR): its natural height, and the height
-  // it is drawn at, which shrinks to the bare rounded top (TAB_BAR_TUCK, plus the point that overlaps the content's seam)
-  // over the sheet's last 60 pt into full screen, so the label is gone at full screen and the content moves up into its
-  // place. Set from a reaction that only fires when the height actually changes, so dragging anywhere else in the sheet's
-  // travel never re-lays-out the screen.
+  // The "About <name>" bar a destination with only the About tab shows (see TAB BAR). Nothing about it changes size: the
+  // bar keeps its natural height, and the sheet's position (slideAnim) drives only opacity and a transform, so dragging
+  // never re-lays-out the screen and the content never jumps against the hero. Going up from half screen, the label (and
+  // the white behind it) fades out over the first half of the way, then the content slides up under where it was over
+  // the second half, by the label's height below the rounded top plus the content's own top gap, so at full screen the
+  // first heading sits just below the hero.
   const aboutOnly = TAB_ORDER.length < 2;
   const aboutRowHSV = useSharedValue(51);
-  const aboutBarHSV = useSharedValue(51);
-  const aboutPullHSV = useSharedValue(0);
-  useAnimatedReaction(
-    () => aboutOnly
-      ? Math.round(interpolate(slideAnim.value, [FULL_POS, FULL_POS + 60], [TAB_BAR_TUCK + 1, aboutRowHSV.value], Extrapolation.CLAMP))
-      : -1,
-    (h, prev) => {
-      if (h < 0 || h === prev) return;
-      aboutBarHSV.value = h;
-      // The content's top gap (its padding plus the first section's margin) closes over the same stretch, so at full
-      // screen the first heading sits just below the hero rather than a whole gap lower.
-      const span = aboutRowHSV.value - (TAB_BAR_TUCK + 1);
-      aboutPullHSV.value = span <= 0 ? 0 : -ABOUT_FULL_PULL * (1 - (h - (TAB_BAR_TUCK + 1)) / span);
-    },
-    [aboutOnly],
-  );
-  const aboutPullStyle = useAnimatedStyle(() => ({ marginTop: aboutPullHSV.value }));
-  const aboutBarStyle = useAnimatedStyle(() => ({ height: aboutBarHSV.value }));
-  // The label fades over the sheet's whole way from half screen to full (opacity only, so no layout): gone at full
-  // screen, where the bar's top TAB_BAR_TUCK still sits over the hero.
+  const aboutMidY = FULL_POS + (COLLAPSED_Y - FULL_POS) / 2;
   const aboutInnerStyle = useAnimatedStyle(() => ({
-    opacity: interpolate(slideAnim.value, [FULL_POS, COLLAPSED_Y], [0, 1], Extrapolation.CLAMP),
+    opacity: interpolate(slideAnim.value, [aboutMidY, COLLAPSED_Y], [0, 1], Extrapolation.CLAMP),
   }));
+  const aboutPullStyle = useAnimatedStyle(() => {
+    const pull = Math.max(0, aboutRowHSV.value - (TAB_BAR_TUCK + 1)) + ABOUT_FULL_PULL;
+    return { transform: [{ translateY: interpolate(slideAnim.value, [FULL_POS, aboutMidY], [-pull, 0], Extrapolation.CLAMP) }] };
+  });
 
   // Hero height animates CONTINUOUSLY with the drag — one single element that grows from
   // its collapsed-height crop up to its full height (fullHeroH), rather than a separate
@@ -1151,6 +1137,14 @@ function DestinationSheet({
   // The bar's white reaches down to the tab bar's top edge the whole time it is fading in, so no photo shows between them:
   // a backing COMPACT_FADE_PT taller than the bar, slid up by a transform (not a height, which lags a fast scroll) so its
   // bottom edge stays on the tab bar until the bar pins.
+  // With only the About tab there is no tab bar to draw a line under the title bar once the content scrolls beneath it,
+  // so the About bar's rounded top draws one at its foot, faded in as the header pins (at full screen only).
+  const aboutPinLineStyle = useAnimatedStyle(() => {
+    const at = fullHeroH - TAB_BAR_TUCK - COMPACT_BAR_H;
+    const on = interpolate(scrollYSV.value, [at - 12, at], [0, 1], Extrapolation.CLAMP);
+    const full = interpolate(slideAnim.value, [FULL_POS, FULL_POS + 40], [1, 0], Extrapolation.CLAMP);
+    return { opacity: on * full };
+  });
   const compactBarBackingStyle = useAnimatedStyle(() => {
     const at = fullHeroH - TAB_BAR_TUCK - COMPACT_BAR_H;
     const gap = Math.min(COMPACT_FADE_PT, Math.max(0, at - scrollYSV.value));
@@ -1792,8 +1786,8 @@ function DestinationSheet({
           {/* White behind the tab bar's rounded top corners once pinned under the bar. */}
           <Reanimated.View pointerEvents="none" style={[st.tabCornerFill, { top: COMPACT_BAR_H }, compactBarStyle]} />
           {/* ── TAB BAR — shown only when there is more than one tab (visited: My Visit + About). With About alone, just
-              the bar shows "About <name>" with an up chevron, inviting a swipe up from half screen, and shrinks away to just its
-              rounded white top as the sheet reaches full screen (aboutBarHSV). */}
+              the bar shows "About <name>" with an up chevron, inviting a swipe up from half screen, and fades away to just its
+              rounded white top as the sheet goes up to full screen (aboutInnerStyle, aboutPullStyle). */}
           {TAB_ORDER.length > 1 ? (
             <View
               style={[st.tabBar, { marginTop: 0 }]}
@@ -1802,8 +1796,9 @@ function DestinationSheet({
               {renderTabBarRow()}
             </View>
           ) : (
-            <Reanimated.View pointerEvents="none" style={[st.tabBar, st.aboutBar, aboutBarStyle]}>
-              {/* Measured at its natural height (the bar's own height is animated, see aboutBarHSV). */}
+            <View pointerEvents="none" style={st.aboutBar}>
+              {/* The rounded white top over the hero's bottom edge stays; everything else fades (aboutInnerStyle). */}
+              <View style={st.aboutBarCap} />
               <Reanimated.View
                 style={[st.aboutBarInner, aboutInnerStyle]}
                 onLayout={e => {
@@ -1817,7 +1812,9 @@ function DestinationSheet({
                 </View>
                 <View style={st.aboutBarLine} />
               </Reanimated.View>
-            </Reanimated.View>
+              {/* The line under the title bar once the content has scrolled up beneath it (aboutPinLineStyle). */}
+              <Reanimated.View style={[st.aboutPinLine, aboutPinLineStyle]} />
+            </View>
           )}
         </View>
 
@@ -2087,11 +2084,16 @@ const st = StyleSheet.create({
   // The tab bar with only About: "About <name>" and a chevron, centred, as tall as a tab (tabBtn's padding, tabBtnTxt's size).
   // Its own line, not the bar's border, so it goes with the label when the bar shrinks. The bar overlaps the content by
   // one point so no hairline of the hero shows through the seam at full screen.
-  aboutBar:      { marginTop: 0, marginBottom: -1, borderBottomWidth: 0 },
+  aboutBar:      { zIndex: 1 },
+  // One point taller than the tuck, so it overlaps the content's top edge and no hairline of the hero shows on the seam.
+  aboutBarCap:   { position: 'absolute', top: 0, left: 0, right: 0, height: TAB_BAR_TUCK + 1, backgroundColor: 'white',
+                   borderTopLeftRadius: 24, borderTopRightRadius: 24 },
   aboutBarLine:  { height: 1, backgroundColor: '#D1D5DB' },
+  aboutPinLine:  { position: 'absolute', top: TAB_BAR_TUCK, left: 0, right: 0, height: StyleSheet.hairlineWidth * 2,
+                   backgroundColor: '#D1D5DB' },
   // The bar lays its children out in a row (tabBar): full width, at its own natural height rather than stretched to the
   // bar's animated one, so it stays centred and is measured at its real height.
-  aboutBarInner: { width: '100%', alignSelf: 'flex-start' },
+  aboutBarInner: { backgroundColor: 'white', borderTopLeftRadius: 24, borderTopRightRadius: 24, overflow: 'hidden' },
   aboutLabelRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
                    paddingVertical: 15, paddingHorizontal: 24 },
   aboutLabelTxt: { fontSize: 15, fontWeight: '600', color: '#6B7280', flexShrink: 1 },
