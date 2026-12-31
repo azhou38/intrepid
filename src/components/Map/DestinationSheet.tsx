@@ -468,9 +468,10 @@ function WhenToVisitCard({ destination, onOpenClimateDetail }: {
 
 // ── About panel (shared by visited "About" tab + non-visited view) ────────────
 function AboutPanel({
-  destination, onOpenClimateDetail, whyScrollRef,
+  destination, onOpenClimateDetail, whyScrollRef, noTabs,
 }: {
   destination: Destination;
+  noTabs?: boolean;
   onOpenClimateDetail?: () => void;
   whyScrollRef?: React.RefObject<ScrollView | null>;
 }) {
@@ -478,7 +479,7 @@ function AboutPanel({
   return (
     <View style={st.aboutStack}>
       {(hasWhy || !!destination.description) && (
-        <View style={[st.section, st.aboutFirstSection]}>
+        <View style={[st.section, !noTabs && st.aboutFirstSection]}>
           {hasWhy && (
             <Text style={st.plainSectionHeader}>WHY VISIT {destination.name.toUpperCase()}?</Text>
           )}
@@ -1776,7 +1777,7 @@ function DestinationSheet({
           style={{ flexGrow: 1, backgroundColor: 'white', paddingBottom: insets.bottom + 55 }}
         >
           {/* ── CONTENT ────────────────────────────────────────────────── */}
-          <View style={st.content}>
+          <View style={[st.content, TAB_ORDER.length < 2 && st.contentNoTabs]}>
 
             {/* An outgoing copy (leaving) only ever rests at half-screen or peek, where these panels
                 sit below the visible part of the sheet — so it skips them, keeping the copy cheap to
@@ -1820,6 +1821,7 @@ function DestinationSheet({
                       destination={destination}
                       onOpenClimateDetail={() => setShowClimateDetail(true)}
                       whyScrollRef={whyScrollRef}
+                      noTabs={TAB_ORDER.length < 2}
                     />
                     <AIContentNote />
                   </Reanimated.View>
@@ -2032,7 +2034,9 @@ const st = StyleSheet.create({
     overflow: 'hidden',
   },
   // The tab bar with only About: no tabs, just the rounded white top over the hero's bottom edge.
-  tabBarBare: { height: TAB_BAR_TUCK, borderBottomWidth: 0 },
+  // One point taller than the tuck, and pulled back by one, so it overlaps the content below: without the tab bar's
+  // border on that seam, a hairline of the hero photo showed through it while the sheet moved.
+  tabBarBare: { height: TAB_BAR_TUCK + 1, marginBottom: -1, borderBottomWidth: 0 },
   // Fixed copy of tabBar shown once scrolling passes the inline one — flat top (no
   // marginTop/radius carried over, since it's not tucked under the hero here) and a touch
   // of shadow so it visually separates from the content sliding underneath it.
@@ -2059,6 +2063,8 @@ const st = StyleSheet.create({
 
   // Content area
   content:        { backgroundColor:'white', padding:16, gap:16 },
+  // With no tab bar (About only) the white rounded top above is the only gap the first heading needs.
+  contentNoTabs:  { paddingTop: 0 },
 
   // Tab slide track
   slideTrack: { overflow:'hidden', marginHorizontal:-16, width:W },
