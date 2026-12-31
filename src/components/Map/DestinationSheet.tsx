@@ -480,9 +480,8 @@ function AboutPanel({
     <View style={st.aboutStack}>
       {(hasWhy || !!destination.description) && (
         <View style={[st.section, !noTabs && st.aboutFirstSection]}>
-          {hasWhy && (
-            <Text style={st.plainSectionHeader}>WHY VISIT {destination.name.toUpperCase()}?</Text>
-          )}
+          {/* Shown with or without the photo carousel: a destination with no "Why visit" photos still heads its description. */}
+          <Text style={st.plainSectionHeader}>WHY VISIT {destination.name.toUpperCase()}?</Text>
           {/* Unbounded — bleeds to the panel's own edges rather than being clipped inside a box,
               so cards scroll in from the screen edge, not a box edge. */}
           {hasWhy && <WhyVisitCarousel destination={destination} scrollRef={whyScrollRef} />}
