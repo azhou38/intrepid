@@ -2049,7 +2049,7 @@ const st = StyleSheet.create({
   // The tab bar with only About: "About <name>" and a chevron, centred, as tall as a tab (tabBtn's padding, tabBtnTxt's size).
   aboutLabelRow: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
                    paddingVertical: 15, paddingHorizontal: 24 },
-  aboutLabelTxt: { fontSize: 15, fontWeight: '600', color: '#111827', flexShrink: 1 },
+  aboutLabelTxt: { fontSize: 15, fontWeight: '600', color: '#6B7280', flexShrink: 1 },
   // Fixed copy of tabBar shown once scrolling passes the inline one — flat top (no
   // marginTop/radius carried over, since it's not tucked under the hero here) and a touch
   // of shadow so it visually separates from the content sliding underneath it.
