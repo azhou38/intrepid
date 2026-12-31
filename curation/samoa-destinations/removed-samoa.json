@@ -1,0 +1,233 @@
+{
+ "destinations": [
+  {
+   "id": "apia",
+   "name": "Apia"
+  },
+  {
+   "id": "savaii",
+   "name": "Savaiʻi"
+  }
+ ],
+ "spots": [
+  {
+   "id": "apia-1",
+   "name": "Mount Vaea"
+  },
+  {
+   "id": "apia-2",
+   "name": "Robert Louis Stevenson Museum"
+  },
+  {
+   "id": "apia-3",
+   "name": "Museum of Samoa"
+  },
+  {
+   "id": "apia-4",
+   "name": "Palolo Deep Marine Reserve"
+  },
+  {
+   "id": "apia-5",
+   "name": "Papase'ea Sliding Rocks"
+  },
+  {
+   "id": "apia-6",
+   "name": "Samoa Cultural Village"
+  },
+  {
+   "id": "apia-7",
+   "name": "Immaculate Conception Cathedral"
+  },
+  {
+   "id": "savaii-1",
+   "name": "Alofaaga Blowholes"
+  },
+  {
+   "id": "savaii-2",
+   "name": "Saleaula Lava Field"
+  },
+  {
+   "id": "savaii-3",
+   "name": "Pulemelei Mound"
+  },
+  {
+   "id": "savaii-4",
+   "name": "Afu Aau Falls"
+  },
+  {
+   "id": "savaii-5",
+   "name": "Mount Matavanu"
+  },
+  {
+   "id": "savaii-6",
+   "name": "Falealupo Rainforest Preserve"
+  },
+  {
+   "id": "savaii-7",
+   "name": "Tafua Peninsula Rainforest Preserve"
+  },
+  {
+   "id": "savaii-9",
+   "name": "Paia Dwarfs Cave"
+  },
+  {
+   "id": "o-le-pupu-pue-national-park",
+   "name": "O Le Pupū Pu'e National Park"
+  },
+  {
+   "id": "togitogiga-falls",
+   "name": "Togitogiga Falls"
+  },
+  {
+   "id": "lake-lanotoo-national-park",
+   "name": "Lake Lanoto'o National Park"
+  },
+  {
+   "id": "papapapai-tai-falls",
+   "name": "Papapapai-tai Falls"
+  },
+  {
+   "id": "piula-cave-pool",
+   "name": "Piula Cave Pool"
+  },
+  {
+   "id": "to-sua-ocean-trench",
+   "name": "To Sua Ocean Trench"
+  },
+  {
+   "id": "lalomanu-beach",
+   "name": "Lalomanu Beach"
+  },
+  {
+   "id": "namua-island",
+   "name": "Namu'a Island"
+  },
+  {
+   "id": "return-to-paradise-beach",
+   "name": "Return to Paradise Beach"
+  },
+  {
+   "id": "manono-island",
+   "name": "Manono Island"
+  }
+ ],
+ "dest_blocks": [
+  "\n  {\n    id: 'apia', name: \"Apia\", country: \"Samoa\", countryCode: 'WS', timezone: 'Pacific/Apia', defaultZoomSpanKm: 25,\n    continent: 'Oceania', coordinates: { latitude: -13.834523, longitude: -171.763095 },\n    category: 'city', icon: \"🏙️\", rank: 3,\n    tagline: \"Samoa's easygoing capital and harbour base for Upolu's reefs, falls and history\",\n    description: \"Apia is Samoa's capital, on the north coast of Upolu, with about 42,000 people. It is small and a little worn, and most visitors use it to get their bearings and plan trips around the island. In town the clock tower war memorial marks the centre, and Robert Louis Stevenson's house at Vailima lies 5 km south. In 1889 seven German, American and British warships refused to leave the harbour as a typhoon approached, and all but one were lost.\",\n    whyVisit: [\"Snorkel the reef at Palolo Deep\", \"Visit Robert Louis Stevenson's home\", \"Explore Upolu on day trips\"],\n    whyVisitPhotos: [\"\", \"The Samoan Home of Robert Louis Stevenson (30595201572).jpg\", \"\"],\n    highlights: [\"Marine reserve snorkelling\", \"Stevenson's Vailima\", \"Upolu day trips\"],\n    goodToKnow: [\n      { icon: \"🌊\", title: \"Check the Palolo Deep tide\", detail: \"At low tide you paddle over sharp coral to reach deep water. Read the tide chart at the gate and swim out on the incoming tide.\" },\n      { icon: \"⛪\", title: \"Sunday is a rest day\", detail: \"Most shops and businesses close and you should not walk through villages. Dress modestly, with knee-length shorts away from the beach.\" },\n      { icon: \"🐕\", title: \"Mind dogs after dusk\", detail: \"Free-roaming dogs are common in Apia in the evening. Most ignore you, and walking in from the suburbs after dark is best avoided.\" },\n    ],\n    bestMonths: [5, 6, 7, 8, 9],\n    bestTimeBlurb: \"Apia is driest in {months}, well clear of the October to March rainy and cyclone season.\",\n  },",
+  "\n  {\n    id: 'savaii', name: \"Savaiʻi\", country: \"Samoa\", countryCode: 'WS', timezone: 'Pacific/Apia', defaultZoomSpanKm: 90,\n    continent: 'Oceania', coordinates: { latitude: -13.6, longitude: -172.47 },\n    category: 'island', icon: \"🌋\", rank: 3,\n    tagline: \"Samoa's quieter big island of lava fields, blowholes and village life\",\n    description: \"Savaiʻi is the larger and less developed of Samoa's two main islands, with no real towns, just villages strung along one well-paved road that circles the island. The coast shifts between black volcanic ash, white sand beaches and cliffs, and every few miles brings a colonial-style church. Lava fields from eruptions between 1905 and 1911 can be visited from that road, and the Pulemelei mound is the largest ancient structure in Polynesia. Many travellers call it the real Samoa.\",\n    whyVisit: [\"Walk across old lava fields\", \"Watch seawater burst from blowholes\", \"See Polynesia's largest ancient mound\"],\n    whyVisitPhotos: [\"ext-dest-savaii-why1.jpg\", \"Savai'i, Samoa banner 2.jpg\", \"\"],\n    highlights: [\"Volcanic lava fields\", \"Alofaʻaga blowholes\", \"Pulemelei mound\"],\n    goodToKnow: [\n      { icon: \"⛴️\", title: \"Plan around the ferry\", detail: \"The crossing from Mulifanua to Salelologa takes 1 hr 15 min, with up to five sailings a day from 06:00 to 16:00.\" },\n      { icon: \"🚗\", title: \"Local licence needed\", detail: \"International licences are not accepted. A local licence costs WST 21 and lasts a month, and a car helps most on the Falealupo Peninsula.\" },\n      { icon: \"🧭\", title: \"Expect fees and guides\", detail: \"Blowholes charge WS$5 entry, and some caves and lava sites need a village guide. Agree prices first and ignore unasked coconut-throwing shows.\" },\n    ],\n    bestMonths: [5, 6, 7, 8, 9],\n    bestTimeBlurb: \"Visit in {months} for the driest weather, before the rainy and cyclone season starts in October.\",\n  },"
+ ],
+ "spot_lines": [
+  "  { id: 'apia-1', destinationId: 'apia', name: \"Mount Vaea\", icon: \"⛰️\", coordinates: { latitude: -13.86894583406647, longitude: -171.77637110675107 }, category: 'hike', bio: \"A 472 m climb above Apia to Robert Louis Stevenson's grave, with views east over the Pacific.\", visitHoursMin: 1.5, visitHoursMax: 3, free: true, costBasis: 'open', ticketUrl: \"https://www.samoa.travel/plan-book/activities/mt-vaea\" },",
+  "  { id: 'apia-2', destinationId: 'apia', name: \"Robert Louis Stevenson Museum\", icon: \"🏛️\", coordinates: { latitude: -13.866612, longitude: -171.765533 }, category: 'museum', bio: \"Villa Vailima, the house Stevenson built in 1891 and lived in until his death, now a museum south of Apia.\", visitHoursMin: 0.75, visitHoursMax: 1.5, costMin: 20, costMax: 20, currency: 'WST', costBasis: 'entry', ticketUrl: \"https://www.samoa.travel/plan-book/activities/robert-louis-stevenson-museum-rls-museum\" },",
+  "  { id: 'apia-3', destinationId: 'apia', name: \"Museum of Samoa\", wiki: \"Falemata'aga\", icon: \"🏛️\", coordinates: { latitude: -13.8397183, longitude: -171.7626948 }, category: 'museum', bio: \"Samoa's national museum in a century-old German school, with Lapita pottery, adzes and tattoo history.\", visitHoursMin: 0.5, visitHoursMax: 1, free: true, costBasis: 'donation', ticketUrl: \"https://www.samoa.travel/plan-book/activities/museum-of-samoa\" },",
+  "  { id: 'apia-4', destinationId: 'apia', name: \"Palolo Deep Marine Reserve\", icon: \"🐢\", coordinates: { latitude: -13.825322, longitude: -171.7579236 }, category: 'nature', bio: \"Snorkelling reserve at Vaiala Beach, east of Apia, best on a rising tide, with occasional turtles.\", visitHoursMin: 1, visitHoursMax: 2, costMin: 3, costMax: 3, currency: 'WST', costBasis: 'entry', ticketUrl: \"https://www.samoa.travel/plan-book/activities/palolo-deep-marine-reserve\" },",
+  "  { id: 'apia-5', destinationId: 'apia', name: \"Papase'ea Sliding Rocks\", icon: \"💦\", coordinates: { latitude: -13.8700835, longitude: -171.8036502 }, category: 'nature', bio: \"Slide down mossy rock into a pool below the falls, a village-run stop 6 km south-west of Apia.\", visitHoursMin: 1, visitHoursMax: 2, costMin: 5, costMax: 5, currency: 'WST', costBasis: 'entry', ticketUrl: \"https://www.samoa.travel/plan-book/activities/papaseea-sliding-rocks\" },",
+  "  { id: 'apia-6', destinationId: 'apia', name: \"Samoa Cultural Village\", icon: \"🎭\", coordinates: { latitude: -13.83105, longitude: -171.766063 }, category: 'entertainment', bio: \"Hands-on introduction to Samoan customs on Beach Road, Apia, with song, dance, kava and workshops.\", visitHoursMin: 1, visitHoursMax: 2, costMin: 20, costMax: 20, currency: 'WST', costBasis: 'tour', ticketUrl: \"https://www.samoa.travel/plan-book/activities/samoa-cultural-village\" },",
+  "  { id: 'apia-7', destinationId: 'apia', name: \"Immaculate Conception Cathedral\", wiki: \"Immaculate Conception Cathedral, Apia\", icon: \"⛪\", coordinates: { latitude: -13.8322, longitude: -171.766469 }, category: 'religious', bio: \"Apia's Catholic cathedral, finished in the mid-19th century and rebuilt after the 2009 earthquake.\", visitHoursMin: 0.25, visitHoursMax: 0.5, free: true, costBasis: 'entry' },",
+  "  { id: 'savaii-1', destinationId: 'savaii', name: \"Alofaaga Blowholes\", icon: \"🌊\", coordinates: { latitude: -13.8016314, longitude: -172.5190434 }, category: 'nature', bio: \"Clifftop blowholes at Taga where ocean surges burst through lava tubes in fountains.\", visitHoursMin: 0.5, visitHoursMax: 1, costMin: 5, costMax: 5, currency: 'WST', costBasis: 'entry', ticketUrl: \"https://www.samoa.travel/sightseeing/x19/Alofaaga-Blowholes\" },",
+  "  { id: 'savaii-2', destinationId: 'savaii', name: \"Saleaula Lava Field\", icon: \"🌋\", coordinates: { latitude: -13.4506863, longitude: -172.3322543 }, category: 'nature', bio: \"Guided visits to the lava that buried Sale'aula, including two churches that escaped destruction.\", visitHoursMin: 1, visitHoursMax: 2, costMin: 5, costMax: 5, currency: 'WST', costBasis: 'entry', ticketUrl: \"https://www.samoa.travel/plan-book/activities/saleaula-lava-field\" },",
+  "  { id: 'savaii-3', destinationId: 'savaii', name: \"Pulemelei Mound\", icon: \"🗿\", coordinates: { latitude: -13.7351833, longitude: -172.3238267 }, category: 'historic', bio: \"Ancient mound in Letolo Plantation, also called Tia Seu, the biggest ancient structure in Samoa.\", visitHoursMin: 0.5, visitHoursMax: 1.5, free: true, costBasis: 'open' },",
+  "  { id: 'savaii-4', destinationId: 'savaii', name: \"Afu Aau Falls\", icon: \"💧\", coordinates: { latitude: -13.744167, longitude: -172.313889 }, category: 'nature', bio: \"South-coast waterfall on Savai'i with a deep waterhole for swimming in the dry season.\", visitHoursMin: 1.5, visitHoursMax: 3, costMin: 10, costMax: 10, currency: 'WST', costBasis: 'entry', ticketUrl: \"https://www.samoa.travel/plan-book/activities/afu-aau-fallsolemoe-falls\" },",
+  "  { id: 'savaii-5', destinationId: 'savaii', name: \"Mount Matavanu\", icon: \"🥾\", coordinates: { latitude: -13.537671, longitude: -172.393768 }, category: 'hike', bio: \"Crater of the volcano behind Savai'i's lava fields, reached on a guided walk across a moonscape.\", visitHoursMin: 4, visitHoursMax: 7, costMin: 20, costMax: 20, currency: 'WST', costBasis: 'tour', ticketUrl: \"https://www.samoa.travel/plan-book/activities/mt-matavanu\" },",
+  "  { id: 'savaii-6', destinationId: 'savaii', name: \"Falealupo Rainforest Preserve\", icon: \"🌳\", coordinates: { latitude: -13.5264263, longitude: -172.7483541 }, category: 'nature', bio: \"Customary-owned forest on Savai'i's north-west peninsula, with a canopy walk strung between large trees.\", visitHoursMin: 1, visitHoursMax: 2.5, costMin: 20, costMax: 20, currency: 'WST', costBasis: 'entry' },",
+  "  { id: 'savaii-7', destinationId: 'savaii', name: \"Tafua Peninsula Rainforest Preserve\", icon: \"🌿\", coordinates: { latitude: -13.7873236, longitude: -172.2538545 }, category: 'hike', bio: \"Forest and birdlife on the Tafua Peninsula, with a walk to the volcanic crater that dominates it.\", visitHoursMin: 2, visitHoursMax: 4, costMin: 5, costMax: 5, currency: 'WST', costBasis: 'entry', ticketUrl: \"https://www.samoa.travel/plan-book/activities/tafua-crater\" },",
+  "  { id: 'savaii-9', destinationId: 'savaii', name: \"Paia Dwarfs Cave\", icon: \"🕳️\", coordinates: { latitude: -13.4788827, longitude: -172.4096342 }, category: 'nature', bio: \"Legend says dwarves live in this lava tube over a kilometre long, which needs a local guide.\", visitHoursMin: 3, visitHoursMax: 6, costMin: 5, costMax: 5, currency: 'WST', costBasis: 'entry', ticketUrl: \"https://www.samoa.travel/plan-book/activities/paia-dwarfs-cave\" },",
+  "  { id: 'o-le-pupu-pue-national-park', country: \"Samoa\", countryCode: \"WS\", continent: \"Oceania\", timezone: \"Pacific/Apia\", name: \"O Le Pupū Pu'e National Park\", icon: \"🌴\", coordinates: { latitude: -14.0111164, longitude: -171.7327834 }, category: 'nature', bio: \"Samoa's oldest national park, from Mount Fito to a rugged lava coast, with the Ma Tree and Pe'ape'a Cave.\", visitHoursMin: 2, visitHoursMax: 5, free: true, costBasis: 'entry', ticketUrl: \"https://www.samoa.travel/plan-book/activities/o-le-pupu-pue-national-park\" },",
+  "  { id: 'togitogiga-falls', country: \"Samoa\", countryCode: \"WS\", continent: \"Oceania\", timezone: \"Pacific/Apia\", name: \"Togitogiga Falls\", icon: \"💧\", coordinates: { latitude: -14.0139657, longitude: -171.7177001 }, category: 'nature', bio: \"A series of small waterfalls and cool pools for swimming on Upolu's south coast.\", visitHoursMin: 0.5, visitHoursMax: 2, free: true, costBasis: 'open', ticketUrl: \"https://www.samoa.travel/plan-book/activities/togitogiga-waterfall\" },",
+  "  { id: 'lake-lanotoo-national-park', country: \"Samoa\", countryCode: \"WS\", continent: \"Oceania\", timezone: \"Pacific/Apia\", name: \"Lake Lanoto'o National Park\", icon: \"🌿\", coordinates: { latitude: -13.9104358, longitude: -171.8258278 }, category: 'nature', bio: \"Three volcanic crater lakes and swamp forest in Upolu's highlands, protected since 2003.\", visitHoursMin: 2, visitHoursMax: 4, free: true, costBasis: 'open', ticketUrl: \"https://www.samoa.travel/plan-book/activities/lake-lanotoo\" },",
+  "  { id: 'papapapai-tai-falls', country: \"Samoa\", countryCode: \"WS\", continent: \"Oceania\", timezone: \"Pacific/Apia\", name: \"Papapapai-tai Falls\", icon: \"💧\", coordinates: { latitude: -13.9424875, longitude: -171.7756929 }, category: 'nature', bio: \"A roughly 100 m plunge, the tallest waterfall in Samoa, viewed from a roadside lookout.\", visitHoursMin: 0, visitHoursMax: 0.5, free: true, costBasis: 'open', ticketUrl: \"https://www.samoa.travel/plan-book/activities/papapapaitai-tiavi-falls\" },",
+  "  { id: 'piula-cave-pool', country: \"Samoa\", countryCode: \"WS\", continent: \"Oceania\", timezone: \"Pacific/Apia\", name: \"Piula Cave Pool\", icon: \"🏊\", coordinates: { latitude: -13.87325, longitude: -171.597126 }, category: 'nature', bio: \"A spring-fed freshwater pool by the sea beneath a Methodist chapel, 26 km east of Apia.\", visitHoursMin: 0.5, visitHoursMax: 1.5, costMin: 5, costMax: 5, currency: 'WST', costBasis: 'entry', ticketUrl: \"https://www.samoa.travel/plan-book/activities/piula-fatumea-cave-pool\" },",
+  "  { id: 'to-sua-ocean-trench', country: \"Samoa\", countryCode: \"WS\", continent: \"Oceania\", timezone: \"Pacific/Apia\", name: \"To Sua Ocean Trench\", icon: \"🌊\", coordinates: { latitude: -14.0439204, longitude: -171.5620188 }, category: 'nature', bio: \"A turquoise swimming hole in a collapsed lava tube, entered by ladder, on Upolu's south coast.\", visitHoursMin: 0.5, visitHoursMax: 1.5, costMin: 15, costMax: 15, currency: 'WST', costBasis: 'entry', ticketUrl: \"https://www.samoa.travel/plan-book/activities/to-sua-ocean-trench\" },",
+  "  { id: 'lalomanu-beach', country: \"Samoa\", countryCode: \"WS\", continent: \"Oceania\", timezone: \"Pacific/Apia\", name: \"Lalomanu Beach\", icon: \"🏖️\", coordinates: { latitude: -14.0459141, longitude: -171.4488675 }, category: 'beach', bio: \"Beach fales line this south-east Upolu beach, facing the small Aleipata islands.\", visitHoursMin: 1, visitHoursMax: 4, free: true, costBasis: 'open', ticketUrl: \"https://www.samoa.travel/plan-book/activities/lalomanu-beach\" },",
+  "  { id: 'namua-island', country: \"Samoa\", countryCode: \"WS\", continent: \"Oceania\", timezone: \"Pacific/Apia\", name: \"Namu'a Island\", icon: \"🏝️\", coordinates: { latitude: -14.0220586, longitude: -171.4160859 }, category: 'nature', bio: \"Reef-ringed island off Upolu's east, reached by a short boat ride from near Lalomanu Beach.\", visitHoursMin: 3, visitHoursMax: 6, free: true, costBasis: 'open', ticketUrl: \"https://www.samoa.travel/plan-book/activities/namua-island\" },",
+  "  { id: 'return-to-paradise-beach', country: \"Samoa\", countryCode: \"WS\", continent: \"Oceania\", timezone: \"Pacific/Apia\", name: \"Return to Paradise Beach\", icon: \"🏖️\", coordinates: { latitude: -13.9811493, longitude: -171.9454118 }, category: 'beach', bio: \"Lefaga's south-west coast beach, the setting for the 1953 Gary Cooper film Return to Paradise.\", visitHoursMin: 0.5, visitHoursMax: 2, free: true, costBasis: 'open', ticketUrl: \"https://www.samoa.travel/plan-book/activities/return-to-paradise-beach\" },",
+  "  { id: 'manono-island', country: \"Samoa\", countryCode: \"WS\", continent: \"Oceania\", timezone: \"Pacific/Apia\", name: \"Manono Island\", icon: \"🏝️\", coordinates: { latitude: -13.850823, longitude: -172.109469 }, category: 'nature', bio: \"Four villages, beach fales and a coastal footpath on a roadless island in the Apolima Strait.\", visitHoursMin: 2, visitHoursMax: 4, free: true, costBasis: 'open', ticketUrl: \"https://www.samoa.travel/plan-book/activities/manono-island\" },"
+ ],
+ "override_lines": [
+  "  \"Mount Vaea\": { x: 0.5, y: 0.4, zoom: 1.4 },",
+  "  \"Papase'ea Sliding Rocks\": { x: 0.65, y: 0.5 },",
+  "  \"Savaiʻi\": { x: 0.4, y: 0.55, zoom: 1.3 },",
+  "  \"Alofaaga Blowholes\": { x: 0.5, y: 0.4 },",
+  "  \"Papapapai-tai Falls\": { x: 0.62, y: 0.45, zoom: 1.3 },",
+  "  \"Namu'a Island\": { x: 0.5, y: 0.45, zoom: 1.6 },",
+  "  \"Manono Island\": { x: 0.47, y: 0.4, zoom: 1.2 },",
+  "  \"File:Savai'i, Samoa banner 2.jpg\": { x: 0.5, y: 0.4 },",
+  "  \"Mount Vaea\": \"Round Samoan houses with blue roofs, Lepea village with Mt Vaea beyond.JPG\",",
+  "  \"Robert Louis Stevenson Museum\": \"The Samoan Home of Robert Louis Stevenson (30595201572).jpg\",",
+  "  \"Palolo Deep Marine Reserve\": \"Coral scene on Palolo Deep Apia Samoa.jpg\",",
+  "  \"Savaiʻi\": \"South east coast Savai'i island - Samoa 2009.jpg\",",
+  "  \"Alofaaga Blowholes\": \"Blowholes Savai'i 2009.jpg\",",
+  "  \"Saleaula Lava Field\": \"Sale'aula church ruin - panoramio - dbrough.jpg\",",
+  "  \"Falealupo Rainforest Preserve\": \"View Falealupo rainforest, Savai'i.JPG\",",
+  "  \"O Le Pupū Pu'e National Park\": \"Aerial view of the O Le Pupu Pue National Park, Samoa, IUCN BIOPAMA Photos.jpg\",",
+  "  \"Lake Lanoto'o National Park\": \"Lanoto'o Lake.jpg\",",
+  "  \"Papapapai-tai Falls\": \"Samoa waterfall scenery.jpg\",",
+  "  \"Piula Cave Pool\": \"Piula Cave Pool, Upolu island, Samoa.jpg\",",
+  "  \"To Sua Ocean Trench\": \"To Sua Ocean Trench.jpg\",",
+  "  \"Lalomanu Beach\": \"West on Lalomanu beach Taufua Beach Fales Samoa.jpg\",",
+  "  \"Namu'a Island\": \"Namua island Samoa.jpg\",",
+  "  \"Return to Paradise Beach\": \"Lefaga, Return to Paradise beach, south coast Upolu Island, Samoa, 2009.jpg\","
+ ],
+ "external": {
+  "Papase'ea Sliding Rocks": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/80ac786c4e2bb16e1d25e1c9987d6edf4fbca39b/assets/photos/thumbs/papase-ea-sliding-rocks-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/80ac786c4e2bb16e1d25e1c9987d6edf4fbca39b/assets/photos/papase-ea-sliding-rocks.jpg",
+   "ow": 1920,
+   "credit": {
+    "by": "samoa.travel",
+    "license": "official photo, used with permission",
+    "page": "https://www.samoa.travel/plan-book/activities/papaseea-sliding-rocks/"
+   }
+  },
+  "Immaculate Conception Cathedral, Apia": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/80ac786c4e2bb16e1d25e1c9987d6edf4fbca39b/assets/photos/thumbs/immaculate-conception-cathedral-apia-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/80ac786c4e2bb16e1d25e1c9987d6edf4fbca39b/assets/photos/immaculate-conception-cathedral-apia.jpg",
+   "ow": 1600,
+   "credit": {
+    "by": "tmatic.travel",
+    "license": "web photo, permission not confirmed",
+    "page": "https://tmatic.travel/en/view/story/immaculate-conception-of-mary-cathedral_2ocJrPf/en"
+   }
+  },
+  "File:ext-dest-savaii-why1.jpg": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/80ac786c4e2bb16e1d25e1c9987d6edf4fbca39b/assets/photos/thumbs/ext-dest-savaii-why1-jpg-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/80ac786c4e2bb16e1d25e1c9987d6edf4fbca39b/assets/photos/ext-dest-savaii-why1-jpg.jpg",
+   "ow": 1920,
+   "credit": {
+    "by": "samoa.travel",
+    "license": "official photo, used with permission",
+    "page": "https://www.samoa.travel/plan-book/activities/saleaula-lava-field/"
+   }
+  },
+  "Afu Aau Falls": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/80ac786c4e2bb16e1d25e1c9987d6edf4fbca39b/assets/photos/thumbs/afu-aau-falls-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/80ac786c4e2bb16e1d25e1c9987d6edf4fbca39b/assets/photos/afu-aau-falls.jpg",
+   "ow": 1280,
+   "credit": {
+    "by": "world-of-waterfalls.com",
+    "license": "web photo, permission not confirmed",
+    "page": "https://www.world-of-waterfalls.com/waterfalls/south-pacific-afu-aau-waterfall/"
+   }
+  },
+  "Togitogiga Falls": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/80ac786c4e2bb16e1d25e1c9987d6edf4fbca39b/assets/photos/thumbs/togitogiga-falls-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/80ac786c4e2bb16e1d25e1c9987d6edf4fbca39b/assets/photos/togitogiga-falls.jpg",
+   "ow": 1600,
+   "credit": {
+    "by": "mustseespots.com",
+    "license": "web photo, permission not confirmed",
+    "page": "https://www.mustseespots.com/samoa/togitogiga-waterfall/"
+   }
+  },
+  "Manono Island": {
+   "t": "https://raw.githubusercontent.com/azhou38/intrepid/80ac786c4e2bb16e1d25e1c9987d6edf4fbca39b/assets/photos/thumbs/manono-island-{w}.jpg",
+   "o": "https://raw.githubusercontent.com/azhou38/intrepid/80ac786c4e2bb16e1d25e1c9987d6edf4fbca39b/assets/photos/manono-island.jpg",
+   "ow": 1920,
+   "credit": {
+    "by": "samoa.travel",
+    "license": "official photo, used with permission",
+    "page": "https://www.samoa.travel/discover/the-islands-of-samoa/manono-island/"
+   }
+  }
+ },
+ "districts_removed": 25
+}
