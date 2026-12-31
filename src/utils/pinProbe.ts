@@ -1,10 +1,10 @@
-// TEMP probe: why destination pins settle late after a country tap. Posts to the Mac's log sink (port 8099), for 5 s after
+// TEMP probe: why destination pins settle late after a country tap. Posts to the Mac's log sink (port 8098), for 5 s after
 // a country tap. Remove before merging.
 import { NativeModules } from 'react-native';
 const host = (() => {
   try { return new URL(NativeModules.SourceCode?.getConstants?.().scriptURL ?? NativeModules.SourceCode?.scriptURL).hostname; } catch { return '192.168.4.30'; }
 })();
-const SINK = `http://${host}:8099`;
+const SINK = `http://${host}:8098`;
 let t0 = 0;
 let buf: string[] = [];
 let timer: ReturnType<typeof setTimeout> | null = null;
