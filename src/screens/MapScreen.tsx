@@ -639,6 +639,19 @@ const destTierStyle = (tier: string, on: boolean, snap = false) => {
   return st;
 };
 
+// The selected pin's halo in a tier: shown, hidden and faded exactly as that tier's pins are (destTierStyle).
+const haloTierStyleCache = new Map<string, any>();
+const haloTierStyle = (tier: string, on: boolean) => {
+  const key = `${tier}|${on ? 1 : 0}`;
+  let st = haloTierStyleCache.get(key);
+  if (!st) {
+    const pin = destTierStyle(tier, on);
+    st = { ...SELECTED_HALO_STYLE, iconOpacity: pin.iconOpacity, iconOpacityTransition: pin.iconOpacityTransition };
+    haloTierStyleCache.set(key, st);
+  }
+  return st;
+};
+
 // How many zoom levels out from a destination's settled home view counts as "zoomed out" for
 // its return arrow — log2(1.6), i.e. the same 1.6× visible-span threshold this used to express
 // as a latitudeDelta ratio. Measured on the camera's zoom LEVEL rather than its reported bounds:
@@ -4547,21 +4560,24 @@ const destItems = useMemo((): DestItem[] =>
               pressDest(id);
             }}
           >
-            {/* The selected destination's pin: a halo under it (SELECTED_HALO_STYLE), below every pin layer. One
-                array with the tier layers, as ShapeSource takes. */}
+            {/* The selected destination's pin: a halo under it, below every pin layer. One halo layer per tier, filtered and
+                faded exactly like that tier's pin layer (haloTierStyle), so the halo goes when its pin turns back into a
+                dot rather than lingering. One array with the pin layers, as ShapeSource takes. */}
             {[
-            <MapboxGL.SymbolLayer
-              key="selected-halo"
-              id="destSelectedHalo"
-              aboveLayerID="destStampCircles"
-              filter={['all', ['==', ['get', 'id'], selectedDest?.id ?? ''], ['!=', ['get', 'img'], '']] as any}
-              style={SELECTED_HALO_STYLE}
-            />,
+            ...destTierOrder().map((tier, i, all) => (
+              <MapboxGL.SymbolLayer
+                key={`halo-${tier || 'ungated'}`}
+                id={`destSelectedHalo-${tier || 'ungated'}`}
+                aboveLayerID={i === 0 ? 'destStampCircles' : `destSelectedHalo-${all[i - 1] || 'ungated'}`}
+                filter={['all', ['==', ['get', 'tier'], tier], ['==', ['get', 'id'], selectedDest?.id ?? ''], ['!=', ['get', 'img'], '']] as any}
+                style={haloTierStyle(tier, destTierOn(tier))}
+              />
+            )),
             ...destTierOrder().map((tier, i, all) => (
               <MapboxGL.SymbolLayer
                 key={tier || 'ungated'}
                 id={`destPhotoSymbols-${tier || 'ungated'}`}
-                aboveLayerID={i === 0 ? 'destSelectedHalo' : `destPhotoSymbols-${all[i - 1] || 'ungated'}`}
+                aboveLayerID={i === 0 ? `destSelectedHalo-${all[all.length - 1] || 'ungated'}` : `destPhotoSymbols-${all[i - 1] || 'ungated'}`}
                 filter={['==', ['get', 'tier'], tier] as any}
                 // The tier's gate is in its opacity (destTierStyle): Mapbox hides it the frame the camera zooms out past
                 // the gate, where destTierOn only learns of the zoom a render later (half a second and more behind a fast
