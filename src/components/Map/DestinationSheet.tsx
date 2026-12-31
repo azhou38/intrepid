@@ -57,7 +57,7 @@ import {
   useTabScrollMemory,
   usePanelShift,
   trackRoom,
-  AIContentNote, nameFontSize, heroFontSize,
+  nameFontSize, heroFontSize,
 } from './sheetShared';
 
 const { height: H, width: W } = Dimensions.get('window');
@@ -83,6 +83,8 @@ const TAB_BAR_TUCK = 24;
 // The content's top gap above the first heading (st.content's top padding plus st.aboutFirstSection's margin), closed at
 // full screen on a sheet with only the About tab (see aboutPullStyle).
 const ABOUT_FULL_PULL = 16 + 8;
+// The About bar's label height below its rounded top (its measured value, aboutGapSV, is a shared value; this is for layout).
+const ABOUT_GAP_EST = 26;
 // Peek — slid down further than collapsed, so only a thin strip of the hero image (with the
 // destination's name) sticks up above the tab bar. Entered automatically (not by user drag)
 // whenever the map itself is panned/zoomed, so the sheet gets out of the way while still
@@ -1837,7 +1839,9 @@ function DestinationSheet({
             switch. */}
         <GestureDetector gesture={tabSwipeGesture}>
         <Reanimated.View
-          style={[{ flexGrow: 1, backgroundColor: 'white', paddingBottom: insets.bottom + 55 }, aboutOnly && aboutPullStyle]}
+          // With only the About tab the content is slid up at full screen (aboutPullStyle), which leaves that much blank below
+          // its end: take it off the bottom padding.
+          style={[{ flexGrow: 1, backgroundColor: 'white', paddingBottom: insets.bottom + 55 - (aboutOnly ? ABOUT_FULL_PULL + ABOUT_GAP_EST : 0) }, aboutOnly && aboutPullStyle]}
         >
           {/* ── CONTENT ────────────────────────────────────────────────── */}
           <View style={st.content}>
@@ -1885,7 +1889,6 @@ function DestinationSheet({
                       onOpenClimateDetail={() => setShowClimateDetail(true)}
                       whyScrollRef={whyScrollRef}
                     />
-                    <AIContentNote />
                   </Reanimated.View>
 
                 </Reanimated.View>
