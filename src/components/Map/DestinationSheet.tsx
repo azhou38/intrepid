@@ -1758,12 +1758,13 @@ function DestinationSheet({
           <View pointerEvents="none" style={{ height: COMPACT_BAR_H }} />
           {/* White behind the tab bar's rounded top corners once pinned under the bar. */}
           <Reanimated.View pointerEvents="none" style={[st.tabCornerFill, { top: COMPACT_BAR_H }, compactBarStyle]} />
-          {/* ── TAB BAR — every destination gets About; visited also gets My Visit. */}
+          {/* ── TAB BAR — shown only when there is more than one tab (visited: My Visit + About). With About alone, just
+              its white rounded top stays, tucked over the hero's bottom edge, with no tabs or underline. */}
           <View
-            style={[st.tabBar, { marginTop: 0 }]}
+            style={[st.tabBar, { marginTop: 0 }, TAB_ORDER.length < 2 && st.tabBarBare]}
             onLayout={e => { tabBarHAnim.value = e.nativeEvent.layout.height; tabBarWSV.value = e.nativeEvent.layout.width; }}
           >
-            {renderTabBarRow()}
+            {TAB_ORDER.length > 1 && renderTabBarRow()}
           </View>
         </View>
 
@@ -2030,6 +2031,8 @@ const st = StyleSheet.create({
     zIndex: 1,
     overflow: 'hidden',
   },
+  // The tab bar with only About: no tabs, just the rounded white top over the hero's bottom edge.
+  tabBarBare: { height: TAB_BAR_TUCK, borderBottomWidth: 0 },
   // Fixed copy of tabBar shown once scrolling passes the inline one — flat top (no
   // marginTop/radius carried over, since it's not tucked under the hero here) and a touch
   // of shadow so it visually separates from the content sliding underneath it.
