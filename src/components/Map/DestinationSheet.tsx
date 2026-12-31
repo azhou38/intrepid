@@ -1054,6 +1054,23 @@ function DestinationSheet({
   // pre-layout guess so the very first collapsed frame isn't off before onLayout fires.
   const tabBarHAnim = useSharedValue(54);
 
+  // The "About <name>" bar a destination with only the About tab shows (see TAB BAR): its natural height, and the height
+  // it is drawn at, which shrinks to the bare rounded top (TAB_BAR_TUCK, plus the point that overlaps the content's seam)
+  // over the sheet's last 60 pt into full screen, so the label is gone at full screen and the content moves up into its
+  // place. Set from a reaction that only fires when the height actually changes, so dragging anywhere else in the sheet's
+  // travel never re-lays-out the screen.
+  const aboutOnly = TAB_ORDER.length < 2;
+  const aboutRowHSV = useSharedValue(51);
+  const aboutBarHSV = useSharedValue(51);
+  useAnimatedReaction(
+    () => aboutOnly
+      ? Math.round(interpolate(slideAnim.value, [FULL_POS, FULL_POS + 60], [TAB_BAR_TUCK + 1, aboutRowHSV.value], Extrapolation.CLAMP))
+      : -1,
+    (h, prev) => { if (h >= 0 && h !== prev) aboutBarHSV.value = h; },
+    [aboutOnly],
+  );
+  const aboutBarStyle = useAnimatedStyle(() => ({ height: aboutBarHSV.value }));
+
   // Hero height animates CONTINUOUSLY with the drag — one single element that grows from
   // its collapsed-height crop up to its full height (fullHeroH), rather than a separate
   // duplicate card sliding away to reveal a different full-size hero underneath. This is
@@ -1758,8 +1775,8 @@ function DestinationSheet({
           {/* White behind the tab bar's rounded top corners once pinned under the bar. */}
           <Reanimated.View pointerEvents="none" style={[st.tabCornerFill, { top: COMPACT_BAR_H }, compactBarStyle]} />
           {/* ── TAB BAR — shown only when there is more than one tab (visited: My Visit + About). With About alone, just
-              the bar keeps its full height and shows "About <name>" with a chevron: up while the sheet can still be pulled up,
-              down once it is full screen, so the half-screen sheet invites a swipe. */}
+              the bar shows "About <name>" with an up chevron, inviting a swipe up from half screen, and shrinks away to just its
+              rounded white top as the sheet reaches full screen (aboutBarHSV). */}
           {TAB_ORDER.length > 1 ? (
             <View
               style={[st.tabBar, { marginTop: 0 }]}
@@ -1768,18 +1785,21 @@ function DestinationSheet({
               {renderTabBarRow()}
             </View>
           ) : (
-            <View
-              pointerEvents="none"
-              style={[st.tabBar, { marginTop: 0 }]}
-              onLayout={e => { tabBarHAnim.value = e.nativeEvent.layout.height; tabBarWSV.value = e.nativeEvent.layout.width; }}
-            >
-              <View style={st.aboutLabelRow}>
-                <Text style={st.aboutLabelTxt} numberOfLines={1}>About {destination.name}</Text>
-                {snapStateReact === 'full'
-                  ? <ChevronDown size={17} color="#6B7280" strokeWidth={2.4} />
-                  : <ChevronUp size={17} color="#6B7280" strokeWidth={2.4} />}
+            <Reanimated.View pointerEvents="none" style={[st.tabBar, st.aboutBar, aboutBarStyle]}>
+              {/* Measured at its natural height (the bar's own height is animated, see aboutBarHSV). */}
+              <View
+                onLayout={e => {
+                  const h = e.nativeEvent.layout.height;
+                  aboutRowHSV.value = h; tabBarHAnim.value = h; tabBarWSV.value = e.nativeEvent.layout.width;
+                }}
+              >
+                <View style={st.aboutLabelRow}>
+                  <Text style={st.aboutLabelTxt} numberOfLines={1}>About {destination.name}</Text>
+                  <ChevronUp size={17} color="#6B7280" strokeWidth={2.4} />
+                </View>
+                <View style={st.aboutBarLine} />
               </View>
-            </View>
+            </Reanimated.View>
           )}
         </View>
 
@@ -2047,7 +2067,11 @@ const st = StyleSheet.create({
     overflow: 'hidden',
   },
   // The tab bar with only About: "About <name>" and a chevron, centred, as tall as a tab (tabBtn's padding, tabBtnTxt's size).
-  aboutLabelRow: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
+  // Its own line, not the bar's border, so it goes with the label when the bar shrinks. The bar overlaps the content by
+  // one point so no hairline of the hero shows through the seam at full screen.
+  aboutBar:      { marginTop: 0, marginBottom: -1, borderBottomWidth: 0 },
+  aboutBarLine:  { height: 1, backgroundColor: '#D1D5DB' },
+  aboutLabelRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
                    paddingVertical: 15, paddingHorizontal: 24 },
   aboutLabelTxt: { fontSize: 15, fontWeight: '600', color: '#6B7280', flexShrink: 1 },
   // Fixed copy of tabBar shown once scrolling passes the inline one — flat top (no
