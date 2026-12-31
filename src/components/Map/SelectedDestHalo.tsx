@@ -13,8 +13,8 @@ const SELECTED_BLUE = '#3B82F6';
 const HALO_STYLE: any = {
   circleRadius: PIN_R + 17,
   circleColor: SELECTED_BLUE,
-  circleBlur: 0.6,
-  circleOpacity: 0.62,
+  circleBlur: 0.65,
+  circleOpacity: 0.52,
   circlePitchAlignment: 'viewport',
 };
 
