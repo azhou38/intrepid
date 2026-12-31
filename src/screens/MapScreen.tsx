@@ -3439,8 +3439,9 @@ const destItems = useMemo((): DestItem[] =>
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     // Going out a level: the sheet slides all the way off, then the parent's rises.
     // The selected pin's halo goes at the tap, as with X (handleCloseToMap).
-    // The slide starts first, then the camera (as the X does, handleCloseToMap), so the sheet moves on the tap.
-    if (selectedDest) { closeWithSheetExit(() => handleCloseDestinationSheetToCountry(), true); setHaloHiddenFor(selectedDest.id); startCountryBackZoom(); }
+    // The sheet slides off on its own, and the camera's zoom-out (with its pin plan) starts when it has left, as the X
+    // does (handleCloseToMap): run together, the flight shared the slide's frames and made it stutter.
+    if (selectedDest) { setHaloHiddenFor(selectedDest.id); closeWithSheetExit(() => { startCountryBackZoom(); handleCloseDestinationSheetToCountry(); }, true); }
   }, [selectedDest, handleCloseDestinationSheetToCountry, closeWithSheetExit, startCountryBackZoom]);
   // The X pill: close to the map (the sheet slides off first, then the camera steps back; see the *View closes).
   // The zoom an X close will fly out to (the same rules as the close handlers), or null where the camera stays put.
@@ -3513,16 +3514,31 @@ const destItems = useMemo((): DestItem[] =>
       setAfterSlide(() => { if (stillFrom()) close(); });
       return;
     }
-    // The pins switch to the target view at the tap (planned with the selection kept until the close lands; see
-    // beginBackPlan), and the camera starts now, alongside the sheet's slide, rather than after it: waiting for the slide
-    // and then for the close's render held the zoom-out back by 180 ms plus that render.
-    beginBackPlan(target, SHEET_EXIT_MS + 1500);
-    xClosePendingRef.current = true;
-    setTimeout(() => { xClosePendingRef.current = false; }, SHEET_EXIT_MS + 1500);   // safety net, should the close never run
-    const cameraStarted = startXCloseCamera();
-    const run = () => { xClosePendingRef.current = false; if (stillFrom()) close({ cameraStarted }); };
-    // From full-screen there is no slide: the close runs after the plan's own render.
-    setAfterSlide(sheetSnapStateRef.current === 'full' ? () => { afterCommitRef.current = run; } : run);
+    // Nothing else runs while the sheet slides off: the pins' switch to the target view (beginBackPlan, a whole map-screen
+    // render) and the camera's zoom-out start when the slide has finished, together with the close. Run at the tap, the
+    // render's commit landed in the middle of the slide (a dropped frame, the sheet jumping for a frame) and the camera
+    // flight shared its frames, which made it stutter, as it did the slide-in (afterSheetSlideIn).
+    // From full-screen there is no slide: as before, the plan and camera start at once and the close runs after the plan's
+    // own render.
+    const fromFull = sheetSnapStateRef.current === 'full';
+    const startOut = () => {
+      beginBackPlan(target, SHEET_EXIT_MS + 1500);
+      xClosePendingRef.current = true;
+      setTimeout(() => { xClosePendingRef.current = false; }, SHEET_EXIT_MS + 1500);   // safety net, should the close never run
+      return startXCloseCamera();
+    };
+    if (fromFull) {
+      const cameraStarted = startOut();
+      const run = () => { xClosePendingRef.current = false; if (stillFrom()) close({ cameraStarted }); };
+      setAfterSlide(() => { afterCommitRef.current = run; });
+    } else {
+      setAfterSlide(() => {
+        if (!stillFrom()) return;
+        const cameraStarted = startOut();
+        xClosePendingRef.current = false;
+        close({ cameraStarted });
+      });
+    }
   }, [selectedDest, handleCloseDestinationToCountryView, handleCloseCountry, closeWithSheetExit, xCloseTargetZoom, beginBackPlan, startXCloseCamera, fadeCrumbForClose]);
 
   // Back pill, while the country/destination sheet is full-screen: instead of navigating up
