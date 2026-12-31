@@ -1057,21 +1057,32 @@ function DestinationSheet({
   // pre-layout guess so the very first collapsed frame isn't off before onLayout fires.
   const tabBarHAnim = useSharedValue(54);
 
-  // The "About <name>" bar a destination with only the About tab shows (see TAB BAR). Nothing about it changes size: the
-  // bar keeps its natural height, and the sheet's position (slideAnim) drives only opacity and a transform, so dragging
-  // never re-lays-out the screen and the content never jumps against the hero. Going up from half screen, the label (and
-  // the white behind it) fades out over the first half of the way, then the content slides up under where it was over
-  // the second half, by the label's height below the rounded top plus the content's own top gap, so at full screen the
-  // first heading sits just below the hero.
+  // The "About <name>" bar a destination with only the About tab shows (see TAB BAR). Nothing about it changes size as
+  // the sheet moves: its position (slideAnim) drives only opacity and transforms, so dragging never re-lays-out the screen
+  // and the content never jumps against the hero. Going up from half screen:
+  //  - the label and its line fade over the first half of the way (aboutInnerStyle);
+  //  - over the second half the content slides up by aboutGapSV (the label's height below the rounded top) plus its own
+  //    top gap, so at full screen the first heading sits just below the hero (aboutPullStyle);
+  //  - the white under the label (aboutBackingStyle) fills exactly the space between the rounded top and the content's
+  //    top, shrinking from below as the content arrives, so the sheet's background never shows through the gap;
+  //  - a square-cornered white strip fades in over the rounded top, so its corners go from rounded to straight
+  //    (aboutSquareStyle).
   const aboutOnly = TAB_ORDER.length < 2;
-  const aboutRowHSV = useSharedValue(51);
+  const aboutGapSV = useSharedValue(51 - (TAB_BAR_TUCK + 1));
   const aboutMidY = FULL_POS + (COLLAPSED_Y - FULL_POS) / 2;
   const aboutInnerStyle = useAnimatedStyle(() => ({
     opacity: interpolate(slideAnim.value, [aboutMidY, COLLAPSED_Y], [0, 1], Extrapolation.CLAMP),
   }));
-  const aboutPullStyle = useAnimatedStyle(() => {
-    const pull = Math.max(0, aboutRowHSV.value - (TAB_BAR_TUCK + 1)) + ABOUT_FULL_PULL;
-    return { transform: [{ translateY: interpolate(slideAnim.value, [FULL_POS, aboutMidY], [-pull, 0], Extrapolation.CLAMP) }] };
+  const aboutSquareStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(slideAnim.value, [FULL_POS, aboutMidY], [1, 0], Extrapolation.CLAMP),
+  }));
+  const aboutPullStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: interpolate(slideAnim.value, [FULL_POS, aboutMidY], [-(aboutGapSV.value + ABOUT_FULL_PULL), 0], Extrapolation.CLAMP) }],
+  }));
+  const aboutBackingStyle = useAnimatedStyle(() => {
+    const g = aboutGapSV.value;
+    const pulled = interpolate(slideAnim.value, [FULL_POS, aboutMidY], [g + ABOUT_FULL_PULL, 0], Extrapolation.CLAMP);
+    return { transform: [{ scaleY: g <= 0 ? 0 : Math.max(0, 1 - pulled / g) }] };
   });
 
   // Hero height animates CONTINUOUSLY with the drag — one single element that grows from
@@ -1798,12 +1809,15 @@ function DestinationSheet({
           ) : (
             <View pointerEvents="none" style={st.aboutBar}>
               {/* The rounded white top over the hero's bottom edge stays; everything else fades (aboutInnerStyle). */}
+              <Reanimated.View style={[st.aboutBarBacking, aboutBackingStyle]} />
               <View style={st.aboutBarCap} />
+              <Reanimated.View style={[st.aboutBarSquare, aboutSquareStyle]} />
               <Reanimated.View
                 style={[st.aboutBarInner, aboutInnerStyle]}
                 onLayout={e => {
                   const h = e.nativeEvent.layout.height;
-                  aboutRowHSV.value = h; tabBarHAnim.value = h; tabBarWSV.value = e.nativeEvent.layout.width;
+                  tabBarHAnim.value = h; tabBarWSV.value = e.nativeEvent.layout.width;
+                  aboutGapSV.value = Math.max(0, h - (TAB_BAR_TUCK + 1));
                 }}
               >
                 <View style={st.aboutLabelRow}>
@@ -2093,7 +2107,11 @@ const st = StyleSheet.create({
                    backgroundColor: '#D1D5DB' },
   // The bar lays its children out in a row (tabBar): full width, at its own natural height rather than stretched to the
   // bar's animated one, so it stays centred and is measured at its real height.
-  aboutBarInner: { backgroundColor: 'white', borderTopLeftRadius: 24, borderTopRightRadius: 24, overflow: 'hidden' },
+  aboutBarInner: {},
+  aboutBarSquare: { position: 'absolute', top: 0, left: 0, right: 0, height: TAB_BAR_TUCK + 1, backgroundColor: 'white' },
+  // From the rounded top's foot to the bar's bottom, scaled from its bottom edge up (aboutBackingStyle).
+  aboutBarBacking: { position: 'absolute', top: TAB_BAR_TUCK, left: 0, right: 0, bottom: 0, backgroundColor: 'white',
+                     transformOrigin: 'top' },
   aboutLabelRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
                    paddingVertical: 15, paddingHorizontal: 24 },
   aboutLabelTxt: { fontSize: 15, fontWeight: '600', color: '#6B7280', flexShrink: 1 },
