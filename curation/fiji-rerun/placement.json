@@ -1,0 +1,4667 @@
+{
+ "country": "Fiji",
+ "regions": [
+  "fiji-kadavu",
+  "fiji-lau",
+  "fiji-lomaiviti",
+  "fiji-mamanucas",
+  "fiji-rotuma",
+  "fiji-vanua-levu",
+  "fiji-viti-levu-central",
+  "fiji-viti-levu-west",
+  "fiji-yasawas"
+ ],
+ "spots": [
+  {
+   "name": "Monuriki",
+   "action": "spot",
+   "destination": "mamanuca-islands",
+   "id": "mamanuca-islands-1",
+   "region": "fiji-mamanucas",
+   "coordinates": {
+    "latitude": -17.609403,
+    "longitude": 177.034736
+   },
+   "coordinates_source": "OSM relation/20690713 place=island",
+   "reason": "Bounds: one of the Mamanuca group (or its reef). 15 km from centre, within 45 km (75% of span).",
+   "spot": {
+    "name": "Monuriki",
+    "wiki": "Monuriki",
+    "icon": "🏝️",
+    "category": "nature",
+    "bio": "Small uninhabited island where Cast Away was filmed, with white sand beaches and a pine forest, reached by boat.",
+    "currency": "FJD",
+    "costBasis": "tour",
+    "visitHoursMin": 1,
+    "visitHoursMax": 3,
+    "costMin": 160,
+    "costMax": 160,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 64115,
+   "counted_sources": [
+    "https://www.lonelyplanet.com/articles/best-beaches-fiji",
+    "https://www.lonelyplanet.com/articles/fiji-first-timers-choose-island",
+    "https://www.roughguides.com/fiji/mamanucas-yasawa-islands/"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Mana Island",
+   "action": "spot",
+   "destination": "mamanuca-islands",
+   "id": "mamanuca-islands-2",
+   "region": "fiji-mamanucas",
+   "coordinates": {
+    "latitude": -17.672946,
+    "longitude": 177.104229
+   },
+   "coordinates_source": "OSM node/902484771 tourism=hotel (Mana Island Resort)",
+   "reason": "Bounds: one of the Mamanuca group (or its reef). 5 km from centre, within 45 km (75% of span).",
+   "spot": {
+    "name": "Mana Island",
+    "wiki": "Mana Island (Fiji)",
+    "icon": "🏝️",
+    "category": "beach",
+    "bio": "Resort island with three beach areas, lagoon snorkelling and water sports, and the setting of the Survivor TV series.",
+    "currency": "FJD",
+    "costBasis": "tour",
+    "visitHoursMin": 3,
+    "visitHoursMax": 8,
+    "costMin": 209,
+    "costMax": 209,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 6204,
+   "counted_sources": [
+    "https://www.roughguides.com/fiji/mamanucas-yasawa-islands/"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Cloudbreak",
+   "action": "spot",
+   "destination": "mamanuca-islands",
+   "id": "mamanuca-islands-7",
+   "region": "fiji-mamanucas",
+   "coordinates": {
+    "latitude": -17.88595,
+    "longitude": 177.18645
+   },
+   "coordinates_source": "mondo.surf/WannaSurf GPS; 3 geotagged Commons files 73 m away",
+   "reason": "Bounds: one of the Mamanuca group (or its reef). 21 km from centre, within 45 km (75% of span).",
+   "spot": {
+    "name": "Cloudbreak",
+    "icon": "🌊",
+    "category": "nature",
+    "bio": "A reef wave off Tavarua, one of Fiji's best-known surf breaks, reached by boat from nearby island resorts.",
+    "costBasis": "open",
+    "visitHoursMin": 1,
+    "visitHoursMax": 3,
+    "free": true,
+    "wiki": "Tavarua",
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 16905,
+   "counted_sources": [
+    "https://www.lonelyplanet.com/articles/top-things-to-do-fiji",
+    "https://www.lonelyplanet.com/articles/fiji-first-timers-choose-island",
+    "https://www.fiji.travel/places-to-go/mamanuca-islands/locations/top-things-to-do-in-the-mamanuca-islands"
+   ],
+   "category": "nature",
+   "pin_confidence": "HIGH"
+  },
+  {
+   "name": "South Sea Island",
+   "action": "spot",
+   "destination": "mamanuca-islands",
+   "id": "mamanuca-islands-5",
+   "region": "fiji-mamanucas",
+   "coordinates": {
+    "latitude": -17.693151,
+    "longitude": 177.312778
+   },
+   "coordinates_source": "OSM way/256682217 tourism=hotel \"South Sea Island\" (+ OSM node at same place)",
+   "reason": "Bounds: one of the Mamanuca group (or its reef). 6 km from centre, within 45 km (75% of span).",
+   "spot": {
+    "name": "South Sea Island",
+    "icon": "🏝️",
+    "category": "beach",
+    "bio": "A tiny island a short catamaran ride from Port Denarau with a saltwater pool, free snorkel gear and a coral viewer submarine.",
+    "currency": "FJD",
+    "costBasis": "tour",
+    "ticketUrl": "https://southseacruisesfiji.com/day-trips/south-sea-island/",
+    "visitHoursMin": 3,
+    "visitHoursMax": 7,
+    "costMin": 245,
+    "costMax": 285
+   },
+   "needs_research": [],
+   "views": 987,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Mamanuca_Islands",
+    "https://www.lonelyplanet.com/articles/best-day-trips-from-nadi"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Beachcomber Island",
+   "action": "spot",
+   "destination": "mamanuca-islands",
+   "id": "mamanuca-islands-3",
+   "region": "fiji-mamanucas",
+   "coordinates": {
+    "latitude": -17.654245,
+    "longitude": 177.254826
+   },
+   "coordinates_source": "OSM relation/5672693 place=island; Wikipedia agrees",
+   "reason": "Bounds: one of the Mamanuca group (or its reef). 11 km from centre, within 45 km (75% of span).",
+   "spot": {
+    "name": "Beachcomber Island",
+    "wiki": "Beachcomber Island",
+    "icon": "🏝️",
+    "category": "beach",
+    "bio": "Small island resort known as the party island, with snorkelling, a glass-bottom boat and a nightly Bula Dance.",
+    "currency": "FJD",
+    "costBasis": "tour",
+    "ticketUrl": "https://beachcomberfiji.com/",
+    "visitHoursMin": 3,
+    "visitHoursMax": 8,
+    "costMin": 195,
+    "costMax": 195
+   },
+   "needs_research": [],
+   "views": 2248,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Mamanuca_Islands",
+    "https://www.lonelyplanet.com/articles/fiji-first-timers-choose-island",
+    "https://www.roughguides.com/fiji/mamanucas-yasawa-islands/"
+   ],
+   "category": "nature",
+   "pin_confidence": "HIGH"
+  },
+  {
+   "name": "Malamala Island",
+   "action": "spot",
+   "destination": "mamanuca-islands",
+   "id": "mamanuca-islands-8",
+   "region": "fiji-mamanucas",
+   "coordinates": {
+    "latitude": -17.723772,
+    "longitude": 177.27509
+   },
+   "coordinates_source": "OSM way/380861082 place=islet; Wikipedia agrees",
+   "reason": "Bounds: one of the Mamanuca group (or its reef). 14 km from centre, within 45 km (75% of span).",
+   "spot": {
+    "icon": "🏝️",
+    "category": "beach",
+    "bio": "A day-pass beach club island near Nadi with snorkelling, kayaks and an infinity pool.",
+    "name": "Malamala Island",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 1041,
+   "counted_sources": [
+    "https://www.lonelyplanet.com/articles/best-day-trips-from-nadi"
+   ],
+   "category": "nature",
+   "pin_confidence": "HIGH"
+  },
+  {
+   "name": "Castaway Island",
+   "action": "spot",
+   "destination": "mamanuca-islands",
+   "id": "mamanuca-islands-9",
+   "region": "fiji-mamanucas",
+   "coordinates": {
+    "latitude": -17.733903,
+    "longitude": 177.128944
+   },
+   "coordinates_source": "OSM way/44824113 resort \"Castaway Island\"; Wikivoyage listing agrees",
+   "reason": "Bounds: one of the Mamanuca group (or its reef). 6 km from centre, within 45 km (75% of span).",
+   "spot": {
+    "icon": "🏝️",
+    "category": "beach",
+    "bio": "A small Mamanuca island with snorkelling straight off the beach, reached on a day trip.",
+    "name": "Castaway Island",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 7030,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Mamanuca_Islands",
+    "https://www.roughguides.com/fiji/mamanucas-yasawa-islands/"
+   ],
+   "category": "nature",
+   "pin_confidence": "HIGH"
+  },
+  {
+   "name": "Malolo Island",
+   "action": "spot",
+   "destination": "mamanuca-islands",
+   "id": "mamanuca-islands-10",
+   "region": "fiji-mamanucas",
+   "coordinates": {
+    "latitude": -17.749485,
+    "longitude": 177.168907
+   },
+   "coordinates_source": "OSM way/22574030 place=island; Wikipedia 57 m",
+   "reason": "Bounds: one of the Mamanuca group (or its reef). 8 km from centre, within 45 km (75% of span).",
+   "spot": {
+    "icon": "🏝️",
+    "category": "nature",
+    "bio": "The largest Malolo Group island, with village life, reef snorkelling and walks to high views.",
+    "name": "Malolo Island",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Mamanuca_Islands",
+    "https://www.roughguides.com/fiji/mamanucas-yasawa-islands/",
+    "https://www.lonelyplanet.com/articles/fiji-first-timers-choose-island"
+   ],
+   "category": "nature",
+   "pin_confidence": "HIGH"
+  },
+  {
+   "name": "Treasure Island",
+   "action": "spot",
+   "destination": "mamanuca-islands",
+   "id": "mamanuca-islands-4",
+   "region": "fiji-mamanucas",
+   "coordinates": {
+    "latitude": -17.655244,
+    "longitude": 177.266997
+   },
+   "coordinates_source": "OSM way/22574985 coastline; Wikivoyage listing agrees",
+   "reason": "Bounds: one of the Mamanuca group (or its reef). 13 km from centre, within 45 km (75% of span).",
+   "spot": {
+    "name": "Treasure Island",
+    "wiki": "Treasure Island (Fiji)",
+    "icon": "🏝️",
+    "category": "beach",
+    "bio": "A marine-reserve island resort off Nadi with a pool, tennis courts, snorkelling and a turtle restoration programme.",
+    "currency": "FJD",
+    "costBasis": "tour",
+    "visitHoursMin": 4,
+    "visitHoursMax": 7,
+    "costMin": 240,
+    "costMax": 240,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 1248,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Mamanuca_Islands",
+    "https://www.roughguides.com/fiji/mamanucas-yasawa-islands/",
+    "https://www.fiji.travel/places-to-go/mamanuca-islands/locations/top-things-to-do-in-the-mamanuca-islands"
+   ],
+   "category": "nature",
+   "pin_confidence": "HIGH"
+  },
+  {
+   "name": "Yanuya",
+   "action": "spot",
+   "destination": "mamanuca-islands",
+   "id": "mamanuca-islands-11",
+   "region": "fiji-mamanucas",
+   "coordinates": {
+    "latitude": -17.593717,
+    "longitude": 177.061963
+   },
+   "coordinates_source": "OSM node/6571242685 \"Yanuya island\"",
+   "reason": "Bounds: one of the Mamanuca group (or its reef). 14 km from centre, within 45 km (75% of span).",
+   "spot": {
+    "icon": "🏺",
+    "category": "historic",
+    "bio": "A long, thin Mamanuca island where a pottery village welcomes day visitors for a kava ceremony.",
+    "name": "Yanuya",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 1451,
+   "counted_sources": [
+    "https://www.roughguides.com/fiji/mamanucas-yasawa-islands/"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Bounty Island",
+   "action": "spot",
+   "destination": "mamanuca-islands",
+   "id": "mamanuca-islands-6",
+   "region": "fiji-mamanucas",
+   "coordinates": {
+    "latitude": -17.673186,
+    "longitude": 177.306135
+   },
+   "coordinates_source": "OSM way/22572801 coastline \"Bounty Island\"",
+   "reason": "Bounds: one of the Mamanuca group (or its reef). 17 km from centre, within 45 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "name": "Bounty Island",
+    "wiki": "Kadavulailai",
+    "icon": "🏝️",
+    "category": "beach",
+    "bio": "A private island 30 minutes from Denarau with white sandy beaches, a small resort and snorkelling in a marine reserve.",
+    "currency": "FJD",
+    "costBasis": "tour",
+    "visitHoursMin": 4,
+    "visitHoursMax": 6,
+    "costMin": 205,
+    "costMax": 205,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 224,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Mamanuca_Islands",
+    "https://www.lonelyplanet.com/fiji/bounty-island"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Sri Siva Subramaniya Swami Temple",
+   "action": "spot",
+   "destination": "nadi",
+   "id": "nadi-2",
+   "region": "fiji-viti-levu-west",
+   "coordinates": {
+    "latitude": -17.80727,
+    "longitude": 177.41507
+   },
+   "coordinates_source": "OSM amenity=place_of_worship, exact name",
+   "reason": "Bounds: in Nadi or filed under Nadi by Tourism Fiji / the Nadi-Lautoka Wikivoyage pages. 1 km from centre, within 34 km (75% of span).",
+   "spot": {
+    "name": "Sri Siva Subramaniya Temple",
+    "icon": "🛕",
+    "category": "religious",
+    "bio": "Large Dravidian-style Hindu temple at the southern end of Nadi, open to visitors who cover knees and shoulders.",
+    "costBasis": "entry",
+    "visitHoursMin": 0.5,
+    "visitHoursMax": 1,
+    "free": true,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 9866,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Nadi",
+    "https://www.lonelyplanet.com/articles/best-places-to-visit-in-fiji",
+    "https://www.lonelyplanet.com/articles/fiji-first-timers-choose-island",
+    "https://www.lonelyplanet.com/fiji/attractions"
+   ],
+   "category": "religious",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Garden of the Sleeping Giant",
+   "action": "spot",
+   "destination": "nadi",
+   "id": "nadi-1",
+   "region": "fiji-viti-levu-west",
+   "coordinates": {
+    "latitude": -17.71162,
+    "longitude": 177.46847
+   },
+   "coordinates_source": "OSM tourism=attraction, exact name; Wikivoyage listing 190 m",
+   "reason": "Bounds: in Nadi or filed under Nadi by Tourism Fiji / the Nadi-Lautoka Wikivoyage pages. 11 km from centre, within 34 km (75% of span).",
+   "spot": {
+    "name": "Garden of the Sleeping Giant",
+    "icon": "🌺",
+    "category": "nature",
+    "bio": "Orchid garden begun by actor Raymond Burr, with jungle walkways and lily ponds at the foot of the Sabeto Range.",
+    "currency": "FJD",
+    "costBasis": "entry",
+    "ticketUrl": "https://gosg.com.fj/",
+    "visitHoursMin": 1,
+    "visitHoursMax": 2,
+    "costMin": 18,
+    "costMax": 18
+   },
+   "needs_research": [],
+   "views": 0,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Nadi",
+    "https://www.lonelyplanet.com/articles/best-day-trips-from-nadi",
+    "https://www.roughguides.com/fiji/",
+    "https://www.lonelyplanet.com/articles/fiji-first-timers-choose-island"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Sabeto Hot Springs and Mud Pool",
+   "action": "spot",
+   "destination": "nadi",
+   "id": "nadi-3",
+   "region": "fiji-viti-levu-west",
+   "coordinates": {
+    "latitude": -17.718346,
+    "longitude": 177.484116
+   },
+   "coordinates_source": "OSM way/1192604003 \"Sabeto Hot Spring and Mud Pool\"",
+   "reason": "Bounds: in Nadi or filed under Nadi by Tourism Fiji / the Nadi-Lautoka Wikivoyage pages. 11 km from centre, within 34 km (75% of span).",
+   "spot": {
+    "name": "Sabeto Hot Springs and Mud Pool",
+    "icon": "♨️",
+    "category": "nature",
+    "bio": "Mud bath followed by a circuit of three pools in the Sabeto valley, with massages available.",
+    "currency": "FJD",
+    "costBasis": "entry",
+    "visitHoursMin": 1,
+    "visitHoursMax": 2,
+    "costMin": 30,
+    "costMax": 30,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Nadi",
+    "https://www.lonelyplanet.com/articles/best-day-trips-from-nadi",
+    "https://www.roughguides.com/fiji/",
+    "https://www.fiji.travel/places-to-go/coral-coast/locations/top-things-to-do-in-coral-coast"
+   ],
+   "category": "entertainment",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Denarau Island",
+   "action": "spot",
+   "destination": "nadi",
+   "id": "nadi-10",
+   "region": "fiji-viti-levu-west",
+   "coordinates": {
+    "latitude": -17.77532,
+    "longitude": 177.37776
+   },
+   "coordinates_source": "OSM natural=peninsula \"Denarau Island\"",
+   "reason": "Bounds: in Nadi or filed under Nadi by Tourism Fiji / the Nadi-Lautoka Wikivoyage pages. 6 km from centre, within 34 km (75% of span).",
+   "spot": {
+    "icon": "⛵",
+    "category": "entertainment",
+    "bio": "A resort island beside Nadi with a marina, waterfront dining, a waterpark and golf.",
+    "name": "Denarau Island",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 5479,
+   "counted_sources": [
+    "https://www.lonelyplanet.com/articles/fiji-first-timers-choose-island"
+   ],
+   "category": "landmark",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Nausori Highlands",
+   "action": "spot",
+   "destination": "nadi",
+   "id": "nadi-8",
+   "region": "fiji-viti-levu-west",
+   "coordinates": {
+    "latitude": -17.80315,
+    "longitude": 177.58794
+   },
+   "coordinates_source": "Kept: Wikidata Q6981434 = GeoNames \"Nausori Highlands\" (same data, one source; a mountain area). Tried OSM, Nominatim, Commons: no viewpoint found",
+   "reason": "Bounds: in Nadi or filed under Nadi by Tourism Fiji / the Nadi-Lautoka Wikivoyage pages. 18 km from centre, within 34 km (75% of span).",
+   "spot": {
+    "name": "Nausori Highlands",
+    "icon": "⛰️",
+    "category": "nature",
+    "bio": "Dry-zone mountain rainforest in Viti Levu's interior, with villages such as Navala and views, and a window onto Fijian culture.",
+    "costBasis": "open",
+    "visitHoursMin": 3,
+    "visitHoursMax": 6,
+    "free": true,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 1372,
+   "counted_sources": [],
+   "category": "viewpoint",
+   "pin_confidence": "LOW"
+  },
+  {
+   "name": "Wailoaloa Beach",
+   "action": "spot",
+   "destination": "nadi",
+   "id": "nadi-6",
+   "region": "fiji-viti-levu-west",
+   "coordinates": {
+    "latitude": -17.76413,
+    "longitude": 177.42772
+   },
+   "coordinates_source": "OSM natural=beach \"Wailoaloa Beach\"",
+   "reason": "Bounds: in Nadi or filed under Nadi by Tourism Fiji / the Nadi-Lautoka Wikivoyage pages. 4 km from centre, within 34 km (75% of span).",
+   "spot": {
+    "name": "Wailoaloa Beach",
+    "icon": "🏖️",
+    "category": "beach",
+    "bio": "A 3 km beach north of Nadi town, lined with resorts and beach clubs.",
+    "costBasis": "open",
+    "visitHoursMin": 0.5,
+    "visitHoursMax": 1.5,
+    "free": true,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Nadi"
+   ],
+   "category": "beach",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Viseisei",
+   "action": "spot",
+   "destination": "nadi",
+   "id": "nadi-5",
+   "region": "fiji-viti-levu-west",
+   "coordinates": {
+    "latitude": -17.687818,
+    "longitude": 177.410828
+   },
+   "coordinates_source": "OSM node/6446976585 \"Viseisei Village\" (bus stop); Wikipedia 440 m",
+   "reason": "Bounds: in Nadi or filed under Nadi by Tourism Fiji / the Nadi-Lautoka Wikivoyage pages. 13 km from centre, within 34 km (75% of span).",
+   "spot": {
+    "name": "Viseisei Village",
+    "wiki": "Viseisei",
+    "icon": "🛖",
+    "category": "historic",
+    "bio": "Chiefly village near Lautoka, said to be Fiji's oldest settlement, founded where the first Melanesian canoes beached at Vuda Point.",
+    "currency": "FJD",
+    "costBasis": "entry",
+    "visitHoursMin": 1,
+    "visitHoursMax": 2,
+    "costMin": 10,
+    "costMax": 10,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 4031,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Lautoka",
+    "https://en.wikivoyage.org/wiki/Viti_Levu"
+   ],
+   "category": "historic",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Nadi",
+   "action": "new-destination",
+   "destination": "nadi",
+   "id": "nadi",
+   "region": "fiji-viti-levu-west",
+   "coordinates": {
+    "latitude": -17.79927,
+    "longitude": 177.41785
+   },
+   "coordinates_source": "OSM place=city \"Nadi\"",
+   "reason": "The kept place is the destination itself, not a spot of itself.",
+   "views": 46726,
+   "counted_sources": [
+    "https://www.lonelyplanet.com/articles/best-day-trips-from-nadi",
+    "https://www.lonelyplanet.com/articles/fiji-first-timers-choose-island"
+   ],
+   "category": "destination-centre",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Sawa-i-Lau Caves",
+   "action": "spot",
+   "destination": "yasawa-islands",
+   "id": "yasawa-islands-1",
+   "region": "fiji-yasawas",
+   "coordinates": {
+    "latitude": -16.850351,
+    "longitude": 177.466729
+   },
+   "coordinates_source": "OSM node/10904779806 natural=cave_entrance; fiji.travel 125 m",
+   "reason": "Bounds: in the Yasawa group. 33 km from centre, within 75 km (75% of span).",
+   "spot": {
+    "name": "Sawa-i-Lau Caves",
+    "icon": "🦇",
+    "category": "nature",
+    "bio": "Limestone sea caves on Sawa-i-Lau island, with a skylit first cavern and a second reached by an underwater passage.",
+    "currency": "FJD",
+    "costBasis": "entry",
+    "visitHoursMin": 1,
+    "visitHoursMax": 2,
+    "costMin": 10,
+    "costMax": 10,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.lonelyplanet.com/fiji/yasawa-group/attractions/sawa-i-lau-cave/a/poi-sig/1447939/362613",
+    "https://www.fiji.travel/places-to-go/yasawa-islands/locations/sawa-i-lau-the-heart-of-yasawa-islands",
+    "https://www.fiji.travel/places-to-go/yasawa-islands/locations/top-things-to-do-in-yasawa-islands"
+   ],
+   "category": "nature",
+   "pin_confidence": "HIGH"
+  },
+  {
+   "name": "Blue Lagoon",
+   "action": "spot",
+   "destination": "yasawa-islands",
+   "id": "yasawa-islands-2",
+   "region": "fiji-yasawas",
+   "coordinates": {
+    "latitude": -16.943347,
+    "longitude": 177.368097
+   },
+   "coordinates_source": "OSM node/2691214682 natural=bay \"Blue Lagoon\"",
+   "reason": "Bounds: in the Yasawa group. 19 km from centre, within 75 km (75% of span).",
+   "spot": {
+    "name": "Blue Lagoon",
+    "wiki": "Blue Lagoon (Nanuya Lailai)",
+    "icon": "🏝️",
+    "category": "beach",
+    "bio": "Lagoon in the Yasawa Islands ringed by soft rolling peaks and white sand beaches, with coral reefs to snorkel.",
+    "costBasis": "open",
+    "visitHoursMin": 1,
+    "visitHoursMax": 3,
+    "free": true,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 4995,
+   "counted_sources": [
+    "https://www.lonelyplanet.com/destinations/fiji"
+   ],
+   "category": "beach",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Manta Ray Snorkelling Channels, Drawaqa and Naviti",
+   "action": "spot",
+   "destination": "yasawa-islands",
+   "id": "yasawa-islands-5",
+   "region": "fiji-yasawas",
+   "coordinates": {
+    "latitude": -17.175048,
+    "longitude": 177.185692
+   },
+   "coordinates_source": "OSM node/2692164220 natural=strait \"Manta Ray Passage\"",
+   "reason": "Bounds: in the Yasawa group. 11 km from centre, within 75 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "icon": "🐠",
+    "category": "nature",
+    "bio": "A channel near Drawaqa where snorkellers can swim with manta rays from about May to October.",
+    "name": "Manta Ray Channels",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.lonelyplanet.com/destinations/fiji"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Waya Island",
+   "action": "spot",
+   "destination": "yasawa-islands",
+   "id": "yasawa-islands-6",
+   "region": "fiji-yasawas",
+   "coordinates": {
+    "latitude": -17.29095,
+    "longitude": 177.12579
+   },
+   "coordinates_source": "OSM place=island \"Waya Island\"",
+   "reason": "Bounds: in the Yasawa group. 28 km from centre, within 75 km (75% of span).",
+   "spot": {
+    "icon": "🥾",
+    "category": "hike",
+    "bio": "A rugged Yasawa island with ridge walks, beaches and trails running between its villages.",
+    "name": "Waya Island",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 1987,
+   "counted_sources": [
+    "https://www.lonelyplanet.com/destinations/fiji"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Naviti",
+   "action": "spot",
+   "destination": "yasawa-islands",
+   "id": "yasawa-islands-7",
+   "region": "fiji-yasawas",
+   "coordinates": {
+    "latitude": -17.11639,
+    "longitude": 177.242438
+   },
+   "coordinates_source": "OSM relation/10811063 place=island \"Naviti Island\"",
+   "reason": "Bounds: in the Yasawa group. 11 km from centre, within 75 km (75% of span).",
+   "spot": {
+    "icon": "🏝️",
+    "category": "beach",
+    "bio": "The largest Yasawa island, with secluded beaches, villages and manta ray snorkelling nearby.",
+    "name": "Naviti",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 924,
+   "counted_sources": [],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Nacula",
+   "action": "spot",
+   "destination": "yasawa-islands",
+   "id": "yasawa-islands-8",
+   "region": "fiji-yasawas",
+   "coordinates": {
+    "latitude": -16.892869,
+    "longitude": 177.414372
+   },
+   "coordinates_source": "OSM way/22572667 place=island \"Nacula Island\"",
+   "reason": "Bounds: in the Yasawa group. 27 km from centre, within 75 km (75% of span).",
+   "spot": {
+    "icon": "🏖️",
+    "category": "beach",
+    "bio": "A northern Yasawa island known for the beach at Oarsman's Bay and calm swimming water.",
+    "name": "Nacula",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 1803,
+   "counted_sources": [],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Kuata",
+   "action": "spot",
+   "destination": "yasawa-islands",
+   "id": "yasawa-islands-9",
+   "region": "fiji-yasawas",
+   "coordinates": {
+    "latitude": -17.361911,
+    "longitude": 177.134324
+   },
+   "coordinates_source": "OSM node/11005563443 tourism=hotel \"Barefoot Kuata Island\"",
+   "reason": "Bounds: in the Yasawa group. 35 km from centre, within 75 km (75% of span).",
+   "spot": {
+    "icon": "⛰️",
+    "category": "hike",
+    "bio": "A small, steep southern Yasawa island with walking tracks and reef snorkelling off its beaches.",
+    "name": "Kuata",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 793,
+   "counted_sources": [],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Sigatoka Sand Dunes National Park",
+   "action": "spot",
+   "destination": "coral-coast",
+   "id": "coral-coast-1",
+   "region": "fiji-viti-levu-west",
+   "coordinates": {
+    "latitude": -18.16437,
+    "longitude": 177.48039
+   },
+   "coordinates_source": "OSM amenity=ranger_station \"Sigatoka Sand Dunes Visitor Centre\"",
+   "reason": "Bounds: on the Coral Coast as Tourism Fiji and the Sigatoka Wikivoyage page file it. 7 km from centre, within 52 km (75% of span).",
+   "spot": {
+    "name": "Sigatoka Sand Dunes National Park",
+    "icon": "🏜️",
+    "category": "nature",
+    "bio": "Fiji's first national park, with 20-60 m dunes at the Sigatoka River mouth, two walking trails and Lapita archaeology.",
+    "currency": "FJD",
+    "costBasis": "park",
+    "ticketUrl": "https://nationaltrust.org.fj/ssd/",
+    "costPer": "Adult",
+    "visitHoursMin": 1,
+    "visitHoursMax": 2,
+    "costMin": 10,
+    "costMax": 10,
+    "wiki": "Sigatoka Sand Dunes"
+   },
+   "needs_research": [],
+   "views": 2041,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Sigatoka",
+    "https://nationaltrust.org.fj/heritage-sites/",
+    "https://www.fiji.travel/places-to-go/coral-coast/locations/coral-coast-sand-dunes",
+    "https://www.lonelyplanet.com/articles/best-beaches-fiji"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Natadola Beach",
+   "action": "spot",
+   "destination": "coral-coast",
+   "id": "coral-coast-2",
+   "region": "fiji-viti-levu-west",
+   "coordinates": {
+    "latitude": -18.10363,
+    "longitude": 177.3206
+   },
+   "coordinates_source": "OSM natural=beach \"Natadola Beach\"",
+   "reason": "Bounds: on the Coral Coast as Tourism Fiji and the Sigatoka Wikivoyage page file it. 19 km from centre, within 52 km (75% of span).",
+   "spot": {
+    "name": "Natadola Beach",
+    "icon": "🏖️",
+    "category": "beach",
+    "bio": "White-sand beach on the Coral Coast with shade trees, considered one of Fiji's best and good for horse riding.",
+    "costBasis": "open",
+    "visitHoursMin": 1,
+    "visitHoursMax": 3,
+    "free": true,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Viti_Levu",
+    "https://www.lonelyplanet.com/articles/best-beaches-fiji",
+    "https://www.lonelyplanet.com/articles/best-day-trips-from-nadi",
+    "https://www.roughguides.com/fiji/"
+   ],
+   "category": "beach",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Tavuni Hill Fort",
+   "action": "spot",
+   "destination": "coral-coast",
+   "id": "coral-coast-7",
+   "region": "fiji-viti-levu-west",
+   "coordinates": {
+    "latitude": -18.13022,
+    "longitude": 177.54107
+   },
+   "coordinates_source": "OSM tourism=attraction \"Tavuni Hill Fort\"; fiji.travel 110 m",
+   "reason": "Bounds: on the Coral Coast as Tourism Fiji and the Sigatoka Wikivoyage page file it. 6 km from centre, within 52 km (75% of span).",
+   "spot": {
+    "name": "Tavuni Hill Fort",
+    "icon": "🏰",
+    "category": "historic",
+    "bio": "A semi-restored hill fort built by a Tongan chief above the Sigatoka valley, shown on tours led by Naroro villagers.",
+    "currency": "FJD",
+    "costBasis": "entry",
+    "ticketUrl": "https://www.fiji.travel/places-to-go/coral-coast/places/tavuni-hill-fort",
+    "visitHoursMin": 1,
+    "visitHoursMax": 1.5,
+    "costMin": 12,
+    "costMax": 12
+   },
+   "needs_research": [],
+   "views": 0,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Sigatoka",
+    "https://www.fiji.travel/places-to-go/coral-coast/locations/top-things-to-do-in-coral-coast"
+   ],
+   "category": "historic",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Biausevu Waterfalls",
+   "action": "spot",
+   "destination": "coral-coast",
+   "id": "coral-coast-6",
+   "region": "fiji-viti-levu-west",
+   "coordinates": {
+    "latitude": -18.179113,
+    "longitude": 177.738741
+   },
+   "coordinates_source": "Kept: Tourism Fiji map point; Wikidata Q111449074 \"Biausevu Waterfall\" is 122 m away (over the 100 m HIGH limit). No OSM waterfall; no Commons geotags",
+   "reason": "Bounds: on the Coral Coast as Tourism Fiji and the Sigatoka Wikivoyage page file it. 27 km from centre, within 52 km (75% of span).",
+   "spot": {
+    "name": "Biausevu Waterfalls",
+    "icon": "💧",
+    "category": "nature",
+    "bio": "A rainforest waterfall on the Coral Coast, reached on foot from Biausevu village.",
+    "currency": "FJD",
+    "costBasis": "entry",
+    "visitHoursMin": 1.5,
+    "visitHoursMax": 3,
+    "costMin": 25,
+    "costMax": 25,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Sigatoka"
+   ],
+   "category": "nature",
+   "pin_confidence": "LOW"
+  },
+  {
+   "name": "Momi Battery",
+   "action": "spot",
+   "destination": "coral-coast",
+   "id": "coral-coast-9",
+   "region": "fiji-viti-levu-west",
+   "coordinates": {
+    "latitude": -17.89426,
+    "longitude": 177.26648
+   },
+   "coordinates_source": "OSM leisure=park \"Momi Bay Battery Historical Park\"",
+   "reason": "Bounds: on the Coral Coast as Tourism Fiji and the Sigatoka Wikivoyage page file it. 34 km from centre, within 52 km (75% of span).",
+   "spot": {
+    "icon": "🪖",
+    "category": "historic",
+    "bio": "A Second World War coastal gun battery overlooking the Navula Passage, run by the National Trust.",
+    "name": "Momi Battery",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://nationaltrust.org.fj/heritage-sites/",
+    "https://www.fiji.travel/places-to-go/coral-coast/locations/top-things-to-do-in-coral-coast"
+   ],
+   "category": "historic",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Sigatoka",
+   "action": "spot",
+   "destination": "coral-coast",
+   "id": "coral-coast-10",
+   "region": "fiji-viti-levu-west",
+   "coordinates": {
+    "latitude": -18.138161,
+    "longitude": 177.507779
+   },
+   "coordinates_source": "OSM place=town \"Sigatoka\"",
+   "reason": "Bounds: on the Coral Coast as Tourism Fiji and the Sigatoka Wikivoyage page file it. 5 km from centre, within 52 km (75% of span).",
+   "spot": {
+    "icon": "🛶",
+    "category": "market",
+    "bio": "The Coral Coast's riverside market town, with a busy produce market beside the Sigatoka River.",
+    "name": "Sigatoka",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 6644,
+   "counted_sources": [],
+   "category": "landmark",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Maui Bay Beach",
+   "action": "spot",
+   "destination": "coral-coast",
+   "id": "coral-coast-11",
+   "region": "fiji-viti-levu-west",
+   "coordinates": {
+    "latitude": -18.202337,
+    "longitude": 177.678575
+   },
+   "coordinates_source": "Kept: Tourism Fiji map point, 71 m from OSM coastline; Commons \"Maui Jetty\" geotag 122 m is the jetty, not the beach. No OSM beach",
+   "reason": "Bounds: on the Coral Coast as Tourism Fiji and the Sigatoka Wikivoyage page file it. 22 km from centre, within 52 km (75% of span).",
+   "spot": {
+    "icon": "🏖️",
+    "category": "beach",
+    "bio": "A public Coral Coast beach with reef pools for a swim and a look at marine life.",
+    "name": "Maui Bay Beach",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.fiji.travel/places-to-go/coral-coast/places/maui-bay-beach",
+    "https://www.fiji.travel/things-to-do/family-adventures/best-public-beaches-on-viti-levu"
+   ],
+   "category": "beach",
+   "pin_confidence": "LOW"
+  },
+  {
+   "name": "Cuvu Beach",
+   "action": "spot",
+   "destination": "coral-coast",
+   "id": "coral-coast-12",
+   "region": "fiji-viti-levu-west",
+   "coordinates": {
+    "latitude": -18.13414,
+    "longitude": 177.415706
+   },
+   "coordinates_source": "OSM way/355804996 natural=beach \"Cuvu Beach\"",
+   "reason": "Bounds: on the Coral Coast as Tourism Fiji and the Sigatoka Wikivoyage page file it. 10 km from centre, within 52 km (75% of span).",
+   "spot": {
+    "icon": "🏖️",
+    "category": "beach",
+    "bio": "A public beach on the Coral Coast near Sigatoka, good for a swim and a picnic.",
+    "name": "Cuvu Beach",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.fiji.travel/places-to-go/coral-coast/places/cuvu-beach",
+    "https://www.fiji.travel/things-to-do/family-adventures/best-public-beaches-on-viti-levu"
+   ],
+   "category": "beach",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Coral Coast",
+   "action": "new-destination",
+   "destination": "coral-coast",
+   "id": "coral-coast",
+   "region": "fiji-viti-levu-west",
+   "coordinates": {
+    "latitude": -18.168423,
+    "longitude": 177.541435
+   },
+   "coordinates_source": "OSM node/8674380446 place=village \"Korotogo\"",
+   "reason": "The kept place is the destination itself, not a spot of itself.",
+   "views": 137,
+   "counted_sources": [
+    "https://www.fiji.travel/places-to-go/coral-coast/locations/top-things-to-do-in-coral-coast",
+    "https://www.roughguides.com/fiji/",
+    "https://www.lonelyplanet.com/articles/fiji-first-timers-choose-island"
+   ],
+   "category": "destination-centre",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Tavoro Waterfalls",
+   "action": "spot",
+   "destination": "taveuni",
+   "id": "taveuni-1",
+   "region": "fiji-vanua-levu",
+   "coordinates": {
+    "latitude": -16.827342,
+    "longitude": -179.878906
+   },
+   "coordinates_source": "OSM waterway=waterfall \"Tavoro Lower Waterfall\"",
+   "reason": "Bounds: on Taveuni or its Somosomo Strait reef. 13 km from centre, within 38 km (75% of span).",
+   "spot": {
+    "name": "Tavoro Waterfalls",
+    "icon": "💧",
+    "category": "nature",
+    "bio": "Three waterfalls with swimming pools in Bouma National Heritage Park, the lowest a short, flat walk from the visitor centre.",
+    "currency": "FJD",
+    "costBasis": "entry",
+    "ticketUrl": "https://ilovetaveuni.com/explore/tours/bouma/",
+    "visitHoursMin": 1.5,
+    "visitHoursMax": 3,
+    "costMin": 50,
+    "costMax": 50
+   },
+   "needs_research": [],
+   "views": 0,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Taveuni",
+    "https://www.roughguides.com/fiji/vanua-levu-taveuni/taveuni/",
+    "https://www.fiji.travel/places-to-go/taveuni-island/locations/chasing-waterfalls-in-taveuni"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Lavena Coastal Walk",
+   "action": "spot",
+   "destination": "taveuni",
+   "id": "taveuni-2",
+   "region": "fiji-vanua-levu",
+   "coordinates": {
+    "latitude": -16.871326,
+    "longitude": -179.904324
+   },
+   "coordinates_source": "OSM highway=path \"Lavena Coastal Walk\", midpoint of the mapped way",
+   "reason": "Bounds: on Taveuni or its Somosomo Strait reef. 12 km from centre, within 38 km (75% of span).",
+   "spot": {
+    "name": "Lavena Coastal Walk",
+    "icon": "🥾",
+    "category": "hike",
+    "bio": "Coastal track from Lavena village past white and black sand beaches to a waterfall, about 5 km each way.",
+    "currency": "FJD",
+    "costBasis": "entry",
+    "ticketUrl": "https://ilovetaveuni.com/explore/tours/bouma/",
+    "visitHoursMin": 3,
+    "visitHoursMax": 5,
+    "costMin": 35,
+    "costMax": 35
+   },
+   "needs_research": [],
+   "views": 0,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Taveuni",
+    "https://www.roughguides.com/fiji/vanua-levu-taveuni/taveuni/"
+   ],
+   "category": "hike",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Rainbow Reef",
+   "action": "spot",
+   "destination": "taveuni",
+   "id": "taveuni-4",
+   "region": "fiji-vanua-levu",
+   "coordinates": {
+    "latitude": -16.777,
+    "longitude": 179.9322
+   },
+   "coordinates_source": "Kept: Wikipedia \"Rainbow Reef\" point (reef). Wikivoyage listing geo tag is near Matei, rejected; dive sites found do not corroborate",
+   "reason": "Bounds: on Taveuni or its Somosomo Strait reef. 9 km from centre, within 38 km (75% of span).",
+   "spot": {
+    "name": "Rainbow Reef",
+    "wiki": "Rainbow Reef",
+    "icon": "🤿",
+    "category": "nature",
+    "bio": "A 32 km soft-coral reef in the Somosomo Strait with over 30 dive sites, including the Great White Wall.",
+    "currency": "FJD",
+    "costBasis": "tour",
+    "visitHoursMin": 3,
+    "visitHoursMax": 6,
+    "costMin": 462,
+    "costMax": 462,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 1205,
+   "counted_sources": [
+    "https://www.roughguides.com/fiji/vanua-levu-taveuni/taveuni/",
+    "https://www.roughguides.com/fiji/vanua-levu-taveuni/vanua-levu/"
+   ],
+   "category": "nature",
+   "pin_confidence": "LOW"
+  },
+  {
+   "name": "Lake Tagimaucia",
+   "action": "spot",
+   "destination": "taveuni",
+   "id": "taveuni-6",
+   "region": "fiji-vanua-levu",
+   "coordinates": {
+    "latitude": -16.824137,
+    "longitude": -179.937716
+   },
+   "coordinates_source": "OSM way/1096311683 natural=water lake, vertex mean (OSM notes it is approximate: cloud cover); GeoNames 4035897 \"Tangimauthea Lake\" (rounded) about 900 m",
+   "reason": "Bounds: on Taveuni or its Somosomo Strait reef. 6 km from centre, within 38 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "name": "Lake Tagimaucia",
+    "icon": "🌺",
+    "category": "nature",
+    "bio": "Crater lake at about 830 m above Somosomo, reached by a long guided hike, where Fiji's national flower grows.",
+    "currency": "FJD",
+    "costBasis": "tour",
+    "ticketUrl": "https://ilovetaveuni.com/explore/tours/tagimoucia/",
+    "visitHoursMin": 6,
+    "visitHoursMax": 8,
+    "costMin": 25,
+    "costMax": 25
+   },
+   "needs_research": [],
+   "views": 0,
+   "counted_sources": [
+    "https://www.roughguides.com/fiji/vanua-levu-taveuni/taveuni/",
+    "https://www.roughguides.com/fiji/vanua-levu-taveuni/vanua-levu/"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "De Voeux Peak",
+   "action": "spot",
+   "destination": "taveuni",
+   "id": "taveuni-3",
+   "region": "fiji-vanua-levu",
+   "coordinates": {
+    "latitude": -16.840896,
+    "longitude": -179.964614
+   },
+   "coordinates_source": "End of OSM summit track way/1096311095; GeoNames 11706518 \"Devo Peak\" (-16.84145,-179.96399) about 90 m away",
+   "reason": "Bounds: on Taveuni or its Somosomo Strait reef. 5 km from centre, within 38 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "name": "Des Voeux Peak",
+    "icon": "⛰️",
+    "category": "viewpoint",
+    "bio": "Lookout peak at about 1,195 m with views to Lake Tagimoucia and the Lau Group, reached on foot or by 4WD, with good birdwatching.",
+    "costBasis": "open",
+    "ticketUrl": "https://ilovetaveuni.com/explore/tours/tagimoucia/",
+    "visitHoursMin": 3,
+    "visitHoursMax": 6,
+    "free": true,
+    "wiki": "De Voeux Peak"
+   },
+   "needs_research": [],
+   "views": 0,
+   "counted_sources": [
+    "https://www.roughguides.com/fiji/vanua-levu-taveuni/taveuni/"
+   ],
+   "category": "viewpoint",
+   "pin_confidence": "HIGH"
+  },
+  {
+   "name": "Waitabu Marine Park",
+   "action": "spot",
+   "destination": "taveuni",
+   "id": "taveuni-5",
+   "region": "fiji-vanua-levu",
+   "coordinates": {
+    "latitude": -16.814873,
+    "longitude": -179.858757
+   },
+   "coordinates_source": "OSM tourism=attraction \"Waitabu Marine Park\"",
+   "reason": "Bounds: on Taveuni or its Somosomo Strait reef. 16 km from centre, within 38 km (75% of span).",
+   "spot": {
+    "name": "Waitabu Marine Park",
+    "icon": "🐠",
+    "category": "nature",
+    "bio": "Community-run no-take reef protected since 1998, visited on guided snorkelling and cultural tours arranged in advance.",
+    "currency": "FJD",
+    "costBasis": "tour",
+    "ticketUrl": "https://www.waitabu.org/",
+    "visitHoursMin": 2,
+    "visitHoursMax": 3,
+    "costMin": 70,
+    "costMax": 100
+   },
+   "needs_research": [],
+   "views": 0,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Taveuni",
+    "https://www.roughguides.com/fiji/vanua-levu-taveuni/taveuni/"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Waitavala Waterslide",
+   "action": "spot",
+   "destination": "taveuni",
+   "id": "taveuni-9",
+   "region": "fiji-vanua-levu",
+   "coordinates": {
+    "latitude": -16.795877,
+    "longitude": -179.990594
+   },
+   "coordinates_source": "OSM tourism=attraction/waterway=stream \"Waitavala Water Slides\"",
+   "reason": "Bounds: on Taveuni or its Somosomo Strait reef. 4 km from centre, within 38 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "name": "Waitavala Waterslide",
+    "icon": "💦",
+    "category": "nature",
+    "bio": "Natural rock slide on a Taveuni stream where visitors swim in cool water and slide down the smooth rock.",
+    "costBasis": "open",
+    "visitHoursMin": 0.5,
+    "visitHoursMax": 1.5,
+    "free": true,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Taveuni",
+    "https://www.fiji.travel/places-to-go/taveuni-island/places/waitavala-water-slide",
+    "https://www.lonelyplanet.com/fiji/waiyevo-somosomo-around/attractions/waitavala-water-slide/a/poi-sig/1412945/1332158"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Wairiki Mission",
+   "action": "spot",
+   "destination": "taveuni",
+   "id": "taveuni-10",
+   "region": "fiji-vanua-levu",
+   "coordinates": {
+    "latitude": -16.806613,
+    "longitude": 179.991006
+   },
+   "coordinates_source": "OSM amenity=place_of_worship \"Holy Cross (Wairiki Mission)\"",
+   "reason": "Bounds: on Taveuni or its Somosomo Strait reef. 3 km from centre, within 38 km (75% of span).",
+   "spot": {
+    "name": "Wairiki Mission Church",
+    "icon": "⛪",
+    "category": "religious",
+    "bio": "Colonial Romanesque Catholic church on a hill at Wairiki, overlooking the beach of a famed canoe battle against Tongan invaders.",
+    "costBasis": "entry",
+    "visitHoursMin": 0.25,
+    "visitHoursMax": 0.5,
+    "free": true,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Taveuni",
+    "https://www.roughguides.com/fiji/vanua-levu-taveuni/taveuni/"
+   ],
+   "category": "religious",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "180th Meridian (International Date Line, Taveuni)",
+   "action": "spot",
+   "destination": "taveuni",
+   "id": "taveuni-11",
+   "region": "fiji-vanua-levu",
+   "coordinates": {
+    "latitude": -16.796584,
+    "longitude": -179.999657
+   },
+   "coordinates_source": "OSM historic=monument \"International Date Line Sign\"",
+   "reason": "Bounds: on Taveuni or its Somosomo Strait reef. 3 km from centre, within 38 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "icon": "🧭",
+    "category": "landmark",
+    "bio": "A marker on Taveuni where the 180th meridian crosses land, for a photo in two hemispheres.",
+    "name": "180th Meridian",
+    "wiki": "180th meridian",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 57940,
+   "counted_sources": [],
+   "category": "landmark",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Vidawa Rainforest Hike",
+   "action": "spot",
+   "destination": "taveuni",
+   "id": "taveuni-12",
+   "region": "fiji-vanua-levu",
+   "coordinates": {
+    "latitude": -16.823367,
+    "longitude": -179.871904
+   },
+   "coordinates_source": "Kept: OSM \"Korovou Village\" (Bouma park side). No OSM path, GeoNames or Wikidata entry for the Vidawa hike; route midpoint unknown",
+   "reason": "Bounds: on Taveuni or its Somosomo Strait reef. 13 km from centre, within 38 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "icon": "🥾",
+    "category": "hike",
+    "bio": "A full-day guided climb through Taveuni rainforest to old hill-fort sites and wide views.",
+    "name": "Vidawa Rainforest Hike",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Taveuni"
+   ],
+   "category": "hike",
+   "pin_confidence": "LOW"
+  },
+  {
+   "name": "Beverley Beach",
+   "action": "spot",
+   "destination": "taveuni",
+   "id": "taveuni-13",
+   "region": "fiji-vanua-levu",
+   "coordinates": {
+    "latitude": -16.694644,
+    "longitude": -179.891574
+   },
+   "coordinates_source": "Shore (OSM coastline way/25207360) 71 m from GeoNames \"Beverly's Camp Ground\" (-16.69519,-179.89191), the camp on the beach; replaces computed point",
+   "reason": "Bounds: on Taveuni or its Somosomo Strait reef. 0 km from centre, within 38 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "icon": "🏖️",
+    "category": "beach",
+    "bio": "A sandy, tree-backed beach near Matei with a snorkelling drop-off close to shore.",
+    "name": "Beverley Beach",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.roughguides.com/fiji/vanua-levu-taveuni/taveuni/"
+   ],
+   "category": "beach",
+   "pin_confidence": "LOW"
+  },
+  {
+   "name": "Civa Pearl Farm",
+   "action": "spot",
+   "destination": "taveuni",
+   "id": "taveuni-14",
+   "region": "fiji-vanua-levu",
+   "coordinates": null,
+   "coordinates_source": "NO PIN: Operator (civafijipearls.com / Matangi) says Wailoa Lagoon, windward side; no point found. Owner to supply.",
+   "reason": "Bounds: on Taveuni or its Somosomo Strait reef. 0 km from centre, within 38 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "icon": "🦪",
+    "category": "entertainment",
+    "bio": "A working pearl farm on Taveuni with guided tours and snorkelling over the oyster lines.",
+    "name": "Civa Pearl Farm",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.fiji.travel/places-to-go/taveuni-island/locations/top-things-to-do-in-taveuni",
+    "https://fijiguide.com/destination-fiji/taveuni-fijis-garden-island/taveuni-activities-attractions/"
+   ],
+   "category": "entertainment",
+   "pin_confidence": "LOW"
+  },
+  {
+   "name": "Fiji Museum",
+   "action": "spot",
+   "destination": "suva",
+   "id": "suva-1",
+   "region": "fiji-viti-levu-central",
+   "coordinates": {
+    "latitude": -18.14967,
+    "longitude": 178.42569
+   },
+   "coordinates_source": "OSM tourism=museum; fiji.travel 90 m",
+   "reason": "Bounds: in Greater Suva or filed under Suva and Surrounds by Tourism Fiji. 2 km from centre, within 38 km (75% of span).",
+   "spot": {
+    "name": "Fiji Museum",
+    "icon": "🏛️",
+    "category": "museum",
+    "bio": "National museum in Thurston Gardens holding Fijian artefacts up to 3,700 years old, including the canoe Ratu Finau.",
+    "currency": "FJD",
+    "costBasis": "entry",
+    "ticketUrl": "https://fijimuseum.org.fj/",
+    "visitHoursMin": 1,
+    "visitHoursMax": 2,
+    "costMin": 20,
+    "costMax": 20
+   },
+   "needs_research": [],
+   "views": 2250,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Suva",
+    "https://www.roughguides.com/fiji/suva-around/",
+    "https://www.fijijournal.com/fiji/places/suva/"
+   ],
+   "category": "museum",
+   "pin_confidence": "HIGH"
+  },
+  {
+   "name": "Suva Municipal Market",
+   "action": "spot",
+   "destination": "suva",
+   "id": "suva-3",
+   "region": "fiji-viti-levu-central",
+   "coordinates": {
+    "latitude": -18.13598,
+    "longitude": 178.42482
+   },
+   "coordinates_source": "OSM amenity=marketplace \"Suva Market\"",
+   "reason": "Bounds: in Greater Suva or filed under Suva and Surrounds by Tourism Fiji. 2 km from centre, within 38 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "name": "Suva Municipal Market",
+    "icon": "🥭",
+    "category": "market",
+    "bio": "Fruit and vegetable market on Harris Road, south of the bus station, selling Fiji's tropical produce.",
+    "costBasis": "open",
+    "visitHoursMin": 0.5,
+    "visitHoursMax": 1,
+    "free": true,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.fijijournal.com/fiji/places/suva/",
+    "https://www.roughguides.com/fiji/suva-around/"
+   ],
+   "category": "market",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Colo-i-Suva Forest Park",
+   "action": "spot",
+   "destination": "suva",
+   "id": "suva-2",
+   "region": "fiji-viti-levu-central",
+   "coordinates": {
+    "latitude": -18.063123,
+    "longitude": 178.470189
+   },
+   "coordinates_source": "OSM way/1295495035 amenity=parking \"Kolo-I-Suva Trailhead Car park\" (park visitor point, by the waterfall track)",
+   "reason": "Bounds: in Greater Suva or filed under Suva and Surrounds by Tourism Fiji. 11 km from centre, within 38 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "name": "Colo-i-Suva Forest Reserve",
+    "wiki": "Colo-i-Suva Forest Reserve",
+    "icon": "🌳",
+    "category": "nature",
+    "bio": "Rainforest park near Suva with about 4.5 km of trails, natural swimming pools along Waisila Creek and good birdwatching.",
+    "currency": "FJD",
+    "costBasis": "park",
+    "costPer": "Adult/Day",
+    "visitHoursMin": 1,
+    "visitHoursMax": 3,
+    "costMin": 5,
+    "costMax": 5,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.roughguides.com/fiji/suva-around/",
+    "https://www.fijijournal.com/fiji/places/suva/"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Thurston Gardens",
+   "action": "spot",
+   "destination": "suva",
+   "id": "suva-5",
+   "region": "fiji-viti-levu-central",
+   "coordinates": {
+    "latitude": -18.14901,
+    "longitude": 178.42465
+   },
+   "coordinates_source": "OSM leisure=park \"Thurston Gardens\"",
+   "reason": "Bounds: in Greater Suva or filed under Suva and Surrounds by Tourism Fiji. 2 km from centre, within 38 km (75% of span).",
+   "spot": {
+    "icon": "🌳",
+    "category": "nature",
+    "bio": "Suva's botanical gardens, a shady walk around the Fiji Museum on the site of an old village.",
+    "name": "Thurston Gardens",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 1070,
+   "counted_sources": [
+    "https://www.roughguides.com/fiji/suva-around/",
+    "https://www.fijijournal.com/fiji/places/suva/"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Nausori",
+   "action": "spot",
+   "destination": "suva",
+   "id": "suva-6",
+   "region": "fiji-viti-levu-central",
+   "coordinates": {
+    "latitude": -18.028719,
+    "longitude": 178.528999
+   },
+   "coordinates_source": "OSM node/259294349 place=town \"Nausori\"",
+   "reason": "Bounds: in Greater Suva or filed under Suva and Surrounds by Tourism Fiji. 17 km from centre, within 38 km (75% of span). Part of the Greater Suva urban area.",
+   "spot": {
+    "icon": "🏘️",
+    "category": "landmark",
+    "bio": "A market town on the Rewa River, on the Greater Suva fringe beside the domestic airport.",
+    "name": "Nausori",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 5512,
+   "counted_sources": [
+    "https://www.roughguides.com/fiji/suva-around/",
+    "https://www.roughguides.com/fiji/rural-viti-levu/"
+   ],
+   "category": "landmark",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Nasilai Beach",
+   "action": "spot",
+   "destination": "suva",
+   "id": "suva-7",
+   "region": "fiji-viti-levu-central",
+   "coordinates": {
+    "latitude": -18.065526,
+    "longitude": 178.663404
+   },
+   "coordinates_source": "Kept: Tourism Fiji map point, about 120 m from OSM coastline; Wikidata/GeoNames \"Nasilai\" entries are village, reef and river points",
+   "reason": "Bounds: in Greater Suva or filed under Suva and Surrounds by Tourism Fiji. 17 km from centre, within 38 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "icon": "🏖️",
+    "category": "beach",
+    "bio": "A public beach on the Rewa delta side of Viti Levu, a quiet swim within reach of Suva.",
+    "name": "Nasilai Beach",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.fiji.travel/places-to-go/suva-and-surrounds/places/nasilai-beach",
+    "https://www.fiji.travel/things-to-do/family-adventures/best-public-beaches-on-viti-levu"
+   ],
+   "category": "beach",
+   "pin_confidence": "LOW"
+  },
+  {
+   "name": "Suva",
+   "action": "new-destination",
+   "destination": "suva",
+   "id": "suva",
+   "region": "fiji-viti-levu-central",
+   "coordinates": {
+    "latitude": -18.141588,
+    "longitude": 178.442166
+   },
+   "coordinates_source": "OSM place=city \"Suva\"",
+   "reason": "The kept place is the destination itself, not a spot of itself.",
+   "views": 130681,
+   "counted_sources": [],
+   "category": "destination-centre",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "199 Steps",
+   "action": "spot",
+   "destination": "levuka",
+   "id": "levuka-1",
+   "region": "fiji-lomaiviti",
+   "coordinates": {
+    "latitude": -17.679005,
+    "longitude": 178.83312
+   },
+   "coordinates_source": "OSM highway=steps with step_count=199, midpoint",
+   "reason": "Bounds: in Levuka town or on its immediate edge. 1 km from centre, within 15 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "name": "199 Steps (Mission Hill)",
+    "icon": "🪜",
+    "category": "hike",
+    "bio": "Hike up the 199 steps to Mission Hill for old mission houses and a view over the offshore islands and reef.",
+    "costBasis": "open",
+    "visitHoursMin": 0.5,
+    "visitHoursMax": 1,
+    "free": true,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://nationaltrust.org.fj/levuka/",
+    "https://fijipocketguide.com/10-must-dos-in-the-lomaiviti-islands/",
+    "https://www.levukafiji.com/activities-levuka-ovalau/"
+   ],
+   "category": "hike",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Levuka Museum",
+   "action": "spot",
+   "destination": "levuka",
+   "id": "levuka-6",
+   "region": "fiji-lomaiviti",
+   "coordinates": {
+    "latitude": -17.684534,
+    "longitude": 178.83565
+   },
+   "coordinates_source": "OSM building \"Library/Museum, Levuka\" (Nominatim)",
+   "reason": "Bounds: in Levuka town or on its immediate edge. 0 km from centre, within 15 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "icon": "🏛️",
+    "category": "museum",
+    "bio": "A small National Trust museum of Levuka's history, with a town walking map for visitors.",
+    "name": "Levuka Museum",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://nationaltrust.org.fj/levuka/",
+    "https://www.levukafiji.com/activities-levuka-ovalau/",
+    "https://fijipocketguide.com/10-must-dos-in-the-lomaiviti-islands/"
+   ],
+   "category": "museum",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Sacred Heart Church, Levuka",
+   "action": "spot",
+   "destination": "levuka",
+   "id": "levuka-7",
+   "region": "fiji-lomaiviti",
+   "coordinates": {
+    "latitude": -17.682688,
+    "longitude": 178.83421
+   },
+   "coordinates_source": "OSM amenity=place_of_worship \"Sacred Heart\"; Wikipedia article within 60 m",
+   "reason": "Bounds: in Levuka town or on its immediate edge. 1 km from centre, within 15 km (75% of span).",
+   "spot": {
+    "icon": "⛪",
+    "category": "religious",
+    "bio": "An 1858 church on Beach Street with a detached clock tower and a cross that guides ships in.",
+    "name": "Sacred Heart Church",
+    "wiki": "Sacred Heart Church, Levuka",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 659,
+   "counted_sources": [
+    "https://nationaltrust.org.fj/levuka/",
+    "https://www.levukafiji.com/activities-levuka-ovalau/",
+    "https://fijipocketguide.com/10-must-dos-in-the-lomaiviti-islands/"
+   ],
+   "category": "religious",
+   "pin_confidence": "HIGH"
+  },
+  {
+   "name": "Cession Stone",
+   "action": "spot",
+   "destination": "levuka",
+   "id": "levuka-8",
+   "region": "fiji-lomaiviti",
+   "coordinates": {
+    "latitude": -17.690173,
+    "longitude": 178.836471
+   },
+   "coordinates_source": "OSM tourism=attraction \"Cession Monument\"",
+   "reason": "Bounds: in Levuka town or on its immediate edge. 0 km from centre, within 15 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "icon": "🪨",
+    "category": "monument",
+    "bio": "The Nasova site where the Deed of Cession made Fiji a British colony in 1874.",
+    "name": "Cession Stone",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://nationaltrust.org.fj/levuka/",
+    "https://www.levukafiji.com/activities-levuka-ovalau/"
+   ],
+   "category": "monument",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Levuka Peak Trail",
+   "action": "spot",
+   "destination": "levuka",
+   "id": "levuka-9",
+   "region": "fiji-lomaiviti",
+   "coordinates": null,
+   "coordinates_source": "NO PIN: No mapped path or named peak; guides start it near the Mission Hill steps (Levuka Homestay). resolve-pin match (Town Council) rejected.",
+   "reason": "Bounds: in Levuka town or on its immediate edge. 0 km from centre, within 15 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "icon": "🥾",
+    "category": "hike",
+    "bio": "A 2 to 3 hour guided climb behind Levuka to views over the old capital and its reef.",
+    "name": "Levuka Peak Trail",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.levukafiji.com/activities-levuka-ovalau/",
+    "https://www.roughguides.com/fiji/lomaiviti-lau/"
+   ],
+   "category": "hike",
+   "pin_confidence": "LOW"
+  },
+  {
+   "name": "Bishop's Tomb, Cawaci",
+   "action": "spot",
+   "destination": "levuka",
+   "id": "levuka-10",
+   "region": "fiji-lomaiviti",
+   "coordinates": {
+    "latitude": -17.633057,
+    "longitude": 178.813294
+   },
+   "coordinates_source": "OSM tourism=attraction \"Cawaci\"; Wikipedia St John's College (mission grounds) within 40 m",
+   "reason": "Bounds: in Levuka town or on its immediate edge. 6 km from centre, within 15 km (75% of span).",
+   "spot": {
+    "icon": "✝️",
+    "category": "historic",
+    "bio": "The sea-bluff tomb of Fiji's first Catholic bishop, beside a Gothic church north of Levuka.",
+    "name": "Bishop's Tomb",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.fiji.travel/places-to-go/outer-islandslomaiviti-lau/locations/best-historical-sites-to-visit-in-levuka",
+    "https://www.frommers.com/destinations/levuka/things-to-do/"
+   ],
+   "category": "historic",
+   "pin_confidence": "HIGH"
+  },
+  {
+   "name": "Levuka",
+   "action": "new-destination",
+   "destination": "levuka",
+   "id": "levuka",
+   "region": "fiji-lomaiviti",
+   "coordinates": {
+    "latitude": -17.68069,
+    "longitude": 178.833399
+   },
+   "coordinates_source": "OSM place=town \"Levuka\"",
+   "reason": "The kept place is the destination itself, not a spot of itself.",
+   "views": 13567,
+   "counted_sources": [
+    "https://nationaltrust.org.fj/levuka/",
+    "https://www.levukafiji.com/activities-levuka-ovalau/",
+    "https://fijipocketguide.com/10-must-dos-in-the-lomaiviti-islands/",
+    "https://fijiguide.com/destination-fiji/levuka/levuka-activities-attractions/",
+    "https://www.roughguides.com/fiji/lomaiviti-lau/"
+   ],
+   "category": "destination-centre",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Savusavu",
+   "action": "spot",
+   "destination": "vanua-levu",
+   "id": "vanua-levu-1",
+   "region": "fiji-vanua-levu",
+   "coordinates": {
+    "latitude": -16.780218,
+    "longitude": 179.332896
+   },
+   "coordinates_source": "OSM place=town \"Savusavu\"; Wikipedia article within 70 m",
+   "reason": "Bounds: on Vanua Levu or its reserves, per Tourism Fiji and the Savusavu sources. 20 km from centre, within 75 km (75% of span).",
+   "spot": {
+    "name": "Savusavu",
+    "icon": "🌴",
+    "category": "nature",
+    "bio": "Town on Vanua Levu's south coast with a yacht club at the old Copra Shed, diving and geothermal hot springs.",
+    "costBasis": "open",
+    "visitHoursMin": 1,
+    "visitHoursMax": 3,
+    "free": true,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 7559,
+   "counted_sources": [
+    "https://fijiguide.com/destination-fiji/vanua-levu/vanua-levu-savusavu-activities-attractions/",
+    "https://www.fijitravel.org/posts/complete-guide-to-vanua-levu",
+    "https://www.roughguides.com/fiji/vanua-levu-taveuni/vanua-levu/"
+   ],
+   "category": "nature",
+   "pin_confidence": "HIGH"
+  },
+  {
+   "name": "Namena Marine Reserve",
+   "action": "spot",
+   "destination": "vanua-levu",
+   "id": "vanua-levu-4",
+   "region": "fiji-vanua-levu",
+   "coordinates": {
+    "latitude": -17.110818,
+    "longitude": 179.100958
+   },
+   "coordinates_source": "OSM place=island \"Namena\"",
+   "reason": "Bounds: on Vanua Levu or its reserves, per Tourism Fiji and the Savusavu sources. 20 km from centre, within 75 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "icon": "🐠",
+    "category": "nature",
+    "bio": "A Koro Sea marine reserve with soft coral gardens, hammerheads and pelagic fish for divers.",
+    "name": "Namena Marine Reserve",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.fijitravel.org/posts/complete-guide-to-vanua-levu",
+    "https://www.fiji.travel/places-to-go/vanua-levu/locations/top-things-to-do-in-vanua-levu"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Nakama Hot Springs",
+   "action": "spot",
+   "destination": "vanua-levu",
+   "id": "vanua-levu-5",
+   "region": "fiji-vanua-levu",
+   "coordinates": {
+    "latitude": -16.780034,
+    "longitude": 179.330961
+   },
+   "coordinates_source": "Kept: OSM Hot Springs Hotel Loop. hotspringsguides.com gives -16.7793,179.3393 (900 m east, conflicts with \"across from the hotel\"); no OSM hot spring",
+   "reason": "Bounds: on Vanua Levu or its reserves, per Tourism Fiji and the Savusavu sources. 20 km from centre, within 75 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "icon": "♨️",
+    "category": "nature",
+    "bio": "Boiling hot springs in a small geothermal park in the middle of Savusavu town.",
+    "name": "Namaka Hot Springs",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://fijiguide.com/destination-fiji/vanua-levu/vanua-levu-savusavu-activities-attractions/",
+    "https://www.roughguides.com/fiji/vanua-levu-taveuni/vanua-levu/"
+   ],
+   "category": "nature",
+   "pin_confidence": "LOW"
+  },
+  {
+   "name": "Vuadomo Waterfall",
+   "action": "spot",
+   "destination": "vanua-levu",
+   "id": "vanua-levu-6",
+   "region": "fiji-vanua-levu",
+   "coordinates": {
+    "latitude": -16.708549,
+    "longitude": 179.315581
+   },
+   "coordinates_source": "OSM tourism=attraction/waterway=waterfall \"Vuadomo Waterfall\"",
+   "reason": "Bounds: on Vanua Levu or its reserves, per Tourism Fiji and the Savusavu sources. 13 km from centre, within 75 km (75% of span).",
+   "spot": {
+    "icon": "💦",
+    "category": "nature",
+    "bio": "A village waterfall near Savusavu with a short walk and a swim in its rock pool.",
+    "name": "Vuadomo Waterfall",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.fiji.travel/places-to-go/vanua-levu/locations/top-things-to-do-in-vanua-levu"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Split Rock",
+   "action": "spot",
+   "destination": "vanua-levu",
+   "id": "vanua-levu-7",
+   "region": "fiji-vanua-levu",
+   "coordinates": {
+    "latitude": -16.807158,
+    "longitude": 179.291159
+   },
+   "coordinates_source": "Split Rock waypoint: twoatsea.com 16 48.4310 S, 179 17.4683 E, matching fijipocketguide.com anchorage (likely the same origin, so not counted twice); off Lesiaceva Road about 6 km west. Previous unnamed OSM reef was unsupported",
+   "reason": "Bounds: on Vanua Levu or its reserves, per Tourism Fiji and the Savusavu sources. 20 km from centre, within 75 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "icon": "🤿",
+    "category": "beach",
+    "bio": "A snorkelling rock swum to from a public beach near Savusavu, with a reef below.",
+    "name": "Split Rock",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 381,
+   "counted_sources": [
+    "https://www.fiji.travel/places-to-go/vanua-levu/locations/top-things-to-do-in-vanua-levu"
+   ],
+   "category": "beach",
+   "pin_confidence": "LOW"
+  },
+  {
+   "name": "Labasa",
+   "action": "spot",
+   "destination": "vanua-levu",
+   "id": "vanua-levu-3",
+   "region": "fiji-vanua-levu",
+   "coordinates": {
+    "latitude": -16.433275,
+    "longitude": 179.366485
+   },
+   "coordinates_source": "OSM place=town \"Labasa\"",
+   "reason": "Bounds: on Vanua Levu or its reserves, per Tourism Fiji and the Savusavu sources. 19 km from centre, within 75 km (75% of span).",
+   "spot": {
+    "name": "Labasa",
+    "icon": "🏙️",
+    "category": "nature",
+    "bio": "Vanua Levu's largest town, set on a river delta, with a farmers' market and a main street of Indo-Fijian shops and curry houses.",
+    "costBasis": "open",
+    "visitHoursMin": 1,
+    "visitHoursMax": 3,
+    "free": true,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 8609,
+   "counted_sources": [
+    "https://www.roughguides.com/fiji/vanua-levu-taveuni/vanua-levu/",
+    "https://fijiguide.com/destination-fiji/vanua-levu/vanua-levu-savusavu-activities-attractions/"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Naag Mandir",
+   "action": "spot",
+   "destination": "vanua-levu",
+   "id": "vanua-levu-8",
+   "region": "fiji-vanua-levu",
+   "coordinates": {
+    "latitude": -16.364248,
+    "longitude": 179.408943
+   },
+   "coordinates_source": "Google Maps listing \"Nagigi Naag Mandir\"; noforeignland gives a point about 10 m away (independence uncertain; seen in search results); Mapcarta 320 m",
+   "reason": "Bounds: on Vanua Levu or its reserves, per Tourism Fiji and the Savusavu sources. 19 km from centre, within 75 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "icon": "🛕",
+    "category": "religious",
+    "bio": "A Hindu temple outside Labasa built around a cobra-shaped rock that visitors are welcome to see.",
+    "name": "Naag Mandir",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.fiji.travel/places-to-go/vanua-levu/locations/top-things-to-do-in-vanua-levu"
+   ],
+   "category": "religious",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "J. Hunter Pearl Farm",
+   "action": "spot",
+   "destination": "vanua-levu",
+   "id": "vanua-levu-9",
+   "region": "fiji-vanua-levu",
+   "coordinates": {
+    "latitude": -16.779518,
+    "longitude": 179.326898
+   },
+   "coordinates_source": "Wikivoyage J. Hunter Pearl Showroom listing; OSM man_made=pier \"Hunter Pearl Farm Pier\" 145 m away",
+   "reason": "Bounds: on Vanua Levu or its reserves, per Tourism Fiji and the Savusavu sources. 20 km from centre, within 75 km (75% of span).",
+   "spot": {
+    "icon": "🦪",
+    "category": "entertainment",
+    "bio": "A working Savusavu pearl farm where tours show how Fiji's coloured pearls are grown.",
+    "name": "J. Hunter Pearl Farm",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Savusavu",
+    "https://www.fiji.travel/places-to-go/vanua-levu/places/pearl-farm"
+   ],
+   "category": "entertainment",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Great Astrolabe Reef",
+   "action": "spot",
+   "destination": "kadavu",
+   "id": "great-astrolabe-reef",
+   "region": "fiji-kadavu",
+   "coordinates": {
+    "latitude": -18.8619,
+    "longitude": 178.4984
+   },
+   "coordinates_source": "Kept: Wikipedia point for a large reef; GeoNames 2205206 is 11 km north-east on the same reef",
+   "reason": "Bounds: on Kadavu, its islets or reef. 23 km from centre, within 68 km (75% of span).",
+   "spot": {
+    "name": "Great Astrolabe Reef",
+    "icon": "🤿",
+    "category": "nature",
+    "bio": "Barrier reef along Kadavu's southern coast with more than 60 recognised dive sites and manta ray snorkelling at Buliya.",
+    "costBasis": "open",
+    "visitHoursMin": 2,
+    "visitHoursMax": 8,
+    "free": true,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 2165,
+   "counted_sources": [
+    "https://www.fiji.travel/places-to-go/kadavu-island/places/the-great-astrolabe-reef",
+    "https://fijipocketguide.com/10-sensational-things-to-do-in-kadavu/",
+    "https://www.fijijournal.com/fiji/places/kadavu/",
+    "https://www.roughguides.com/fiji/beqa-vatulele-kadavu/"
+   ],
+   "category": "nature",
+   "pin_confidence": "LOW"
+  },
+  {
+   "name": "Ono Island",
+   "action": "spot",
+   "destination": "kadavu",
+   "id": "kadavu-1",
+   "region": "fiji-kadavu",
+   "coordinates": {
+    "latitude": -18.902173,
+    "longitude": 178.486656
+   },
+   "coordinates_source": "OSM place=island \"Ono Island\"",
+   "reason": "Bounds: on Kadavu, its islets or reef. 20 km from centre, within 68 km (75% of span).",
+   "spot": {
+    "icon": "🏝️",
+    "category": "nature",
+    "bio": "An island at the north end of the Great Astrolabe Reef with beaches, villages and kayaking.",
+    "name": "Ono Island",
+    "wiki": "Ono Island (Fiji)",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 1096,
+   "counted_sources": [
+    "https://www.roughguides.com/fiji/beqa-vatulele-kadavu/",
+    "https://www.fijijournal.com/fiji/places/kadavu/",
+    "https://fijipocketguide.com/10-sensational-things-to-do-in-kadavu/"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Dravuni",
+   "action": "spot",
+   "destination": "kadavu",
+   "id": "kadavu-2",
+   "region": "fiji-kadavu",
+   "coordinates": {
+    "latitude": -18.757687,
+    "longitude": 178.523277
+   },
+   "coordinates_source": "OSM place=village \"Dravuni Village\"",
+   "reason": "Bounds: on Kadavu, its islets or reef. 32 km from centre, within 68 km (75% of span).",
+   "spot": {
+    "icon": "🏝️",
+    "category": "viewpoint",
+    "bio": "A tiny Kadavu island with a short hilltop walk and snorkelling on the Great Astrolabe Reef.",
+    "name": "Dravuni",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 3640,
+   "counted_sources": [],
+   "category": "viewpoint",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Vuro Island",
+   "action": "spot",
+   "destination": "kadavu",
+   "id": "kadavu-3",
+   "region": "fiji-kadavu",
+   "coordinates": {
+    "latitude": -18.862639,
+    "longitude": 178.518704
+   },
+   "coordinates_source": "OSM place=island \"Vurolevo\"",
+   "reason": "Bounds: on Kadavu, its islets or reef. 20 km from centre, within 68 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "icon": "🐠",
+    "category": "nature",
+    "bio": "An islet off Ono where snorkel trips visit a manta ray cleaning station.",
+    "name": "Vuro Island",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.fijijournal.com/fiji/places/kadavu/"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Kavala Bay",
+   "action": "spot",
+   "destination": "kadavu",
+   "id": "kadavu-4",
+   "region": "fiji-kadavu",
+   "coordinates": {
+    "latitude": -18.97472,
+    "longitude": 178.41965
+   },
+   "coordinates_source": "GeoNames 2205062 \"Kavala Bay\" (bay); replaces the village point",
+   "reason": "Bounds: on Kadavu, its islets or reef. 12 km from centre, within 68 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "icon": "🛶",
+    "category": "nature",
+    "bio": "A Kadavu bay for kayaking a mangrove estuary, with a waterfall trail starting nearby.",
+    "name": "Kavala Bay",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.fijijournal.com/fiji/places/kadavu/"
+   ],
+   "category": "nature",
+   "pin_confidence": "LOW"
+  },
+  {
+   "name": "Daku Beach",
+   "action": "spot",
+   "destination": "kadavu",
+   "id": "kadavu-5",
+   "region": "fiji-kadavu",
+   "coordinates": {
+    "latitude": -18.961867,
+    "longitude": 178.277249
+   },
+   "coordinates_source": "Shore (OSM coastline way/22570717) by Daku village, 76 m from the village node; no named beach found. Owner to check",
+   "reason": "Bounds: on Kadavu, its islets or reef. 12 km from centre, within 68 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "icon": "🏄",
+    "category": "beach",
+    "bio": "A beach in western Kadavu with reef surf breaks and a gentler break for beginners.",
+    "name": "Daku Beach",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.roughguides.com/fiji/beqa-vatulele-kadavu/"
+   ],
+   "category": "beach",
+   "pin_confidence": "LOW"
+  },
+  {
+   "name": "Kadavu",
+   "action": "new-destination",
+   "destination": "kadavu",
+   "id": "kadavu",
+   "region": "fiji-kadavu",
+   "coordinates": {
+    "latitude": -18.863793,
+    "longitude": 178.400547
+   },
+   "coordinates_source": "Middle (bounding box) of the resolved pins of its spots",
+   "reason": "The kept place is the destination itself, not a spot of itself.",
+   "views": 6199,
+   "counted_sources": [
+    "https://fijipocketguide.com/10-sensational-things-to-do-in-kadavu/",
+    "https://www.fijijournal.com/fiji/places/kadavu/",
+    "https://www.roughguides.com/fiji/beqa-vatulele-kadavu/"
+   ],
+   "category": "destination-centre",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Beqa Lagoon",
+   "action": "spot",
+   "destination": "pacific-harbour",
+   "id": "pacific-harbour-1",
+   "region": "fiji-viti-levu-central",
+   "coordinates": {
+    "latitude": -18.42973,
+    "longitude": 178.04924
+   },
+   "coordinates_source": "GeoNames 2203718 \"Beqa Lagoon\" (lagoon, named site); replaces the resort shore",
+   "reason": "Bounds: filed under Pacific Harbour by Tourism Fiji, or in the Beqa Lagoon it serves. 9 km from centre, within 38 km (75% of span).",
+   "spot": {
+    "icon": "🦈",
+    "category": "nature",
+    "bio": "A reef-ringed lagoon known for soft corals and guided shark dives for certified divers.",
+    "name": "Beqa Lagoon",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.fiji.travel/places-to-go/beqa",
+    "https://www.fijijournal.com/fiji/places/pacific-harbour/",
+    "https://www.roughguides.com/fiji/beqa-vatulele-kadavu/"
+   ],
+   "category": "nature",
+   "pin_confidence": "LOW"
+  },
+  {
+   "name": "Navua River",
+   "action": "spot",
+   "destination": "pacific-harbour",
+   "id": "coral-coast-5",
+   "region": "fiji-viti-levu-central",
+   "coordinates": {
+    "latitude": -18.193373,
+    "longitude": 178.105051
+   },
+   "coordinates_source": "OSM way/320964762 waterway=river \"Navua River\", point by Nakavu village, the river-trip side",
+   "reason": "Bounds: filed under Pacific Harbour by Tourism Fiji, or in the Beqa Lagoon it serves. 9 km from centre, within 38 km (75% of span).",
+   "spot": {
+    "name": "Navua River",
+    "icon": "🚣",
+    "category": "nature",
+    "bio": "The Upper Navua is a gorge of black volcanic walls and waterfalls, run on Class II-III rafting day trips.",
+    "currency": "FJD",
+    "costBasis": "tour",
+    "ticketUrl": "https://riversfiji.com/rafting-upper-navua/",
+    "visitHoursMin": 6,
+    "visitHoursMax": 9,
+    "costMin": 439,
+    "costMax": 439
+   },
+   "needs_research": [],
+   "views": 892,
+   "counted_sources": [
+    "https://www.fiji.travel/places-to-go/pacific-harbour/locations/adventures-in-pacific-harbour",
+    "https://www.fiji.travel/places-to-go/pacific-harbour/locations/top-things-to-do-in-pacific-harbour"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Beqa Island",
+   "action": "spot",
+   "destination": "pacific-harbour",
+   "id": "coral-coast-3",
+   "region": "fiji-kadavu",
+   "coordinates": {
+    "latitude": -18.39119,
+    "longitude": 178.129435
+   },
+   "coordinates_source": "OSM place=island \"Beqa\"",
+   "reason": "Bounds: filed under Pacific Harbour by Tourism Fiji, or in the Beqa Lagoon it serves. 12 km from centre, within 38 km (75% of span).",
+   "spot": {
+    "name": "Beqa Island",
+    "wiki": "Beqa",
+    "icon": "🏝️",
+    "category": "nature",
+    "bio": "Island 10 km south of Viti Levu with nine villages, five noted for fire-walking, and a few resorts.",
+    "costBasis": "open",
+    "visitHoursMin": 4,
+    "visitHoursMax": 8,
+    "free": true,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 3025,
+   "counted_sources": [
+    "https://www.roughguides.com/fiji/beqa-vatulele-kadavu/",
+    "https://www.fiji.travel/places-to-go/beqa"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Pacific Harbour Beach",
+   "action": "spot",
+   "destination": "pacific-harbour",
+   "id": "pacific-harbour-2",
+   "region": "fiji-viti-levu-central",
+   "coordinates": {
+    "latitude": -18.251737,
+    "longitude": 178.078067
+   },
+   "coordinates_source": "OSM way/355904000 natural=beach (sand), 41 m from the Tourism Fiji map point",
+   "reason": "Bounds: filed under Pacific Harbour by Tourism Fiji, or in the Beqa Lagoon it serves. 7 km from centre, within 38 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "icon": "🏖️",
+    "category": "beach",
+    "bio": "The long public beach at Pacific Harbour, an easy swim and walk between adventure trips.",
+    "name": "Pacific Harbour Beach",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.fiji.travel/places-to-go/pacific-harbour/places/pacific-harbour-beach",
+    "https://www.fiji.travel/things-to-do/family-adventures/best-public-beaches-on-viti-levu"
+   ],
+   "category": "beach",
+   "pin_confidence": "HIGH"
+  },
+  {
+   "name": "Damodar Arts Village",
+   "action": "spot",
+   "destination": "pacific-harbour",
+   "id": "pacific-harbour-3",
+   "region": "fiji-viti-levu-central",
+   "coordinates": {
+    "latitude": -18.24962,
+    "longitude": 178.075679
+   },
+   "coordinates_source": "OSM way/196467421 \"Pacific Harbour Arts Village\"",
+   "reason": "Bounds: filed under Pacific Harbour by Tourism Fiji, or in the Beqa Lagoon it serves. 7 km from centre, within 38 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "icon": "🎭",
+    "category": "entertainment",
+    "bio": "A Pacific Harbour arts village with craft stalls, dining and Fijian cultural and fire-walking shows.",
+    "name": "Damodar Arts Village",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.fijijournal.com/fiji/places/pacific-harbour/"
+   ],
+   "category": "landmark",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Frigates Passage",
+   "action": "spot",
+   "destination": "pacific-harbour",
+   "id": "pacific-harbour-4",
+   "region": "fiji-viti-levu-central",
+   "coordinates": {
+    "latitude": -18.44468,
+    "longitude": 177.94494
+   },
+   "coordinates_source": "GeoNames 2205215 \"Frigate Passage\" (named channel, same as Wikidata Q24570185), in the gap between OSM reefs ways 886785890/886785891; mondo.surf and surf-forecast points differ by kilometres",
+   "reason": "Bounds: filed under Pacific Harbour by Tourism Fiji, or in the Beqa Lagoon it serves. 12 km from centre, within 38 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "icon": "🏄",
+    "category": "nature",
+    "bio": "A reef pass on the Beqa barrier reef with a powerful left-hand surf break for experienced surfers.",
+    "name": "Frigates Passage",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.roughguides.com/fiji/beqa-vatulele-kadavu/",
+    "https://www.fiji.travel/places-to-go/pacific-harbour/locations/top-things-to-do-in-pacific-harbour"
+   ],
+   "category": "nature",
+   "pin_confidence": "LOW"
+  },
+  {
+   "name": "Nananu-i-Ra",
+   "action": "spot",
+   "destination": "suncoast",
+   "id": "rakiraki-1",
+   "region": "fiji-viti-levu-central",
+   "coordinates": {
+    "latitude": -17.292975,
+    "longitude": 178.213043
+   },
+   "coordinates_source": "OSM way/22572482 place=island \"Nananu i Ra\"",
+   "reason": "Bounds: in the Rakiraki area (Wikivoyage / Tourism Fiji Suncoast). 10 km from centre, within 38 km (75% of span).",
+   "spot": {
+    "name": "Nananu-i-Ra",
+    "icon": "🏝️",
+    "category": "nature",
+    "bio": "A small island off the Rakiraki coast, reached by chartered boat from the mainland and known for diving and kayaking.",
+    "costBasis": "open",
+    "visitHoursMin": 3,
+    "visitHoursMax": 8,
+    "free": true,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 1661,
+   "counted_sources": [
+    "https://www.lonelyplanet.com/articles/fiji-first-timers-choose-island",
+    "https://www.roughguides.com/fiji/rural-viti-levu/",
+    "https://fijipocketguide.com/15-super-things-to-do-on-the-suncoast/"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Navatu Rock",
+   "action": "spot",
+   "destination": "suncoast",
+   "id": "rakiraki-4",
+   "region": "fiji-viti-levu-central",
+   "coordinates": {
+    "latitude": -17.3719,
+    "longitude": 178.11
+   },
+   "coordinates_source": "Kept: Wikivoyage listing geo tag (190 m from Vitawa village); no OSM rock or peak, no GeoNames entry for this rock",
+   "reason": "Bounds: in the Rakiraki area (Wikivoyage / Tourism Fiji Suncoast). 4 km from centre, within 38 km (75% of span).",
+   "spot": {
+    "name": "Navatu Rock",
+    "icon": "🪨",
+    "category": "landmark",
+    "bio": "Sacred rock by Kings Road at Vitawa village that looks like a man or woman from different angles.",
+    "costBasis": "open",
+    "visitHoursMin": 0,
+    "visitHoursMax": 0.25,
+    "free": true,
+    "wiki": "Navatu Hill",
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Rakiraki",
+    "https://www.roughguides.com/fiji/rural-viti-levu/",
+    "https://fijipocketguide.com/15-super-things-to-do-on-the-suncoast/"
+   ],
+   "category": "viewpoint",
+   "pin_confidence": "LOW"
+  },
+  {
+   "name": "Tomb of Udre Udre",
+   "action": "spot",
+   "destination": "suncoast",
+   "id": "rakiraki-3",
+   "region": "fiji-viti-levu-central",
+   "coordinates": {
+    "latitude": -17.373977,
+    "longitude": 178.141704
+   },
+   "coordinates_source": "OSM node/13290160001 historic=tomb \"Udre-Udre Tomb\"",
+   "reason": "Bounds: in the Rakiraki area (Wikivoyage / Tourism Fiji Suncoast). 1 km from centre, within 38 km (75% of span).",
+   "spot": {
+    "name": "Ratu Udre Udre Tomb",
+    "wiki": "Ratu Udre Udre",
+    "icon": "🪦",
+    "category": "historic",
+    "bio": "Tomb of the 19th-century chief Ratu Udre Udre, listed by Guinness as the most prolific cannibal, near Rakiraki.",
+    "costBasis": "open",
+    "visitHoursMin": 0,
+    "visitHoursMax": 0.5,
+    "free": true,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Rakiraki"
+   ],
+   "category": "historic",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Church of St Francis Xavier, Naiserelagi",
+   "action": "spot",
+   "destination": "suncoast",
+   "id": "suncoast-1",
+   "region": "fiji-viti-levu-central",
+   "coordinates": {
+    "latitude": -17.469661,
+    "longitude": 178.22789
+   },
+   "coordinates_source": "OSM way/400658203 building, tourism=attraction \"catholic mission\" at Naiserelagi (the church mission); Tourism Fiji point was 570 m off",
+   "reason": "Bounds: in the Rakiraki area (Wikivoyage / Tourism Fiji Suncoast). 0 km from centre, within 38 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "icon": "⛪",
+    "category": "religious",
+    "bio": "A hillside church visited for Jean Charlot's 1962 Black Christ fresco behind the altar.",
+    "name": "Church of St Francis Xavier",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.fiji.travel/places-to-go/suncoast/locations/top-things-to-do-in-the-suncoast",
+    "https://www.lonelyplanet.com/points-of-interest/st-francis-xavier-church/1413067",
+    "https://fijiguide.com/destination-fiji/sun-coast/sun-coast-activities/"
+   ],
+   "category": "religious",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Sisilo Hill",
+   "action": "spot",
+   "destination": "rotuma",
+   "id": "rotuma-1",
+   "region": "fiji-rotuma",
+   "coordinates": {
+    "latitude": -12.515964,
+    "longitude": 177.132785
+   },
+   "coordinates_source": "Kept: PeakVisor; GeoNames 2198351 \"Sisilo\" (rounded) and Wikidata about 100 m, likely the same data. No OSM peak within 700 m",
+   "reason": "Bounds: on Rotuma. 0 km from centre, within 15 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "icon": "🗿",
+    "category": "historic",
+    "bio": "The Graveyard of Kings, a hill with ancient stone tombs of Rotuman rulers.",
+    "name": "Sisilo Hill",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://tripcuro.com/travelguide/fiji/rotuma/",
+    "https://www.fijitravel.org/posts/rotuma-fiji/"
+   ],
+   "category": "historic",
+   "pin_confidence": "LOW"
+  },
+  {
+   "name": "Solroroa Bluff",
+   "action": "spot",
+   "destination": "rotuma",
+   "id": "rotuma-2",
+   "region": "fiji-rotuma",
+   "coordinates": {
+    "latitude": -12.493204,
+    "longitude": 177.025811
+   },
+   "coordinates_source": "OSM node/12466839015 natural=peak (unnamed), 35 m from Wikidata Q24566840 \"Solroroa\"; GeoNames 117 m",
+   "reason": "Bounds: on Rotuma. 0 km from centre, within 15 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "icon": "🌄",
+    "category": "viewpoint",
+    "bio": "A cliff walk with a local guide to the widest views over Rotuma and the ocean.",
+    "name": "Solroroa Bluff",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://tripcuro.com/travelguide/fiji/rotuma/",
+    "https://www.fijitravel.org/posts/rotuma-fiji/"
+   ],
+   "category": "viewpoint",
+   "pin_confidence": "HIGH"
+  },
+  {
+   "name": "Vai'oa Beach",
+   "action": "spot",
+   "destination": "rotuma",
+   "id": "vaioa-beach",
+   "region": "fiji-rotuma",
+   "coordinates": {
+    "latitude": -12.494132,
+    "longitude": 177.021778
+   },
+   "coordinates_source": "OSM way/384478315 natural=beach, nearest point to GeoNames 2197272 \"Vaioa Beach\" (114 m)",
+   "reason": "Bounds: on Rotuma. 6 km from centre, within 15 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "name": "Vai'oa Beach",
+    "icon": "🏖️",
+    "category": "beach",
+    "bio": "Vai'oa Beach is one of Rotuma's best beaches, on the island's west side near Solroroa Bluff.",
+    "costBasis": "open",
+    "visitHoursMin": 1,
+    "visitHoursMax": 3,
+    "free": true,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://tripcuro.com/travelguide/fiji/rotuma/"
+   ],
+   "category": "beach",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Oinafa Beach",
+   "action": "spot",
+   "destination": "rotuma",
+   "id": "oinafa-beach",
+   "region": "fiji-rotuma",
+   "coordinates": {
+    "latitude": -12.488422,
+    "longitude": 177.125283
+   },
+   "coordinates_source": "OSM way/861037217 natural=beach, at Oinafa village (54 m)",
+   "reason": "Bounds: on Rotuma. 5 km from centre, within 15 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "name": "Oinafa Beach",
+    "icon": "🏖️",
+    "category": "beach",
+    "bio": "Oinafa is one of Rotuma's finest beaches, on the island's west side near Solroroa Bluff.",
+    "costBasis": "open",
+    "visitHoursMin": 1,
+    "visitHoursMax": 3,
+    "free": true,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://tripcuro.com/travelguide/fiji/rotuma/",
+    "https://www.fijitravel.org/posts/rotuma-fiji/"
+   ],
+   "category": "beach",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Losa Beach",
+   "action": "spot",
+   "destination": "rotuma",
+   "id": "rotuma-3",
+   "region": "fiji-rotuma",
+   "coordinates": {
+    "latitude": -12.510637,
+    "longitude": 177.010265
+   },
+   "coordinates_source": "OSM way/861037244 natural=beach (unnamed), 36 m from GeoNames 2204272 \"Losa\"",
+   "reason": "Bounds: on Rotuma. 0 km from centre, within 15 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "icon": "🏖️",
+    "category": "beach",
+    "bio": "A quiet white-sand beach on Rotuma with a view across to Solroroa Bluff.",
+    "name": "Losa Beach",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://tripcuro.com/travelguide/fiji/rotuma/"
+   ],
+   "category": "beach",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Mount Suelhof",
+   "action": "spot",
+   "destination": "rotuma",
+   "id": "rotuma-4",
+   "region": "fiji-rotuma",
+   "coordinates": {
+    "latitude": -12.49928,
+    "longitude": 177.075174
+   },
+   "coordinates_source": "OSM node/12466839007 natural=peak (unnamed), 71 m from GeoNames 2198321 \"Solmefu\" hill (Suelhof); Wikidata agrees",
+   "reason": "Bounds: on Rotuma. 0 km from centre, within 15 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "icon": "⛰️",
+    "category": "hike",
+    "bio": "A guided walk up one of Rotuma's highest hills for views out over the ocean.",
+    "name": "Mount Suelhof",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.fijitravel.org/posts/rotuma-fiji/"
+   ],
+   "category": "hike",
+   "pin_confidence": "HIGH"
+  },
+  {
+   "name": "Mamfiri volcanic vent",
+   "action": "spot",
+   "destination": "rotuma",
+   "id": "rotuma-5",
+   "region": "fiji-rotuma",
+   "coordinates": {
+    "latitude": -12.5,
+    "longitude": 177.01667
+   },
+   "coordinates_source": "GeoNames 2204100 \"Mamfiri\" cave, rounded to the arc-minute (about 900 m uncertainty); fits \"between Losa and Solroroa\". Owner to check",
+   "reason": "Bounds: on Rotuma. 0 km from centre, within 15 km (75% of span). Distance uses a placement hint; recheck once pinned.",
+   "spot": {
+    "icon": "🌋",
+    "category": "nature",
+    "bio": "A 25 m volcanic vent between Losa Beach and Solroroa Bluff on Rotuma.",
+    "name": "Mamfiri Volcanic Vent",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Rotuma",
+    "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf"
+   ],
+   "category": "nature",
+   "pin_confidence": "LOW"
+  },
+  {
+   "name": "Rotuma",
+   "action": "new-destination",
+   "destination": "rotuma",
+   "id": "rotuma",
+   "region": "fiji-rotuma",
+   "coordinates": {
+    "latitude": -12.502073,
+    "longitude": 177.073085
+   },
+   "coordinates_source": "OSM place=island \"Rotuma\"",
+   "reason": "The kept place is the destination itself, not a spot of itself.",
+   "views": 41423,
+   "counted_sources": [
+    "https://tripcuro.com/travelguide/fiji/rotuma/",
+    "https://www.fijitravel.org/posts/rotuma-fiji/"
+   ],
+   "category": "destination-centre",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Lautoka",
+   "action": "standalone",
+   "destination": null,
+   "id": "lautoka",
+   "region": "fiji-viti-levu-west",
+   "coordinates": {
+    "latitude": -17.604606,
+    "longitude": 177.448277
+   },
+   "coordinates_source": "OSM node/259289305 place=city \"Lautoka\"",
+   "reason": "A separate city 20 km north of Nadi with its own Wikivoyage page: outside Nadi's urban area, and a town is never a spot of another town destination.",
+   "spot": {
+    "icon": "🏭",
+    "category": "market",
+    "bio": "Fiji's second city, the Sugar City, with a large market, gardens and a mosque and temple to see.",
+    "name": "Lautoka",
+    "country": "Fiji",
+    "countryCode": "FJ",
+    "continent": "Oceania",
+    "timezone": "Pacific/Fiji",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 23877,
+   "counted_sources": [
+    "https://www.fiji.travel/places-to-go/coral-coast/locations/top-things-to-do-in-coral-coast"
+   ],
+   "category": "landmark",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Koroyanitu National Heritage Park",
+   "action": "standalone",
+   "destination": null,
+   "id": "nadi-4",
+   "region": "fiji-viti-levu-west",
+   "coordinates": {
+    "latitude": -17.666718,
+    "longitude": 177.534171
+   },
+   "coordinates_source": "OSM node/5088108343 \"Abaca Visitor Centre\"",
+   "reason": "Protected area between Nadi and Lautoka, outside Nadi's urban area; Tourism Fiji's Nadi pages do not list it. Two kept places (park, trail) is below the four-spot bar.",
+   "spot": {
+    "name": "Koroyanitu National Heritage Park",
+    "icon": "🥾",
+    "category": "nature",
+    "bio": "Heritage park in the Mount Evans range behind Lautoka and Nadi, with guided hikes and waterfalls reached from Abaca village.",
+    "currency": "FJD",
+    "costBasis": "park",
+    "ticketUrl": "https://www.fiji.travel/things-to-do/hikes-walks/how-to-hike-koroyanitu-heritage-park",
+    "costPer": "Per Person",
+    "visitHoursMin": 3,
+    "visitHoursMax": 8,
+    "costMin": 30,
+    "costMax": 30,
+    "wiki": "Mount Koroyanitu",
+    "country": "Fiji",
+    "countryCode": "FJ",
+    "continent": "Oceania",
+    "timezone": "Pacific/Fiji"
+   },
+   "needs_research": [],
+   "views": 810,
+   "counted_sources": [
+    "https://www.lonelyplanet.com/articles/best-national-parks-fiji",
+    "https://www.lonelyplanet.com/articles/best-hikes-in-fiji",
+    "https://www.lonelyplanet.com/fiji/attractions"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Mount Batilamu Trail",
+   "action": "standalone",
+   "destination": null,
+   "id": "mount-batilamu-trail",
+   "region": "fiji-viti-levu-west",
+   "coordinates": {
+    "latitude": -17.677646,
+    "longitude": 177.540349
+   },
+   "coordinates_source": "OSM way/1201561461 midpoint, Abaca to Mount Batilamu Lodge (3.4 km, unnamed path)",
+   "reason": "Trail inside Koroyanitu National Heritage Park, outside Nadi's urban area; the park and trail are only two places, below the four-spot bar.",
+   "spot": {
+    "icon": "🥾",
+    "category": "hike",
+    "bio": "A 3 to 4 hour rainforest climb to the Batilamu summit, with a cabin for an overnight stay.",
+    "name": "Mount Batilamu Trail",
+    "country": "Fiji",
+    "countryCode": "FJ",
+    "continent": "Oceania",
+    "timezone": "Pacific/Fiji",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.lonelyplanet.com/articles/best-hikes-in-fiji",
+    "https://www.lonelyplanet.com/articles/best-national-parks-fiji",
+    "https://www.fiji.travel/things-to-do/hikes-walks/the-best-walks-and-hikes-in-fiji"
+   ],
+   "category": "hike",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Navala",
+   "action": "spot",
+   "destination": "suncoast",
+   "id": "navala-village",
+   "region": "fiji-viti-levu-west",
+   "coordinates": {
+    "latitude": -17.659446,
+    "longitude": 177.812799
+   },
+   "coordinates_source": "OSM node/4432444476 place=village; fiji.travel 60 m",
+   "reason": "Ba Highlands village about 50 km from Nadi, outside every destination's bounds (Tourism Fiji files it under Suncoast, not Nadi).",
+   "spot": {
+    "name": "Navala Village",
+    "wiki": "Navala",
+    "icon": "🛖",
+    "category": "historic",
+    "bio": "Navala is a Ba Highlands village of over 200 thatched bures, one of the few in Fiji still fully traditional in architecture.",
+    "currency": "FJD",
+    "costBasis": "entry",
+    "visitHoursMin": 1,
+    "visitHoursMax": 3,
+    "costMin": 30,
+    "costMax": 40,
+    "country": "Fiji",
+    "countryCode": "FJ",
+    "continent": "Oceania",
+    "timezone": "Pacific/Fiji",
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 2132,
+   "counted_sources": [
+    "https://www.lonelyplanet.com/articles/top-things-to-do-fiji",
+    "https://www.lonelyplanet.com/articles/fiji-first-timers-choose-island",
+    "https://www.roughguides.com/fiji/"
+   ],
+   "category": "historic",
+   "pin_confidence": "HIGH"
+  },
+  {
+   "name": "Mount Tomanivi",
+   "action": "standalone",
+   "destination": null,
+   "id": "mount-tomanivi",
+   "region": "fiji-viti-levu-central",
+   "coordinates": {
+    "latitude": -17.614807,
+    "longitude": 178.018499
+   },
+   "coordinates_source": "OSM node/2486689962 natural=peak \"Tomanivi\"",
+   "reason": "Central highlands summit, inside no destination's bounds.",
+   "spot": {
+    "name": "Mount Tomanivi",
+    "icon": "⛰️",
+    "category": "hike",
+    "bio": "Mount Tomanivi, formerly Mount Victoria, is Fiji's highest peak at 1,324 m, reached by a trail from Navai village.",
+    "costBasis": "open",
+    "visitHoursMin": 4,
+    "visitHoursMax": 8,
+    "free": true,
+    "country": "Fiji",
+    "countryCode": "FJ",
+    "continent": "Oceania",
+    "timezone": "Pacific/Fiji",
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 8029,
+   "counted_sources": [
+    "https://www.lonelyplanet.com/articles/best-hikes-in-fiji",
+    "https://www.roughguides.com/fiji/rural-viti-levu/"
+   ],
+   "category": "viewpoint",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Savulelele Waterfall",
+   "action": "spot",
+   "destination": "suncoast",
+   "id": "suncoast-2",
+   "region": "fiji-viti-levu-central",
+   "coordinates": {
+    "latitude": -17.590824,
+    "longitude": 178.08808
+   },
+   "coordinates_source": "Google Maps \"Nabalasere Waterfall\" linked by the Suncoast tourism board page (suncoastfiji.org); 900 m west of OSM Nabalasere hall, matching the short hike. Tourism Fiji point was 6 km off. Not an OSM feature",
+   "reason": "Inland at Nabalesere village, reached by 4WD; no source files it under Rakiraki town, so it stands alone (point is a Rakiraki hint).",
+   "spot": {
+    "icon": "💦",
+    "category": "hike",
+    "bio": "A 1.5 km walk from Nabalesere village to a waterfall, arranged ahead with the village.",
+    "name": "Savulelele Waterfall",
+    "country": "Fiji",
+    "countryCode": "FJ",
+    "continent": "Oceania",
+    "timezone": "Pacific/Fiji",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.fiji.travel/places-to-go/suncoast/locations/top-things-to-do-in-the-suncoast",
+    "https://www.fiji.travel/things-to-do/hikes-walks/fijis-best-waterfalls",
+    "https://www.suncoastfiji.org/experiences/savulelele-waterfall-nabalasere-village/"
+   ],
+   "category": "hike",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Navua",
+   "action": "standalone",
+   "destination": null,
+   "id": "navua",
+   "region": "fiji-viti-levu-central",
+   "coordinates": {
+    "latitude": -18.226581,
+    "longitude": 178.164407
+   },
+   "coordinates_source": "OSM place=town \"Navua\"",
+   "reason": "A town is never a spot of another town destination; Pacific Harbour is 10 km away. OWNER NOTE: it sits beside the Navua River spot it mainly serves (wrapper risk).",
+   "spot": {
+    "icon": "🛶",
+    "category": "landmark",
+    "bio": "A riverside market town that is the departure point for boat trips up the Navua River.",
+    "name": "Navua",
+    "country": "Fiji",
+    "countryCode": "FJ",
+    "continent": "Oceania",
+    "timezone": "Pacific/Fiji",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 2131,
+   "counted_sources": [
+    "https://www.roughguides.com/fiji/rural-viti-levu/",
+    "https://www.roughguides.com/fiji/beqa-vatulele-kadavu/"
+   ],
+   "category": "landmark",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Lovoni Village",
+   "action": "standalone",
+   "destination": null,
+   "id": "levuka-4",
+   "region": "fiji-lomaiviti",
+   "coordinates": {
+    "latitude": -17.68913,
+    "longitude": 178.791875
+   },
+   "coordinates_source": "OSM place \"Lovoni\"",
+   "reason": "Separate crater village reached by guided day hike or road from Levuka: outside the town's bounds (reached from the base is not enough).",
+   "spot": {
+    "name": "Lovoni",
+    "icon": "🛖",
+    "category": "historic",
+    "bio": "Village in the middle of Ovalau's volcanic crater, visited on a guided hike with a village tour and a Fijian lunch.",
+    "currency": "FJD",
+    "costBasis": "tour",
+    "costPer": "Per Person",
+    "visitHoursMin": 4,
+    "visitHoursMax": 6,
+    "costMin": 120,
+    "costMax": 120,
+    "country": "Fiji",
+    "countryCode": "FJ",
+    "continent": "Oceania",
+    "timezone": "Pacific/Fiji",
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 913,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Ovalau",
+    "https://fijiguide.com/destination-fiji/levuka/levuka-activities-attractions/",
+    "https://fijipocketguide.com/10-must-dos-in-the-lomaiviti-islands/",
+    "https://www.fijitravel.org/posts/ovalau-island-guide/",
+    "https://www.levukafiji.com/activities-levuka-ovalau/",
+    "https://www.lonelyplanet.com/articles/best-places-to-visit-in-fiji"
+   ],
+   "category": "historic",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Leleuvia Island",
+   "action": "standalone",
+   "destination": null,
+   "id": "levuka-5",
+   "region": "fiji-lomaiviti",
+   "coordinates": {
+    "latitude": -17.808233,
+    "longitude": 178.7217
+   },
+   "coordinates_source": "OSM place=islet \"Leleuvia\"",
+   "reason": "Offshore islet about 15 km from Levuka, not part of the town; a day trip is not enough.",
+   "spot": {
+    "name": "Leleuvia",
+    "icon": "🏝️",
+    "category": "beach",
+    "bio": "Small coral cay about 45 minutes by boat from Levuka, with a beach, snorkelling off the shore and day trips.",
+    "currency": "FJD",
+    "costBasis": "tour",
+    "ticketUrl": "https://www.leleuvia.com/en/",
+    "visitHoursMin": 3,
+    "visitHoursMax": 6,
+    "costMin": 180,
+    "costMax": 180,
+    "country": "Fiji",
+    "countryCode": "FJ",
+    "continent": "Oceania",
+    "timezone": "Pacific/Fiji"
+   },
+   "needs_research": [],
+   "views": 703,
+   "counted_sources": [
+    "https://en.wikivoyage.org/wiki/Ovalau",
+    "https://fijipocketguide.com/10-must-dos-in-the-lomaiviti-islands/",
+    "https://www.levukafiji.com/activities-levuka-ovalau/"
+   ],
+   "category": "beach",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Caqalai Island",
+   "action": "standalone",
+   "destination": null,
+   "id": "caqalai-island",
+   "region": "fiji-lomaiviti",
+   "coordinates": {
+    "latitude": -17.788046,
+    "longitude": 178.730521
+   },
+   "coordinates_source": "OSM place=islet \"Caqalai Island\"",
+   "reason": "Offshore islet, not part of Levuka town; a day trip is not enough.",
+   "spot": {
+    "icon": "🏝️",
+    "category": "beach",
+    "bio": "A small coral island off Ovalau with white sand and snorkelling, a day trip from Levuka.",
+    "name": "Caqalai Island",
+    "country": "Fiji",
+    "countryCode": "FJ",
+    "continent": "Oceania",
+    "timezone": "Pacific/Fiji",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.roughguides.com/fiji/lomaiviti-lau/",
+    "https://www.levukafiji.com/activities-levuka-ovalau/"
+   ],
+   "category": "beach",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Naigani Island",
+   "action": "standalone",
+   "destination": null,
+   "id": "naigani-island",
+   "region": "fiji-lomaiviti",
+   "coordinates": {
+    "latitude": -17.584246,
+    "longitude": 178.670975
+   },
+   "coordinates_source": "OSM place=village \"Naigani Village\"",
+   "reason": "Offshore island north of Ovalau, not part of Levuka town.",
+   "spot": {
+    "icon": "🏝️",
+    "category": "historic",
+    "bio": "An island north of Ovalau with old hillforts, a village and snorkelling.",
+    "name": "Naigani Island",
+    "wiki": "Naigani",
+    "country": "Fiji",
+    "countryCode": "FJ",
+    "continent": "Oceania",
+    "timezone": "Pacific/Fiji",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 590,
+   "counted_sources": [
+    "https://fijipocketguide.com/10-must-dos-in-the-lomaiviti-islands/",
+    "https://www.roughguides.com/fiji/lomaiviti-lau/"
+   ],
+   "category": "historic",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Makogai",
+   "action": "standalone",
+   "destination": null,
+   "id": "makogai",
+   "region": "fiji-lomaiviti",
+   "coordinates": {
+    "latitude": -17.447681,
+    "longitude": 178.964414
+   },
+   "coordinates_source": "OSM place=island \"Makongai\"",
+   "reason": "Separate island about 30 km from Levuka, inside no destination's bounds.",
+   "spot": {
+    "icon": "🐚",
+    "category": "historic",
+    "bio": "An island with leper colony ruins and graves, a giant clam nursery and reef snorkelling.",
+    "name": "Makogai",
+    "country": "Fiji",
+    "countryCode": "FJ",
+    "continent": "Oceania",
+    "timezone": "Pacific/Fiji",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 1416,
+   "counted_sources": [
+    "https://www.roughguides.com/fiji/lomaiviti-lau/"
+   ],
+   "category": "historic",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Ovalau",
+   "action": "standalone",
+   "destination": null,
+   "id": "ovalau",
+   "region": "fiji-lomaiviti",
+   "coordinates": {
+    "latitude": -17.683877,
+    "longitude": 178.787492
+   },
+   "coordinates_source": "OSM place=island \"Ovalau\"",
+   "reason": "The island that contains Levuka, not a part of the town; listed for the island as a whole. Four or more kept places on it do not add a second, overlapping destination.",
+   "spot": {
+    "icon": "🏝️",
+    "category": "nature",
+    "bio": "The largest Lomaiviti island, home to Levuka and the crater village of Lovoni.",
+    "name": "Ovalau",
+    "country": "Fiji",
+    "countryCode": "FJ",
+    "continent": "Oceania",
+    "timezone": "Pacific/Fiji",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 1943,
+   "counted_sources": [
+    "https://www.fijitravel.org/posts/ovalau-island-guide/",
+    "https://www.roughguides.com/fiji/lomaiviti-lau/",
+    "https://fijipocketguide.com/10-must-dos-in-the-lomaiviti-islands/"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Fulaga",
+   "action": "standalone",
+   "destination": null,
+   "id": "fulaga",
+   "region": "fiji-lau",
+   "coordinates": {
+    "latitude": -19.136662,
+    "longitude": -178.573703
+   },
+   "coordinates_source": "OSM place=island \"Fulaga\"",
+   "reason": "Remote southern Lau island; the four kept Lau places are spread over about 200 km and form no one base.",
+   "spot": {
+    "icon": "🏝️",
+    "category": "nature",
+    "bio": "A remote Lau lagoon studded with limestone islets and empty beaches, reached by boat.",
+    "name": "Fulaga",
+    "country": "Fiji",
+    "countryCode": "FJ",
+    "continent": "Oceania",
+    "timezone": "Pacific/Fiji",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 1747,
+   "counted_sources": [
+    "https://www.lonelyplanet.com/articles/best-beaches-fiji",
+    "https://www.lonelyplanet.com/articles/fiji-first-timers-choose-island",
+    "https://www.roughguides.com/fiji/lomaiviti-lau/"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Lakeba",
+   "action": "standalone",
+   "destination": null,
+   "id": "lakeba",
+   "region": "fiji-lau",
+   "coordinates": {
+    "latitude": -18.234921,
+    "longitude": -178.810653
+   },
+   "coordinates_source": "OSM place=town \"Tubou\" (main village)",
+   "reason": "Lau island; the kept Lau places are spread over about 200 km and form no one base.",
+   "spot": {
+    "name": "Lakeba",
+    "icon": "🏝️",
+    "category": "nature",
+    "bio": "Lakeba is the Lau Group's provincial capital island and home of the chiefly Vuanirewa clan, with Tongan-influenced culture.",
+    "costBasis": "open",
+    "visitHoursMin": 3,
+    "visitHoursMax": 24,
+    "free": true,
+    "country": "Fiji",
+    "countryCode": "FJ",
+    "continent": "Oceania",
+    "timezone": "Pacific/Fiji",
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 3113,
+   "counted_sources": [
+    "https://fijipocketguide.com/the-complete-guide-to-the-lau-islands/",
+    "https://www.roughguides.com/fiji/lomaiviti-lau/"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Vanua Balavu",
+   "action": "standalone",
+   "destination": null,
+   "id": "vanua-balavu",
+   "region": "fiji-lau",
+   "coordinates": {
+    "latitude": -17.290219,
+    "longitude": -178.987281
+   },
+   "coordinates_source": "OSM place=village \"Lomaloma\"",
+   "reason": "Lau island; with Bay of Islands only two places around this base, below the four-spot bar.",
+   "spot": {
+    "name": "Vanua Balavu",
+    "icon": "🏝️",
+    "category": "nature",
+    "bio": "Vanua Balavu is the main island of the Northern Lau Group, with hot springs, a reef system and Lomaloma as its main village.",
+    "costBasis": "open",
+    "visitHoursMin": 3,
+    "visitHoursMax": 24,
+    "free": true,
+    "country": "Fiji",
+    "countryCode": "FJ",
+    "continent": "Oceania",
+    "timezone": "Pacific/Fiji",
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "ticketUrl"
+   ],
+   "views": 3295,
+   "counted_sources": [
+    "https://fijipocketguide.com/the-complete-guide-to-the-lau-islands/",
+    "https://www.roughguides.com/fiji/lomaiviti-lau/"
+   ],
+   "category": "nature",
+   "pin_confidence": "MEDIUM"
+  },
+  {
+   "name": "Bay of Islands (Vanua Balavu)",
+   "action": "standalone",
+   "destination": null,
+   "id": "bay-of-islands-vanua-balavu",
+   "region": "fiji-lau",
+   "coordinates": {
+    "latitude": -17.16805,
+    "longitude": -179.04
+   },
+   "coordinates_source": "Kept: SPREP \"Qilaqila Island\" record; GeoNames \"Qilaqila Passage\" 1.6 km away; no OSM or Commons geotags",
+   "reason": "Lau, with Vanua Balavu only two places around this base, below the four-spot bar.",
+   "spot": {
+    "icon": "🚤",
+    "category": "nature",
+    "bio": "Limestone islets, deep bays and caves explored by boat and snorkel off Vanua Balavu.",
+    "name": "Bay of Islands",
+    "country": "Fiji",
+    "countryCode": "FJ",
+    "continent": "Oceania",
+    "timezone": "Pacific/Fiji",
+    "costMin": null,
+    "costMax": null,
+    "ticketUrl": null
+   },
+   "needs_research": [
+    "cost",
+    "ticketUrl",
+    "visitHours"
+   ],
+   "views": 0,
+   "counted_sources": [
+    "https://www.roughguides.com/fiji/lomaiviti-lau/",
+    "https://fijipocketguide.com/the-complete-guide-to-the-lau-islands/"
+   ],
+   "category": "nature",
+   "pin_confidence": "LOW"
+  }
+ ],
+ "new_destinations": [
+  {
+   "id": "mamanuca-islands",
+   "name": "Mamanuca Islands",
+   "rank": 1,
+   "category": "island",
+   "country": "Fiji",
+   "countryCode": "FJ",
+   "continent": "Oceania",
+   "timezone": "Pacific/Fiji",
+   "region": "fiji-mamanucas",
+   "coordinates": {
+    "latitude": -17.739834,
+    "longitude": 177.173757
+   },
+   "coordinates_source": "middle (bounding box) of its 11 resolved spots",
+   "defaultZoomSpanKm": 60,
+   "name_evidence": "https://www.fiji.travel/places-to-go/mamanuca-islands: Tourism Fiji area \"Mamanuca Islands\"; Wikivoyage page \"Mamanuca Islands\"",
+   "spots": [
+    "mamanuca-islands-1",
+    "mamanuca-islands-2",
+    "mamanuca-islands-7",
+    "mamanuca-islands-5",
+    "mamanuca-islands-3",
+    "mamanuca-islands-8",
+    "mamanuca-islands-9",
+    "mamanuca-islands-10",
+    "mamanuca-islands-4",
+    "mamanuca-islands-11",
+    "mamanuca-islands-6"
+   ]
+  },
+  {
+   "id": "nadi",
+   "name": "Nadi",
+   "rank": 3,
+   "category": "city",
+   "country": "Fiji",
+   "countryCode": "FJ",
+   "continent": "Oceania",
+   "timezone": "Pacific/Fiji",
+   "region": "fiji-viti-levu-west",
+   "coordinates": {
+    "latitude": -17.79927,
+    "longitude": 177.41785
+   },
+   "coordinates_source": "OSM place=city \"Nadi\"",
+   "defaultZoomSpanKm": 45,
+   "name_evidence": "https://www.fiji.travel/places-to-go/nadi/locations/top-things-to-do-in-nadi: Tourism Fiji area \"Nadi\"; Wikivoyage page \"Nadi\"",
+   "spots": [
+    "nadi-2",
+    "nadi-1",
+    "nadi-3",
+    "nadi-10",
+    "nadi-8",
+    "nadi-6",
+    "nadi-5"
+   ],
+   "skeptic": "rerank 2→3"
+  },
+  {
+   "id": "yasawa-islands",
+   "name": "Yasawa Islands",
+   "rank": 2,
+   "category": "island",
+   "country": "Fiji",
+   "countryCode": "FJ",
+   "continent": "Oceania",
+   "timezone": "Pacific/Fiji",
+   "region": "fiji-yasawas",
+   "coordinates": {
+    "latitude": -17.106131,
+    "longitude": 177.296259
+   },
+   "coordinates_source": "middle (bounding box) of its 7 resolved spots",
+   "defaultZoomSpanKm": 100,
+   "name_evidence": "https://www.fiji.travel/places-to-go/yasawa-islands: Tourism Fiji area \"Yasawa Islands\"; Wikivoyage page \"Yasawa Islands\"",
+   "spots": [
+    "yasawa-islands-1",
+    "yasawa-islands-2",
+    "yasawa-islands-5",
+    "yasawa-islands-6",
+    "yasawa-islands-7",
+    "yasawa-islands-8",
+    "yasawa-islands-9"
+   ]
+  },
+  {
+   "id": "coral-coast",
+   "name": "Coral Coast",
+   "rank": 2,
+   "category": "beach",
+   "country": "Fiji",
+   "countryCode": "FJ",
+   "continent": "Oceania",
+   "timezone": "Pacific/Fiji",
+   "region": "fiji-viti-levu-west",
+   "coordinates": {
+    "latitude": -18.168423,
+    "longitude": 177.541435
+   },
+   "coordinates_source": "OSM node/8674380446 place=village \"Korotogo\"",
+   "defaultZoomSpanKm": 70,
+   "name_evidence": "https://www.fiji.travel/places-to-go/coral-coast: Tourism Fiji area \"Coral Coast\"; named in Rough Guides and Lonely Planet",
+   "spots": [
+    "coral-coast-1",
+    "coral-coast-2",
+    "coral-coast-7",
+    "coral-coast-6",
+    "coral-coast-9",
+    "coral-coast-10",
+    "coral-coast-11",
+    "coral-coast-12"
+   ]
+  },
+  {
+   "id": "taveuni",
+   "name": "Taveuni",
+   "rank": 3,
+   "category": "island",
+   "country": "Fiji",
+   "countryCode": "FJ",
+   "continent": "Oceania",
+   "timezone": "Pacific/Fiji",
+   "region": "fiji-vanua-levu",
+   "coordinates": {
+    "latitude": -16.782363,
+    "longitude": -179.963279
+   },
+   "coordinates_source": "Middle (bounding box) of the resolved pins of its spots",
+   "defaultZoomSpanKm": 50,
+   "name_evidence": "https://www.fiji.travel/places-to-go/taveuni-island: Tourism Fiji area \"Taveuni Island\"; Wikivoyage page \"Taveuni\"",
+   "spots": [
+    "taveuni-1",
+    "taveuni-2",
+    "taveuni-4",
+    "taveuni-6",
+    "taveuni-3",
+    "taveuni-5",
+    "taveuni-9",
+    "taveuni-10",
+    "taveuni-11",
+    "taveuni-12",
+    "taveuni-13",
+    "taveuni-14"
+   ]
+  },
+  {
+   "id": "suva",
+   "name": "Suva",
+   "rank": 3,
+   "category": "city",
+   "country": "Fiji",
+   "countryCode": "FJ",
+   "continent": "Oceania",
+   "timezone": "Pacific/Fiji",
+   "region": "fiji-viti-levu-central",
+   "coordinates": {
+    "latitude": -18.141588,
+    "longitude": 178.442166
+   },
+   "coordinates_source": "OSM place=city \"Suva\"",
+   "defaultZoomSpanKm": 50,
+   "name_evidence": "https://www.fiji.travel/places-to-go/suva-and-surrounds: Tourism Fiji area \"Suva and Surrounds\"; Wikivoyage page \"Suva\"",
+   "spots": [
+    "suva-1",
+    "suva-3",
+    "suva-2",
+    "suva-5",
+    "suva-6",
+    "suva-7"
+   ]
+  },
+  {
+   "id": "levuka",
+   "name": "Levuka",
+   "rank": 3,
+   "category": "city",
+   "country": "Fiji",
+   "countryCode": "FJ",
+   "continent": "Oceania",
+   "timezone": "Pacific/Fiji",
+   "region": "fiji-lomaiviti",
+   "coordinates": {
+    "latitude": -17.68069,
+    "longitude": 178.833399
+   },
+   "coordinates_source": "OSM place=town \"Levuka\"",
+   "defaultZoomSpanKm": 20,
+   "name_evidence": "https://www.fiji.travel/places-to-go/outer-islandslomaiviti-lau/places/levuka-unesco-world-heritage-site-: \"Levuka UNESCO World Heritage Site\"; Wikivoyage page \"Levuka\"",
+   "spots": [
+    "levuka-1",
+    "levuka-6",
+    "levuka-7",
+    "levuka-8",
+    "levuka-9",
+    "levuka-10"
+   ]
+  },
+  {
+   "id": "vanua-levu",
+   "name": "Vanua Levu",
+   "rank": 3,
+   "category": "island",
+   "country": "Fiji",
+   "countryCode": "FJ",
+   "continent": "Oceania",
+   "timezone": "Pacific/Fiji",
+   "region": "fiji-vanua-levu",
+   "coordinates": {
+    "latitude": -16.737533,
+    "longitude": 179.254951
+   },
+   "coordinates_source": "Middle (bounding box) of the resolved pins of its spots",
+   "defaultZoomSpanKm": 100,
+   "name_evidence": "https://www.fiji.travel/places-to-go/vanua-levu/locations/top-things-to-do-in-savusavu-and-vanua-levu: Tourism Fiji area \"Vanua Levu\"; Wikivoyage page \"Vanua Levu\"",
+   "spots": [
+    "vanua-levu-1",
+    "vanua-levu-4",
+    "vanua-levu-5",
+    "vanua-levu-6",
+    "vanua-levu-7",
+    "vanua-levu-3",
+    "vanua-levu-8",
+    "vanua-levu-9"
+   ]
+  },
+  {
+   "id": "kadavu",
+   "name": "Kadavu",
+   "rank": 4,
+   "category": "island",
+   "country": "Fiji",
+   "countryCode": "FJ",
+   "continent": "Oceania",
+   "timezone": "Pacific/Fiji",
+   "region": "fiji-kadavu",
+   "coordinates": {
+    "latitude": -18.863793,
+    "longitude": 178.400547
+   },
+   "coordinates_source": "Middle (bounding box) of the resolved pins of its spots",
+   "defaultZoomSpanKm": 90,
+   "name_evidence": "https://www.fiji.travel/places-to-go/kadavu-island: Tourism Fiji area \"Kadavu Island\"; Wikivoyage page \"Kadavu\"",
+   "spots": [
+    "great-astrolabe-reef",
+    "kadavu-1",
+    "kadavu-2",
+    "kadavu-3",
+    "kadavu-4",
+    "kadavu-5"
+   ]
+  },
+  {
+   "id": "pacific-harbour",
+   "name": "Pacific Harbour",
+   "rank": 4,
+   "category": "nature",
+   "country": "Fiji",
+   "countryCode": "FJ",
+   "continent": "Oceania",
+   "timezone": "Pacific/Fiji",
+   "region": "fiji-viti-levu-central",
+   "coordinates": {
+    "latitude": -18.238151,
+    "longitude": 178.076328
+   },
+   "coordinates_source": "OSM node/2067995636 place=village",
+   "defaultZoomSpanKm": 50,
+   "name_evidence": "https://www.fiji.travel/places-to-go/pacific-harbour/locations/top-things-to-do-in-pacific-harbour: Tourism Fiji area \"Pacific Harbour\"",
+   "spots": [
+    "pacific-harbour-1",
+    "coral-coast-5",
+    "coral-coast-3",
+    "pacific-harbour-2",
+    "pacific-harbour-3",
+    "pacific-harbour-4"
+   ]
+  },
+  {
+   "id": "suncoast",
+   "name": "Suncoast",
+   "rank": 4,
+   "category": "nature",
+   "country": "Fiji",
+   "countryCode": "FJ",
+   "continent": "Oceania",
+   "timezone": "Pacific/Fiji",
+   "region": "fiji-viti-levu-central",
+   "coordinates": {
+    "latitude": -17.45,
+    "longitude": 178.05
+   },
+   "coordinates_source": "destination skeptic: middle of the Suncoast spots (to recheck once spots pinned)",
+   "defaultZoomSpanKm": 80,
+   "name_evidence": "Tourism Fiji area page \"Suncoast\" (fiji.travel/places-to-go/suncoast), listing Nananu-i-Ra, Volivoli Beach, Navala, Savulelele Waterfall, Naiserelagi church; Wikivoyage \"Rakiraki\"",
+   "spots": [
+    "rakiraki-1",
+    "rakiraki-4",
+    "rakiraki-3",
+    "rakiraki-5"
+   ],
+   "skeptic": "renamed from Rakiraki (Tourism Fiji region brand \"Suncoast\"; Wikivoyage page is \"Rakiraki\")"
+  },
+  {
+   "id": "rotuma",
+   "name": "Rotuma",
+   "rank": 5,
+   "category": "island",
+   "country": "Fiji",
+   "countryCode": "FJ",
+   "continent": "Oceania",
+   "timezone": "Pacific/Fiji",
+   "region": "fiji-rotuma",
+   "coordinates": {
+    "latitude": -12.502073,
+    "longitude": 177.073085
+   },
+   "coordinates_source": "OSM place=island \"Rotuma\"",
+   "defaultZoomSpanKm": 20,
+   "name_evidence": "https://en.wikivoyage.org/wiki/Rotuma: Wikivoyage page \"Rotuma\"; Lonely Planet chapter \"Rotuma\"",
+   "spots": [
+    "rotuma-1",
+    "rotuma-2",
+    "vaioa-beach",
+    "oinafa-beach",
+    "rotuma-3",
+    "rotuma-4",
+    "rotuma-5"
+   ]
+  }
+ ],
+ "considered_not_proposed": [
+  {
+   "name": "Lau Islands",
+   "region": "fiji-lau",
+   "reason": "Four kept places spread over about 200 km with no one base: standalone."
+  },
+  {
+   "name": "Lautoka",
+   "region": "fiji-viti-levu-west",
+   "reason": "No four kept spots of its own: standalone."
+  },
+  {
+   "name": "Koroyanitu National Heritage Park",
+   "region": "fiji-viti-levu-west",
+   "reason": "Two kept places, below the four-spot bar."
+  },
+  {
+   "name": "Savusavu",
+   "region": "fiji-vanua-levu",
+   "reason": "Filed under the named region Vanua Levu (prefer the region); Savusavu is a spot."
+  },
+  {
+   "name": "Suncoast",
+   "region": "fiji-viti-levu-central",
+   "reason": "Tourism Fiji brand; Rakiraki kept as the traveller name. Owner may prefer Suncoast."
+  },
+  {
+   "name": "Ovalau",
+   "region": "fiji-lomaiviti",
+   "reason": "Would overlap Levuka; Levuka is the name travellers use."
+  }
+ ],
+ "near_standalone": [
+  {
+   "name": "Lautoka",
+   "destination": "mamanuca-islands",
+   "km": 32.7,
+   "why_not": "Outside Mamanuca Islands's bounds: not part of that area in any source."
+  },
+  {
+   "name": "Lautoka",
+   "destination": "nadi",
+   "km": 19.9,
+   "why_not": "A separate city 20 km north of Nadi with its own Wikivoyage page: outside Nadi's urban area, and a town is never a spot of another town destination."
+  },
+  {
+   "name": "Koroyanitu National Heritage Park",
+   "destination": "nadi",
+   "km": 22.2,
+   "why_not": "Protected area between Nadi and Lautoka, outside Nadi's urban area; Tourism Fiji's Nadi pages do not list it. Two kept places (park, trail) is below the four-spot bar."
+  },
+  {
+   "name": "Mount Batilamu Trail",
+   "destination": "nadi",
+   "km": 22.2,
+   "why_not": "Trail inside Koroyanitu National Heritage Park, outside Nadi's urban area; the park and trail are only two places, below the four-spot bar."
+  },
+  {
+   "name": "Mount Tomanivi",
+   "destination": "rakiraki",
+   "km": 32.8,
+   "why_not": "Central highlands summit, inside no destination's bounds."
+  },
+  {
+   "name": "Savulelele Waterfall",
+   "destination": "rakiraki",
+   "km": 0.0,
+   "why_not": "Inland at Nabalesere village, reached by 4WD; no source files it under Rakiraki town, so it stands alone (point is a Rakiraki hint)."
+  },
+  {
+   "name": "Navua",
+   "destination": "suva",
+   "km": 29.0,
+   "why_not": "Outside Suva's bounds: not part of that area in any source."
+  },
+  {
+   "name": "Navua",
+   "destination": "pacific-harbour",
+   "km": 13.8,
+   "why_not": "A town is never a spot of another town destination; Pacific Harbour is 10 km away. OWNER NOTE: it sits beside the Navua River spot it mainly serves (wrapper risk)."
+  },
+  {
+   "name": "Lovoni Village",
+   "destination": "levuka",
+   "km": 4.6,
+   "why_not": "Separate crater village reached by guided day hike or road from Levuka: outside the town's bounds (reached from the base is not enough)."
+  },
+  {
+   "name": "Leleuvia Island",
+   "destination": "levuka",
+   "km": 18.8,
+   "why_not": "Offshore islet about 15 km from Levuka, not part of the town; a day trip is not enough."
+  },
+  {
+   "name": "Caqalai Island",
+   "destination": "levuka",
+   "km": 16.4,
+   "why_not": "Offshore islet, not part of Levuka town; a day trip is not enough."
+  },
+  {
+   "name": "Naigani Island",
+   "destination": "levuka",
+   "km": 20.0,
+   "why_not": "Offshore island north of Ovalau, not part of Levuka town."
+  },
+  {
+   "name": "Makogai",
+   "destination": "levuka",
+   "km": 29.3,
+   "why_not": "Separate island about 30 km from Levuka, inside no destination's bounds."
+  },
+  {
+   "name": "Ovalau",
+   "destination": "levuka",
+   "km": 5.3,
+   "why_not": "The island that contains Levuka, not a part of the town; listed for the island as a whole. Four or more kept places on it do not add a second, overlapping destination."
+  }
+ ],
+ "existing_fixes": [],
+ "review_homes": [
+  {
+   "name": "Vatulele",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Yanuca Island",
+   "would_be": "pacific-harbour"
+  },
+  {
+   "name": "Galoa Island",
+   "would_be": "kadavu"
+  },
+  {
+   "name": "Nabukelevu",
+   "would_be": "kadavu"
+  },
+  {
+   "name": "King Kong Left",
+   "would_be": "kadavu"
+  },
+  {
+   "name": "Typhoon Ally",
+   "would_be": "kadavu"
+  },
+  {
+   "name": "Bulia Island",
+   "would_be": "kadavu"
+  },
+  {
+   "name": "Malawai Falls",
+   "would_be": "kadavu"
+  },
+  {
+   "name": "Waikana Falls",
+   "would_be": "kadavu"
+  },
+  {
+   "name": "Namuana Village",
+   "would_be": "kadavu"
+  },
+  {
+   "name": "Namalata Reef",
+   "would_be": "kadavu"
+  },
+  {
+   "name": "Vunisea Market",
+   "would_be": "kadavu"
+  },
+  {
+   "name": "Korolevu Bay",
+   "would_be": "kadavu"
+  },
+  {
+   "name": "Cicia",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Tubou",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Lakeba Limestone Caves",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Namaka Hot Springs and Burial Caves",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Lomaloma to Southern Tip Walk",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Silana",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Gau Island",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Koro Island",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Yanuca Lailai",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Navoka Methodist Church",
+   "would_be": "levuka"
+  },
+  {
+   "name": "Ovalau Club",
+   "would_be": "levuka"
+  },
+  {
+   "name": "Levuka Masonic Temple",
+   "would_be": "levuka"
+  },
+  {
+   "name": "Levuka Baths",
+   "would_be": "levuka"
+  },
+  {
+   "name": "Baba Melanesian Settlement",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Wagadaci Reef",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Nukuvula Sandbank",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Lando Rock",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Moturiki Island",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Malolo Lailai",
+   "would_be": "mamanuca-islands"
+  },
+  {
+   "name": "Tivua Island",
+   "would_be": "mamanuca-islands"
+  },
+  {
+   "name": "Tokoriki",
+   "would_be": "mamanuca-islands"
+  },
+  {
+   "name": "Malolo Sandbar",
+   "would_be": "mamanuca-islands"
+  },
+  {
+   "name": "Cloud 9 Floating Bar",
+   "would_be": "mamanuca-islands"
+  },
+  {
+   "name": "Malolo Barrier Reef",
+   "would_be": "mamanuca-islands"
+  },
+  {
+   "name": "Supermarket Dive Site",
+   "would_be": "mamanuca-islands"
+  },
+  {
+   "name": "Salamander Wreck",
+   "would_be": "mamanuca-islands"
+  },
+  {
+   "name": "B26 Bomber Wreck",
+   "would_be": "mamanuca-islands"
+  },
+  {
+   "name": "'Agaha Islet",
+   "would_be": "rotuma"
+  },
+  {
+   "name": "Solkope Islet",
+   "would_be": "rotuma"
+  },
+  {
+   "name": "Bouma National Heritage Park",
+   "would_be": "taveuni"
+  },
+  {
+   "name": "Warrior Burial Cave/Southcape Blowholes",
+   "would_be": "taveuni"
+  },
+  {
+   "name": "Cakaulevu Reef",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Kioa",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Salt Lake",
+   "would_be": "vanua-levu"
+  },
+  {
+   "name": "Natadrua Island",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Matei",
+   "would_be": "taveuni"
+  },
+  {
+   "name": "Ringgold Islands",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Flora Tropica Garden",
+   "would_be": "vanua-levu"
+  },
+  {
+   "name": "KokoMana Farm",
+   "would_be": "vanua-levu"
+  },
+  {
+   "name": "Dreamhouse Dive Site",
+   "would_be": "vanua-levu"
+  },
+  {
+   "name": "Savusavu Market",
+   "would_be": "vanua-levu"
+  },
+  {
+   "name": "Hibiscus Highway",
+   "would_be": "vanua-levu"
+  },
+  {
+   "name": "Natewa Peninsula",
+   "would_be": "vanua-levu"
+  },
+  {
+   "name": "Dakuniba Petroglyphs",
+   "would_be": "vanua-levu"
+  },
+  {
+   "name": "Labasa Market",
+   "would_be": "vanua-levu"
+  },
+  {
+   "name": "Labasa Sugar Mill Tour",
+   "would_be": "vanua-levu"
+  },
+  {
+   "name": "Rabi Island",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Pacific Harbour",
+   "would_be": "pacific-harbour",
+   "note": "is the destination itself"
+  },
+  {
+   "name": "Albert Park",
+   "would_be": "suva"
+  },
+  {
+   "name": "Bau",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Monasavu Dam",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Sacred Heart Cathedral, Suva",
+   "would_be": "suva"
+  },
+  {
+   "name": "Suva Flea Market",
+   "would_be": "suva"
+  },
+  {
+   "name": "Orchid Island Cultural Centre",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Nukulau Island",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Rewa River and Delta",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Magic Waterfalls",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Namosi Highlands",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Shark Reef",
+   "would_be": "pacific-harbour"
+  },
+  {
+   "name": "Korotogo Beach",
+   "would_be": "coral-coast"
+  },
+  {
+   "name": "Bourewa Beach",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Rakiraki",
+   "would_be": "suncoast",
+   "note": "is the destination itself"
+  },
+  {
+   "name": "Viti Levu Bay",
+   "would_be": "suncoast"
+  },
+  {
+   "name": "Vatu-i-Ra Passage",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Volivoli Beach",
+   "would_be": "suncoast"
+  },
+  {
+   "name": "Tailevu Coast",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Malumu Bay",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Moon Reef",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Botanical Gardens",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Hot Glass Fiji",
+   "would_be": "coral-coast"
+  },
+  {
+   "name": "Ba",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Global Girmit Museum",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Ecotrax",
+   "would_be": "coral-coast"
+  },
+  {
+   "name": "Tavewa",
+   "would_be": "yasawa-islands"
+  },
+  {
+   "name": "Botaira Beach",
+   "would_be": "yasawa-islands"
+  },
+  {
+   "name": "Naviti Southern Point Ridge Walk",
+   "would_be": "yasawa-islands"
+  },
+  {
+   "name": "Matacawalevu Island",
+   "would_be": "yasawa-islands"
+  },
+  {
+   "name": "Big Bula Waterpark",
+   "would_be": "nadi"
+  },
+  {
+   "name": "Horse Sanctuary Pacific Harbour",
+   "would_be": "pacific-harbour"
+  },
+  {
+   "name": "Bobby's Farm",
+   "would_be": "taveuni"
+  },
+  {
+   "name": "Qeleni Village",
+   "would_be": "taveuni"
+  },
+  {
+   "name": "Gun Rock",
+   "would_be": "levuka"
+  },
+  {
+   "name": "Matuku",
+   "would_be": "standalone"
+  },
+  {
+   "name": "Vatalutu Island trails",
+   "would_be": "kadavu"
+  },
+  {
+   "name": "Naikorokoro Cascades",
+   "would_be": "kadavu"
+  },
+  {
+   "name": "One Mile Beach",
+   "would_be": "kadavu"
+  },
+  {
+   "name": "Oinafa freshwater springs",
+   "would_be": "rotuma"
+  }
+ ]
+}

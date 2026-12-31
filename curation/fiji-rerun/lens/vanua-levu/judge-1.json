@@ -1,0 +1,50 @@
+{
+ "dest:vanua-levu:header": {
+  "choice": "none: current photo rejected (The current photo (prior 'Vanua Levu', pleasantholidays) is blurred throughout; at full 1920 px nothing is in focus. Lead for the searcher: the Common)",
+  "failed_check": "not a sharp photo (in focus / no filter)",
+  "reason": "The current photo (prior 'Vanua Levu', pleasantholidays) is blurred throughout; at full 1920 px nothing is in focus. Lead for the searcher: the Commons file 'View from Urata Lookout Point, Savusavu, Vanua Levu, Fiji.jpg' is a sharp, wide Vanua Levu landscape that could serve as header if nothing better exists (not judged as the pick here).",
+  "decision": "reject"
+ },
+ "dest:vanua-levu:why1": {
+  "choice": "none: no candidate shows soft coral diving off Vanua Levu; sheet is Taveuni scenes, wildlife, airfield and sunsets; prior why1 is yachts, not coral"
+ },
+ "dest:vanua-levu:why2": {
+  "choice": "prior:File:ext-dest-vanua-levu-why3.jpg",
+  "reason": "Steam and boiling water at Nakama Hot Springs, Savusavu (hotspringsguides page titled Nakama Hot Springs, Fiji); real, sharp, ow 1600; shows the reason. Web photo, permission not confirmed.",
+  "hero_crop": "ok"
+ },
+ "dest:vanua-levu:why3": {
+  "choice": "none: no dolphins in any candidate"
+ },
+ "spot:vanua-levu-1": {
+  "choice": "none: current photo rejected (Lookout view of forested hills and the bay; the Savusavu town is barely visible. Recommend reusing the prior why1 photo 'prior:File:ext-dest-vanua-lev)",
+  "failed_check": "2 shows the named thing",
+  "reason": "Lookout view of forested hills and the bay; the Savusavu town is barely visible. Recommend reusing the prior why1 photo 'prior:File:ext-dest-vanua-levu-why1.jpg' (yachts at the Copra Shed marina, Savusavu; matches the bio, ow 1920, centre crop ok), which beats the current one.",
+  "recommend": "prior:File:ext-dest-vanua-levu-why1.jpg",
+  "recommend_hero_crop": "ok",
+  "decision": "reject"
+ },
+ "spot:vanua-levu-3": {
+  "choice": "none: current photo rejected (A single university campus building (USP Labasa), not the town of Labasa.)",
+  "failed_check": "2/3 shows the named thing",
+  "reason": "A single university campus building (USP Labasa), not the town of Labasa.",
+  "decision": "reject"
+ },
+ "spot:vanua-levu-4": {
+  "choice": "none: only close-ups of a fish, cuttlefish and coral colonies geotagged nearby; none shows the reserve's reef as a place"
+ },
+ "spot:vanua-levu-5": {
+  "choice": "prior:File:ext-dest-vanua-levu-why3.jpg",
+  "reason": "Shows Nakama Hot Springs itself (steaming vents among rocks). Shared with why2 within the destination. Commons candidates are boats and a marina aerial.",
+  "hero_crop": "ok"
+ },
+ "spot:vanua-levu-6": {
+  "choice": "none: Mapillary 360 road frames only, no waterfall"
+ },
+ "spot:vanua-levu-7": {
+  "choice": "none: a fish close-up only, not Split Rock"
+ },
+ "spot:vanua-levu-9": {
+  "choice": "none: yachts and an aerial of Nawi Island marina, not the pearl farm"
+ }
+}

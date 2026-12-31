@@ -1,0 +1,101 @@
+{
+ "spot:coral-coast-9": {
+  "choice": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_momi-battery.jpg",
+  "candidates": [
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_momi-battery.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "fiji.travel Momi Battery page: gun in its concrete emplacement. Square crop at x 0.33 holds breech and mount."
+   },
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_portrait/category-page-thumbnail-image_momi-battery.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "335x452, under the size floor."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.33,
+   "y": 0.5
+  }
+ },
+ "dest:coral-coast:header": {
+  "choice": "none: both finds are 1280x530 banners (under 2000 px, aspect 2.4)",
+  "candidates": [
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/sand-dunes-(1).jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Sigatoka dunes banner: 1280 px, aspect 2.4; fails header size and shape."
+   },
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/landscape_natadola-beach_1280x530px.jpeg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Natadola banner: 1280 px, aspect 2.4; fails header size and shape."
+   }
+  ]
+ },
+ "spot:coral-coast-7": {
+  "choice": "https://www.fijitimes.com.fj/wp-content/uploads/2018/06/IMG_3365.jpg",
+  "candidates": [
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_portrait/tavuni-hill-fort_sigatoka_coralcoast.png",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "640x359, under the size floor."
+   },
+   {
+    "file": "https://www.fijitimes.com.fj/wp-content/uploads/2018/06/IMG_3365.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Borderline. Page read: caption says Tavuni chiefs' descendants rest atop a mound overlooking the Sigatoka valley, so identity holds. Stone mound, cross and river valley on the fort hill; no wider earthworks. Web photo, permission not confirmed (Fiji Times, Matilda Simmons)."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.55,
+   "y": 0.48
+  }
+ },
+ "dest:coral-coast:why3": {
+  "choice": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_momi-battery.jpg",
+  "candidates": [
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_momi-battery.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Momi Battery wartime gun; 1280 px; 1.6 card crop keeps the gun. Shared with the Momi Battery spot."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.35,
+   "y": 0.5
+  }
+ },
+ "spot:coral-coast-12": {
+  "choice": "none: searcher found no candidate",
+  "candidates": []
+ }
+}

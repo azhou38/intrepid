@@ -1,0 +1,65 @@
+{
+ "spot:levuka-8": {
+  "choice": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/deed-of-cession-1.jpg",
+  "candidates": [
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/deed-of-cession-1.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Cession site at Nasova with the three memorial stones; square crop at x 0.39 holds all three."
+   },
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_portrait/deed-of-cession.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "335x452, under the size floor."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.39,
+   "y": 0.5
+  }
+ },
+ "spot:levuka-10": {
+  "choice": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/bishop%E2%80%99s-tomb-1.jpg",
+  "candidates": [
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/bishop%E2%80%99s-tomb-1.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "fiji.travel Bishop's Tomb page: domed tomb chapel, whole in the square crop at x 0.55. Official preferred over the web photo."
+   },
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_portrait/bishop%E2%80%99s-tomb.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "335x452, under the size floor."
+   },
+   {
+    "file": "https://fijitraveller.com/wp-content/uploads/2024/03/St-Johns-tomb-2.jpeg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Passes on looks (same chapel design, painted blue; may be its newer state), but permission not confirmed. Alternative if the banner is judged out of date."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.55,
+   "y": 0.5
+  }
+ }
+}

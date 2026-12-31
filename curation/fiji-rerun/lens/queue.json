@@ -1,0 +1,1555 @@
+[
+ {
+  "slot": "spot:coral-coast-9",
+  "kind": "empty",
+  "region": "fiji-viti-levu-west",
+  "destination": "coral-coast",
+  "why": "gather script found no candidates",
+  "name": "Momi Battery",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://nationaltrust.org.fj/momi_battery/",
+    "https://nationaltrust.org.fj/momi_battery/"
+   ]
+  },
+  "category": "historic",
+  "coordinates": {
+   "latitude": -17.89426,
+   "longitude": 177.26648
+  },
+  "what_to_show": "Second World War gun battery above Momi Bay, with two 6-inch guns overlooking a break in the reef."
+ },
+ {
+  "slot": "dest:coral-coast:header",
+  "kind": "empty",
+  "region": "fiji-viti-levu-west",
+  "destination": "coral-coast",
+  "why": "gather script found no candidates",
+  "name": "Coral Coast",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {},
+   "official_pages": [
+    "https://nationaltrust.org.fj/ssd/",
+    "https://nationaltrust.org.fj/momi_battery/"
+   ]
+  },
+  "what_to_show": "header: a wide, spectacular view of Coral Coast (beach)"
+ },
+ {
+  "slot": "spot:coral-coast-7",
+  "kind": "empty",
+  "region": "fiji-viti-levu-west",
+  "destination": "coral-coast",
+  "why": "gather script found no candidates",
+  "name": "Tavuni Hill Fort",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {},
+   "official_pages": [
+    "https://www.fijitimes.com.fj/history-of-tavuni/",
+    "https://www.takeyourbackpack.com/backpacking-in-fiji/visit-tavuni-hill-fort/"
+   ]
+  },
+  "category": "historic",
+  "coordinates": {
+   "latitude": -18.13022,
+   "longitude": 177.54107
+  },
+  "what_to_show": "Semi-restored hill fort above the Sigatoka valley, where Naroro village guides explain its past."
+ },
+ {
+  "slot": "dest:coral-coast:why3",
+  "kind": "reject",
+  "region": "fiji-viti-levu-west",
+  "destination": "coral-coast",
+  "failed_check": null,
+  "why": "Valley view, no fort features; 1024 px is under 1280.",
+  "name": "Coral Coast",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "commons-search": 3,
+    "commons-geo": 1,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://nationaltrust.org.fj/ssd/",
+    "https://nationaltrust.org.fj/momi_battery/"
+   ]
+  },
+  "what_to_show": "why-visit photo for the reason \"Explore hill forts and wartime guns\" (subject: {'spots': ['coral-coast-7', 'coral-coast-9']})"
+ },
+ {
+  "slot": "spot:coral-coast-12",
+  "kind": "reject",
+  "region": "fiji-viti-levu-west",
+  "destination": "coral-coast",
+  "failed_check": null,
+  "why": "Resort beach with parasols and loungers, not the public Cuvu Beach.",
+  "name": "Cuvu Beach",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "commons-geo": 7,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": []
+  },
+  "category": "beach",
+  "coordinates": {
+   "latitude": -18.13414,
+   "longitude": 177.415706
+  },
+  "what_to_show": "A public beach west of Sigatoka on the Coral Coast, good for swimming and picnics."
+ },
+ {
+  "slot": "dest:nadi:header",
+  "kind": "empty",
+  "region": "fiji-viti-levu-west",
+  "destination": "nadi",
+  "why": "gather script found no candidates",
+  "name": "Nadi",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://gosg.com.fj/",
+    "https://denarau.com/"
+   ]
+  },
+  "what_to_show": "header: a wide, spectacular view of Nadi (city)"
+ },
+ {
+  "slot": "spot:nadi-5",
+  "kind": "empty",
+  "region": "fiji-viti-levu-west",
+  "destination": "nadi",
+  "why": "gather script found no candidates",
+  "name": "Viseisei Village",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.fbcnews.com.fj/news/viseisei-village-generates-10000-monthly-from-tourism/"
+   ]
+  },
+  "category": "historic",
+  "coordinates": {
+   "latitude": -17.687818,
+   "longitude": 177.410828
+  },
+  "what_to_show": "Chiefly village at Vuda Point, by tradition Fiji's oldest settlement, with village guides."
+ },
+ {
+  "slot": "dest:nadi:why1",
+  "kind": "reject",
+  "region": "fiji-viti-levu-west",
+  "destination": "nadi",
+  "failed_check": null,
+  "why": "Sunset cruise leaving Denarau seen between a closed umbrella, palm trunks and loungers; the boat is small and the Mamanuca/Yasawa islands are not shown.",
+  "name": "Nadi",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "commons-category": 14,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://gosg.com.fj/",
+    "https://denarau.com/"
+   ]
+  },
+  "what_to_show": "why-visit photo for the reason \"Sail out to the Mamanuca and Yasawa islands\" (subject: {'spots': ['nadi-10']})"
+ },
+ {
+  "slot": "spot:fulaga",
+  "kind": "empty",
+  "region": "fiji-viti-levu-west",
+  "destination": "standalone",
+  "why": "gather script found no candidates",
+  "name": "Fulaga",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://twoatsea.com/fiji-anchorage-pages/fulaga/"
+   ]
+  },
+  "category": "nature",
+  "coordinates": {
+   "latitude": -19.136662,
+   "longitude": -178.573703
+  },
+  "what_to_show": "Enter by one narrow pass to a lagoon of limestone islets, white beaches and village carvers."
+ },
+ {
+  "slot": "spot:levuka-4",
+  "kind": "empty",
+  "region": "fiji-viti-levu-west",
+  "destination": "standalone",
+  "why": "gather script found no candidates",
+  "name": "Lovoni",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.roughguides.com/fiji/lomaiviti-lau/",
+    "https://fijipocketguide.com/10-free-cheap-things-to-do-in-the-lomaiviti-islands/",
+    "https://www.levukafiji.com/activities-levuka-ovalau/"
+   ]
+  },
+  "category": "historic",
+  "coordinates": {
+   "latitude": -17.68913,
+   "longitude": 178.791875
+  },
+  "what_to_show": "A village inside Ovalau's volcanic crater, visited from Levuka with a kava welcome and lunch."
+ },
+ {
+  "slot": "spot:caqalai-island",
+  "kind": "empty",
+  "region": "fiji-viti-levu-west",
+  "destination": "standalone",
+  "why": "gather script found no candidates",
+  "name": "Caqalai Island",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.roughguides.com/fiji/lomaiviti-lau/",
+    "https://owlfiji.com/caqalai/"
+   ]
+  },
+  "category": "beach",
+  "coordinates": {
+   "latitude": -17.788046,
+   "longitude": 178.730521
+  },
+  "what_to_show": "A tiny coral island south of Ovalau with white sand and a low-tide wade to Snake Island."
+ },
+ {
+  "slot": "spot:naigani-island",
+  "kind": "empty",
+  "region": "fiji-viti-levu-west",
+  "destination": "standalone",
+  "why": "gather script found no candidates",
+  "name": "Naigani Island",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.roughguides.com/fiji/lomaiviti-lau/"
+   ]
+  },
+  "category": "historic",
+  "coordinates": {
+   "latitude": -17.584246,
+   "longitude": 178.670975
+  },
+  "what_to_show": "A small island north-west of Ovalau with one village and several large old hillforts."
+ },
+ {
+  "slot": "spot:makogai",
+  "kind": "empty",
+  "region": "fiji-viti-levu-west",
+  "destination": "standalone",
+  "why": "gather script found no candidates",
+  "name": "Makogai",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://twoatsea.com/fiji-anchorage-pages/makogai-dalice-bay/",
+    "https://www.fijimarinas.com/anchorage-at-makogai-a-significant-south-pacific-treasure/"
+   ]
+  },
+  "category": "historic",
+  "coordinates": {
+   "latitude": -17.447681,
+   "longitude": 178.964414
+  },
+  "what_to_show": "Fiji's former leprosy colony, where hospital ruins and a cemetery share an island with giant clams."
+ },
+ {
+  "slot": "spot:ovalau",
+  "kind": "empty",
+  "region": "fiji-viti-levu-west",
+  "destination": "standalone",
+  "why": "gather script found no candidates",
+  "name": "Ovalau",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.fijitravel.org/posts/ovalau-island-guide/"
+   ]
+  },
+  "category": "nature",
+  "coordinates": {
+   "latitude": -17.683877,
+   "longitude": 178.787492
+  },
+  "what_to_show": "A volcanic island circled by a single road, home to old Levuka and the crater village of Lovoni."
+ },
+ {
+  "slot": "spot:vanua-balavu",
+  "kind": "empty",
+  "region": "fiji-viti-levu-west",
+  "destination": "standalone",
+  "why": "gather script found no candidates",
+  "name": "Vanua Balavu",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {},
+   "official_pages": [
+    "https://fijipocketguide.com/the-complete-guide-to-the-lau-islands/"
+   ]
+  },
+  "category": "nature",
+  "coordinates": {
+   "latitude": -17.290219,
+   "longitude": -178.987281
+  },
+  "what_to_show": "The main island of northern Lau, with hot springs, undercut cliffs, burial caves and a big reef."
+ },
+ {
+  "slot": "spot:lakeba",
+  "kind": "reject",
+  "region": "fiji-viti-levu-west",
+  "destination": "standalone",
+  "failed_check": null,
+  "why": "a lobster close-up, not Lakeba",
+  "name": "Lakeba",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "commons-geo": 1,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.roughguides.com/fiji/lomaiviti-lau/",
+    "https://fijipocketguide.com/the-complete-guide-to-the-lau-islands/"
+   ]
+  },
+  "category": "nature",
+  "coordinates": {
+   "latitude": -18.234921,
+   "longitude": -178.810653
+  },
+  "what_to_show": "Explore limestone caves on the home island of Fiji's first prime minister, in southern Lau."
+ },
+ {
+  "slot": "spot:navua",
+  "kind": "reject",
+  "region": "fiji-viti-levu-west",
+  "destination": "standalone",
+  "failed_check": null,
+  "why": "beach 14 km from the town, not Navua",
+  "name": "Navua",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "commons-search": 10,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.fijijournal.com/fiji/places/pacific-harbour/"
+   ]
+  },
+  "category": "landmark",
+  "coordinates": {
+   "latitude": -18.226581,
+   "longitude": 178.164407
+  },
+  "what_to_show": "Riverside market town on Viti Levu where boat trips set off up the Navua River."
+ },
+ {
+  "slot": "spot:suva-7",
+  "kind": "empty",
+  "region": "fiji-viti-levu-central",
+  "destination": "suva",
+  "why": "gather script found no candidates",
+  "name": "Nasilai Beach",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": []
+  },
+  "category": "beach",
+  "coordinates": {
+   "latitude": -18.065526,
+   "longitude": 178.663404
+  },
+  "what_to_show": "A public beach on the Rewa delta side of Viti Levu, within easy reach of Suva."
+ },
+ {
+  "slot": "dest:suva:header",
+  "kind": "empty",
+  "region": "fiji-viti-levu-central",
+  "destination": "suva",
+  "why": "gather script found no candidates",
+  "name": "Suva",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {},
+   "official_pages": [
+    "https://fijimuseum.org.fj/"
+   ]
+  },
+  "what_to_show": "header: a wide, spectacular view of Suva (city)"
+ },
+ {
+  "slot": "spot:pacific-harbour-4",
+  "kind": "empty",
+  "region": "fiji-viti-levu-central",
+  "destination": "pacific-harbour",
+  "why": "gather script found no candidates",
+  "name": "Frigates Passage",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://internationalsurfproperties.com/surf-breaks/frigates-passage-fiji",
+    "https://www.waidroka.com/rates/packages/"
+   ]
+  },
+  "category": "nature",
+  "coordinates": {
+   "latitude": -18.44468,
+   "longitude": 177.94494
+  },
+  "what_to_show": "Reef pass with a powerful left-hand surf break, reached only by boat and best for skilled surfers."
+ },
+ {
+  "slot": "dest:pacific-harbour:why3",
+  "kind": "reject",
+  "region": "fiji-viti-levu-central",
+  "destination": "pacific-harbour",
+  "failed_check": null,
+  "why": "Lagoon beach at a resort; no village or boat.",
+  "name": "Pacific Harbour",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "wikipedia-lead": 1,
+    "commons-category": 2,
+    "commons-search": 11,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://riversfiji.com/rafting-upper-navua/",
+    "https://www.damodaryatulauvillage.com.fj/"
+   ]
+  },
+  "what_to_show": "why-visit photo for the reason \"Boat out to Beqa's island villages\" (subject: {'spots': ['coral-coast-3']})"
+ },
+ {
+  "slot": "dest:suncoast:header",
+  "kind": "empty",
+  "region": "fiji-viti-levu-central",
+  "destination": "suncoast",
+  "why": "gather script found no candidates",
+  "name": "Suncoast",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": []
+  },
+  "what_to_show": "header: a wide, spectacular view of Suncoast (nature)"
+ },
+ {
+  "slot": "spot:suncoast-1",
+  "kind": "empty",
+  "region": "fiji-viti-levu-central",
+  "destination": "suncoast",
+  "why": "gather script found no candidates",
+  "name": "Church of St Francis Xavier",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.lonelyplanet.com/points-of-interest/st-francis-xavier-church/1413067",
+    "https://www.suncoastfiji.org/experiences/church-black-christ/"
+   ]
+  },
+  "category": "religious",
+  "coordinates": {
+   "latitude": -17.469661,
+   "longitude": 178.22789
+  },
+  "what_to_show": "Hillside church of 1917 where Jean Charlot's 1962 mural shows a Black Christ above the altar."
+ },
+ {
+  "slot": "spot:suncoast-2",
+  "kind": "empty",
+  "region": "fiji-viti-levu-central",
+  "destination": "suncoast",
+  "why": "gather script found no candidates",
+  "name": "Savulelele Waterfall",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.suncoastfiji.org/experiences/savulelele-waterfall-nabalasere-village/",
+    "https://www.talanoa-treks-fiji.com/waterfall-and-cave-diy-options/"
+   ]
+  },
+  "category": "hike",
+  "coordinates": {
+   "latitude": -17.590824,
+   "longitude": 178.08808
+  },
+  "what_to_show": "Swim at a waterfall 1.5 km on foot from Nabalesere village; arrange ahead, no Sunday visits."
+ },
+ {
+  "slot": "spot:mamanuca-islands-10",
+  "kind": "empty",
+  "region": "fiji-mamanucas",
+  "destination": "mamanuca-islands",
+  "why": "gather script found no candidates",
+  "name": "Malolo Island",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://maloloisland.com/activities/",
+    "https://southseacruisesfiji.com/day-trips/malolo-island-resort/"
+   ]
+  },
+  "category": "nature",
+  "coordinates": {
+   "latitude": -17.749485,
+   "longitude": 177.168907
+  },
+  "what_to_show": "Walk up Uluisilo for views over the Mamanucas, then snorkel this big island's fringing reef."
+ },
+ {
+  "slot": "spot:mamanuca-islands-2",
+  "kind": "empty",
+  "region": "fiji-mamanucas",
+  "destination": "mamanuca-islands",
+  "why": "gather script found no candidates",
+  "name": "Mana Island",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {},
+   "official_pages": [
+    "https://southseacruisesfiji.com/day-trips/mana-island-resort/",
+    "https://southseacruisesfiji.com/day-trips/mana-island-resort/"
+   ]
+  },
+  "category": "beach",
+  "coordinates": {
+   "latitude": -17.672946,
+   "longitude": 177.104229
+  },
+  "what_to_show": "Resort island with three beach areas, lagoon snorkelling and a starring role in TV's Survivor."
+ },
+ {
+  "slot": "dest:mamanuca-islands:why1",
+  "kind": "reject",
+  "region": "fiji-mamanucas",
+  "destination": "mamanuca-islands",
+  "failed_check": null,
+  "why": "Nothing shows it is a Mamanuca reef; source is a Fiji-wide guide and the page could not be opened.",
+  "name": "Mamanuca Islands",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "subject-lead": 1,
+    "commons-geo": 7,
+    "commons-search": 3,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://southseacruisesfiji.com/day-trips/mana-island-resort/",
+    "https://beachcomberfiji.com/",
+    "https://southseacruisesfiji.com/day-trips/south-sea-island/",
+    "https://serenityisland.com.fj/island-day-trip",
+    "https://www.malamalabeachclub.com/",
+    "https://southseacruisesfiji.com/day-trips/castaway-island-resort/"
+   ]
+  },
+  "what_to_show": "why-visit photo for the reason \"Snorkel coral reefs straight off the beach\" (subject: {'spots': ['mamanuca-islands-9', 'mamanuca-islands-2']})"
+ },
+ {
+  "slot": "spot:yasawa-islands-2",
+  "kind": "empty",
+  "region": "fiji-yasawas",
+  "destination": "yasawa-islands",
+  "why": "gather script found no candidates",
+  "name": "Blue Lagoon",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {},
+   "official_pages": [
+    "https://www.bluelagooncruises.com/about/fiji-islands-people/blue-lagoon"
+   ]
+  },
+  "category": "beach",
+  "coordinates": {
+   "latitude": -16.943347,
+   "longitude": 177.368097
+  },
+  "what_to_show": "A Yasawa Islands lagoon ringed by rolling peaks and white sand, with coral reefs to snorkel."
+ },
+ {
+  "slot": "spot:taveuni-5",
+  "kind": "empty",
+  "region": "fiji-vanua-levu",
+  "destination": "taveuni",
+  "why": "gather script found no candidates",
+  "name": "Waitabu Marine Park",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.waitabu.org/",
+    "https://www.waitabu.org/",
+    "https://www.waitabu.org/planning-your-visit/"
+   ]
+  },
+  "category": "nature",
+  "coordinates": {
+   "latitude": -16.814873,
+   "longitude": -179.858757
+  },
+  "what_to_show": "Snorkel with village guides over a reef that Waitabu has kept as a no-take zone since 1998."
+ },
+ {
+  "slot": "spot:taveuni-4",
+  "kind": "empty",
+  "region": "fiji-vanua-levu",
+  "destination": "taveuni",
+  "why": "gather script found no candidates",
+  "name": "Rainbow Reef",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {},
+   "official_pages": [
+    "https://saltdiverfiji.com/guided-dives",
+    "https://www.theremoteresort.com/dive-rainbow-reef"
+   ]
+  },
+  "category": "nature",
+  "coordinates": {
+   "latitude": -16.777,
+   "longitude": 179.9322
+  },
+  "what_to_show": "A soft coral reef in the Somosomo Strait with over 20 dive sites, including the Great White Wall."
+ },
+ {
+  "slot": "dest:taveuni:why1",
+  "kind": "reject",
+  "region": "fiji-vanua-levu",
+  "destination": "taveuni",
+  "failed_check": null,
+  "why": "Grouper close-up; animal is the focus.",
+  "name": "Taveuni",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "commons-geo": 4,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.waitabu.org/",
+    "https://civafijipearls.com/"
+   ]
+  },
+  "what_to_show": "why-visit photo for the reason \"Dive soft coral reefs\" (subject: {'spots': ['taveuni-4']})"
+ },
+ {
+  "slot": "spot:taveuni-3",
+  "kind": "reject",
+  "region": "fiji-vanua-levu",
+  "destination": "taveuni",
+  "failed_check": null,
+  "why": "Bird close-up.",
+  "name": "Des Voeux Peak",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "wikipedia-lead": 1,
+    "commons-geo": 4,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.roughguides.com/fiji/vanua-levu-taveuni/taveuni/",
+    "https://ilovetaveuni.com/explore/tours/tagimoucia/"
+   ]
+  },
+  "category": "viewpoint",
+  "coordinates": {
+   "latitude": -16.840896,
+   "longitude": -179.964614
+  },
+  "what_to_show": "A Taveuni peak of about 1,195 m with views to Lake Tagimoucia and the Lau Group, plus good birdwatching."
+ },
+ {
+  "slot": "spot:taveuni-13",
+  "kind": "reject",
+  "region": "fiji-vanua-levu",
+  "destination": "taveuni",
+  "failed_check": null,
+  "why": "Underwater fish on coral, not the beach.",
+  "name": "Beverley Beach",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "commons-geo": 3,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.roughguides.com/fiji/vanua-levu-taveuni/taveuni/"
+   ]
+  },
+  "category": "beach",
+  "coordinates": {
+   "latitude": -16.694644,
+   "longitude": -179.891574
+  },
+  "what_to_show": "Sandy, tree-backed beach near Matei on Taveuni, with a snorkelling drop-off close to shore."
+ },
+ {
+  "slot": "spot:vanua-levu-8",
+  "kind": "empty",
+  "region": "fiji-vanua-levu",
+  "destination": "vanua-levu",
+  "why": "gather script found no candidates",
+  "name": "Naag Mandir",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.fijitimes.com.fj/in-the-realm-of-a-snake-god-temple/"
+   ]
+  },
+  "category": "religious",
+  "coordinates": {
+   "latitude": -16.364248,
+   "longitude": 179.408943
+  },
+  "what_to_show": "A Hindu temple near Labasa built around a cobra-shaped rock that devotees believe is growing."
+ },
+ {
+  "slot": "dest:vanua-levu:header",
+  "kind": "empty",
+  "region": "fiji-vanua-levu",
+  "destination": "vanua-levu",
+  "why": "gather script found no candidates",
+  "name": "Vanua Levu",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {},
+   "official_pages": [
+    "https://fijipearls.com/farm-tours/"
+   ]
+  },
+  "what_to_show": "header: a wide, spectacular view of Vanua Levu (island)"
+ },
+ {
+  "slot": "spot:vanua-levu-1",
+  "kind": "empty",
+  "region": "fiji-vanua-levu",
+  "destination": "vanua-levu",
+  "why": "gather script found no candidates",
+  "name": "Savusavu",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {},
+   "official_pages": [
+    "https://www.roughguides.com/fiji/vanua-levu-taveuni/vanua-levu/"
+   ]
+  },
+  "category": "nature",
+  "coordinates": {
+   "latitude": -16.780218,
+   "longitude": 179.332896
+  },
+  "what_to_show": "A small bayside town popular with yachts and divers, with a yacht club in the old Copra Shed."
+ },
+ {
+  "slot": "spot:vanua-levu-3",
+  "kind": "empty",
+  "region": "fiji-vanua-levu",
+  "destination": "vanua-levu",
+  "why": "gather script found no candidates",
+  "name": "Labasa",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {},
+   "official_pages": []
+  },
+  "category": "nature",
+  "coordinates": {
+   "latitude": -16.433275,
+   "longitude": 179.366485
+  },
+  "what_to_show": "Browse the farmers' market and eat curry in the sugar town that is Vanua Levu's largest."
+ },
+ {
+  "slot": "dest:vanua-levu:why1",
+  "kind": "reject",
+  "region": "fiji-vanua-levu",
+  "destination": "vanua-levu",
+  "failed_check": null,
+  "why": null,
+  "name": "Vanua Levu",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "commons-category": 14,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://fijipearls.com/farm-tours/"
+   ]
+  },
+  "what_to_show": "why-visit photo for the reason \"Dive among soft coral gardens\" (subject: {'spots': ['vanua-levu-4']})"
+ },
+ {
+  "slot": "dest:vanua-levu:why3",
+  "kind": "reject",
+  "region": "fiji-vanua-levu",
+  "destination": "vanua-levu",
+  "failed_check": null,
+  "why": null,
+  "name": "Vanua Levu",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "commons-category": 8,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://fijipearls.com/farm-tours/"
+   ]
+  },
+  "what_to_show": "why-visit photo for the reason \"Look for spinner dolphins\" (subject: {'names': ['Natewa Bay']})"
+ },
+ {
+  "slot": "spot:vanua-levu-4",
+  "kind": "reject",
+  "region": "fiji-vanua-levu",
+  "destination": "vanua-levu",
+  "failed_check": null,
+  "why": null,
+  "name": "Namena Marine Reserve",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "commons-geo": 4,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://fiji.wcs.org/Initiatives/Protected-Areas/Namena-Marine-Reserve.aspx",
+    "https://coral.org/blog/the-success-story-of-namena-marine-reserves-dive-tags/",
+    "https://www.noxoma.com/2026/09/27/namena-fiji-diving-one-of-fijis-best-marine-reserves/"
+   ]
+  },
+  "category": "nature",
+  "coordinates": {
+   "latitude": -17.110818,
+   "longitude": 179.100958
+  },
+  "what_to_show": "A no-take reef south of Vanua Levu with soft coral gardens and over 1,000 species of fish."
+ },
+ {
+  "slot": "spot:vanua-levu-6",
+  "kind": "reject",
+  "region": "fiji-vanua-levu",
+  "destination": "vanua-levu",
+  "failed_check": null,
+  "why": null,
+  "name": "Vuadomo Waterfall",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "commons-geo": 4,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://fijipocketguide.com/10-best-things-to-do-in-savusavu/"
+   ]
+  },
+  "category": "nature",
+  "coordinates": {
+   "latitude": -16.708549,
+   "longitude": 179.315581
+  },
+  "what_to_show": "Walk 10 minutes through a valley from Vuadomo village to swim in the pool below the falls."
+ },
+ {
+  "slot": "spot:vanua-levu-7",
+  "kind": "reject",
+  "region": "fiji-vanua-levu",
+  "destination": "vanua-levu",
+  "failed_check": null,
+  "why": null,
+  "name": "Split Rock",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "commons-geo": 1,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.roughguides.com/fiji/vanua-levu-taveuni/vanua-levu/",
+    "https://fijipocketguide.com/10-free-cheap-things-to-do-on-vanua-levu/"
+   ]
+  },
+  "category": "beach",
+  "coordinates": {
+   "latitude": -16.807158,
+   "longitude": 179.291159
+  },
+  "what_to_show": "Swim out from a public beach near Savusavu to snorkel the reef around this split rock."
+ },
+ {
+  "slot": "spot:vanua-levu-9",
+  "kind": "reject",
+  "region": "fiji-vanua-levu",
+  "destination": "vanua-levu",
+  "failed_check": null,
+  "why": null,
+  "name": "J. Hunter Pearl Farm",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "commons-geo": 2,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://fijipearls.com/farm-tours/",
+    "https://fijipearls.com/farm-tours/"
+   ]
+  },
+  "category": "entertainment",
+  "coordinates": {
+   "latitude": -16.779518,
+   "longitude": 179.326898
+  },
+  "what_to_show": "A boat tour from Savusavu town to a working pearl farm on the bay, ending at the showroom."
+ },
+ {
+  "slot": "spot:levuka-8",
+  "kind": "empty",
+  "region": "fiji-lomaiviti",
+  "destination": "levuka",
+  "why": "gather script found no candidates",
+  "name": "Cession Stone",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.levukafiji.com/activities-levuka-ovalau/",
+    "https://nationaltrust.org.fj/levuka/"
+   ]
+  },
+  "category": "monument",
+  "coordinates": {
+   "latitude": -17.690173,
+   "longitude": 178.836471
+  },
+  "what_to_show": "Monument at Nasova in Levuka marking where the 1874 Deed of Cession made Fiji a British colony."
+ },
+ {
+  "slot": "spot:levuka-10",
+  "kind": "empty",
+  "region": "fiji-lomaiviti",
+  "destination": "levuka",
+  "why": "gather script found no candidates",
+  "name": "Bishop's Tomb",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.frommers.com/destinations/levuka/things-to-do/",
+    "https://fijitraveller.com/culture/levuka/"
+   ]
+  },
+  "category": "historic",
+  "coordinates": {
+   "latitude": -17.633057,
+   "longitude": 178.813294
+  },
+  "what_to_show": "The sea-bluff tomb of Julian Vidal, Fiji's first Catholic bishop, at Cawaci north of Levuka."
+ },
+ {
+  "slot": "dest:kadavu:header",
+  "kind": "empty",
+  "region": "fiji-kadavu",
+  "destination": "kadavu",
+  "why": "gather script found no candidates",
+  "name": "Kadavu",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": []
+  },
+  "what_to_show": "header: a wide, spectacular view of Kadavu (island)"
+ },
+ {
+  "slot": "spot:kadavu-1",
+  "kind": "empty",
+  "region": "fiji-kadavu",
+  "destination": "kadavu",
+  "why": "gather script found no candidates",
+  "name": "Ono Island",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://onetaresort.com/",
+    "https://www.roughguides.com/fiji/beqa-vatulele-kadavu/",
+    "https://onetaresort.com/rates"
+   ]
+  },
+  "category": "nature",
+  "coordinates": {
+   "latitude": -18.902173,
+   "longitude": 178.486656
+  },
+  "what_to_show": "A roadless island off north-eastern Kadavu, with beaches, villages and mangrove kayaking."
+ },
+ {
+  "slot": "spot:kadavu-3",
+  "kind": "empty",
+  "region": "fiji-kadavu",
+  "destination": "kadavu",
+  "why": "gather script found no candidates",
+  "name": "Vuro Island",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.roughguides.com/fiji/beqa-vatulele-kadavu/",
+    "https://www.fijijournal.com/fiji/places/kadavu/",
+    "https://onetaresort.com/rates"
+   ]
+  },
+  "category": "nature",
+  "coordinates": {
+   "latitude": -18.862639,
+   "longitude": 178.518704
+  },
+  "what_to_show": "A small island off Ono where resort boats take snorkellers to a manta ray cleaning station."
+ },
+ {
+  "slot": "spot:kadavu-4",
+  "kind": "empty",
+  "region": "fiji-kadavu",
+  "destination": "kadavu",
+  "why": "gather script found no candidates",
+  "name": "Kavala Bay",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.roughguides.com/fiji/beqa-vatulele-kadavu/",
+    "https://fijipocketguide.com/8-best-walks-on-kadavu/"
+   ]
+  },
+  "category": "nature",
+  "coordinates": {
+   "latitude": -18.97472,
+   "longitude": 178.41965
+  },
+  "what_to_show": "Kayak the mangrove estuaries of this deep, mountain-ringed bay on east Kadavu's north coast."
+ },
+ {
+  "slot": "dest:kadavu:why2",
+  "kind": "reject",
+  "region": "fiji-kadavu",
+  "destination": "kadavu",
+  "failed_check": null,
+  "why": "No manta rays or snorkelling.",
+  "name": "Kadavu",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "subject-lead": 1,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": []
+  },
+  "what_to_show": "why-visit photo for the reason \"Snorkel near manta rays\" (subject: {'spots': ['kadavu-3'], 'names': ['Reef manta ray']})"
+ },
+ {
+  "slot": "dest:kadavu:why3",
+  "kind": "reject",
+  "region": "fiji-kadavu",
+  "destination": "kadavu",
+  "failed_check": null,
+  "why": "Mountain seen from the sea; no rainforest hike or waterfall.",
+  "name": "Kadavu",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "commons-category": 8,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": []
+  },
+  "what_to_show": "why-visit photo for the reason \"Hike rainforest to waterfalls\" (subject: {'spots': ['kadavu-4'], 'names': ['Kadavu Island']})"
+ },
+ {
+  "slot": "spot:kadavu-2",
+  "kind": "reject",
+  "region": "fiji-kadavu",
+  "destination": "kadavu",
+  "failed_check": null,
+  "why": "Coral close-up; the island and its hill are not visible.",
+  "name": "Dravuni",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "wikipedia-lead": 1,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://fijipocketguide.com/5-best-things-to-do-on-dravuni-island/"
+   ]
+  },
+  "category": "viewpoint",
+  "coordinates": {
+   "latitude": -18.757687,
+   "longitude": 178.523277
+  },
+  "what_to_show": "Walk up the hill on this tiny Kadavu island, then snorkel on the Great Astrolabe Reef."
+ },
+ {
+  "slot": "spot:kadavu-5",
+  "kind": "reject",
+  "region": "fiji-kadavu",
+  "destination": "kadavu",
+  "failed_check": null,
+  "why": "Wrong place.",
+  "name": "Daku Beach",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "wikipedia-lead": 1,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.roughguides.com/fiji/beqa-vatulele-kadavu/"
+   ]
+  },
+  "category": "beach",
+  "coordinates": {
+   "latitude": -18.961867,
+   "longitude": 178.277249
+  },
+  "what_to_show": "Surf reef breaks off this western Kadavu beach, where beginners have a gentler wave too."
+ },
+ {
+  "slot": "spot:rotuma-1",
+  "kind": "empty",
+  "region": "fiji-rotuma",
+  "destination": "rotuma",
+  "why": "gather script found no candidates",
+  "name": "Sisilo Hill",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf"
+   ]
+  },
+  "category": "historic",
+  "coordinates": {
+   "latitude": -12.515964,
+   "longitude": 177.132785
+  },
+  "what_to_show": "The Graveyard of Kings, an overgrown hill of stone tombs; ask the elders before visiting."
+ },
+ {
+  "slot": "spot:rotuma-2",
+  "kind": "empty",
+  "region": "fiji-rotuma",
+  "destination": "rotuma",
+  "why": "gather script found no candidates",
+  "name": "Solroroa Bluff",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://tripcuro.com/travelguide/fiji/rotuma/"
+   ]
+  },
+  "category": "viewpoint",
+  "coordinates": {
+   "latitude": -12.493204,
+   "longitude": 177.025811
+  },
+  "what_to_show": "Take a guided cliff walk to this Rotuma bluff for wide views over the island and ocean."
+ },
+ {
+  "slot": "spot:vaioa-beach",
+  "kind": "empty",
+  "region": "fiji-rotuma",
+  "destination": "rotuma",
+  "why": "gather script found no candidates",
+  "name": "Vai'oa Beach",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://tripcuro.com/travelguide/fiji/rotuma/"
+   ]
+  },
+  "category": "beach",
+  "coordinates": {
+   "latitude": -12.494132,
+   "longitude": 177.021778
+  },
+  "what_to_show": "A beach near Solroroa Bluff on the west side of Rotuma, worth a stop for a swim."
+ },
+ {
+  "slot": "spot:oinafa-beach",
+  "kind": "empty",
+  "region": "fiji-rotuma",
+  "destination": "rotuma",
+  "why": "gather script found no candidates",
+  "name": "Oinafa Beach",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://tripcuro.com/travelguide/fiji/rotuma/"
+   ]
+  },
+  "category": "beach",
+  "coordinates": {
+   "latitude": -12.488422,
+   "longitude": 177.125283
+  },
+  "what_to_show": "A beach by Oinafa village on the eastern side of Rotuma, a place to stop for a swim."
+ },
+ {
+  "slot": "spot:rotuma-3",
+  "kind": "empty",
+  "region": "fiji-rotuma",
+  "destination": "rotuma",
+  "why": "gather script found no candidates",
+  "name": "Losa Beach",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://tripcuro.com/travelguide/fiji/rotuma/"
+   ]
+  },
+  "category": "beach",
+  "coordinates": {
+   "latitude": -12.510637,
+   "longitude": 177.010265
+  },
+  "what_to_show": "A quiet white-sand beach, with the Mamfiri volcanic vent between it and Solroroa Bluff."
+ },
+ {
+  "slot": "spot:rotuma-4",
+  "kind": "empty",
+  "region": "fiji-rotuma",
+  "destination": "rotuma",
+  "why": "gather script found no candidates",
+  "name": "Mount Suelhof",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://tripcuro.com/travelguide/fiji/rotuma/"
+   ]
+  },
+  "category": "hike",
+  "coordinates": {
+   "latitude": -12.49928,
+   "longitude": 177.075174
+  },
+  "what_to_show": "Rotuma's highest peak at 256 m, climbed on foot with a local guide for wide ocean views."
+ },
+ {
+  "slot": "dest:rotuma:header",
+  "kind": "reject",
+  "region": "fiji-rotuma",
+  "destination": "rotuma",
+  "failed_check": null,
+  "why": "About 7:1 banner: only a sliver survives any crop (header aspect limit 2.0).",
+  "name": "Rotuma",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "commons-search": 1,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": []
+  },
+  "what_to_show": "header: a wide, spectacular view of Rotuma (island)"
+ },
+ {
+  "slot": "dest:rotuma:why1",
+  "kind": "reject",
+  "region": "fiji-rotuma",
+  "destination": "rotuma",
+  "failed_check": null,
+  "why": "About 7:1 banner: only a sliver survives any crop (header aspect limit 2.0).",
+  "name": "Rotuma",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "commons-category": 10,
+    "commons-search": 1,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": []
+  },
+  "what_to_show": "why-visit photo for the reason \"Swim off quiet white-sand beaches\" (subject: {'spots': ['oinafa-beach', 'vaioa-beach', 'rotuma-3']})"
+ },
+ {
+  "slot": "dest:rotuma:why2",
+  "kind": "reject",
+  "region": "fiji-rotuma",
+  "destination": "rotuma",
+  "failed_check": null,
+  "why": "About 7:1 banner: only a sliver survives any crop (header aspect limit 2.0).",
+  "name": "Rotuma",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "commons-search": 1,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": []
+  },
+  "what_to_show": "why-visit photo for the reason \"Climb volcanic heights for ocean views\" (subject: {'spots': ['rotuma-2', 'rotuma-4']})"
+ }
+]

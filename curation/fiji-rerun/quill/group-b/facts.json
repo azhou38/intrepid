@@ -1,0 +1,733 @@
+{
+ "checked": "2026-12-29",
+ "counts": {
+  "supported": 102,
+  "unsupported": 5,
+  "unverifiable": 4
+ },
+ "fit": {
+  "bio-fit": "all 39 spot bio variants pass (2-3 lines); all are at least 10 words",
+  "tagline-fit": "all 12 tagline variants pass",
+  "blurb-fit": "all 8 blurb variants pass",
+  "goodToKnow": "all detail variants are 160 characters or fewer"
+ },
+ "unresolved": [
+  "pacific-harbour-2: entry fee amount unpublished",
+  "suva-2: forestry.gov.fj unreachable (fee) and open status unknown",
+  "fiji.travel 403 to scripts: browser reads used"
+ ],
+ "claims": {
+  "coral-coast-1": [
+   {
+    "text": "bio v0: first national park, dunes up to 60 m at Sigatoka River mouth",
+    "source": "https://en.wikipedia.org/wiki/Sigatoka_Sand_Dunes",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "bio v1: walk two trails over tall dunes; Lapita pottery found",
+    "source": "https://nationaltrust.org.fj/ssd/",
+    "status": "unsupported",
+    "fix": "Only the longer trail includes dune climbing (the short one is birdwatching): 'Walk trails through tall dunes at the Sigatoka River mouth, where Lapita pottery has been found.' or use v0."
+   },
+   {
+    "text": "bio v2: first national park, tall dunes at river mouth, two walking trails",
+    "source": "https://nationaltrust.org.fj/ssd/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "price: FJD 10 adult, the park's own fee (park/Adult)",
+    "source": "https://nationaltrust.org.fj/ssd/ (re-read: Adults $10)",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "ticketUrl https://nationaltrust.org.fj/ssd/",
+    "source": "https://nationaltrust.org.fj/ssd/ (title names the park)",
+    "status": "supported",
+    "fix": ""
+   }
+  ],
+  "coral-coast-7": [
+   {
+    "text": "bio v0: semi-restored hill fort above Sigatoka valley, Naroro guides",
+    "source": "https://en.wikivoyage.org/wiki/Sigatoka",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "bio v1: Tongan chief's hill fort above the river, destroyed by government troops in 1876",
+    "source": "https://www.fijitimes.com.fj/history-of-tavuni/ ; https://www.takeyourbackpack.com/backpacking-in-fiji/visit-tavuni-hill-fort/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "price: FJD 12 adult entry",
+    "source": "https://www.fijitimes.com.fj/history-of-tavuni/",
+    "status": "unverifiable",
+    "fix": "Keep 12 but flag approximate: only a 2018 article (overseas $12); no official tariff; other guides quote US$4-7 and US$8-10."
+   },
+   {
+    "text": "ticketUrl: none",
+    "source": "https://en.wikivoyage.org/wiki/Sigatoka",
+    "status": "supported",
+    "fix": ""
+   }
+  ],
+  "coral-coast-6": [
+   {
+    "text": "bio v0: tiered 20 m fall with swimming hole, rainforest walk from Biausevu",
+    "source": "https://en.wikivoyage.org/wiki/Sigatoka ; https://planetwhitley.com/biausevu-waterfall-guide-entry-fees-hours-walk-length-what-to-see/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "bio v1: stream crossings, tiered fall, swimming hole",
+    "source": "https://planetwhitley.com/ (guide) ; https://www.fijihigh.com/biausevu-waterfall-fiji-what-you-need-to-know/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "price: FJD 25 adult entry",
+    "source": "planetwhitley and fijihigh, both re-read (FJD 25); fiji.travel says small fee, no amount",
+    "status": "supported",
+    "fix": "Third-party only; approximate."
+   },
+   {
+    "text": "ticketUrl: none",
+    "source": "village-run, no site",
+    "status": "supported",
+    "fix": ""
+   }
+  ],
+  "coral-coast-9": [
+   {
+    "text": "bio v0: WWII gun battery at Momi Bay, two 6-inch guns, overlooking a break in the reef",
+    "source": "https://nationaltrust.org.fj/momi_battery/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "bio v1: 6-inch guns, command post, Navula Passage",
+    "source": "https://nationaltrust.org.fj/momi_battery/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "price: FJD 10 adult entry",
+    "source": "https://nationaltrust.org.fj/momi_battery/ (re-read: $10.00FJ/Adult)",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "ticketUrl https://nationaltrust.org.fj/momi_battery/",
+    "source": "https://nationaltrust.org.fj/momi_battery/",
+    "status": "supported",
+    "fix": ""
+   }
+  ],
+  "rakiraki-1": [
+   {
+    "text": "bio v0: hilly, white sand beaches, short boat ride from Ellington Wharf",
+    "source": "https://www.roughguides.com/fiji/rural-viti-levu/ ; https://en.wikivoyage.org/wiki/Rakiraki",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "bio v1: diving, kayaking, walking, white sand beaches",
+    "source": "https://fijipocketguide.com/15-super-things-to-do-on-the-suncoast/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "free, open access",
+    "source": "no island fee in any source re-read",
+    "status": "supported",
+    "fix": ""
+   }
+  ],
+  "rakiraki-3": [
+   {
+    "text": "bio v0: roadside grave; Guinness lists him as most prolific cannibal",
+    "source": "https://en.wikipedia.org/wiki/Udre_Udre",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "bio v1: beside Kings Road, said to have eaten hundreds",
+    "source": "https://www.roughguides.com/fiji/rural-viti-levu/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "free, open access",
+    "source": "https://www.roughguides.com/fiji/rural-viti-levu/ (no fee stated)",
+    "status": "supported",
+    "fix": ""
+   }
+  ],
+  "suncoast-1": [
+   {
+    "text": "bio v0: 1917 hillside church, Charlot 1962 mural, Black Christ above altar",
+    "source": "https://www.lonelyplanet.com/points-of-interest/st-francis-xavier-church/1413067 ; https://www.suncoastfiji.org/experiences/church-black-christ/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "bio v1: above Viti Levu Bay, bark-cloth sulu, kava bowl at feet",
+    "source": "lonelyplanet page",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "free, donation",
+    "source": "lonelyplanet (small donation appreciated); suncoastfiji (donation box)",
+    "status": "supported",
+    "fix": ""
+   }
+  ],
+  "navala-village": [
+   {
+    "text": "bio v0: more than 200 thatched bures, one of few fully traditional",
+    "source": "https://en.wikipedia.org/wiki/Navala",
+    "status": "supported",
+    "fix": "Sources differ on count (Rough Guides: almost 200)."
+   },
+   {
+    "text": "bio v1: Ba Highlands, chose in 1950 to reject modern materials",
+    "source": "https://www.roughguides.com/fiji/rural-viti-levu/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "price: FJD 30-40 entry",
+    "source": "fijipocketguide (about FJ$30 incl. guide), aquatoursfiji ($40 to village); exquisitefiji F$35; Rough Guides F$25 (older)",
+    "status": "supported",
+    "fix": "Approximate; no official page."
+   },
+   {
+    "text": "ticketUrl: none",
+    "source": "no village site",
+    "status": "supported",
+    "fix": ""
+   }
+  ],
+  "suncoast-2": [
+   {
+    "text": "bio v0: 1.5 km from Nabalesere, arrange ahead, no Sunday visits",
+    "source": "https://www.talanoa-treks-fiji.com/waterfall-and-cave-diy-options/ ; https://www.suncoastfiji.org/experiences/savulelele-waterfall-nabalasere-village/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "bio v1: 1.5 km walk to waterfall, swimming",
+    "source": "suncoastfiji page",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "price (research): free: true with costBasis entry",
+    "source": "suncoastfiji and talanoa-treks, re-read: FJD 50pp",
+    "status": "unsupported",
+    "fix": "Not free: remove free; costMin=costMax=50, currency FJD, costBasis entry (price includes guide; lunch FJD 10 and FJD 30 sevusevu kava extra)."
+   },
+   {
+    "text": "ticketUrl: none",
+    "source": "no operator site of the village committee",
+    "status": "supported",
+    "fix": ""
+   }
+  ],
+  "suva-1": [
+   {
+    "text": "bio v0: Thurston Gardens, 3,700 years, 13 m double-hulled canoe",
+    "source": "https://fijimuseum.org.fj/ ; https://en.wikipedia.org/wiki/Fiji_Museum",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "bio v1: canoe Ratu Finau and rudder of HMS Bounty",
+    "source": "https://en.wikipedia.org/wiki/Fiji_Museum",
+    "status": "supported",
+    "fix": "Rough Guides says part of the rudder; acceptable."
+   },
+   {
+    "text": "price: FJD 20 adult entry",
+    "source": "https://fijimuseum.org.fj/ (re-read: overseas adult $20, local $10)",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "ticketUrl https://fijimuseum.org.fj/",
+    "source": "loaded, title names Fiji Museum",
+    "status": "supported",
+    "fix": ""
+   }
+  ],
+  "suva-3": [
+   {
+    "text": "bio v0: Fiji's largest produce market by bus station, kava/spice upstairs",
+    "source": "https://www.roughguides.com/fiji/suva-around/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "bio v1: busy market by bus station, tropical produce, kava upstairs",
+    "source": "https://en.wikivoyage.org/wiki/Suva ; https://www.roughguides.com/fiji/suva-around/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "free, open access",
+    "source": "https://www.fijieco.com/destination/suva-capital-culture/activity/shop-at-suva-municipal-market",
+    "status": "supported",
+    "fix": ""
+   }
+  ],
+  "suva-2": [
+   {
+    "text": "bio v0: off Princes Road, walking trails, natural pools",
+    "source": "https://fijisun.com.fj/living/travel/exploring-fijis-colo-i-suva-forest-park",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "bio v1: about 4.5 km trails, pools, native birds",
+    "source": "https://en.wikipedia.org/wiki/Colo-i-Suva_Forest_Reserve ; https://www.roughguides.com/fiji/suva-around/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "price: FJD 5 adult",
+    "source": "fijisun (Sept 2025, overseas adult $5); forestry.gov.fj unreachable (both URLs); fijieco says no dependable official fee",
+    "status": "unverifiable",
+    "fix": "UNRESOLVED: open forestry.gov.fj in a browser; keep 5 as approximate."
+   },
+   {
+    "text": "status: open to visitors (spot held)",
+    "source": "fbcnews 2026-05-20 closure; fijieco: no reopening notice found",
+    "status": "unverifiable",
+    "fix": "UNRESOLVED: keep the hold until open status is confirmed."
+   }
+  ],
+  "suva-5": [
+   {
+    "text": "bio v0: botanical gardens around museum, 1918 clock tower and bandstand",
+    "source": "https://en.wikipedia.org/wiki/Thurston_Gardens",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "bio v1: on site of original Suva village, home to Fiji Museum",
+    "source": "https://en.wikipedia.org/wiki/Thurston_Gardens",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "free, open access",
+    "source": "https://www.fijieco.com/destination/suva-capital-culture/nature/visit-the-botanic-gardens (no ticket advertised)",
+    "status": "supported",
+    "fix": "Third-party only; gate closing unverified, so open vs entry is uncertain."
+   }
+  ],
+  "pacific-harbour-1": [
+   {
+    "text": "bio v0: barrier-reef lagoon, soft corals, shark dives, game fishing",
+    "source": "https://www.roughguides.com/fiji/beqa-vatulele-kadavu/ ; https://www.frommers.com/destinations/pacific-harbour/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "bio v1: dive soft coral or meet sharks with an operator",
+    "source": "same",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "free, open access",
+    "source": "no lagoon fee; marine park fee is inside dive prices (royaldavuifiji.com/activity-rates/)",
+    "status": "supported",
+    "fix": ""
+   }
+  ],
+  "coral-coast-5": [
+   {
+    "text": "bio v0: Upper Navua gorge, full-day rafting from Pacific Harbour",
+    "source": "https://riversfiji.com/ ; https://discoverfiji.com/tour/upper-navua-river-rafting/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "bio v1: 65 km river, rainforest, waterfalls, class II-III",
+    "source": "https://en.wikipedia.org/wiki/Navua_River ; https://riversfiji.com/adventure-packages",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "price: FJD 439-459 adult tour",
+    "source": "bookme FJD 439 and golocalfijitransfers.rezdy FJD 459, both re-read; official site shows none",
+    "status": "supported",
+    "fix": "Reseller prices (bookme reviews date from 2019); transfers from Coral Coast/Suva/Nadi extra on bookme."
+   },
+   {
+    "text": "ticketUrl https://riversfiji.com/rafting-upper-navua/",
+    "source": "loads, title Upper Navua Rafting; body is script-rendered",
+    "status": "supported",
+    "fix": ""
+   }
+  ],
+  "coral-coast-3": [
+   {
+    "text": "bio v0: roadless, nine villages, walking tracks, boat from Pacific Harbour",
+    "source": "https://www.roughguides.com/fiji/beqa-vatulele-kadavu/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "bio v1: 440 m, some villages known for fire-walking",
+    "source": "https://en.wikipedia.org/wiki/Beqa",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "free, open access",
+    "source": "no island fee found",
+    "status": "supported",
+    "fix": ""
+   }
+  ],
+  "pacific-harbour-2": [
+   {
+    "text": "bio v0: 3 km deep greyish sand, swim or stroll",
+    "source": "https://www.frommers.com/destinations/pacific-harbour/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "bio v1: public sections for day visitors; check currents",
+    "source": "browser-checks.md (fiji.travel) ; https://www.fijijournal.com/fiji/places/pacific-harbour/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "price (research): free: true, open",
+    "source": "browser-checks.md: fiji.travel says public sections are open at just a small entry fee",
+    "status": "unsupported",
+    "fix": "Not free and not 'open': costBasis entry with the adult amount. No amount is published (UNRESOLVED), so the spot has no valid cost yet: find the amount or hold it."
+   }
+  ],
+  "pacific-harbour-3": [
+   {
+    "text": "bio v0: tall spirit temple, chief's bure, artisan displays, shops, cafes",
+    "source": "https://explorefijionline.com/arts-village-reopens-in-pacific-harbour/ ; https://specialist.fiji.travel/news/damodar-arts-village-opens",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "bio v1: cultural show, heritage walk, crafts",
+    "source": "https://www.damodaryatulauvillage.com.fj/cultural-shows/sprit-of-fiji",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "price: FJD 20-90 tour",
+    "source": "https://www.fijieco.com/places/culture-traditions/damodar-arts-village-fiji (examples for 28 Oct 2026: walk 20, show 90); official pages show no price",
+    "status": "supported",
+    "fix": "Third-party dated examples; approximate. Official booking price not readable."
+   },
+   {
+    "text": "ticketUrl https://www.damodaryatulauvillage.com.fj/",
+    "source": "re-read, title Home | Damodar Yatulau Village",
+    "status": "supported",
+    "fix": ""
+   }
+  ],
+  "pacific-harbour-4": [
+   {
+    "text": "bio v0: powerful left-hander, boat only, best for skilled surfers",
+    "source": "https://internationalsurfproperties.com/surf-breaks/frigates-passage-fiji ; https://www.roughguides.com/fiji/beqa-vatulele-kadavu/",
+    "status": "supported",
+    "fix": "ISP rates it intermediate on normal days, advanced when bigger."
+   },
+   {
+    "text": "bio v1: outer reef near Yanuca, April to October",
+    "source": "same",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "free, open access",
+    "source": "no reef fee; boat surcharges are transport/operator",
+    "status": "supported",
+    "fix": ""
+   }
+  ],
+  "coral-coast": [
+   {
+    "text": "tagline v0: reef-fringed shores, tall dunes, village waterfalls between Sigatoka and Suva",
+    "source": "https://en.wikipedia.org/wiki/Coral_Coast,_Fiji ; Sigatoka sources",
+    "status": "unverifiable",
+    "fix": "'Reef-fringed' is not stated by the pages read (only a reef round Viti Levu on the Momi page): use v1 or drop the word."
+   },
+   {
+    "text": "tagline v1-v2: resort beaches/resorts, dunes, hill forts, Sigatoka to Suva",
+    "source": "https://en.wikipedia.org/wiki/Coral_Coast,_Fiji ; https://en.wikivoyage.org/wiki/Sigatoka",
+    "status": "supported",
+    "fix": "Only one hill fort (Tavuni) is documented; plural is generic."
+   },
+   {
+    "text": "description v0: resorts on shore and islets; Salad Bowl; beaches, river trips, forts, waterfalls; 2,600-year burials and Lapita",
+    "source": "https://en.wikipedia.org/wiki/Coral_Coast,_Fiji ; https://en.wikivoyage.org/wiki/Sigatoka ; https://nationaltrust.org.fj/ssd/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "description v1: hill forts, wartime guns, village waterfalls, dunes",
+    "source": "https://en.wikivoyage.org/wiki/Sigatoka ; https://nationaltrust.org.fj/momi_battery/ ; https://nationaltrust.org.fj/ssd/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "whyVisit 1: white-sand beaches (both variants)",
+    "source": "https://en.wikivoyage.org/wiki/Sigatoka (Natadola pure white sand)",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "whyVisit 2: climb/hike tall dunes above the sea",
+    "source": "https://nationaltrust.org.fj/ssd/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "whyVisit 3: hill forts and wartime guns",
+    "source": "Tavuni and Momi sources",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "whyVisit 4: rainforest village waterfalls, swim",
+    "source": "Biausevu sources",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "tip village dress and kava",
+    "source": "https://fijipocketguide.com/fiji-village-etiquette-what-to-do-when-visiting-a-fijian-village/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "tip agree taxi fares; buses on coast road",
+    "source": "https://en.wikivoyage.org/wiki/Coral_Coast ; https://en.wikivoyage.org/wiki/Fiji",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "tip Sunday closures",
+    "source": "https://en.wikivoyage.org/wiki/Fiji",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "bestTime May-Oct dry season, comfortable",
+    "source": "https://fijipocketguide.com/the-best-time-to-visit-fiji/",
+    "status": "supported",
+    "fix": ""
+   }
+  ],
+  "suncoast": [
+   {
+    "text": "tagline v0: sunny north coast, Bligh Water diving, island beaches",
+    "source": "https://www.fijitravel.org/posts/rakiraki-fiji-guide/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "tagline v1: Fiji's sunny north",
+    "source": "same",
+    "status": "unsupported",
+    "fix": "'Fiji's north' means Vanua Levu; write 'Viti Levu's sunny north' or use v0/v2."
+   },
+   {
+    "text": "tagline v2: drier skies, reef diving, old legends",
+    "source": "fijitravel.org ; https://en.wikivoyage.org/wiki/Rakiraki",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "description v0: halfway Nadi-Suva, rain shadow, more sun than Suva/Coral Coast, Bligh Water, Nananu-i-Ra, Navatu Rock pottery 1000 BC",
+    "source": "https://en.wikivoyage.org/wiki/Rakiraki ; https://www.fijitravel.org/posts/rakiraki-fiji-guide/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "description v1: town, sheltered by highlands, boats, Navatu Rock, Udre Udre grave",
+    "source": "same",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "whyVisit 1: soft coral in Bligh Water",
+    "source": "fijitravel.org ; https://en.wikivoyage.org/wiki/Rakiraki",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "whyVisit 2: quiet island beaches",
+    "source": "fijitravel.org ; https://en.wikivoyage.org/wiki/Rakiraki",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "whyVisit 3: legends of chiefs and spirits",
+    "source": "fijitravel.org ; https://en.wikivoyage.org/wiki/Rakiraki",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "tip bring cash (both variants)",
+    "source": "fijitravel.org guide",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "tip arrange village visits, kava, shoulders/knees, hat",
+    "source": "fijitravel.org guide",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "bestTime May-Oct, pleasant, viable year-round",
+    "source": "fijitravel.org guide",
+    "status": "supported",
+    "fix": ""
+   }
+  ],
+  "suva": [
+   {
+    "text": "tagline v0-v2: harbour capital, museum, market, colonial buildings, peaks",
+    "source": "https://www.roughguides.com/fiji/suva-around/ ; https://en.wikipedia.org/wiki/Suva",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "description v0: capital/port, peninsula, replaced Levuka (1877), colonial landmarks, museum 3,700 years, no good beach",
+    "source": "https://en.wikipedia.org/wiki/Suva ; https://www.roughguides.com/fiji/suva-around/ ; https://fijimuseum.org.fj/ ; https://en.wikivoyage.org/wiki/Suva",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "description v1: between Laucala Bay and harbour, landmarks, market, rain any season",
+    "source": "https://en.wikipedia.org/wiki/Suva ; https://www.roughguides.com/fiji/suva-around/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "whyVisit 1 v0: explore Fiji's past at national museum",
+    "source": "https://en.wikipedia.org/wiki/Fiji_Museum",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "whyVisit 1 v1: see ancient Fijian treasures and canoes",
+    "source": "https://en.wikipedia.org/wiki/Fiji_Museum",
+    "status": "unsupported",
+    "fix": "The canoe Ratu Finau dates to 1913, so the canoes are not ancient: use v0 or 'See Fijian treasures and canoes'."
+   },
+   {
+    "text": "whyVisit 2: produce and kava at markets",
+    "source": "https://www.roughguides.com/fiji/suva-around/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "whyVisit 3: colonial landmarks, gardens, harbour front",
+    "source": "https://www.roughguides.com/fiji/suva-around/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "tip rain about 3,000 mm, no true dry season",
+    "source": "https://en.wikipedia.org/wiki/Suva (2,992 mm)",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "tip pickpockets and shop touts",
+    "source": "https://en.wikivoyage.org/wiki/Suva",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "tip Christmas and Hibiscus Festival rooms",
+    "source": "https://www.roughguides.com/fiji/suva-around/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "bestTime Jun-Sep driest (136-188 mm), Hibiscus Festival falls then",
+    "source": "https://en.wikipedia.org/wiki/Suva ; https://www.roughguides.com/fiji/suva-around/",
+    "status": "supported",
+    "fix": ""
+   }
+  ],
+  "pacific-harbour": [
+   {
+    "text": "tagline v0-v2: adventure capital, shark dives, rafting, Beqa",
+    "source": "https://en.wikivoyage.org/wiki/Pacific_Harbour ; https://riversfiji.com/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "description v0: hour west of Suva, shark dives, Beqa fire-walking, gorge 5 m wide / 40 m walls",
+    "source": "https://en.wikivoyage.org/wiki/Pacific_Harbour ; https://en.wikipedia.org/wiki/Beqa ; https://riversfiji.com/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "description v1: launch point; shark dives; rafting/tubing on Navua; Beqa fire-walking",
+    "source": "https://en.wikivoyage.org/wiki/Pacific_Harbour ; fiji-travel-pages.md (tubing)",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "whyVisit 1: dive with (bull) sharks in Beqa Lagoon",
+    "source": "https://diveadventures.com.au/region/fiji-beqa-island/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "whyVisit 2: raft gorges, waterfalls",
+    "source": "https://riversfiji.com/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "whyVisit 3: boat to Beqa island villages",
+    "source": "https://www.roughguides.com/fiji/beqa-vatulele-kadavu/",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "tip book trips ahead with operators",
+    "source": "fijijournal / fiji-travel-pages.md",
+    "status": "supported",
+    "fix": "'Not walk-up' is an inference from operator-run trips."
+   },
+   {
+    "text": "tip bull sharks may be seen less Nov-Dec",
+    "source": "diveadventures page",
+    "status": "supported",
+    "fix": ""
+   },
+   {
+    "text": "bestTime May-Oct clearer water, calmer crossings",
+    "source": "https://beqalagoonresort.com/blog/what-is-the-best-time-to-dive-in-fiji-scuba-diving-in-fiji/",
+    "status": "supported",
+    "fix": ""
+   }
+  ]
+ }
+}

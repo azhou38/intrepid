@@ -1,0 +1,190 @@
+{
+ "destination": "nadi",
+ "researched": "2026-12-29",
+ "spots": {
+  "nadi-2": {
+   "name": "Sri Siva Subramaniya Temple",
+   "category": "religious",
+   "visitHoursMin": 0.5,
+   "visitHoursMax": 1,
+   "visitHours_note": "estimate, unsourced",
+   "costMin": 5,
+   "costMax": 5,
+   "currency": "FJD",
+   "costBasis": "entry",
+   "cost_note": "Changed from the draft's free. FJ$5 for non-worshippers is from a third-party page; no official temple site found. Land and Sea Tours says a small entry fee is required. Wikivoyage (updated Oct 2019) says free with donations welcome. fiji.travel place page is BLOCKED to scripts (search snippet says 'small entry fee'): orchestrator to check in a browser.",
+   "ticketUrl": null,
+   "ticket_note": "No official temple website found (web searches). BLOCKED to check: https://www.fiji.travel/places-to-go/nadi/places/sri-siva-subramaniya-swami-temple (tourism board, not the operator).",
+   "wiki": null,
+   "bio_facts": [
+    {
+     "fact": "Hindu temple in Dravidian style on Queens Road at the southern end of Nadi; described as one of the biggest in the Southern Hemisphere and probably Nadi's most visible monument.",
+     "sources": [
+      "https://en.wikivoyage.org/wiki/Nadi"
+     ]
+    },
+    {
+     "fact": "Knees and shoulders must be covered; the temple lends a sarong/shawl.",
+     "sources": [
+      "https://en.wikivoyage.org/wiki/Nadi"
+     ]
+    },
+    {
+     "fact": "Photography only outside the temple; visitors are asked not to eat meat on the day of the visit.",
+     "sources": [
+      "https://landandseatours.com.fj/sri-siva-subramaniya-temple/"
+     ]
+    }
+   ],
+   "sources": {
+    "cost": [
+     "https://sacredplacesindia.com/world-hindu-temples/fiji/sri-siva-subramaniya-nadi",
+     "https://landandseatours.com.fj/sri-siva-subramaniya-temple/",
+     "https://en.wikivoyage.org/wiki/Nadi"
+    ],
+    "category": [
+     "https://en.wikivoyage.org/wiki/Nadi"
+    ]
+   },
+   "name_note": "Placement name 'Swami' and spot name without it are the same place."
+  },
+  "nadi-3": {
+   "name": "Sabeto Hot Springs and Mud Pool",
+   "category": "nature",
+   "visitHoursMin": 1,
+   "visitHoursMax": 2.5,
+   "visitHours_note": "operator-style listing gives about 2.5 hrs for self-drive entry (https://sabetohotspringandmudpool.com/)",
+   "costMin": 20,
+   "costMax": 30,
+   "currency": "FJD",
+   "costBasis": "entry",
+   "cost_note": "Prices conflict: FJ$20 self-drive adult entry (sabetohotspringandmudpool.com), FJ$23 (hotspringsabetofijiandtours.com), FJ$30 (OSM charge tag, 2023; Wikivoyage mud bath $30, updated 2017). Massage and towel extra.",
+   "ticketUrl": null,
+   "ticket_note": "Several competing sites each call themselves 'official' and none can be verified as the operator. https://sabetohotspringandmudpool.com/ loads, names the place, is OSM's website tag and claims indigenous ownership, but also calls itself a 'booking gateway'. Orchestrator may accept it. Tifajek is a different venue next door.",
+   "wiki": null,
+   "bio_facts": [
+    {
+     "fact": "Mud bath, dried in the sun, then washed off in three pools, each cleaner than the last; massages available. Wailoko Road, Sabeto, past the Garden of the Sleeping Giant.",
+     "sources": [
+      "https://en.wikivoyage.org/wiki/Nadi"
+     ]
+    },
+    {
+     "fact": "Set at the foot of the Sabeto range; geothermal pools.",
+     "sources": [
+      "https://sabetohotspringandmudpool.com/"
+     ]
+    }
+   ],
+   "sources": {
+    "cost": [
+     "https://sabetohotspringandmudpool.com/",
+     "https://hotspringsabetofijiandtours.com/product/sabeto-hotspring-mudpool-entry-only/",
+     "https://api.openstreetmap.org/api/0.6/way/1192604003.json",
+     "https://en.wikivoyage.org/wiki/Nadi"
+    ],
+    "category": [
+     "https://en.wikivoyage.org/wiki/Nadi"
+    ]
+   }
+  },
+  "nadi-8": {
+   "name": "Nausori Highlands",
+   "category": "nature",
+   "visitHoursMin": 3,
+   "visitHoursMax": 6,
+   "visitHours_note": "estimate, unsourced (day trip from Nadi)",
+   "free": true,
+   "costBasis": "open",
+   "ticketUrl": null,
+   "ticket_note": "A highland region with no single steward or operator; no official site.",
+   "wiki": "Nausori Highlands",
+   "wiki_note": "same as name, so no wiki field needed",
+   "cost_note": "Village visits (e.g. Navala) have their own fees and are not the price of the highlands.",
+   "bio_facts": [
+    {
+     "fact": "Interior of Viti Levu; many small villages, among them Navala, one of the most picturesque.",
+     "sources": [
+      "https://en.wikipedia.org/wiki/Nausori_Highlands"
+     ]
+    },
+    {
+     "fact": "Dry-zone mountain rainforest of national significance.",
+     "sources": [
+      "https://en.wikipedia.org/wiki/Nausori_Highlands"
+     ]
+    },
+    {
+     "fact": "Sparsely populated, reached east from Nadi; traditional village life and views.",
+     "sources": [
+      "https://en.wikivoyage.org/wiki/Nadi"
+     ]
+    }
+   ],
+   "sources": {
+    "cost": [
+     "https://en.wikivoyage.org/wiki/Nadi"
+    ],
+    "category": [
+     "https://en.wikipedia.org/wiki/Nausori_Highlands"
+    ]
+   }
+  }
+ },
+ "destination_facts": {
+  "id": "nadi",
+  "name": "Nadi",
+  "country": "Fiji",
+  "countryCode": "FJ",
+  "continent": "Oceania",
+  "timezone": "Pacific/Fiji",
+  "currency": "FJD",
+  "facts": [
+   {
+    "fact": "Third-largest city in Fiji (after Suva and Lautoka), on the west side of Viti Levu; population 59,707 at the 2017 census; economy of sugar cane and tourism.",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Nadi"
+    ]
+   },
+   {
+    "fact": "Nadi International Airport, 9 km from the town, is Fiji's largest and main international gateway.",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Nadi",
+     "https://en.wikivoyage.org/wiki/Nadi"
+    ]
+   },
+   {
+    "fact": "Transit point for the islands: ferries leave daily from Port Denarau, just west of Nadi, to the Mamanucas and Yasawas.",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Nadi"
+    ]
+   },
+   {
+    "fact": "The airport was built here rather than Suva because of the drier climate; tropical monsoon climate, hot all year, much less rain than Suva; driest in July and August.",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Nadi",
+     "https://en.wikipedia.org/wiki/Nadi"
+    ]
+   },
+   {
+    "fact": "About 4 hours by bus or 3 by taxi from Suva; agree taxi fares beforehand.",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Nadi"
+    ]
+   },
+   {
+    "fact": "Cover knees and shoulders at the Sri Siva Subramaniya Temple.",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Nadi"
+    ]
+   },
+   {
+    "fact": "Main draws: the temple, Garden of the Sleeping Giant, Sabeto mud pools, Wailoaloa Beach, the Nausori Highlands.",
+    "sources": [
+     "https://en.wikivoyage.org/wiki/Nadi"
+    ]
+   }
+  ],
+  "season_note": "Dry season May-Oct, wet/cyclone season Nov-Apr (run brief)."
+ }
+}

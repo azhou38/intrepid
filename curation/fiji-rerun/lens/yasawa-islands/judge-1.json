@@ -1,0 +1,347 @@
+{
+ "dest:yasawa-islands:header": {
+  "choice": "keep-current",
+  "reason": "Geotagged on Naviti; wide white beach, lagoon and volcanic hills in blue sky.",
+  "candidates": [
+   {
+    "file": "Beach on Naviti island, Yasawa Islands, Fiji (1) - August 2016.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Passes all four checks."
+   }
+  ],
+  "hero_crop": "ok"
+ },
+ "dest:yasawa-islands:why1": {
+  "choice": "Manta rays, Naviti island, Yasawa, Fiji (1) - August 2016.jpg",
+  "reason": "Two manta rays over the reef, geotagged off Naviti.",
+  "candidates": [
+   {
+    "file": "Manta rays, Naviti island, Yasawa, Fiji (1) - August 2016.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Mantas clear and large."
+   },
+   {
+    "file": "Manta rays, Naviti island, Yasawa, Fiji (2) - August 2016.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Faint blue shape, hard to make out."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.55,
+   "y": 0.5
+  }
+ },
+ "dest:yasawa-islands:why2": {
+  "choice": "prior:File:ext-dest-yasawa-islands-why1.jpg",
+  "reason": "fiji.travel photo of swimmers in the skylit Sawa-i-Lau cavern; shows the reason far better than the ceiling shot. Cave, not the swimmers, is the focus. 1280 px wide.",
+  "candidates": [
+   {
+    "file": "prior:File:ext-dest-yasawa-islands-why1.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Official photo, used with permission."
+   },
+   {
+    "file": "Limestone ceiling inside the Sawa-i-Lau Caves, Fiji.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Passable, but no swimming and weaker than the prior photo."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.42,
+   "y": 0.5
+  }
+ },
+ "dest:yasawa-islands:why3": {
+  "choice": "prior:File:ext-dest-yasawa-islands-why3.jpg",
+  "reason": "Walkers on a ridge with bays and islands beyond: exactly the reason. View from above is the subject. Web photo, permission not confirmed.",
+  "candidates": [
+   {
+    "file": "prior:File:ext-dest-yasawa-islands-why3.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Strong, bright, matches the reason."
+   },
+   {
+    "file": "Naviti island, Yasawa, Fiji (8) - August 2016.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Overcast and flat; far weaker."
+   }
+  ],
+  "hero_crop": "ok"
+ },
+ "dest:yasawa-islands:why4": {
+  "choice": "Nacula beach oarsman.JPG",
+  "reason": "Beach and clear shallow lagoon on Nacula. Shared with the Nacula spot.",
+  "candidates": [
+   {
+    "file": "Nacula beach oarsman.JPG",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Bright, clear beach and lagoon."
+   },
+   {
+    "file": "Nacula Island.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Mostly open water, less of a beach or lagoon."
+   }
+  ],
+  "hero_crop": "ok"
+ },
+ "spot:yasawa-islands-1": {
+  "choice": "keep-current",
+  "reason": "Geotag 132 m from pin; looks up the fluted limestone walls to the skylight. Recommend the prior fiji.travel photo (prior:File:ext-dest-yasawa-islands-why1.jpg, swimmers in the cavern) as a better spot photo, with x about 0.42; it is 2.4:1, so the square shows 40% of width.",
+  "candidates": [
+   {
+    "file": "Limestone ceiling inside the Sawa-i-Lau Caves, Fiji.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "The cave itself."
+   }
+  ],
+  "hero_crop": "ok"
+ },
+ "spot:yasawa-islands-2": {
+  "choice": "none: current photo rejected (Check 1: the file page says Blue Lagoon spa, Iceland.)",
+  "decision": "reject",
+  "reason": "Check 1: the file page says Blue Lagoon spa, Iceland.",
+  "candidates": [
+   {
+    "file": "Blue-lagoon-spa-spring (Unsplash).jpg",
+    "right_place": false,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Iceland, not the Yasawas."
+   }
+  ]
+ },
+ "spot:yasawa-islands-5": {
+  "choice": "Manta rays, Naviti island, Yasawa, Fiji (1) - August 2016.jpg",
+  "reason": "Own candidates are reef fish and coral (stand-ins). Reuse of the why1 manta photo, geotagged about 1.5 km from the pin; NOT in this slot's candidate list, so second-judge.py will drop it unless added.",
+  "candidates": [
+   {
+    "file": "Manta rays, Naviti island, Yasawa, Fiji (1) - August 2016.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Mantas in the water off Naviti, near Drawaqa."
+   },
+   {
+    "file": "Priacanthus hamrur 247821519.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Fish or coral close-up; does not show the manta channel."
+   },
+   {
+    "file": "Acropora gemmifera 58759605.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Fish or coral close-up; does not show the manta channel."
+   },
+   {
+    "file": "Acropora gemmifera 58759594.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Fish or coral close-up; does not show the manta channel."
+   },
+   {
+    "file": "Platax teira 291826093.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Fish or coral close-up; does not show the manta channel."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.55,
+   "y": 0.5
+  }
+ },
+ "spot:yasawa-islands-6": {
+  "choice": "Waya Island coast.jpg",
+  "reason": "Own candidates are giant clam close-ups. This Commons file (Beaches of Waya, CC BY 2.0, 1024 px) is in the why3 candidate list only, so second-judge.py will drop it unless added. The prior why3 ridge view may be Waya but its location is unproven.",
+  "candidates": [
+   {
+    "file": "Waya Island coast.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Bay, beach and green hills of Waya."
+   },
+   {
+    "file": "Tridacna squamosa 249415852.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Clam close-up."
+   },
+   {
+    "file": "Tridacna squamosa 249415867.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Clam close-up."
+   },
+   {
+    "file": "Tridacna squamosa 249415911.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Clam close-up."
+   },
+   {
+    "file": "Tridacna squamosa 249415915.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Clam close-up."
+   }
+  ],
+  "hero_crop": "ok"
+ },
+ "spot:yasawa-islands-7": {
+  "choice": "Beach on Naviti island, Yasawa Islands, Fiji (1) - August 2016.jpg",
+  "reason": "Geotagged Naviti beach with its hills. Shared with the destination header.",
+  "candidates": [
+   {
+    "file": "Beach on Naviti island, Yasawa Islands, Fiji (1) - August 2016.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Passes."
+   }
+  ],
+  "hero_crop": "ok"
+ },
+ "spot:yasawa-islands-8": {
+  "choice": "Nacula beach oarsman.JPG",
+  "reason": "Oarsman's Bay beach on Nacula, named in the bio.",
+  "candidates": [
+   {
+    "file": "Nacula beach oarsman.JPG",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Clear beach, right island."
+   },
+   {
+    "file": "Nacula Island.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Also passes; second choice."
+   }
+  ],
+  "hero_crop": "ok"
+ },
+ "spot:yasawa-islands-9": {
+  "choice": "Fidschi 222 rw.jpg",
+  "reason": "File page: hammock on Kuata. Kuata beach and bay with the neighbouring island behind. Marginal: the hammock is prominent and the craggy summit is not shown.",
+  "candidates": [
+   {
+    "file": "Fidschi 222 rw.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "On Kuata; beach scene, marginal."
+   },
+   {
+    "file": "Waya Lailai 1.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "View of Waya Lailai from Kuata, another island."
+   },
+   {
+    "file": "Whitetip reef shark, Kuata, Yasawa, Fiji (1) - August 2016.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Shark close-up stands in for the island."
+   },
+   {
+    "file": "Fiji 2008.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Dark stormy sky; the hill across the water dominates."
+   }
+  ],
+  "hero_crop": "ok"
+ }
+}

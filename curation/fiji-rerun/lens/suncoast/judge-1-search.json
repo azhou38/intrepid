@@ -1,0 +1,124 @@
+{
+ "dest:suncoast:header": {
+  "choice": "none: two 2.4:1 banners fail header aspect; village sunrise is only 1024 px with a washed-out sky",
+  "reason": "two 2.4:1 banners fail header aspect; village sunrise is only 1024 px with a washed-out sky",
+  "candidates": [
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/landscape_suncoast-snorkelling_1280x530px.jpeg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Snorkellers from above: aspect 2.4 and 1280 px fail the header rules."
+   },
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/landscape_suncoast_hike_talanoa-treks_1280x530px.jpeg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Fine misty valley, but aspect 2.4 and 1280 px fail the header rules."
+   },
+   {
+    "file": "https://www.suncoastfiji.org/wp-content/uploads/2024/03/AYP-TGL-Fiji-92.webp",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "1024x682, under the 2000 px header floor in the judge rules (it does clear IMAGES.md's 960 px); square crop is half blank sky with a small village."
+   }
+  ]
+ },
+ "spot:suncoast-1": {
+  "choice": "none: both mural images are cut-out reproductions on a plain backdrop with drop shadow, not photos of the church; the other file is a 335x452 thumbnail",
+  "reason": "both mural images are cut-out reproductions on a plain backdrop with drop shadow, not photos of the church; the other file is a 335x452 thumbnail",
+  "candidates": [
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_st-francis-xavier.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": false,
+    "verdict": "fail",
+    "reason": "Composited reproduction of the Charlot mural on a grey backdrop; not a photograph of the place."
+   },
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_portrait/content-page-thumbnail-image_st-francis-xavier.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": false,
+    "verdict": "fail",
+    "reason": "335x452, under the 960 px floor."
+   },
+   {
+    "file": "https://www.suncoastfiji.org/wp-content/uploads/2016/03/naiserelagi-christ.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": false,
+    "verdict": "fail",
+    "reason": "Same composited mural reproduction."
+   }
+  ]
+ },
+ "spot:suncoast-2": {
+  "choice": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_savulelele-waterfall.jpg",
+  "reason": "Falls and green pool; with x 0.2 the main drop is central in the square. Identity rests on the fiji.travel Savulelele page; the crop is only about 500 px wide, so slightly soft.",
+  "candidates": [
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_savulelele-waterfall.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Official Savulelele Waterfall page header; clear at thumbnail size with x 0.2."
+   },
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_portrait/category-page-thumbnail-image_savulelele-waterfall.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "335x452, under the 960 px floor."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.2,
+   "y": 0.5
+  }
+ },
+ "dest:suncoast:why1": {
+  "choice": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_diving-the-bligh-waters.jpg",
+  "reason": "Tourism Fiji photo from its Diving in Bligh Waters page: diver beside orange soft coral and anthias; 1.6:1 crop at x 0.65 keeps coral and diver. File page is 403 to scripts, place rests on the page URL and banner name.",
+  "hero_crop": {
+   "x": 0.65,
+   "y": 0.5
+  },
+  "candidates": [
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_diving-the-bligh-waters.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Tourism Fiji photo from its Diving in Bligh Waters page: diver beside orange soft coral and anthias; 1.6:1 crop at x 0.65 keeps coral and diver. File page is 403 to scripts, place rests on the page URL and banner name."
+   },
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_bligh-water.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Also passes (soft coral reef), but no diver; second choice for a dive reason."
+   }
+  ]
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "dest:levuka:header": {
+  "choice": "keep-current",
+  "reason": "Beach Street's weatherboard heritage shopfronts under the green hills: the town itself, colour, sharp; square crop keeps the facades. Scan of a 2000 photo, file page says Levuka.",
+  "candidates": [],
+  "hero_crop": "ok"
+ },
+ "dest:levuka:why1": {
+  "choice": "BeachStreetLevuka.jpg",
+  "reason": "Best view of the heritage port streetscape; sharing the header is allowed.",
+  "candidates": [
+   {
+    "file": "BeachStreetLevuka.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Heritage street, the thing to stroll; file page confirms Levuka."
+   },
+   {
+    "file": "General Store Levuka.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Single shopfront block, weaker than the street."
+   },
+   {
+    "file": "Church of our Holy Redeemer, Levuka, Fiji (9626499594).jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": false,
+    "verdict": "fail",
+    "reason": "Archive black-and-white plate."
+   }
+  ],
+  "hero_crop": "ok"
+ },
+ "dest:levuka:why2": {
+  "choice": "prior:199 Steps (Mission Hill)",
+  "reason": "Shows the old steps climbing Mission Hill; no sea view in frame, but it is the climb itself. Shared with spot levuka-1. Prior why2 aerial rejected for a NEWS watermark.",
+  "candidates": [
+   {
+    "file": "prior:199 Steps (Mission Hill)",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Official fiji.travel photo, stairs central in 1.6:1 crop."
+   },
+   {
+    "file": "prior:File:ext-dest-levuka-why2.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Large 'NEWS' watermark, flat white sky."
+   },
+   {
+    "file": "BeachStreetLevuka.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Street level, no steps or view."
+   }
+  ],
+  "hero_crop": "ok"
+ },
+ "dest:levuka:why3": {
+  "choice": "Ovalau.jpg",
+  "reason": "Ovalau's rugged volcanic interior peaks rising behind the coast; 2.4:1 but the peaks sit inside the 1.6:1 crop. File page: south side of Ovalau, 2000.",
+  "candidates": [
+   {
+    "file": "Ovalau.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Volcanic peaks, clear, right island."
+   },
+   {
+    "file": "160712-M-NV775-175 (27792841633).jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Group of people is the main focus."
+   },
+   {
+    "file": "BeachStreetLevuka.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Town street, not the interior."
+   }
+  ],
+  "hero_crop": "ok"
+ },
+ "spot:levuka-1": {
+  "choice": "keep-current",
+  "reason": "199 Steps climbing the hill, clear and centred; square crop keeps the stairway (two walkers small).",
+  "candidates": [],
+  "hero_crop": "ok"
+ },
+ "spot:levuka-7": {
+  "choice": "ChurchLevuka.jpg",
+  "reason": "Sacred Heart Church with its stone clock tower, filed in Commons 'Sacred Heart Church, Levuka'.",
+  "candidates": [
+   {
+    "file": "ChurchLevuka.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Church and separate tower, bright and recognisable."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.5,
+   "y": 0.42
+  }
+ }
+}

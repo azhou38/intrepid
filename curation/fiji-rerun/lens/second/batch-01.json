@@ -1,0 +1,864 @@
+{
+ "batch": 1,
+ "slots": [
+  {
+   "id": "coral-coast|dest:coral-coast:why1",
+   "group": "coral-coast",
+   "slot": "dest:coral-coast:why1",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/coral-coast__dest-coral-coast-why1.jpg",
+   "judge_this": {
+    "n": 15,
+    "file": "prior:Natadola Beach",
+    "first_choice": "prior:Natadola Beach"
+   },
+   "candidates": [
+    {
+     "n": 15,
+     "file": "prior:Natadola Beach",
+     "licence": "official photo, used with permission",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coral-coast|dest:coral-coast:why2",
+   "group": "coral-coast",
+   "slot": "dest:coral-coast:why2",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/coral-coast__dest-coral-coast-why2.jpg",
+   "judge_this": {
+    "n": 9,
+    "file": "Sigatoka Sand Dunes National Park (7).jpg",
+    "first_choice": "Sigatoka Sand Dunes National Park (7).jpg"
+   },
+   "candidates": [
+    {
+     "n": 9,
+     "file": "Sigatoka Sand Dunes National Park (7).jpg",
+     "licence": "CC BY 3.0 pl",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coral-coast|dest:coral-coast:why3",
+   "group": "coral-coast",
+   "slot": "dest:coral-coast:why3",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/coral-coast__dest-coral-coast-why3.jpg",
+   "judge_this": {
+    "n": 1,
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_momi-battery.jpg",
+    "first_choice": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_momi-battery.jpg"
+   },
+   "candidates": [
+    {
+     "n": 1,
+     "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_momi-battery.jpg",
+     "licence": "official photo, used with permission",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coral-coast|dest:coral-coast:why4",
+   "group": "coral-coast",
+   "slot": "dest:coral-coast:why4",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/coral-coast__dest-coral-coast-why4.jpg",
+   "judge_this": {
+    "n": 5,
+    "file": "prior:Biausevu Waterfalls",
+    "first_choice": "prior:Biausevu Waterfalls"
+   },
+   "candidates": [
+    {
+     "n": 5,
+     "file": "prior:Biausevu Waterfalls",
+     "licence": "official photo, used with permission",
+     "notes": [
+      "licence: licence as recorded",
+      "below the brightness floor: will be brightened"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coral-coast|spot:coral-coast-1",
+   "group": "coral-coast",
+   "slot": "spot:coral-coast-1",
+   "kind": "spot",
+   "key": "Sigatoka Sand Dunes",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/coral-coast__spot-coral-coast-1.jpg",
+   "judge_this": {
+    "n": 7,
+    "file": "Sigatoka Sand Dunes National Park (7).jpg",
+    "first_choice": "Sigatoka Sand Dunes National Park (7).jpg"
+   },
+   "candidates": [
+    {
+     "n": 7,
+     "file": "Sigatoka Sand Dunes National Park (7).jpg",
+     "licence": "CC BY 3.0 pl",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coral-coast|spot:coral-coast-7",
+   "group": "coral-coast",
+   "slot": "spot:coral-coast-7",
+   "kind": "spot",
+   "key": "Tavuni Hill Fort",
+   "current": {
+    "file": "Fiji-CoralCoast-SigatokaValley-TuvuniHillFort-Vista-FULL.jpg",
+    "source": "Wikipedia lead image"
+   },
+   "sheet": "curation/fiji-rerun/lens/second/sheets/coral-coast__spot-coral-coast-7.jpg",
+   "judge_this": {
+    "n": 2,
+    "file": "https://www.fijitimes.com.fj/wp-content/uploads/2018/06/IMG_3365.jpg",
+    "first_choice": "https://www.fijitimes.com.fj/wp-content/uploads/2018/06/IMG_3365.jpg"
+   },
+   "candidates": [
+    {
+     "n": 2,
+     "file": "https://www.fijitimes.com.fj/wp-content/uploads/2018/06/IMG_3365.jpg",
+     "licence": "web photo, permission not confirmed",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coral-coast|spot:coral-coast-10",
+   "group": "coral-coast",
+   "slot": "spot:coral-coast-10",
+   "kind": "spot",
+   "key": "Sigatoka",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/coral-coast__spot-coral-coast-10.jpg",
+   "judge_this": {
+    "n": 5,
+    "file": "Sigatoka 13.jpg",
+    "first_choice": "Sigatoka 13.jpg"
+   },
+   "candidates": [
+    {
+     "n": 5,
+     "file": "Sigatoka 13.jpg",
+     "licence": "CC BY-SA 4.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coral-coast|spot:coral-coast-11",
+   "group": "coral-coast",
+   "slot": "spot:coral-coast-11",
+   "kind": "spot",
+   "key": "Maui Bay Beach",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/coral-coast__spot-coral-coast-11.jpg",
+   "judge_this": {
+    "n": 3,
+    "file": "2019-01-31 Maui Jetty, Coral Coast, Viti Levu, Fiji.jpg",
+    "first_choice": "2019-01-31 Maui Jetty, Coral Coast, Viti Levu, Fiji.jpg"
+   },
+   "candidates": [
+    {
+     "n": 3,
+     "file": "2019-01-31 Maui Jetty, Coral Coast, Viti Levu, Fiji.jpg",
+     "licence": "CC BY-SA 4.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coral-coast|spot:coral-coast-9",
+   "group": "coral-coast",
+   "slot": "spot:coral-coast-9",
+   "kind": "spot",
+   "key": "Momi Battery",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/coral-coast__spot-coral-coast-9.jpg",
+   "judge_this": {
+    "n": 1,
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_momi-battery.jpg",
+    "first_choice": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_momi-battery.jpg"
+   },
+   "candidates": [
+    {
+     "n": 1,
+     "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_momi-battery.jpg",
+     "licence": "official photo, used with permission",
+     "notes": [
+      "licence: licence as recorded",
+      "the card shows 41% of the photo: check the subject is in the crop"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kadavu|dest:kadavu:why1",
+   "group": "kadavu",
+   "slot": "dest:kadavu:why1",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/kadavu__dest-kadavu-why1.jpg",
+   "judge_this": {
+    "n": 2,
+    "file": "prior:Great Astrolabe Reef",
+    "first_choice": "prior:Great Astrolabe Reef"
+   },
+   "candidates": [
+    {
+     "n": 2,
+     "file": "prior:Great Astrolabe Reef",
+     "licence": "official photo, used with permission",
+     "notes": [
+      "licence: licence as recorded",
+      "below the brightness floor: will be brightened"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kadavu|dest:kadavu:why2",
+   "group": "kadavu",
+   "slot": "dest:kadavu:why2",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/kadavu__dest-kadavu-why2.jpg",
+   "judge_this": {
+    "n": 1,
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_manta-kadavu_1.jpg",
+    "first_choice": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_manta-kadavu_1.jpg"
+   },
+   "candidates": [
+    {
+     "n": 1,
+     "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_manta-kadavu_1.jpg",
+     "licence": "official photo, used with permission",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "levuka|dest:levuka:why1",
+   "group": "levuka",
+   "slot": "dest:levuka:why1",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/levuka__dest-levuka-why1.jpg",
+   "judge_this": {
+    "n": 1,
+    "file": "BeachStreetLevuka.jpg",
+    "first_choice": "BeachStreetLevuka.jpg"
+   },
+   "candidates": [
+    {
+     "n": 1,
+     "file": "BeachStreetLevuka.jpg",
+     "licence": "CC BY-SA 3.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "levuka|dest:levuka:why2",
+   "group": "levuka",
+   "slot": "dest:levuka:why2",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/levuka__dest-levuka-why2.jpg",
+   "judge_this": {
+    "n": 2,
+    "file": "prior:199 Steps (Mission Hill)",
+    "first_choice": "prior:199 Steps (Mission Hill)"
+   },
+   "candidates": [
+    {
+     "n": 2,
+     "file": "prior:199 Steps (Mission Hill)",
+     "licence": "official photo, used with permission",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "levuka|dest:levuka:why3",
+   "group": "levuka",
+   "slot": "dest:levuka:why3",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/levuka__dest-levuka-why3.jpg",
+   "judge_this": {
+    "n": 5,
+    "file": "Ovalau.jpg",
+    "first_choice": "Ovalau.jpg"
+   },
+   "candidates": [
+    {
+     "n": 5,
+     "file": "Ovalau.jpg",
+     "licence": "CC BY-SA 3.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "levuka|spot:levuka-7",
+   "group": "levuka",
+   "slot": "spot:levuka-7",
+   "kind": "spot",
+   "key": "Sacred Heart Church, Levuka",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/levuka__spot-levuka-7.jpg",
+   "judge_this": {
+    "n": 1,
+    "file": "ChurchLevuka.jpg",
+    "first_choice": "ChurchLevuka.jpg"
+   },
+   "candidates": [
+    {
+     "n": 1,
+     "file": "ChurchLevuka.jpg",
+     "licence": "CC BY-SA 3.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "levuka|spot:levuka-8",
+   "group": "levuka",
+   "slot": "spot:levuka-8",
+   "kind": "spot",
+   "key": "Cession Stone",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/levuka__spot-levuka-8.jpg",
+   "judge_this": {
+    "n": 1,
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/deed-of-cession-1.jpg",
+    "first_choice": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/deed-of-cession-1.jpg"
+   },
+   "candidates": [
+    {
+     "n": 1,
+     "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/deed-of-cession-1.jpg",
+     "licence": "official photo, used with permission",
+     "notes": [
+      "licence: licence as recorded",
+      "the card shows 41% of the photo: check the subject is in the crop"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "levuka|spot:levuka-10",
+   "group": "levuka",
+   "slot": "spot:levuka-10",
+   "kind": "spot",
+   "key": "Bishop's Tomb",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/levuka__spot-levuka-10.jpg",
+   "judge_this": {
+    "n": 1,
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/bishop%E2%80%99s-tomb-1.jpg",
+    "first_choice": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/bishop%E2%80%99s-tomb-1.jpg"
+   },
+   "candidates": [
+    {
+     "n": 1,
+     "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/bishop%E2%80%99s-tomb-1.jpg",
+     "licence": "official photo, used with permission",
+     "notes": [
+      "licence: licence as recorded",
+      "the card shows 41% of the photo: check the subject is in the crop"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mamanuca-islands|dest:mamanuca-islands:why1",
+   "group": "mamanuca-islands",
+   "slot": "dest:mamanuca-islands:why1",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/mamanuca-islands__dest-mamanuca-islands-why1.jpg",
+   "judge_this": {
+    "n": 2,
+    "file": "https://southseacruisesfiji.com/wp-content/uploads/2024/03/Beach-and-reef-1.jpeg",
+    "first_choice": "https://southseacruisesfiji.com/wp-content/uploads/2024/03/Beach-and-reef-1.jpeg"
+   },
+   "candidates": [
+    {
+     "n": 2,
+     "file": "https://southseacruisesfiji.com/wp-content/uploads/2024/03/Beach-and-reef-1.jpeg",
+     "licence": "official photo, permission not confirmed",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mamanuca-islands|dest:mamanuca-islands:why2",
+   "group": "mamanuca-islands",
+   "slot": "dest:mamanuca-islands:why2",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/mamanuca-islands__dest-mamanuca-islands-why2.jpg",
+   "judge_this": {
+    "n": 1,
+    "file": "Malamala Island Fiji.jpg",
+    "first_choice": "Malamala Island Fiji.jpg"
+   },
+   "candidates": [
+    {
+     "n": 1,
+     "file": "Malamala Island Fiji.jpg",
+     "licence": "CC BY-SA 4.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mamanuca-islands|dest:mamanuca-islands:why3",
+   "group": "mamanuca-islands",
+   "slot": "dest:mamanuca-islands:why3",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/mamanuca-islands__dest-mamanuca-islands-why3.jpg",
+   "judge_this": {
+    "n": 6,
+    "file": "Monuriki Island 20150108.jpg",
+    "first_choice": "Monuriki Island 20150108.jpg"
+   },
+   "candidates": [
+    {
+     "n": 6,
+     "file": "Monuriki Island 20150108.jpg",
+     "licence": "CC BY-SA 4.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mamanuca-islands|dest:mamanuca-islands:why4",
+   "group": "mamanuca-islands",
+   "slot": "dest:mamanuca-islands:why4",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/mamanuca-islands__dest-mamanuca-islands-why4.jpg",
+   "judge_this": {
+    "n": 2,
+    "file": "Cloudbreak - panoramio.jpg",
+    "first_choice": "Cloudbreak - panoramio.jpg"
+   },
+   "candidates": [
+    {
+     "n": 2,
+     "file": "Cloudbreak - panoramio.jpg",
+     "licence": "CC BY 3.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mamanuca-islands|spot:mamanuca-islands-2",
+   "group": "mamanuca-islands",
+   "slot": "spot:mamanuca-islands-2",
+   "kind": "spot",
+   "key": "Mana Island (Fiji)",
+   "current": {
+    "file": "mana-island-fiji.jpg",
+    "source": "Wikipedia lead image"
+   },
+   "sheet": "curation/fiji-rerun/lens/second/sheets/mamanuca-islands__spot-mamanuca-islands-2.jpg",
+   "judge_this": {
+    "n": 2,
+    "file": "https://southseacruisesfiji.com/wp-content/uploads/2023/08/mana.jpg",
+    "first_choice": "https://southseacruisesfiji.com/wp-content/uploads/2023/08/mana.jpg"
+   },
+   "candidates": [
+    {
+     "n": 2,
+     "file": "https://southseacruisesfiji.com/wp-content/uploads/2023/08/mana.jpg",
+     "licence": "official photo, permission not confirmed",
+     "notes": [
+      "licence: licence as recorded",
+      "the card shows 56% of the photo: check the subject is in the crop"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mamanuca-islands|spot:mamanuca-islands-8",
+   "group": "mamanuca-islands",
+   "slot": "spot:mamanuca-islands-8",
+   "kind": "spot",
+   "key": "Malamala Island",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/mamanuca-islands__spot-mamanuca-islands-8.jpg",
+   "judge_this": {
+    "n": 1,
+    "file": "Malamala Island Fiji.jpg",
+    "first_choice": "Malamala Island Fiji.jpg"
+   },
+   "candidates": [
+    {
+     "n": 1,
+     "file": "Malamala Island Fiji.jpg",
+     "licence": "CC BY-SA 4.0",
+     "notes": [
+      "licence: licence as recorded",
+      "the card shows 56% of the photo: check the subject is in the crop"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mamanuca-islands|spot:mamanuca-islands-9",
+   "group": "mamanuca-islands",
+   "slot": "spot:mamanuca-islands-9",
+   "kind": "spot",
+   "key": "Castaway Island",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/mamanuca-islands__spot-mamanuca-islands-9.jpg",
+   "judge_this": {
+    "n": 3,
+    "file": "prior:File:ext-dest-mamanuca-islands-why4.jpg",
+    "first_choice": "prior:File:ext-dest-mamanuca-islands-why4.jpg"
+   },
+   "candidates": [
+    {
+     "n": 3,
+     "file": "prior:File:ext-dest-mamanuca-islands-why4.jpg",
+     "licence": "official photo, used with permission",
+     "notes": [
+      "licence: licence as recorded",
+      "the card shows 41% of the photo: check the subject is in the crop"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mamanuca-islands|spot:mamanuca-islands-11",
+   "group": "mamanuca-islands",
+   "slot": "spot:mamanuca-islands-11",
+   "kind": "spot",
+   "key": "Yanuya",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/mamanuca-islands__spot-mamanuca-islands-11.jpg",
+   "judge_this": {
+    "n": 2,
+    "file": "Yanuya shoreline.jpg",
+    "first_choice": "Yanuya shoreline.jpg"
+   },
+   "candidates": [
+    {
+     "n": 2,
+     "file": "Yanuya shoreline.jpg",
+     "licence": "CC BY 2.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mamanuca-islands|spot:mamanuca-islands-10",
+   "group": "mamanuca-islands",
+   "slot": "spot:mamanuca-islands-10",
+   "kind": "spot",
+   "key": "Malolo",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/mamanuca-islands__spot-mamanuca-islands-10.jpg",
+   "judge_this": {
+    "n": 1,
+    "file": "https://southseacruisesfiji.com/wp-content/uploads/2024/03/Malolo-Aerial-2023-20-scaled.jpg",
+    "first_choice": "https://southseacruisesfiji.com/wp-content/uploads/2024/03/Malolo-Aerial-2023-20-scaled.jpg"
+   },
+   "candidates": [
+    {
+     "n": 1,
+     "file": "https://southseacruisesfiji.com/wp-content/uploads/2024/03/Malolo-Aerial-2023-20-scaled.jpg",
+     "licence": "official photo, permission not confirmed",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nadi|dest:nadi:why1",
+   "group": "nadi",
+   "slot": "dest:nadi:why1",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/nadi__dest-nadi-why1.jpg",
+   "judge_this": {
+    "n": 1,
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/landscape_island-day-trips.jpg",
+    "first_choice": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/landscape_island-day-trips.jpg"
+   },
+   "candidates": [
+    {
+     "n": 1,
+     "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/landscape_island-day-trips.jpg",
+     "licence": "official photo, used with permission",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nadi|dest:nadi:why2",
+   "group": "nadi",
+   "slot": "dest:nadi:why2",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/nadi__dest-nadi-why2.jpg",
+   "judge_this": {
+    "n": 9,
+    "file": "Mudpool.jpg",
+    "first_choice": "Mudpool.jpg"
+   },
+   "candidates": [
+    {
+     "n": 9,
+     "file": "Mudpool.jpg",
+     "licence": "CC BY-SA 4.0",
+     "notes": [
+      "licence: licence as recorded",
+      "the card shows 47% of the photo: check the subject is in the crop"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nadi|dest:nadi:why3",
+   "group": "nadi",
+   "slot": "dest:nadi:why3",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/nadi__dest-nadi-why3.jpg",
+   "judge_this": {
+    "n": 14,
+    "file": "Sri Siva Subramaniya Temple 7, Nadi.jpg",
+    "first_choice": "Sri Siva Subramaniya Temple 7, Nadi.jpg"
+   },
+   "candidates": [
+    {
+     "n": 14,
+     "file": "Sri Siva Subramaniya Temple 7, Nadi.jpg",
+     "licence": "CC BY-SA 4.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nadi|spot:nadi-10",
+   "group": "nadi",
+   "slot": "spot:nadi-10",
+   "kind": "spot",
+   "key": "Denarau Island",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/nadi__spot-nadi-10.jpg",
+   "judge_this": {
+    "n": 1,
+    "file": "Denarau Island in Fiji, 2013.jpg",
+    "first_choice": "Denarau Island in Fiji, 2013.jpg"
+   },
+   "candidates": [
+    {
+     "n": 1,
+     "file": "Denarau Island in Fiji, 2013.jpg",
+     "licence": "CC BY 3.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pacific-harbour|dest:pacific-harbour:header",
+   "group": "pacific-harbour",
+   "slot": "dest:pacific-harbour:header",
+   "kind": "header",
+   "key": "Pacific Harbour",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/pacific-harbour__dest-pacific-harbour-header.jpg",
+   "judge_this": {
+    "n": 2,
+    "file": "Beach in Fiji.JPG",
+    "first_choice": "Beach in Fiji.JPG"
+   },
+   "candidates": [
+    {
+     "n": 2,
+     "file": "Beach in Fiji.JPG",
+     "licence": "CC0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pacific-harbour|dest:pacific-harbour:why1",
+   "group": "pacific-harbour",
+   "slot": "dest:pacific-harbour:why1",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/pacific-harbour__dest-pacific-harbour-why1.jpg",
+   "judge_this": {
+    "n": 4,
+    "file": "prior:File:ext-dest-coral-coast-why2.jpg",
+    "first_choice": "prior:File:ext-dest-coral-coast-why2.jpg"
+   },
+   "candidates": [
+    {
+     "n": 4,
+     "file": "prior:File:ext-dest-coral-coast-why2.jpg",
+     "licence": "web photo, permission not confirmed",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pacific-harbour|dest:pacific-harbour:why2",
+   "group": "pacific-harbour",
+   "slot": "dest:pacific-harbour:why2",
+   "kind": "why",
+   "key": "File:",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/pacific-harbour__dest-pacific-harbour-why2.jpg",
+   "judge_this": {
+    "n": 2,
+    "file": "Upper Navua Ramsar Site, Fiji.jpg",
+    "first_choice": "Upper Navua Ramsar Site, Fiji.jpg"
+   },
+   "candidates": [
+    {
+     "n": 2,
+     "file": "Upper Navua Ramsar Site, Fiji.jpg",
+     "licence": "CC BY-SA 4.0",
+     "notes": [
+      "licence: licence as recorded",
+      "below the brightness floor: will be brightened"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pacific-harbour|spot:coral-coast-3",
+   "group": "pacific-harbour",
+   "slot": "spot:coral-coast-3",
+   "kind": "spot",
+   "key": "Beqa",
+   "current": {
+    "file": "Beqa-island.jpg",
+    "source": "Wikipedia lead image"
+   },
+   "sheet": "curation/fiji-rerun/lens/second/sheets/pacific-harbour__spot-coral-coast-3.jpg",
+   "judge_this": {
+    "n": 11,
+    "file": "Beach on Beqa Island.jpg",
+    "first_choice": "Beach on Beqa Island.jpg"
+   },
+   "candidates": [
+    {
+     "n": 11,
+     "file": "Beach on Beqa Island.jpg",
+     "licence": "CC BY-SA 4.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pacific-harbour|spot:pacific-harbour-1",
+   "group": "pacific-harbour",
+   "slot": "spot:pacific-harbour-1",
+   "kind": "spot",
+   "key": "Beqa Lagoon",
+   "current": null,
+   "sheet": "curation/fiji-rerun/lens/second/sheets/pacific-harbour__spot-pacific-harbour-1.jpg",
+   "judge_this": {
+    "n": 1,
+    "file": "Beqa Lagoon - Fiji.jpg",
+    "first_choice": "Beqa Lagoon - Fiji.jpg"
+   },
+   "candidates": [
+    {
+     "n": 1,
+     "file": "Beqa Lagoon - Fiji.jpg",
+     "licence": "CC BY 2.0",
+     "notes": [
+      "licence: licence as recorded"
+     ]
+    }
+   ]
+  }
+ ]
+}

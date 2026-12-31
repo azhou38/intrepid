@@ -1,0 +1,109 @@
+{
+ "spot:taveuni-4": {
+  "choice": "https://images.squarespace-cdn.com/content/v1/5e4b2f37f328ca61e2bd0049/1583186781515-M7CG228RHD1FZ45UZJD0/rainbow+reef+5.jpg",
+  "reason": "Wide view of soft and fan corals with fish schools under open blue water; no diver, no watermark, sharp 1900 px. Salt Diver Fiji page for Taveuni (Rainbow Reef operator); permission not confirmed.",
+  "candidates": [
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/photo-4_rainbow-reef.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Photographer watermark \"Jen M. Piepkorn Photography\" burnt in."
+   },
+   {
+    "file": "https://images.squarespace-cdn.com/content/v1/5e4b2f37f328ca61e2bd0049/1583186781515-M7CG228RHD1FZ45UZJD0/rainbow+reef+5.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Colourful reef scene, reads clearly in the square crop at x 0.35."
+   },
+   {
+    "file": "https://images.squarespace-cdn.com/content/v1/5e4b2f37f328ca61e2bd0049/e27bce74-78d5-4df7-9a78-0e58b5a4ca8b/04_Nuku_Table_Coral.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Salt Diver logo and text watermark bottom right; also dim."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.35,
+   "y": 0.6
+  }
+ },
+ "dest:taveuni:why1": {
+  "choice": "https://images.squarespace-cdn.com/content/v1/5e4b2f37f328ca61e2bd0049/1583186781515-M7CG228RHD1FZ45UZJD0/rainbow+reef+5.jpg",
+  "reason": "Soft coral reef from the Rainbow Reef (the reason's subject), shared with spot taveuni-4 within the same destination; the slot's own find is a clownfish banner. 1900 px, whole frame survives the 1.6:1 crop.",
+  "candidates": [
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_diving-somosomo.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Two clownfish and an anemone fill the frame with a diver above: animal is the focus, not soft coral reef; 2.4:1 banner."
+   },
+   {
+    "file": "https://images.squarespace-cdn.com/content/v1/5e4b2f37f328ca61e2bd0049/1583186781515-M7CG228RHD1FZ45UZJD0/rainbow+reef+5.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Wide soft coral reef; shows the reason."
+   }
+  ],
+  "hero_crop": "ok"
+ },
+ "spot:taveuni-3": {
+  "choice": "https://ilovetaveuni.com/wp-content/uploads/2021/09/De-Voeux-Peak-Taveuni.jpg",
+  "reason": "Cloud-capped forested summit from high ground, the same shot Tourism Fiji publishes for Des Voeux Peak / Tagimoucia, here at 2000x1333 (the official banner is only 530 px tall). The file cannot show whether it is the peak or the view from it; either shows the spot. Permission not confirmed.",
+  "candidates": [
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/content-page-header-image_des-voeux-peak-_-tagimoucia.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Same photograph as find 3 cropped to 2.4:1 and 530 px tall: soft in a square crop."
+   },
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_portrait/content-page-thumbnail-image_des-voeux-peak-_-tagimoucia.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "335x452, under the size floor."
+   },
+   {
+    "file": "https://ilovetaveuni.com/wp-content/uploads/2021/09/De-Voeux-Peak-Taveuni.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Peak central in the square crop at x 0.65; sharp and well lit."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.65,
+   "y": 0.45
+  }
+ },
+ "spot:taveuni-5": {
+  "choice": "none: searcher found no candidates",
+  "candidates": []
+ },
+ "spot:taveuni-13": {
+  "choice": "none: searcher found no candidates",
+  "candidates": []
+ }
+}

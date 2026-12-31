@@ -1,0 +1,45 @@
+{
+ "dest:nadi:header": {
+  "choice": "none: only find is a 1280x530 (2.4:1) banner, outside header aspect and width",
+  "reason": "only find is a 1280x530 (2.4:1) banner, outside header aspect and width",
+  "candidates": [
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/day-trips-from-nadi-landscape.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Port Denarau schooner at dusk: aspect 2.4 and 1280 px fail the header rules; one boat, not Nadi in its landscape."
+   }
+  ]
+ },
+ "dest:nadi:why1": {
+  "choice": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/landscape_island-day-trips.jpg",
+  "reason": "South Sea Cruises catamaran at an island jetty with reef and beach: sailing out to the islands. Boat and island both stay in the 1.6:1 card.",
+  "candidates": [
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/landscape_island-day-trips.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Tourism Fiji day-trips page; operator boat serves the Mamanuca islands."
+   },
+   {
+    "file": "https://fijicdn.azureedge.net/kenticoproductionmedia/fijiweb/media/mediaazure/fiji.travel%20images/rte-article-content_landscape/whales-tale-1.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Also passes (sailing ship off a sand cay); the boat and island are smaller."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.45,
+   "y": 0.5
+  }
+ }
+}

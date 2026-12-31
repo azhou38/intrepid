@@ -1930,22 +1930,98 @@
       "id": "fiji-viti-levu-west",
       "name": "Western Viti Levu (Fiji)",
       "destinations": [
-        "nadi",
-        "rakiraki"
+        "coral-coast",
+        "nadi"
       ],
       "standalone": [
-        "navala-village",
-        "mount-tomanivi"
-      ]
+        "nadi-4",
+        "mount-batilamu-trail",
+        "lautoka"
+      ],
+      "sources": {
+        "wikivoyage": [
+          "Nadi",
+          "Lautoka",
+          "Sigatoka",
+          "Coral Coast",
+          "Viti Levu",
+          "Ba (Fiji)",
+          "Tavua"
+        ],
+        "wikipedia_categories": [
+          "Nadi",
+          "Lautoka",
+          "Ba Province",
+          "Nadroga-Navosa Province",
+          "Tourist attractions in Fiji",
+          "Beaches of Fiji",
+          "Mountains of Fiji",
+          "Waterfalls of Fiji",
+          "National parks of Fiji",
+          "Protected areas of Fiji",
+          "Museums in Fiji",
+          "Hindu temples in Fiji",
+          "Islands of Fiji",
+          "Volcanoes of Fiji",
+          "Surfing locations in Fiji",
+          "Archaeological sites in Fiji"
+        ],
+        "bbox": [
+          -18.3,
+          177.36,
+          -17.25,
+          178.0
+        ]
+      }
     },
     {
       "id": "fiji-viti-levu-central",
       "name": "Central Viti Levu (Fiji)",
       "destinations": [
-        "coral-coast",
-        "suva"
+        "suva",
+        "pacific-harbour",
+        "suncoast"
       ],
-      "standalone": []
+      "standalone": [
+        "mount-tomanivi",
+        "navua"
+      ],
+      "sources": {
+        "wikivoyage": [
+          "Suva",
+          "Pacific Harbour",
+          "Navua",
+          "Rakiraki",
+          "Nausori"
+        ],
+        "wikipedia_categories": [
+          "Suva",
+          "Rewa Province",
+          "Naitasiri Province",
+          "Tailevu Province",
+          "Ra Province",
+          "Namosi Province",
+          "Serua Province",
+          "Tourist attractions in Fiji",
+          "Beaches of Fiji",
+          "Mountains of Fiji",
+          "Waterfalls of Fiji",
+          "National parks of Fiji",
+          "Protected areas of Fiji",
+          "Museums in Fiji",
+          "Hindu temples in Fiji",
+          "Islands of Fiji",
+          "Volcanoes of Fiji",
+          "Surfing locations in Fiji",
+          "Archaeological sites in Fiji"
+        ],
+        "bbox": [
+          -18.3,
+          178.0,
+          -17.2,
+          178.68
+        ]
+      }
     },
     {
       "id": "fiji-mamanucas",
@@ -1953,7 +2029,35 @@
       "destinations": [
         "mamanuca-islands"
       ],
-      "standalone": []
+      "standalone": [],
+      "sources": {
+        "wikivoyage": [
+          "Mamanuca Islands",
+          "Mana Island",
+          "Malolo"
+        ],
+        "wikipedia_categories": [
+          "Mamanuca Islands",
+          "Tourist attractions in Fiji",
+          "Beaches of Fiji",
+          "Mountains of Fiji",
+          "Waterfalls of Fiji",
+          "National parks of Fiji",
+          "Protected areas of Fiji",
+          "Museums in Fiji",
+          "Hindu temples in Fiji",
+          "Islands of Fiji",
+          "Volcanoes of Fiji",
+          "Surfing locations in Fiji",
+          "Archaeological sites in Fiji"
+        ],
+        "bbox": [
+          -17.95,
+          176.95,
+          -17.42,
+          177.36
+        ]
+      }
     },
     {
       "id": "fiji-yasawas",
@@ -1961,7 +2065,34 @@
       "destinations": [
         "yasawa-islands"
       ],
-      "standalone": []
+      "standalone": [],
+      "sources": {
+        "wikivoyage": [
+          "Yasawa Islands"
+        ],
+        "wikipedia_categories": [
+          "Yasawa Islands",
+          "Yasawa Group",
+          "Tourist attractions in Fiji",
+          "Beaches of Fiji",
+          "Mountains of Fiji",
+          "Waterfalls of Fiji",
+          "National parks of Fiji",
+          "Protected areas of Fiji",
+          "Museums in Fiji",
+          "Hindu temples in Fiji",
+          "Islands of Fiji",
+          "Volcanoes of Fiji",
+          "Surfing locations in Fiji",
+          "Archaeological sites in Fiji"
+        ],
+        "bbox": [
+          -17.42,
+          176.85,
+          -16.7,
+          177.5
+        ]
+      }
     },
     {
       "id": "fiji-vanua-levu",
@@ -1970,7 +2101,40 @@
         "taveuni",
         "vanua-levu"
       ],
-      "standalone": []
+      "standalone": [],
+      "sources": {
+        "wikivoyage": [
+          "Vanua Levu",
+          "Labasa",
+          "Savusavu",
+          "Taveuni"
+        ],
+        "wikipedia_categories": [
+          "Vanua Levu",
+          "Taveuni",
+          "Cakaudrove Province",
+          "Macuata Province",
+          "Bua Province",
+          "Tourist attractions in Fiji",
+          "Beaches of Fiji",
+          "Mountains of Fiji",
+          "Waterfalls of Fiji",
+          "National parks of Fiji",
+          "Protected areas of Fiji",
+          "Museums in Fiji",
+          "Hindu temples in Fiji",
+          "Islands of Fiji",
+          "Volcanoes of Fiji",
+          "Surfing locations in Fiji",
+          "Archaeological sites in Fiji"
+        ],
+        "bbox": [
+          -17.1,
+          178.2,
+          -15.7,
+          -179.0
+        ]
+      }
     },
     {
       "id": "fiji-lomaiviti",
@@ -1978,35 +2142,152 @@
       "destinations": [
         "levuka"
       ],
-      "standalone": []
+      "standalone": [
+        "levuka-4",
+        "levuka-5",
+        "caqalai-island",
+        "naigani-island",
+        "makogai",
+        "ovalau"
+      ],
+      "sources": {
+        "wikivoyage": [
+          "Lomaiviti Islands",
+          "Levuka",
+          "Ovalau"
+        ],
+        "wikipedia_categories": [
+          "Lomaiviti Islands",
+          "Lomaiviti Province",
+          "Levuka",
+          "Tourist attractions in Fiji",
+          "Beaches of Fiji",
+          "Mountains of Fiji",
+          "Waterfalls of Fiji",
+          "National parks of Fiji",
+          "Protected areas of Fiji",
+          "Museums in Fiji",
+          "Hindu temples in Fiji",
+          "Islands of Fiji",
+          "Volcanoes of Fiji",
+          "Surfing locations in Fiji",
+          "Archaeological sites in Fiji"
+        ],
+        "bbox": [
+          -18.25,
+          178.68,
+          -17.2,
+          179.45
+        ]
+      }
     },
     {
       "id": "fiji-kadavu",
       "name": "Kadavu and Beqa (Fiji)",
-      "destinations": [],
-      "standalone": [
-        "kadavu-island",
-        "great-astrolabe-reef",
-        "nabukelevu"
-      ]
+      "destinations": [
+        "kadavu"
+      ],
+      "standalone": [],
+      "sources": {
+        "wikivoyage": [
+          "Kadavu",
+          "Beqa"
+        ],
+        "wikipedia_categories": [
+          "Kadavu Province",
+          "Kadavu Island",
+          "Tourist attractions in Fiji",
+          "Beaches of Fiji",
+          "Mountains of Fiji",
+          "Waterfalls of Fiji",
+          "National parks of Fiji",
+          "Protected areas of Fiji",
+          "Museums in Fiji",
+          "Hindu temples in Fiji",
+          "Islands of Fiji",
+          "Volcanoes of Fiji",
+          "Surfing locations in Fiji",
+          "Archaeological sites in Fiji"
+        ],
+        "bbox": [
+          -19.3,
+          177.6,
+          -18.3,
+          178.6
+        ]
+      }
     },
     {
       "id": "fiji-lau",
       "name": "Lau Group (Fiji)",
       "destinations": [],
       "standalone": [
+        "fulaga",
+        "lakeba",
         "vanua-balavu",
-        "lakeba"
-      ]
+        "bay-of-islands-vanua-balavu"
+      ],
+      "sources": {
+        "wikivoyage": [
+          "Lau Islands"
+        ],
+        "wikipedia_categories": [
+          "Lau Islands",
+          "Lau Province",
+          "Tourist attractions in Fiji",
+          "Beaches of Fiji",
+          "Mountains of Fiji",
+          "Waterfalls of Fiji",
+          "National parks of Fiji",
+          "Protected areas of Fiji",
+          "Museums in Fiji",
+          "Hindu temples in Fiji",
+          "Islands of Fiji",
+          "Volcanoes of Fiji",
+          "Surfing locations in Fiji",
+          "Archaeological sites in Fiji"
+        ],
+        "bbox": [
+          -21.2,
+          179.6,
+          -16.9,
+          -178.2
+        ]
+      }
     },
     {
       "id": "fiji-rotuma",
       "name": "Rotuma (Fiji)",
-      "destinations": [],
-      "standalone": [
-        "vaioa-beach",
-        "oinafa-beach"
-      ]
+      "destinations": [
+        "rotuma"
+      ],
+      "standalone": [],
+      "sources": {
+        "wikivoyage": [
+          "Rotuma"
+        ],
+        "wikipedia_categories": [
+          "Rotuma",
+          "Tourist attractions in Fiji",
+          "Beaches of Fiji",
+          "Mountains of Fiji",
+          "Waterfalls of Fiji",
+          "National parks of Fiji",
+          "Protected areas of Fiji",
+          "Museums in Fiji",
+          "Hindu temples in Fiji",
+          "Islands of Fiji",
+          "Volcanoes of Fiji",
+          "Surfing locations in Fiji",
+          "Archaeological sites in Fiji"
+        ],
+        "bbox": [
+          -12.6,
+          176.95,
+          -12.4,
+          177.2
+        ]
+      }
     }
   ],
   "WS": [

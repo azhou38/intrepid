@@ -1,0 +1,140 @@
+{
+ "destination": "nadi",
+ "researched": "2026-12-29",
+ "spots": {
+  "nadi-1": {
+   "name": "Garden of the Sleeping Giant",
+   "category": "nature",
+   "visitHoursMin": 1,
+   "visitHoursMax": 2,
+   "visitHours_note": "visitor review on the official site: about 45 min to walk, an hour to spare; range is judgement",
+   "costMin": 35,
+   "costMax": 35,
+   "currency": "FJD",
+   "costBasis": "entry",
+   "cost_note": "Adult FJ$35 including VAT on the official rates page; replaces the draft's stale 18.",
+   "ticketUrl": "https://gosg.com.fj/",
+   "wiki": null,
+   "bio_facts": [
+    {
+     "fact": "20-hectare garden at the foot of the Sabeto Range near Nadi, originally curated by actor Raymond Burr; over a thousand varieties of orchids through the year, jungle walkways and lily ponds.",
+     "sources": [
+      "https://gosg.com.fj/"
+     ]
+    },
+    {
+     "fact": "Begun as Burr's private orchid nursery.",
+     "sources": [
+      "https://en.wikivoyage.org/wiki/Nadi"
+     ]
+    }
+   ],
+   "sources": {
+    "cost": [
+     "https://gosg.com.fj/prices/"
+    ],
+    "ticketUrl": [
+     "https://gosg.com.fj/"
+    ],
+    "category": [
+     "https://gosg.com.fj/"
+    ]
+   }
+  },
+  "nadi-10": {
+   "name": "Denarau Island",
+   "category": "landmark",
+   "category_note": "draft spot says 'entertainment', placement says 'landmark'; 'entertainment' fits a resort and marina precinct as well",
+   "visitHoursMin": 2,
+   "visitHoursMax": 4,
+   "visitHours_note": "estimate, unsourced",
+   "free": true,
+   "costBasis": "open",
+   "cost_note": "No entry fee sourced or found; Wikivoyage notes a 24/7 manned security checkpoint at the bridge. Waterpark, golf and cruises are priced separately.",
+   "ticketUrl": "https://denarau.com/",
+   "ticket_note": "denarau.com, 'Website for Denarau Island, Fiji', footer Denarau Corporation Ltd.",
+   "wiki": "Denarau Island",
+   "wiki_note": "same as name, so no wiki field needed",
+   "bio_facts": [
+    {
+     "fact": "Private resort island of 2.55 km2 reached by a short causeway, 5 km north-west of Nadi town.",
+     "sources": [
+      "https://en.wikipedia.org/wiki/Denarau_Island"
+     ]
+    },
+    {
+     "fact": "Hotels and resorts around an 18-hole golf course; Denarau Marina runs transfers to the Mamanucas and Yasawas; Port Denarau has restaurants and shops.",
+     "sources": [
+      "https://en.wikipedia.org/wiki/Denarau_Island"
+     ]
+    },
+    {
+     "fact": "Beaches are grey mud rather than white sand.",
+     "sources": [
+      "https://en.wikivoyage.org/wiki/Denarau"
+     ]
+    }
+   ],
+   "sources": {
+    "ticketUrl": [
+     "https://denarau.com/"
+    ],
+    "cost": [
+     "https://en.wikipedia.org/wiki/Denarau_Island",
+     "https://en.wikivoyage.org/wiki/Denarau"
+    ],
+    "category": [
+     "https://en.wikipedia.org/wiki/Denarau_Island"
+    ]
+   }
+  },
+  "nadi-5": {
+   "name": "Viseisei Village",
+   "category": "historic",
+   "visitHoursMin": 1,
+   "visitHoursMax": 2,
+   "visitHours_note": "estimate, unsourced",
+   "costMin": 10,
+   "costMax": 10,
+   "currency": "FJD",
+   "costBasis": "entry",
+   "cost_note": "FJ$10 per tourist, village headman quoted by FBC News, 17 July 2024. Wikivoyage Lautoka (2020) says $5.",
+   "ticketUrl": null,
+   "ticket_note": "Village-run; no official village or heritage website found (web search); only tour sellers.",
+   "wiki": "Viseisei",
+   "bio_facts": [
+    {
+     "fact": "Village at Vuda Point on the west coast of Viti Levu, between Nadi and Lautoka.",
+     "sources": [
+      "https://en.wikipedia.org/wiki/Viseisei"
+     ]
+    },
+    {
+     "fact": "By tradition the oldest settlement in Fiji, established by Lutunasobasoba when the first Melanesian canoes beached at Vuda Point.",
+     "sources": [
+      "https://en.wikipedia.org/wiki/Viseisei",
+      "https://en.wikivoyage.org/wiki/Lautoka"
+     ]
+    },
+    {
+     "fact": "Chiefly village; village guides lead visitors, about 100 a day.",
+     "sources": [
+      "https://www.fbcnews.com.fj/news/viseisei-village-generates-10000-monthly-from-tourism/"
+     ]
+    }
+   ],
+   "sources": {
+    "cost": [
+     "https://www.fbcnews.com.fj/news/viseisei-village-generates-10000-monthly-from-tourism/",
+     "https://en.wikivoyage.org/wiki/Lautoka"
+    ],
+    "wiki": [
+     "https://en.wikipedia.org/wiki/Viseisei"
+    ],
+    "category": [
+     "https://en.wikipedia.org/wiki/Viseisei"
+    ]
+   }
+  }
+ }
+}

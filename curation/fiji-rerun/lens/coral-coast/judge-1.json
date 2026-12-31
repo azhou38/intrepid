@@ -1,0 +1,324 @@
+{
+ "dest:coral-coast:header": {
+  "choice": "none: current photo rejected (Aerial view of Crusoe's Resort: a header may not be aerial and a single resort is not the Coral Coast. Possible replacement shared within the destinat)",
+  "reason": "Aerial view of Crusoe's Resort: a header may not be aerial and a single resort is not the Coral Coast. Possible replacement shared within the destination: the prior Natadola Beach photo, but it is only 1280 px wide (header needs 2000) and aspect 2.4.",
+  "candidates": [
+   {
+    "file": "Crusoe's Resort, Coral Coast, Fiji - panoramio.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Aerial shot centred on one resort."
+   }
+  ],
+  "decision": "reject"
+ },
+ "dest:coral-coast:why1": {
+  "choice": "prior:Natadola Beach",
+  "reason": "White sand and turquoise shallows: swimming from a white-sand beach. Shared with the Natadola spot.",
+  "candidates": [
+   {
+    "file": "prior:Natadola Beach",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Official fiji.travel photo, 1280 px; 1.6 card crop keeps beach and water."
+   },
+   {
+    "file": "Beach near Naviti Resort - panoramio (2).jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Overcast, rocky shore; not a white-sand swimming beach."
+   },
+   {
+    "file": "Pier near Maui Bay.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Jetty over exposed reef flat at low tide."
+   }
+  ],
+  "hero_crop": "ok"
+ },
+ "dest:coral-coast:why2": {
+  "choice": "Sigatoka Sand Dunes National Park (7).jpg",
+  "reason": "Open sand dune with a footpath climbing it under blue sky.",
+  "candidates": [
+   {
+    "file": "Sigatoka Sand Dunes National Park (7).jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Geotag-named Sigatoka Sand Dunes NP, 4000 px, CC BY 3.0 PL."
+   },
+   {
+    "file": "Sigatoka Sand Dunes National Park (8).jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Also good; lower on preference."
+   },
+   {
+    "file": "SigatokaDunesFiji.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "1024 px, under the 1280 why-visit minimum."
+   }
+  ],
+  "hero_crop": "ok"
+ },
+ "dest:coral-coast:why3": {
+  "choice": "none: only a valley vista (no fort or guns visible; 1024 px) and unrelated coast views",
+  "reason": "Needs a hill fort or the Momi guns.",
+  "candidates": [
+   {
+    "file": "Fiji-CoralCoast-SigatokaValley-TuvuniHillFort-Vista-FULL.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Valley view, no fort features; 1024 px is under 1280."
+   },
+   {
+    "file": "Naroro, Fiji - panoramio.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Village by a river, no fort."
+   }
+  ]
+ },
+ "dest:coral-coast:why4": {
+  "choice": "prior:Biausevu Waterfalls",
+  "reason": "Waterfall and pool in rainforest cliff; the walk-to-village-waterfall reason. Shared with the Biausevu spot.",
+  "candidates": [
+   {
+    "file": "prior:Biausevu Waterfalls",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "fiji.travel photo, 1280 px. Card crop x 0.3 keeps the main fall. Mean brightness slightly under 0.30 floor: brighten."
+   },
+   {
+    "file": "Votua Lalai village on Coral Coast, Viti Levu, Fiji 3.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Coastal village aerial; no waterfall or rainforest."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.3,
+   "y": 0.5
+  }
+ },
+ "spot:coral-coast-1": {
+  "choice": "Sigatoka Sand Dunes National Park (7).jpg",
+  "reason": "Clear view of the dunes themselves with path; same file as why2 (allowed).",
+  "candidates": [
+   {
+    "file": "Sigatoka Sand Dunes National Park (7).jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Named for the park; 4000 px."
+   },
+   {
+    "file": "Sigatoka Sand Dunes National Park (1).jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Forest track, not recognisably the dunes."
+   },
+   {
+    "file": "Sigatoka Sand Dunes National Park (10).jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Surf and beach rather than dunes."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.6,
+   "y": 0.5
+  }
+ },
+ "spot:coral-coast-2": {
+  "choice": "keep-current",
+  "reason": "Natadola's curving white beach; official fiji.travel photo.",
+  "candidates": [
+   {
+    "file": "natadola-beach.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Wide panorama (2.4) but the centre square shows beach, water and shore."
+   }
+  ],
+  "hero_crop": "ok"
+ },
+ "spot:coral-coast-7": {
+  "choice": "none: current photo rejected (Audit sample judged blind: Sigatoka River valley framed by leaves; no earthworks or fort features. Goes to search for a photo of the fort.)",
+  "reason": "Audit sample judged blind: Sigatoka River valley framed by leaves; no earthworks or fort features. Goes to search for a photo of the fort.",
+  "candidates": [
+   {
+    "file": "Fiji-CoralCoast-SigatokaValley-TuvuniHillFort-Vista-FULL.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "No part of Tavuni Hill Fort is visible."
+   }
+  ],
+  "decision": "reject"
+ },
+ "spot:coral-coast-6": {
+  "choice": "keep-current",
+  "reason": "Tall fall into a pool; fiji.travel photo from the previous run. Identity rests on that run: the source page returned 403 here.",
+  "candidates": [
+   {
+    "file": "biausevu-waterfalls.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Fall is at the left: needs the subject point. Mean brightness slightly under floor: brighten."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.2,
+   "y": 0.35
+  }
+ },
+ "spot:coral-coast-10": {
+  "choice": "Sigatoka 13.jpg",
+  "reason": "Bright view of Sigatoka's main street and shops; the town is the spot.",
+  "candidates": [
+   {
+    "file": "Sigatoka 13.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Geotagged in Sigatoka town, 5184 px, CC BY-SA 4.0."
+   },
+   {
+    "file": "Sigatoka.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Grey, dull view."
+   },
+   {
+    "file": "Telecom Fiji telephone at Sigatoka Town Centre.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Close-up of a telephone."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.4,
+   "y": 0.5
+  }
+ },
+ "spot:coral-coast-11": {
+  "choice": "2019-01-31 Maui Jetty, Coral Coast, Viti Levu, Fiji.jpg",
+  "reason": "Maui Bay shore, reef pools and jetty; geotag about 250 m from the pin.",
+  "candidates": [
+   {
+    "file": "2019-01-31 Maui Jetty, Coral Coast, Viti Levu, Fiji.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "pass",
+    "reason": "Drone view (allowed for spots) showing the beach and reef flat."
+   },
+   {
+    "file": "Pier near Maui Bay.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Mostly the pier; beach barely visible."
+   },
+   {
+    "file": "Coral Coast Sunset.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Sunset over reef flat; no beach."
+   }
+  ],
+  "hero_crop": {
+   "x": 0.55,
+   "y": 0.5
+  }
+ },
+ "spot:coral-coast-12": {
+  "choice": "none: the Cuvu photos are of the Shangri-La resort beach about 700 m from OSM's Cuvu Beach (stand-in)",
+  "reason": "Geotags at -18.139,177.420 fall on the unnamed resort beach by Shangri-La Fijian; OSM's Cuvu Beach is at -18.134,177.416.",
+  "candidates": [
+   {
+    "file": "Cuvu, Fiji - panoramio (1).jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Resort beach with parasols and loungers, not the public Cuvu Beach."
+   },
+   {
+    "file": "Sunset on the beach Fiji.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Boat on water at dusk."
+   }
+  ]
+ }
+}

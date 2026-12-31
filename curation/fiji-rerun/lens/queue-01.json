@@ -1,0 +1,247 @@
+[
+ {
+  "slot": "spot:coral-coast-9",
+  "kind": "empty",
+  "region": "fiji-viti-levu-west",
+  "destination": "coral-coast",
+  "why": "gather script found no candidates",
+  "name": "Momi Battery",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://nationaltrust.org.fj/momi_battery/",
+    "https://nationaltrust.org.fj/momi_battery/"
+   ]
+  },
+  "category": "historic",
+  "coordinates": {
+   "latitude": -17.89426,
+   "longitude": 177.26648
+  },
+  "what_to_show": "Second World War gun battery above Momi Bay, with two 6-inch guns overlooking a break in the reef."
+ },
+ {
+  "slot": "dest:coral-coast:header",
+  "kind": "empty",
+  "region": "fiji-viti-levu-west",
+  "destination": "coral-coast",
+  "why": "gather script found no candidates",
+  "name": "Coral Coast",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {},
+   "official_pages": [
+    "https://nationaltrust.org.fj/ssd/",
+    "https://nationaltrust.org.fj/momi_battery/"
+   ]
+  },
+  "what_to_show": "header: a wide, spectacular view of Coral Coast (beach)"
+ },
+ {
+  "slot": "spot:coral-coast-7",
+  "kind": "empty",
+  "region": "fiji-viti-levu-west",
+  "destination": "coral-coast",
+  "why": "gather script found no candidates",
+  "name": "Tavuni Hill Fort",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {},
+   "official_pages": [
+    "https://www.fijitimes.com.fj/history-of-tavuni/",
+    "https://www.takeyourbackpack.com/backpacking-in-fiji/visit-tavuni-hill-fort/"
+   ]
+  },
+  "category": "historic",
+  "coordinates": {
+   "latitude": -18.13022,
+   "longitude": 177.54107
+  },
+  "what_to_show": "Semi-restored hill fort above the Sigatoka valley, where Naroro village guides explain its past."
+ },
+ {
+  "slot": "dest:coral-coast:why3",
+  "kind": "reject",
+  "region": "fiji-viti-levu-west",
+  "destination": "coral-coast",
+  "failed_check": null,
+  "why": "Valley view, no fort features; 1024 px is under 1280.",
+  "name": "Coral Coast",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "commons-search": 3,
+    "commons-geo": 1,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://nationaltrust.org.fj/ssd/",
+    "https://nationaltrust.org.fj/momi_battery/"
+   ]
+  },
+  "what_to_show": "why-visit photo for the reason \"Explore hill forts and wartime guns\" (subject: {'spots': ['coral-coast-7', 'coral-coast-9']})"
+ },
+ {
+  "slot": "spot:coral-coast-12",
+  "kind": "reject",
+  "region": "fiji-viti-levu-west",
+  "destination": "coral-coast",
+  "failed_check": null,
+  "why": "Resort beach with parasols and loungers, not the public Cuvu Beach.",
+  "name": "Cuvu Beach",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "commons-geo": 7,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": []
+  },
+  "category": "beach",
+  "coordinates": {
+   "latitude": -18.13414,
+   "longitude": 177.415706
+  },
+  "what_to_show": "A public beach west of Sigatoka on the Coral Coast, good for swimming and picnics."
+ },
+ {
+  "slot": "dest:nadi:header",
+  "kind": "empty",
+  "region": "fiji-viti-levu-west",
+  "destination": "nadi",
+  "why": "gather script found no candidates",
+  "name": "Nadi",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://gosg.com.fj/",
+    "https://denarau.com/"
+   ]
+  },
+  "what_to_show": "header: a wide, spectacular view of Nadi (city)"
+ },
+ {
+  "slot": "spot:nadi-5",
+  "kind": "empty",
+  "region": "fiji-viti-levu-west",
+  "destination": "nadi",
+  "why": "gather script found no candidates",
+  "name": "Viseisei Village",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.fbcnews.com.fj/news/viseisei-village-generates-10000-monthly-from-tourism/"
+   ]
+  },
+  "category": "historic",
+  "coordinates": {
+   "latitude": -17.687818,
+   "longitude": 177.410828
+  },
+  "what_to_show": "Chiefly village at Vuda Point, by tradition Fiji's oldest settlement, with village guides."
+ },
+ {
+  "slot": "dest:nadi:why1",
+  "kind": "reject",
+  "region": "fiji-viti-levu-west",
+  "destination": "nadi",
+  "failed_check": null,
+  "why": "Sunset cruise leaving Denarau seen between a closed umbrella, palm trunks and loungers; the boat is small and the Mamanuca/Yasawa islands are not shown.",
+  "name": "Nadi",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "commons-category": 14,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://gosg.com.fj/",
+    "https://denarau.com/"
+   ]
+  },
+  "what_to_show": "why-visit photo for the reason \"Sail out to the Mamanuca and Yasawa islands\" (subject: {'spots': ['nadi-10']})"
+ },
+ {
+  "slot": "spot:fulaga",
+  "kind": "empty",
+  "region": "fiji-viti-levu-west",
+  "destination": "standalone",
+  "why": "gather script found no candidates",
+  "name": "Fulaga",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://twoatsea.com/fiji-anchorage-pages/fulaga/"
+   ]
+  },
+  "category": "nature",
+  "coordinates": {
+   "latitude": -19.136662,
+   "longitude": -178.573703
+  },
+  "what_to_show": "Enter by one narrow pass to a lagoon of limestone islets, white beaches and village carvers."
+ },
+ {
+  "slot": "spot:levuka-4",
+  "kind": "empty",
+  "region": "fiji-viti-levu-west",
+  "destination": "standalone",
+  "why": "gather script found no candidates",
+  "name": "Lovoni",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.roughguides.com/fiji/lomaiviti-lau/",
+    "https://fijipocketguide.com/10-free-cheap-things-to-do-in-the-lomaiviti-islands/",
+    "https://www.levukafiji.com/activities-levuka-ovalau/"
+   ]
+  },
+  "category": "historic",
+  "coordinates": {
+   "latitude": -17.68913,
+   "longitude": 178.791875
+  },
+  "what_to_show": "A village inside Ovalau's volcanic crater, visited from Levuka with a kava welcome and lunch."
+ }
+]

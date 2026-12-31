@@ -1,0 +1,66 @@
+{
+ "dest:rotuma:header": {
+  "choice": "none: only candidate is a 7:1 banner strip",
+  "reason": "Unfixable crop.",
+  "candidates": [
+   {
+    "file": "WV banner Rotuma Mofmanu beach.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "About 7:1 banner: only a sliver survives any crop (header aspect limit 2.0)."
+   }
+  ],
+  "hero_crop": "fail: 7:1 panorama"
+ },
+ "dest:rotuma:why1": {
+  "choice": "none: other islands (Taveuni, Mamanuca, aerials) and a 7:1 banner",
+  "reason": "No Rotuma photo that survives the crop.",
+  "candidates": [
+   {
+    "file": "WV banner Rotuma Mofmanu beach.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "About 7:1 banner: only a sliver survives any crop (header aspect limit 2.0)."
+   },
+   {
+    "file": "Fiji Inseln - panoramio.jpg",
+    "right_place": false,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Another Fiji island, not Rotuma."
+   },
+   {
+    "file": "Leleuvia Islands, Fiji.jpg",
+    "right_place": false,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "Leleuvia, not Rotuma."
+   }
+  ]
+ },
+ "dest:rotuma:why2": {
+  "choice": "none: only candidate is a beach banner, no volcanic height or view",
+  "reason": "Wrong subject and crop.",
+  "candidates": [
+   {
+    "file": "WV banner Rotuma Mofmanu beach.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "fail",
+    "reason": "About 7:1 banner: only a sliver survives any crop (header aspect limit 2.0)."
+   }
+  ]
+ }
+}

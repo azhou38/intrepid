@@ -1,0 +1,87 @@
+[
+ {
+  "id": "mamanuca-islands",
+  "verdict": "keep",
+  "rule": "Ranking destinations (rank 1); name test",
+  "reason": "Tourism Fiji and Wikivoyage name; 11 spots. The one rank 1: the postcard Fiji islands."
+ },
+ {
+  "id": "nadi",
+  "verdict": "rerank",
+  "rule": "Ranking destinations: be honest; sizable hubs",
+  "reason": "Passes (7 spots, Tourism Fiji and Wikivoyage). Mainly the arrival gateway whose headline trips are the islands; not a guidebook top billing like the Mamanucas or Yasawas. On most itineraries, so 3 rather than 4 or 5.",
+  "rank": 3
+ },
+ {
+  "id": "yasawa-islands",
+  "verdict": "keep",
+  "rule": "Ranking destinations (rank 2)",
+  "reason": "Name test and 7 spots; a country highlight."
+ },
+ {
+  "id": "coral-coast",
+  "verdict": "keep",
+  "rule": "Prefer the region travellers name; Ranking destinations (rank 2)",
+  "reason": "Tourism Fiji region brand; 8 spots. No overlap with Nadi or Pacific Harbour."
+ },
+ {
+  "id": "taveuni",
+  "verdict": "keep",
+  "rule": "Rule of thumb; Ranking destinations",
+  "reason": "12 spots, name test passes. Rank 3 is sound; 2 is arguable (owner may raise it)."
+ },
+ {
+  "id": "suva",
+  "verdict": "keep",
+  "rule": "Rule of thumb; sizable settlements",
+  "reason": "Capital, 6 spots, rank 3."
+ },
+ {
+  "id": "levuka",
+  "verdict": "keep",
+  "rule": "Name travellers actually use; Where a spot goes",
+  "reason": "UNESCO town with 6 spots inside the town and its edge, so the draws are not mainly in neighbouring places; Levuka, not Ovalau, is the heading (Tourism Fiji, Wikivoyage, 13.5k views). Ovalau is not added as a second destination (it would overlap). Open point: the standalone Ovalau spot pins the island about 5 km from Levuka and partly wraps it; left as is (no spot dropped), owner decides."
+ },
+ {
+  "id": "vanua-levu",
+  "verdict": "keep",
+  "rule": "Prefer the region travellers name over one town in it",
+  "reason": "Island name in Tourism Fiji and Wikivoyage; holds Savusavu and Labasa as spots; 8 spots, rank 3."
+ },
+ {
+  "id": "kadavu",
+  "verdict": "keep",
+  "rule": "Rule of thumb; name test",
+  "reason": "Tourism Fiji and Wikivoyage; 6 spots led by the Great Astrolabe Reef (4 sources). Several others are thin, so rank 4, not higher."
+ },
+ {
+  "id": "pacific-harbour",
+  "verdict": "keep",
+  "rule": "Name test (regional tourism brand); rule of thumb",
+  "reason": "Tourism Fiji area of its own name; 6 spots (Beqa Lagoon, Beqa Island, Navua River, beach, arts village, Frigates Passage), so the bar holds; rank 4. Navua stays standalone."
+ },
+ {
+  "id": "rakiraki",
+  "verdict": "rename",
+  "rule": "Prefer the region travellers name over one town in it; A town is a spot only when the town itself is a draw",
+  "reason": "Rename and reshape to \"Suncoast\" (id suncoast), rank 4, centre about -17.45, 178.05, span 80. The draws lie mostly outside the town (Nananu-i-Ra, Naiserelagi church, Navatu Rock), the run itself holds Rakiraki town at review as a gateway, and Tourism Fiji brands the region Suncoast. Spots: rakiraki-1, rakiraki-3, rakiraki-4, rakiraki-5 (renumber to suncoast-n before shipping), plus savulelele-waterfall and navala-village from standalone (Tourism Fiji files both under Suncoast). Rakiraki town stays in review. Against: travellers say Suncoast less than Rakiraki (Wikivoyage page is Rakiraki).",
+  "new_id": "suncoast",
+  "new_name": "Suncoast",
+  "rank": 4,
+  "centre": {
+   "latitude": -17.45,
+   "longitude": 178.05
+  },
+  "span": 80,
+  "add_spots": [
+   "savulelele-waterfall",
+   "navala-village"
+  ]
+ },
+ {
+  "id": "rotuma",
+  "verdict": "keep",
+  "rule": "Rule of thumb; name test",
+  "reason": "Wikivoyage page and Lonely Planet chapter; 7 spots on one remote island. All lightly sourced, so rank 5."
+ }
+]

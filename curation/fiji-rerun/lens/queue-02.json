@@ -1,0 +1,255 @@
+[
+ {
+  "slot": "spot:caqalai-island",
+  "kind": "empty",
+  "region": "fiji-viti-levu-west",
+  "destination": "standalone",
+  "why": "gather script found no candidates",
+  "name": "Caqalai Island",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.roughguides.com/fiji/lomaiviti-lau/",
+    "https://owlfiji.com/caqalai/"
+   ]
+  },
+  "category": "beach",
+  "coordinates": {
+   "latitude": -17.788046,
+   "longitude": 178.730521
+  },
+  "what_to_show": "A tiny coral island south of Ovalau with white sand and a low-tide wade to Snake Island."
+ },
+ {
+  "slot": "spot:naigani-island",
+  "kind": "empty",
+  "region": "fiji-viti-levu-west",
+  "destination": "standalone",
+  "why": "gather script found no candidates",
+  "name": "Naigani Island",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.roughguides.com/fiji/lomaiviti-lau/"
+   ]
+  },
+  "category": "historic",
+  "coordinates": {
+   "latitude": -17.584246,
+   "longitude": 178.670975
+  },
+  "what_to_show": "A small island north-west of Ovalau with one village and several large old hillforts."
+ },
+ {
+  "slot": "spot:makogai",
+  "kind": "empty",
+  "region": "fiji-viti-levu-west",
+  "destination": "standalone",
+  "why": "gather script found no candidates",
+  "name": "Makogai",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://twoatsea.com/fiji-anchorage-pages/makogai-dalice-bay/",
+    "https://www.fijimarinas.com/anchorage-at-makogai-a-significant-south-pacific-treasure/"
+   ]
+  },
+  "category": "historic",
+  "coordinates": {
+   "latitude": -17.447681,
+   "longitude": 178.964414
+  },
+  "what_to_show": "Fiji's former leprosy colony, where hospital ruins and a cemetery share an island with giant clams."
+ },
+ {
+  "slot": "spot:ovalau",
+  "kind": "empty",
+  "region": "fiji-viti-levu-west",
+  "destination": "standalone",
+  "why": "gather script found no candidates",
+  "name": "Ovalau",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.fijitravel.org/posts/ovalau-island-guide/"
+   ]
+  },
+  "category": "nature",
+  "coordinates": {
+   "latitude": -17.683877,
+   "longitude": 178.787492
+  },
+  "what_to_show": "A volcanic island circled by a single road, home to old Levuka and the crater village of Lovoni."
+ },
+ {
+  "slot": "spot:vanua-balavu",
+  "kind": "empty",
+  "region": "fiji-viti-levu-west",
+  "destination": "standalone",
+  "why": "gather script found no candidates",
+  "name": "Vanua Balavu",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {},
+   "official_pages": [
+    "https://fijipocketguide.com/the-complete-guide-to-the-lau-islands/"
+   ]
+  },
+  "category": "nature",
+  "coordinates": {
+   "latitude": -17.290219,
+   "longitude": -178.987281
+  },
+  "what_to_show": "The main island of northern Lau, with hot springs, undercut cliffs, burial caves and a big reef."
+ },
+ {
+  "slot": "spot:lakeba",
+  "kind": "reject",
+  "region": "fiji-viti-levu-west",
+  "destination": "standalone",
+  "failed_check": null,
+  "why": "a lobster close-up, not Lakeba",
+  "name": "Lakeba",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "commons-geo": 1,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.roughguides.com/fiji/lomaiviti-lau/",
+    "https://fijipocketguide.com/the-complete-guide-to-the-lau-islands/"
+   ]
+  },
+  "category": "nature",
+  "coordinates": {
+   "latitude": -18.234921,
+   "longitude": -178.810653
+  },
+  "what_to_show": "Explore limestone caves on the home island of Fiji's first prime minister, in southern Lau."
+ },
+ {
+  "slot": "spot:navua",
+  "kind": "reject",
+  "region": "fiji-viti-levu-west",
+  "destination": "standalone",
+  "failed_check": null,
+  "why": "beach 14 km from the town, not Navua",
+  "name": "Navua",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "commons-search": 10,
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://www.fijijournal.com/fiji/places/pacific-harbour/"
+   ]
+  },
+  "category": "landmark",
+  "coordinates": {
+   "latitude": -18.226581,
+   "longitude": 178.164407
+  },
+  "what_to_show": "Riverside market town on Viti Levu where boat trips set off up the Navua River."
+ },
+ {
+  "slot": "spot:suva-7",
+  "kind": "empty",
+  "region": "fiji-viti-levu-central",
+  "destination": "suva",
+  "why": "gather script found no candidates",
+  "name": "Nasilai Beach",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": []
+  },
+  "category": "beach",
+  "coordinates": {
+   "latitude": -18.065526,
+   "longitude": 178.663404
+  },
+  "what_to_show": "A public beach on the Rewa delta side of Viti Levu, within easy reach of Suva."
+ },
+ {
+  "slot": "dest:suva:header",
+  "kind": "empty",
+  "region": "fiji-viti-levu-central",
+  "destination": "suva",
+  "why": "gather script found no candidates",
+  "name": "Suva",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {},
+   "official_pages": [
+    "https://fijimuseum.org.fj/"
+   ]
+  },
+  "what_to_show": "header: a wide, spectacular view of Suva (city)"
+ },
+ {
+  "slot": "spot:pacific-harbour-4",
+  "kind": "empty",
+  "region": "fiji-viti-levu-central",
+  "destination": "pacific-harbour",
+  "why": "gather script found no candidates",
+  "name": "Frigates Passage",
+  "leads": {
+   "google_pages": [],
+   "sitemap_pages": [],
+   "tried": {
+    "unresolved": [
+     "google images: HTTP Error 401: Unauthorized"
+    ]
+   },
+   "official_pages": [
+    "https://internationalsurfproperties.com/surf-breaks/frigates-passage-fiji",
+    "https://www.waidroka.com/rates/packages/"
+   ]
+  },
+  "category": "nature",
+  "coordinates": {
+   "latitude": -18.44468,
+   "longitude": 177.94494
+  },
+  "what_to_show": "Reef pass with a powerful left-hand surf break, reached only by boat and best for skilled surfers."
+ }
+]

@@ -1,0 +1,165 @@
+{
+ "spot:rakiraki-1": {
+  "candidates": [
+   {
+    "file": "2004.03.02 03 McDonalds Nananu-i-Ra Fiji.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "accept",
+    "reason": "File page: McDonalds resort on Nananu-i-Ra, category Beaches of Nananu-i-Ra. Jetty, beach and palms; square crop holds the shore and jetty."
+   }
+  ],
+  "choice": "keep-current",
+  "hero_crop": "ok"
+ },
+ "spot:navala-village": {
+  "candidates": [
+   {
+    "file": "BureNavala2.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "accept",
+    "reason": "File page: Fijian village of Navala, Nausori Highlands, category Navala. Thatched bure under cliffs; crop keeps them."
+   }
+  ],
+  "choice": "keep-current",
+  "hero_crop": "ok"
+ },
+ "dest:suncoast:why1": {
+  "candidates": [
+   {
+    "file": "prior:File:ext-dest-rakiraki-why1.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "accept",
+    "reason": "Real underwater reef with a diver and fish; 2.4:1 but the diver stays in the 1.6:1 card. Caveats: mostly hard staghorn coral, and the Bligh Water location is unverified (fiji.travel page returned HTTP 403; accepted on the previous run's judging)."
+   }
+  ],
+  "choice": "prior:File:ext-dest-rakiraki-why1.jpg",
+  "hero_crop": "ok"
+ },
+ "dest:suncoast:why2": {
+  "candidates": [
+   {
+    "file": "2004.03.02 03 McDonalds Nananu-i-Ra Fiji.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "accept",
+    "reason": "Nananu-i-Ra beach resort with jetty and clear water: a quiet island beach; 1280 px meets the why minimum. Same file as spot rakiraki-1 (allowed)."
+   },
+   {
+    "file": "Lomanisui beach.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "reject",
+    "reason": "Nananu-i-Ra beach but a hanging rope knot dominates the frame; weaker than the pick."
+   },
+   {
+    "file": "Lomanisue beach.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "reject",
+    "reason": "Narrow strip of sand with scrub and washed-out highlights; flat."
+   },
+   {
+    "file": "Nananuira - panoramio.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "reject",
+    "reason": "Island seen across a boat wake; the beach is tiny."
+   },
+   {
+    "file": "Nananu-I-Ra, Fiji (7070614485).jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "reject",
+    "reason": "Hammock in the foreground is the subject."
+   }
+  ],
+  "choice": "2004.03.02 03 McDonalds Nananu-i-Ra Fiji.jpg",
+  "hero_crop": "ok"
+ },
+ "dest:suncoast:why3": {
+  "candidates": [
+   {
+    "file": "Navatu Rock.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "accept",
+    "reason": "From slot spot:rakiraki-4. The sacred rock of local legend, file page Rakiraki District. y raised so the 1.6:1 card keeps the summit."
+   },
+   {
+    "file": "Fiji Waters bottles at an airport.jpg",
+    "right_place": false,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "reject",
+    "reason": "Water bottles; unrelated."
+   },
+   {
+    "file": "Farm country, heading 198 degrees 11 miles SW of Nadi (and the other why3 candidates)",
+    "right_place": false,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "reject",
+    "reason": "Cockpit and aerial views near Nadi and distant beaches 70-106 km away; none shows chiefs' or spirits' legends."
+   }
+  ],
+  "choice": "Navatu Rock.jpg",
+  "hero_crop": {
+   "x": 0.5,
+   "y": 0.3
+  },
+  "from_slot": "spot:rakiraki-4"
+ },
+ "spot:rakiraki-4": {
+  "candidates": [
+   {
+    "file": "Navatu Rock.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "accept",
+    "reason": "File page: Navatu Rock, Rakiraki District; whole crag in the square crop. Bright white sky but clear."
+   }
+  ],
+  "choice": "Navatu Rock.jpg",
+  "hero_crop": "ok"
+ },
+ "spot:rakiraki-3": {
+  "candidates": [
+   {
+    "file": "Udreudre.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "accept",
+    "reason": "The tomb with UDRE UDRE lettered on it, overgrown but clear at thumbnail size; inscription fully inside the square crop. 960 px, CC0."
+   }
+  ],
+  "choice": "Udreudre.jpg",
+  "hero_crop": "ok"
+ }
+}

@@ -1,0 +1,241 @@
+{
+ "spot:coral-coast-5": {
+  "candidates": [
+   {
+    "file": "Upper Navua Ramsar Site, Fiji.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "accept",
+    "reason": "File page: Upper Navua Ramsar Site, category Navua River. Rafts in the gorge, centred."
+   }
+  ],
+  "choice": "keep-current",
+  "hero_crop": "ok"
+ },
+ "dest:pacific-harbour:header": {
+  "candidates": [
+   {
+    "file": "2019-01-30 Pacific Harbour, Viti Levu, Fiji 2.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "reject",
+    "reason": "Low drone view of a road with parked cars beside the Arts Village; not a spectacular town view."
+   },
+   {
+    "file": "Beach in Fiji.JPG",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "accept",
+    "reason": "From slot spot:pacific-harbour-3. CC0, category Pacific Harbour, geotag 344 m from the Arts Village: wide palm-lined beach under blue sky."
+   }
+  ],
+  "choice": "Beach in Fiji.JPG",
+  "hero_crop": "ok",
+  "from_slot": "spot:pacific-harbour-3"
+ },
+ "dest:pacific-harbour:why1": {
+  "candidates": [
+   {
+    "file": "prior:File:ext-dest-coral-coast-why2.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "accept",
+    "reason": "Diver with bull sharks on the reef; the experience named. Web photo, permission not confirmed (coralcoastdivers.com, Beqa Lagoon article)."
+   },
+   {
+    "file": "Beqa Lagoon - Fiji.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "reject",
+    "reason": "Lagoon beach with no sharks."
+   },
+   {
+    "file": "2019-01-30 Pacific Harbour, Viti Levu, Fiji 2.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "reject",
+    "reason": "Road and pond."
+   },
+   {
+    "file": "Beach on Beqa Island.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "reject",
+    "reason": "Beach with no sharks."
+   }
+  ],
+  "choice": "prior:File:ext-dest-coral-coast-why2.jpg",
+  "hero_crop": "ok"
+ },
+ "dest:pacific-harbour:why2": {
+  "candidates": [
+   {
+    "file": "Upper Navua Ramsar Site, Fiji.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "accept",
+    "reason": "Rafts in the rainforest gorge; open licence preferred over the prior web photo. Same file as spot coral-coast-5 (allowed)."
+   },
+   {
+    "file": "Navua River sepia slide",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "reject",
+    "reason": "Archive sepia lantern slide."
+   },
+   {
+    "file": "2019-01-30 Pacific Harbour, Viti Levu, Fiji 2.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "reject",
+    "reason": "Road, no rafting."
+   }
+  ],
+  "choice": "Upper Navua Ramsar Site, Fiji.jpg",
+  "hero_crop": "ok"
+ },
+ "dest:pacific-harbour:why3": {
+  "candidates": [
+   {
+    "file": "Beqa Lagoon - Fiji.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "reject",
+    "reason": "Lagoon beach at a resort; no village or boat."
+   },
+   {
+    "file": "Beach on Beqa Island.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "reject",
+    "reason": "Empty Dule Beach; no village or boat."
+   },
+   {
+    "file": "Plant close-ups from Beqa (and the PH drone view)",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "reject",
+    "reason": "Do not show the reason."
+   }
+  ],
+  "choice": "none: no photo shows a boat trip to a Beqa village; the Beqa beach and lagoon photos show neither village nor boat"
+ },
+ "spot:coral-coast-3": {
+  "candidates": [
+   {
+    "file": "Beach on Beqa Island.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "accept",
+    "reason": "From slot dest:pacific-harbour:why3. File page: Dule Beach, Beqa; geotagged on the island; category Beaches of Beqa. Wooded shore and sand, clear in the square."
+   },
+   {
+    "file": "Barringtonia / Scaevola close-ups (all the slot's own candidates)",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "reject",
+    "reason": "Plant close-ups; do not show the island."
+   }
+  ],
+  "choice": "Beach on Beqa Island.jpg",
+  "hero_crop": "ok",
+  "from_slot": "dest:pacific-harbour:why3"
+ },
+ "spot:pacific-harbour-1": {
+  "candidates": [
+   {
+    "file": "Beqa Lagoon - Fiji.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "accept",
+    "reason": "From slot dest:pacific-harbour:why1. File page: Royal Davui Resort, Beqa Lagoon (geotagged): reef, lagoon water and islet beach. CC BY, preferred over the shark web photo, which stays on why1."
+   },
+   {
+    "file": "prior:File:ext-dest-coral-coast-why2.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "reject",
+    "reason": "Shows sharks more than the lagoon; open-licence lagoon view preferred."
+   }
+  ],
+  "choice": "Beqa Lagoon - Fiji.jpg",
+  "hero_crop": "ok",
+  "from_slot": "dest:pacific-harbour:why1"
+ },
+ "spot:pacific-harbour-3": {
+  "candidates": [
+   {
+    "file": "Arts Center, Pacific Harbour, Fiji - panoramio.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "accept",
+    "reason": "File page: Arts Center, Pacific Harbour, geotag at the village. Colonial-style buildings round the pond, clear in the square."
+   },
+   {
+    "file": "Oasis Pool, Pacific Harbour, Fiji - panoramio.jpg",
+    "right_place": true,
+    "shows_named_thing": true,
+    "spectacular_wide": false,
+    "real_photograph": true,
+    "verdict": "reject",
+    "reason": "Also good, but mostly the lily pond; the village buildings are small."
+   },
+   {
+    "file": "Beach in Fiji.JPG",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "reject",
+    "reason": "A beach, not the arts village."
+   },
+   {
+    "file": "Le Shack, Pacific Harbour, Fiji - panoramio.jpg",
+    "right_place": true,
+    "shows_named_thing": false,
+    "spectacular_wide": true,
+    "real_photograph": true,
+    "verdict": "reject",
+    "reason": "A thatched shack, not the arts village."
+   }
+  ],
+  "choice": "Arts Center, Pacific Harbour, Fiji - panoramio.jpg",
+  "hero_crop": "ok"
+ }
+}

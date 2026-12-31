@@ -1,0 +1,1388 @@
+{
+ "claims": [
+  {
+   "id": "taveuni-1",
+   "text": "current bio: Three waterfalls with swimming pools in Bouma National Heritage Park, the lowest a short, flat walk from the visitor centre.",
+   "source": "https://ilovetaveuni.com/explore/tours/bouma/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-1",
+   "text": "variant 1: Three waterfalls with natural swimming pools in Bouma park, the first an easy 10-minute walk.",
+   "source": "https://ilovetaveuni.com/explore/tours/bouma/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-1",
+   "text": "variant 2: Swim in the pools below three waterfalls in Bouma park, hiking farther in for the upper two.",
+   "source": "https://ilovetaveuni.com/explore/tours/bouma/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-1",
+   "text": "variant 3: A Bouma village trail to three waterfalls, each with its own natural pool for a swim.",
+   "source": "https://www.roughguides.com/fiji/vanua-levu-taveuni/taveuni/ ; https://ilovetaveuni.com/explore/tours/bouma/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-1",
+   "text": "price: FJD 50 adult, costBasis entry",
+   "source": "https://ilovetaveuni.com/explore/tours/bouma/ (re-read 2026-12-29); https://fijipocketguide.com/9-best-walks-on-taveuni/",
+   "status": "supported",
+   "fix": null,
+   "note": "fijitravel.org says FJD 15; outweighed."
+  },
+  {
+   "id": "taveuni-1",
+   "text": "ticketUrl: https://ilovetaveuni.com/explore/tours/bouma/",
+   "source": "https://ilovetaveuni.com/explore/tours/bouma/",
+   "status": "unsupported",
+   "fix": "Link loads (200) and names the walk, but it is the Taveuni Tourism Association's page, not the operator or steward. Fix: ticketUrl null (taveuni-2 already null for this reason). If the orchestrator counts the association, use it on taveuni-1, -2 and -12 alike."
+  },
+  {
+   "id": "taveuni-2",
+   "text": "current bio: Coastal track from Lavena village past white and black sand beaches to a waterfall, about 5 km each way.",
+   "source": "https://ilovetaveuni.com/explore/tours/bouma/ ; https://fijipocketguide.com/9-best-walks-on-taveuni/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-2",
+   "text": "variant 1: A 5 km coast track from Lavena village past white and black beaches, ending with a swim to a waterfall.",
+   "source": "https://ilovetaveuni.com/explore/tours/bouma/ ; https://fijipocketguide.com/9-best-walks-on-taveuni/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-2",
+   "text": "variant 2: Walk from Lavena past white sand and black volcanic beaches, then swim the last stretch to Wainibau Falls.",
+   "source": "https://ilovetaveuni.com/explore/tours/bouma/ ; https://fijipocketguide.com/9-best-walks-on-taveuni/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-2",
+   "text": "variant 3: A coastal track at the end of the east-coast road, leading to Wainibau Falls, about 5 km each way.",
+   "source": "https://ilovetaveuni.com/explore/tours/bouma/ ; https://fijipocketguide.com/9-best-walks-on-taveuni/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-2",
+   "text": "price: FJD 35 adult, costBasis entry",
+   "source": "https://ilovetaveuni.com/explore/tours/bouma/ (re-read)",
+   "status": "supported",
+   "fix": null,
+   "note": "Matangi resort says 40, Wikivoyage 15 (old); association and Pocket Guide say 35. Guide FJD 20 extra."
+  },
+  {
+   "id": "taveuni-2",
+   "text": "ticketUrl: null",
+   "source": "https://ilovetaveuni.com/explore/tours/bouma/",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "taveuni-4",
+   "text": "current bio: A 32 km soft-coral reef in the Somosomo Strait with over 30 dive sites, including the Great White Wall.",
+   "source": "https://saltdiverfiji.com/guided-dives ; https://en.wikipedia.org/wiki/Rainbow_Reef",
+   "status": "unsupported",
+   "fix": "'32 km' and 'over 30 dive sites' have no source read: use a variant ('over 20 dive sites').",
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-4",
+   "text": "variant 1: A soft coral reef in the Somosomo Strait with over 20 dive sites, including the Great White Wall.",
+   "source": "https://saltdiverfiji.com/guided-dives ; https://en.wikipedia.org/wiki/Rainbow_Reef",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-4",
+   "text": "variant 2: Drift dive over soft corals in the Somosomo Strait, home of the white-coral Great White Wall.",
+   "source": "https://saltdiverfiji.com/guided-dives ; https://en.wikipedia.org/wiki/Rainbow_Reef",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-4",
+   "text": "variant 3: One of the South Pacific's best-known dive sites, a soft coral reef between Taveuni and Vanua Levu.",
+   "source": "https://saltdiverfiji.com/guided-dives ; https://en.wikipedia.org/wiki/Rainbow_Reef",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-4",
+   "text": "price: free, costBasis open, no ticketUrl",
+   "source": "https://saltdiverfiji.com/guided-dives",
+   "status": "unverifiable",
+   "fix": "Keep per brief (many operators, no reserve fee found).",
+   "note": "Visiting means a paid operator dive."
+  },
+  {
+   "id": "taveuni-5",
+   "text": "current bio: Community-run no-take reef protected since 1998, visited on guided snorkelling and cultural tours arranged in advance.",
+   "source": "https://www.waitabu.org/ ; https://www.waitabu.org/planning-your-visit/ ; https://www.roughguides.com/fiji/vanua-levu-taveuni/taveuni/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-5",
+   "text": "variant 1: A village-run reef closed to fishing since 1998, explored on guided snorkel tours booked ahead.",
+   "source": "https://www.waitabu.org/ ; https://www.waitabu.org/planning-your-visit/ ; https://www.roughguides.com/fiji/vanua-levu-taveuni/taveuni/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-5",
+   "text": "variant 2: Snorkel with village guides over a reef that Waitabu has kept as a no-take zone since 1998.",
+   "source": "https://www.waitabu.org/ ; https://www.waitabu.org/planning-your-visit/ ; https://www.roughguides.com/fiji/vanua-levu-taveuni/taveuni/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-5",
+   "text": "variant 3: Community marine park in Bouma with guided snorkelling and village tours, arranged in advance.",
+   "source": "https://www.waitabu.org/ ; https://www.waitabu.org/planning-your-visit/ ; https://www.roughguides.com/fiji/vanua-levu-taveuni/taveuni/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-5",
+   "text": "price: FJD 70-100 tour (snorkel 70, cultural 100)",
+   "source": "https://www.waitabu.org/planning-your-visit/ (re-read)",
+   "status": "supported",
+   "fix": null,
+   "note": "Page is dated in places (names defunct airlines); Pocket Guide says about FJD 50 for snorkelling."
+  },
+  {
+   "id": "taveuni-5",
+   "text": "ticketUrl: https://www.waitabu.org/",
+   "source": "https://www.waitabu.org/",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "taveuni-6",
+   "text": "current bio: Crater lake at about 830 m above Somosomo, reached by a long guided hike, where Fiji's national flower grows.",
+   "source": "https://www.roughguides.com/fiji/vanua-levu-taveuni/taveuni/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-6",
+   "text": "variant 1: A crater lake high above Somosomo where Fiji's national flower grows, reached on a tough guided hike.",
+   "source": "https://www.roughguides.com/fiji/vanua-levu-taveuni/taveuni/ ; https://ilovetaveuni.com/explore/tours/tagimoucia/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-6",
+   "text": "variant 2: Hike with a guide through dense rainforest to a crater lake, home of the rare tagimaucia flower.",
+   "source": "https://ilovetaveuni.com/explore/tours/tagimoucia/ ; https://www.roughguides.com/fiji/vanua-levu-taveuni/taveuni/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-6",
+   "text": "variant 3: Crater lake at about 830 m, a long, arduous rainforest trek to where the tagimaucia flower grows.",
+   "source": "https://www.roughguides.com/fiji/vanua-levu-taveuni/taveuni/ ; https://en.wikivoyage.org/wiki/Taveuni",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-6",
+   "text": "price: none (costBasis tour, costMin null)",
+   "source": "https://ilovetaveuni.com/explore/tours/tagimoucia/ ; https://www.roughguides.com/fiji/vanua-levu-taveuni/taveuni/",
+   "status": "unverifiable",
+   "fix": "UNRESOLVED: no adult price sourced; a guide is essential so not free. Do not add without a price; do not use the draft FJD 25."
+  },
+  {
+   "id": "taveuni-9",
+   "text": "current bio: Natural rock slide on a Taveuni stream where visitors swim in cool water and slide down the smooth rock.",
+   "source": "https://fijipocketguide.com/9-best-walks-on-taveuni/ ; https://fijipocketguide.com/10-free-cheap-things-to-do-on-taveuni/ ; https://en.wikivoyage.org/wiki/Taveuni",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-9",
+   "text": "variant 1: A natural rock water slide about 200 m long on a stream near Waiyevo, a short walk up from the road.",
+   "source": "https://fijipocketguide.com/9-best-walks-on-taveuni/ ; https://fijipocketguide.com/10-free-cheap-things-to-do-on-taveuni/ ; https://en.wikivoyage.org/wiki/Taveuni",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-9",
+   "text": "variant 2: Slide down smooth rock in a stream near Waiyevo, after watching how the locals ride it first.",
+   "source": "https://fijipocketguide.com/9-best-walks-on-taveuni/ ; https://fijipocketguide.com/10-free-cheap-things-to-do-on-taveuni/ ; https://en.wikivoyage.org/wiki/Taveuni",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-9",
+   "text": "variant 3: Walk up from the road near Waiyevo to ride a stream's long natural rock slide into cool pools.",
+   "source": "https://fijipocketguide.com/9-best-walks-on-taveuni/ ; https://fijipocketguide.com/10-free-cheap-things-to-do-on-taveuni/ ; https://en.wikivoyage.org/wiki/Taveuni",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-9",
+   "text": "price: free, open",
+   "source": "https://fijipocketguide.com/10-free-cheap-things-to-do-on-taveuni/ (lists FREE)",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "taveuni-10",
+   "text": "current bio: Colonial Romanesque Catholic church on a hill at Wairiki, overlooking the beach of a famed canoe battle against Tongan invaders.",
+   "source": "https://en.wikivoyage.org/wiki/Taveuni",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-10",
+   "text": "variant 1: A hilltop stone church with stained glass, above the bay where Taveuni warriors repelled Tongans.",
+   "source": "https://en.wikivoyage.org/wiki/Taveuni ; https://fijimarinas.com/taveuni/",
+   "status": "supported",
+   "fix": null,
+   "note": "'hilltop' rests on Wikivoyage only; fijimarinas puts a white cross on the hill above the church and Pocket Guide puts the church on the village green. v2 avoids it.",
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-10",
+   "text": "variant 2: Catholic mission church at Wairiki, known for its stained glass and the villagers' Sunday singing.",
+   "source": "https://fijimarinas.com/taveuni/ ; https://fijipocketguide.com/10-free-cheap-things-to-do-on-taveuni/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-10",
+   "text": "variant 3: A large colonial-era stone church on a hill, overlooking the site of a canoe battle with Tongans.",
+   "source": "https://en.wikivoyage.org/wiki/Taveuni",
+   "status": "supported",
+   "fix": null,
+   "note": "Same 'on a hill' conflict as variant 1.",
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-10",
+   "text": "price: free, No Entry Fee",
+   "source": "https://fijipocketguide.com/10-free-cheap-things-to-do-on-taveuni/",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "taveuni-11",
+   "text": "current bio: A marker on Taveuni where the 180th meridian crosses land, for a photo in two hemispheres.",
+   "source": "https://en.wikivoyage.org/wiki/Taveuni",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-11",
+   "text": "variant 1: A sign near Waiyevo marks the 180th meridian, at one of the few places where it crosses land.",
+   "source": "https://en.wikivoyage.org/wiki/Taveuni",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-11",
+   "text": "variant 2: Stand astride the 180th meridian at a sign near Waiyevo, with a foot in each hemisphere.",
+   "source": "https://en.wikivoyage.org/wiki/Taveuni ; https://fijipocketguide.com/10-free-cheap-things-to-do-on-taveuni/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-11",
+   "text": "variant 3: A roadside sign where the 180th meridian cuts across Taveuni, one of its rare landfalls.",
+   "source": "https://fijimarinas.com/taveuni/ ; https://en.wikivoyage.org/wiki/Taveuni",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-11",
+   "text": "price: free, open",
+   "source": "https://fijipocketguide.com/10-free-cheap-things-to-do-on-taveuni/",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "taveuni-12",
+   "text": "current bio: A full-day guided climb through Taveuni rainforest to old hill-fort sites and wide views.",
+   "source": "https://fijipocketguide.com/9-best-walks-on-taveuni/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-12",
+   "text": "variant 1: A full-day guided rainforest hike from Vidawa village past old fort sites and coastal lookouts.",
+   "source": "https://fijipocketguide.com/9-best-walks-on-taveuni/ ; https://taveunipalms.com/see-do/adventure/vidawa-forest-hike",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-12",
+   "text": "variant 2: Walk with a guide through Bouma's rainforest to old fortified villages, birdlife and coast views.",
+   "source": "https://fijipocketguide.com/9-best-walks-on-taveuni/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-12",
+   "text": "variant 3: Guided day hike of about 7 km from Vidawa village, finishing at the lower Tavoro waterfall.",
+   "source": "https://en.wikivoyage.org/wiki/Taveuni",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-12",
+   "text": "price: FJD 80-100 guided tour",
+   "source": "https://www.fijitravel.org/posts/bouma-national-heritage-park/",
+   "status": "unverifiable",
+   "fix": "UNRESOLVED: only source is fijitravel.org, whose Tavoro (15) and Lavena (30) fees contradict the official-association figures (50, 35). Wikivoyage says 40. No operator/village price: confirm before shipping."
+  },
+  {
+   "id": "taveuni-12",
+   "text": "ticketUrl: https://ilovetaveuni.com/explore/tours/bouma/",
+   "source": "https://ilovetaveuni.com/explore/tours/bouma/",
+   "status": "unsupported",
+   "fix": "Link loads (200) and names the walk, but it is the Taveuni Tourism Association's page, not the operator or steward. Fix: ticketUrl null (taveuni-2 already null for this reason). If the orchestrator counts the association, use it on taveuni-1, -2 and -12 alike."
+  },
+  {
+   "id": "taveuni-14",
+   "text": "current bio: A working pearl farm on Taveuni with guided tours and snorkelling over the oyster lines.",
+   "source": "https://civafijipearls.com/ ; https://matangiisland.com/compendium/civa-pearl-farm/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-14",
+   "text": "variant 1: A pearl farm in Wailoa Lagoon where booked tours show seeding and harvest, with guided snorkelling.",
+   "source": "https://civafijipearls.com/ ; https://matangiisland.com/compendium/civa-pearl-farm/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-14",
+   "text": "variant 2: Learn how pearls are seeded and harvested, then snorkel with a guide in Taveuni's Wailoa Lagoon.",
+   "source": "https://civafijipearls.com/ ; https://matangiisland.com/compendium/civa-pearl-farm/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-14",
+   "text": "variant 3: Tour a working pearl farm on Taveuni's windward side and snorkel with a guide; book ahead.",
+   "source": "https://civafijipearls.com/ ; https://matangiisland.com/compendium/civa-pearl-farm/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni-14",
+   "text": "price: FJD 50 per person tour",
+   "source": "https://civafijipearls.com/ (re-read)",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "taveuni-14",
+   "text": "ticketUrl: https://civafijipearls.com/",
+   "source": "https://civafijipearls.com/",
+   "status": "supported",
+   "fix": null,
+   "note": "Home page also shows 'April 5Th 2027! (we can't wait!)' unexplained: check it is not a reopening date."
+  },
+  {
+   "id": "vanua-levu-1",
+   "text": "current bio: Town on Vanua Levu's south coast with a yacht club at the old Copra Shed, diving and geothermal hot springs.",
+   "source": "https://en.wikipedia.org/wiki/Savusavu",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-1",
+   "text": "variant 1: A yachting and diving town on a bay once a volcano, where hot springs steam along the shore.",
+   "source": "https://en.wikipedia.org/wiki/Savusavu ; https://www.roughguides.com/fiji/vanua-levu-taveuni/vanua-levu/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-1",
+   "text": "variant 2: South-coast harbour town with yachts, dive trips and foreshore hot springs that steam at low tide.",
+   "source": "https://en.wikipedia.org/wiki/Savusavu",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-1",
+   "text": "variant 3: A small bayside town popular with yachts and divers, with a yacht club in the old Copra Shed.",
+   "source": "https://en.wikipedia.org/wiki/Savusavu ; https://www.roughguides.com/fiji/vanua-levu-taveuni/vanua-levu/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-1",
+   "text": "price: free, open town",
+   "source": "https://en.wikipedia.org/wiki/Savusavu",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "vanua-levu-3",
+   "text": "current bio: Vanua Levu's largest town, set on a river delta, with a farmers' market and a main street of Indo-Fijian shops and curry houses.",
+   "source": "https://en.wikipedia.org/wiki/Labasa ; https://www.roughguides.com/fiji/vanua-levu-taveuni/vanua-levu/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-3",
+   "text": "variant 1: Vanua Levu's largest town, a sugar centre with a produce market, sari shops and curry houses.",
+   "source": "https://en.wikipedia.org/wiki/Labasa ; https://www.roughguides.com/fiji/vanua-levu-taveuni/vanua-levu/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-3",
+   "text": "variant 2: A river-delta sugar town with a strong Indo-Fijian flavour, from the market to the curry houses.",
+   "source": "https://en.wikipedia.org/wiki/Labasa ; https://www.roughguides.com/fiji/vanua-levu-taveuni/vanua-levu/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-3",
+   "text": "variant 3: Browse the farmers' market and eat curry in the sugar town that is Vanua Levu's largest.",
+   "source": "https://en.wikipedia.org/wiki/Labasa ; https://www.roughguides.com/fiji/vanua-levu-taveuni/vanua-levu/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-3",
+   "text": "price: free, open town",
+   "source": "https://en.wikipedia.org/wiki/Labasa",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "vanua-levu-4",
+   "text": "current bio: A Koro Sea marine reserve with soft coral gardens, hammerheads and pelagic fish for divers.",
+   "source": "https://www.fijitravel.org/posts/complete-guide-to-vanua-levu ; https://fiji.wcs.org/Initiatives/Protected-Areas/Namena-Marine-Reserve.aspx",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-4",
+   "text": "variant 1: A no-take reef south of Vanua Levu with soft coral gardens and over 1,000 species of fish.",
+   "source": "https://fiji.wcs.org/Initiatives/Protected-Areas/Namena-Marine-Reserve.aspx ; https://www.fijitravel.org/posts/complete-guide-to-vanua-levu",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-4",
+   "text": "variant 2: Dive a horseshoe barrier reef with soft corals, hammerheads and visiting dolphins.",
+   "source": "https://fiji.wcs.org/Initiatives/Protected-Areas/Namena-Marine-Reserve.aspx ; https://www.fijitravel.org/posts/complete-guide-to-vanua-levu",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-4",
+   "text": "variant 3: Protected reef around Namenalala Island, a nesting ground for red-footed boobies and turtles.",
+   "source": "https://fiji.wcs.org/Initiatives/Protected-Areas/Namena-Marine-Reserve.aspx",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-4",
+   "text": "price: FJD 30 entry (dive tag)",
+   "source": "https://coral.org/blog/the-success-story-of-namena-marine-reserves-dive-tags/ (dated 2018); http://www.jeanmichelcousteaudiving.com/dive-packages/rates/ ; https://www.noxoma.com/2026/09/27/namena-fiji-diving-one-of-fijis-best-marine-reserves/",
+   "status": "unverifiable",
+   "fix": "Use FJD 50: newest first-hand report (Sept 2026, bought at the reserve office) says FJD 50 a year; 30 comes from a 2018 article and an undated rate sheet. UNRESOLVED: namena.org unreachable."
+  },
+  {
+   "id": "vanua-levu-4",
+   "text": "ticketUrl: null (official site https://www.namena.org/)",
+   "source": "https://www.namena.org/",
+   "status": "unverifiable",
+   "fix": "UNRESOLVED: fetch failed; open in a browser."
+  },
+  {
+   "id": "vanua-levu-5",
+   "text": "current bio: Boiling hot springs in a small geothermal park in the middle of Savusavu town.",
+   "source": "https://www.hotspringsguides.com/hot-springs/nakama-hot-springs-fiji ; https://fijiguide.com/2022/09/05/savusavu-unveils-an-national-treasure-in-plain-sight/ ; https://en.wikipedia.org/wiki/Savusavu",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-5",
+   "text": "variant 1: Near-boiling springs in central Savusavu where locals cook food, far too hot for bathing.",
+   "source": "https://www.hotspringsguides.com/hot-springs/nakama-hot-springs-fiji ; https://fijiguide.com/2022/09/05/savusavu-unveils-an-national-treasure-in-plain-sight/ ; https://en.wikipedia.org/wiki/Savusavu",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-5",
+   "text": "variant 2: A small geothermal park in Savusavu town with steaming springs that locals use to cook.",
+   "source": "https://www.hotspringsguides.com/hot-springs/nakama-hot-springs-fiji ; https://fijiguide.com/2022/09/05/savusavu-unveils-an-national-treasure-in-plain-sight/ ; https://en.wikipedia.org/wiki/Savusavu",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-5",
+   "text": "variant 3: Watch the springs boil in the middle of Savusavu, set in a small park with paths and bures.",
+   "source": "https://www.hotspringsguides.com/hot-springs/nakama-hot-springs-fiji ; https://fijiguide.com/2022/09/05/savusavu-unveils-an-national-treasure-in-plain-sight/ ; https://en.wikipedia.org/wiki/Savusavu",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-5",
+   "text": "name: Nakama Hot Springs",
+   "source": "https://en.wikipedia.org/wiki/Savusavu",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "vanua-levu-5",
+   "text": "price: free, open",
+   "source": "https://www.hotspringsguides.com/hot-springs/nakama-hot-springs-fiji",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "vanua-levu-6",
+   "text": "current bio: A village waterfall near Savusavu with a short walk and a swim in its rock pool.",
+   "source": "https://fijipocketguide.com/10-best-things-to-do-in-savusavu/ ; https://tropicalgo.com/vuadomo-waterfall-savusavu-fiji/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-6",
+   "text": "variant 1: A village waterfall about 14 km from Savusavu, a 10-minute valley walk to a rock pool swim.",
+   "source": "https://fijipocketguide.com/10-best-things-to-do-in-savusavu/ ; https://tropicalgo.com/vuadomo-waterfall-savusavu-fiji/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-6",
+   "text": "variant 2: Walk 10 minutes through a valley from Vuadomo village to swim in the pool below the falls.",
+   "source": "https://fijipocketguide.com/10-best-things-to-do-in-savusavu/ ; https://tropicalgo.com/vuadomo-waterfall-savusavu-fiji/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-6",
+   "text": "variant 3: An easy-to-reach waterfall near Savusavu, with a rock pool for swimming beside Vuadomo village.",
+   "source": "https://fijipocketguide.com/10-best-things-to-do-in-savusavu/ ; https://tropicalgo.com/vuadomo-waterfall-savusavu-fiji/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-6",
+   "text": "price: FJD 25 entry",
+   "source": "https://fijipocketguide.com/10-best-things-to-do-in-savusavu/ (re-read)",
+   "status": "supported",
+   "fix": null,
+   "note": "Tropical Go says no official fee, about FJD 10 of kava."
+  },
+  {
+   "id": "vanua-levu-8",
+   "text": "current bio: A Hindu temple outside Labasa built around a cobra-shaped rock that visitors are welcome to see.",
+   "source": "https://www.fijitimes.com.fj/in-the-realm-of-a-snake-god-temple/ ; https://newagetravel.com/floating-islands-and-snake-temples-miracles-and-legends-in-labasa-fiji/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-8",
+   "text": "variant 1: A Hindu temple near Labasa built around a cobra-shaped rock that devotees believe is growing.",
+   "source": "https://www.fijitimes.com.fj/in-the-realm-of-a-snake-god-temple/ ; https://newagetravel.com/floating-islands-and-snake-temples-miracles-and-legends-in-labasa-fiji/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-8",
+   "text": "variant 2: See the sacred snake stone, a cobra-hooded rock inside a Hindu temple at Nagigi near Labasa.",
+   "source": "https://www.fijitimes.com.fj/in-the-realm-of-a-snake-god-temple/ ; https://newagetravel.com/floating-islands-and-snake-temples-miracles-and-legends-in-labasa-fiji/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-8",
+   "text": "variant 3: Devotees circle a cobra-shaped black rock at this Hindu temple about 13 km from Labasa.",
+   "source": "https://www.fijitimes.com.fj/in-the-realm-of-a-snake-god-temple/ ; https://newagetravel.com/floating-islands-and-snake-temples-miracles-and-legends-in-labasa-fiji/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-8",
+   "text": "price: free, No Entry Fee",
+   "source": "https://www.fijitimes.com.fj/in-the-realm-of-a-snake-god-temple/",
+   "status": "unverifiable",
+   "fix": "Keep free: no source read mentions a fee or says it is free.",
+   "note": "fiji.travel Naag Mandir page BLOCKED to scripts."
+  },
+  {
+   "id": "vanua-levu-9",
+   "text": "current bio: A working Savusavu pearl farm where tours show how Fiji's coloured pearls are grown.",
+   "source": "https://fijipearls.com/farm-tours/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-9",
+   "text": "variant 1: A boat tour from Savusavu town to a working pearl farm on the bay, ending at the showroom.",
+   "source": "https://fijipearls.com/farm-tours/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-9",
+   "text": "variant 2: Ride by boat into Savusavu Bay to see how pearls are farmed, then visit the pearl showroom.",
+   "source": "https://fijipearls.com/farm-tours/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-9",
+   "text": "variant 3: Working pearl farm on Savusavu Bay where tours may catch oyster seeding or a harvest.",
+   "source": "https://fijipearls.com/farm-tours/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu-9",
+   "text": "price: FJD 150 adult tour",
+   "source": "https://fijipearls.com/farm-tours/ (re-read)",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "vanua-levu-9",
+   "text": "ticketUrl: https://fijipearls.com/farm-tours/",
+   "source": "https://fijipearls.com/farm-tours/",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "rotuma-1",
+   "text": "current bio: The Graveyard of Kings, a hill with ancient stone tombs of Rotuman rulers.",
+   "source": "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "rotuma-1",
+   "text": "variant 1: The Graveyard of Kings, an overgrown hill of stone tombs; ask the elders before visiting.",
+   "source": "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "rotuma-1",
+   "text": "variant 2: Hilltop burial site of Rotuma's kings, with old stone tombs and a cannon used as a headstone.",
+   "source": "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "rotuma-1",
+   "text": "variant 3: Ancient stone tombs of Rotuman kings lie on this hill, a cemetery to visit only with permission.",
+   "source": "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "rotuma-4",
+   "text": "current bio: A guided walk up one of Rotuma's highest hills for views out over the ocean.",
+   "source": "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf ; https://tripcuro.com/travelguide/fiji/rotuma/",
+   "status": "supported",
+   "fix": null,
+   "note": "It is the highest peak, not merely 'one of the highest': prefer a variant.",
+   "fit": "pass"
+  },
+  {
+   "id": "rotuma-4",
+   "text": "variant 1: Rotuma's highest peak at 256 m, climbed on foot with a local guide for wide ocean views.",
+   "source": "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf ; https://tripcuro.com/travelguide/fiji/rotuma/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "rotuma-4",
+   "text": "variant 2: Climb to the top of Rotuma, a 256 m peak near the island's centre with views over the ocean.",
+   "source": "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf ; https://tripcuro.com/travelguide/fiji/rotuma/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "rotuma-4",
+   "text": "variant 3: The island's highest point, reached by unsigned bush paths with a guide from your host family.",
+   "source": "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf ; https://tripcuro.com/travelguide/fiji/rotuma/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "rotuma-5",
+   "text": "current bio: A 25 m volcanic vent between Losa Beach and Solroroa Bluff on Rotuma.",
+   "source": "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf ; https://tripcuro.com/travelguide/fiji/rotuma/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "rotuma-5",
+   "text": "variant 1: A volcanic vent dropping around 25 m into the ground, between Losa and Solroroa Bluff.",
+   "source": "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf ; https://tripcuro.com/travelguide/fiji/rotuma/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "rotuma-5",
+   "text": "variant 2: Peer into a volcanic vent about 25 m deep, on the way between Losa and Solroroa Bluff.",
+   "source": "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf ; https://tripcuro.com/travelguide/fiji/rotuma/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "rotuma-5",
+   "text": "variant 3: A deep volcanic opening, about 25 m down, that shows the fiery origins of Rotuma.",
+   "source": "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf ; https://tripcuro.com/travelguide/fiji/rotuma/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "rotuma-1",
+   "text": "price: free, open; no ticketUrl",
+   "source": "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf",
+   "status": "unverifiable",
+   "fix": "Keep free: no source mentions any fee; village land, no operator."
+  },
+  {
+   "id": "rotuma-4",
+   "text": "price: free, open; no ticketUrl",
+   "source": "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf",
+   "status": "unverifiable",
+   "fix": "Keep free: no source mentions any fee; village land, no operator."
+  },
+  {
+   "id": "rotuma-5",
+   "text": "price: free, open; no ticketUrl",
+   "source": "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf",
+   "status": "unverifiable",
+   "fix": "Keep free: no source mentions any fee; village land, no operator."
+  },
+  {
+   "id": "taveuni",
+   "text": "tagline 1: Fiji's Garden Island, with rainforest waterfalls above soft coral reefs",
+   "source": "https://en.wikivoyage.org/wiki/Taveuni",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni",
+   "text": "tagline 2: Rainforest waterfalls, wild coast walks and soft coral on the Garden Island",
+   "source": "https://en.wikivoyage.org/wiki/Taveuni",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni",
+   "text": "tagline 3: A lush island where jungle waterfalls tumble close to bright coral reefs",
+   "source": "https://en.wikivoyage.org/wiki/Taveuni",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni",
+   "text": "description 1: Taveuni is a rugged, lush island off Vanua Levu, known as Fiji's Garden Island. Much of its rainforest is protected, with waterfalls, natural pools and a wild eastern coast to explore. Offshore, the Somosomo Strait is famous for soft coral diving. The mongoose was never introduced here, so birds lost from the main islands still thrive.",
+   "source": "https://en.wikivoyage.org/wiki/Taveuni ; https://www.roughguides.com/fiji/vanua-levu-taveuni/taveuni/",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "taveuni",
+   "text": "description 2: Known as the Garden Island, Taveuni rises steeply from the sea just off Vanua Levu. Visitors come to swim under waterfalls, walk the coast and dive the soft corals of the Somosomo Strait. The rare tagimaucia flower grows by a crater lake high in the mountains. With no mongoose on the island, its birdlife is unusually rich.",
+   "source": "https://en.wikivoyage.org/wiki/Taveuni ; https://en.wikipedia.org/wiki/Taveuni",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "taveuni",
+   "text": "whyVisit1 1: Dive soft coral reefs / Soft coral",
+   "source": "https://en.wikivoyage.org/wiki/Taveuni",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "taveuni",
+   "text": "whyVisit1 2: Drift dive over soft corals / Soft coral",
+   "source": "https://en.wikivoyage.org/wiki/Taveuni",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "taveuni",
+   "text": "whyVisit1 3: Explore reefs bright with soft coral / Soft coral",
+   "source": "https://en.wikivoyage.org/wiki/Taveuni",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "taveuni",
+   "text": "whyVisit2 1: Swim beneath rainforest waterfalls / Rainforest waterfalls",
+   "source": "https://ilovetaveuni.com/explore/tours/bouma/",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "taveuni",
+   "text": "whyVisit2 2: Cool off under jungle waterfalls / Rainforest waterfalls",
+   "source": "https://ilovetaveuni.com/explore/tours/bouma/",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "taveuni",
+   "text": "whyVisit2 3: Bathe in waterfall pools / Rainforest waterfalls",
+   "source": "https://ilovetaveuni.com/explore/tours/bouma/",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "taveuni",
+   "text": "whyVisit3 1: Hike wild rainforest coastline / Coastal hiking",
+   "source": "https://ilovetaveuni.com/explore/tours/bouma/",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "taveuni",
+   "text": "whyVisit3 2: Walk a wild forested coast / Coastal hiking",
+   "source": "https://ilovetaveuni.com/explore/tours/bouma/",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "taveuni",
+   "text": "whyVisit3 3: Follow jungle trails along the shore / Coastal hiking",
+   "source": "https://ilovetaveuni.com/explore/tours/bouma/",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "taveuni",
+   "text": "gtk1 1: Small planes to Matei fill fast, especially June to September. Book ahead and pack light, as baggage limits are tight.",
+   "source": "https://www.fijitravel.org/posts/taveuni-complete-travel-guide/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni",
+   "text": "gtk1 2: Flights to Matei use small planes with tight baggage limits. Reserve early, above all from June to September.",
+   "source": "https://www.fijitravel.org/posts/taveuni-complete-travel-guide/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni",
+   "text": "gtk2 1: The island's only ATM is in Naqara. Bring enough cash for village entry fees and buses.",
+   "source": "https://en.wikivoyage.org/wiki/Taveuni",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni",
+   "text": "gtk2 2: Village entry fees and buses need cash, and Taveuni's one ATM is in Naqara. Stock up before you set out.",
+   "source": "https://en.wikivoyage.org/wiki/Taveuni",
+   "status": "unsupported",
+   "fix": "Buses also take the eTransport card (Wikivoyage). 'Village entry fees need cash, and Taveuni's one ATM is in Naqara. Stock up before you set out.'",
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni",
+   "text": "gtk3 1: Somosomo Strait dives can be strong drifts that suit divers with some experience. Tell your operator your level.",
+   "source": "https://en.wikivoyage.org/wiki/Taveuni ; https://www.fijitravel.org/posts/taveuni-complete-travel-guide/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni",
+   "text": "gtk3 2: Currents in the Somosomo Strait can be powerful. Say how experienced you are before booking a dive.",
+   "source": "https://en.wikivoyage.org/wiki/Taveuni ; https://www.fijitravel.org/posts/taveuni-complete-travel-guide/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni",
+   "text": "bestTimeBlurb 1: {months} is the dry season, with clearer water for diving and better trails.",
+   "source": "https://www.fijitravel.org/posts/taveuni-complete-travel-guide/ ; http://www.taveunidiveresort.com/dive-faq",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni",
+   "text": "bestTimeBlurb 2: Come in {months} for drier trails, clearer diving and a chance of passing humpbacks.",
+   "source": "https://www.fijitravel.org/posts/taveuni-complete-travel-guide/ ; https://fijipocketguide.com/where-to-see-whales-in-fiji/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni",
+   "text": "bestTimeBlurb 3: Visit in {months}, when less rain means better hiking and clearer water.",
+   "source": "https://www.fijitravel.org/posts/taveuni-complete-travel-guide/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "taveuni",
+   "text": "bestMonths: [5, 6, 7, 8, 9, 10]",
+   "source": "https://www.fijitravel.org/posts/taveuni-complete-travel-guide/ ; http://www.taveunidiveresort.com/dive-faq",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "vanua-levu",
+   "text": "tagline 1: Coral reefs, steaming hot springs and yachts in Fiji's second-largest island",
+   "source": "https://en.wikipedia.org/wiki/Savusavu ; https://en.wikipedia.org/wiki/Vanua_Levu",
+   "status": "supported",
+   "fix": "Wording: 'on Fiji's second-largest island', not 'in'.",
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu",
+   "text": "tagline 2: Dive rich reefs from a quiet island of hot springs, pearls and sugar towns",
+   "source": "https://en.wikipedia.org/wiki/Savusavu ; https://en.wikipedia.org/wiki/Vanua_Levu",
+   "status": "unsupported",
+   "fix": "'sugar towns': only Labasa is the sugar town. Use 'sugar country'.",
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu",
+   "text": "tagline 3: Bright reefs, bubbling hot springs and a slower pace on Fiji's northern isle",
+   "source": "https://en.wikipedia.org/wiki/Savusavu ; https://en.wikipedia.org/wiki/Vanua_Levu",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu",
+   "text": "description 1: Vanua Levu is Fiji's second-largest island, lying north of Viti Levu. Savusavu, a small bayside town, draws divers and yachts, and its hot springs have long been used by villagers to cook food. Labasa, the largest town, is a sugar centre with a large Indian community. Pearls are farmed in Savusavu Bay, where visitors can tour a working farm.",
+   "source": "https://en.wikipedia.org/wiki/Savusavu ; https://en.wikipedia.org/wiki/Vanua_Levu ; https://en.wikivoyage.org/wiki/Vanua_Levu",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "vanua-levu",
+   "text": "description 2: North of Viti Levu, Fiji's second-largest island is a base for diving, sailing and village life. Steam rises from hot springs along the Savusavu foreshore at low tide. Across the island, Labasa adds sugar country, curry houses and Indo-Fijian shops. Offshore reefs such as Namena are rich in soft coral and fish.",
+   "source": "https://en.wikipedia.org/wiki/Savusavu ; https://en.wikipedia.org/wiki/Labasa ; https://fiji.wcs.org/Initiatives/Protected-Areas/Namena-Marine-Reserve.aspx",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "vanua-levu",
+   "text": "whyVisit1 1: Dive and snorkel vivid coral reefs / Coral reefs",
+   "source": "https://fiji.wcs.org/Initiatives/Protected-Areas/Namena-Marine-Reserve.aspx",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "vanua-levu",
+   "text": "whyVisit1 2: Explore protected reefs full of fish / Coral reefs",
+   "source": "https://fiji.wcs.org/Initiatives/Protected-Areas/Namena-Marine-Reserve.aspx",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "vanua-levu",
+   "text": "whyVisit1 3: Dive among soft coral gardens / Coral reefs",
+   "source": "https://fiji.wcs.org/Initiatives/Protected-Areas/Namena-Marine-Reserve.aspx",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "vanua-levu",
+   "text": "whyVisit2 1: Watch steam rise from hot springs / Hot springs",
+   "source": "https://en.wikipedia.org/wiki/Savusavu",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "vanua-levu",
+   "text": "whyVisit2 2: See springs boil beside the bay / Hot springs",
+   "source": "https://en.wikipedia.org/wiki/Savusavu",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "vanua-levu",
+   "text": "whyVisit2 3: Discover Savusavu's steaming hot springs / Hot springs",
+   "source": "https://en.wikipedia.org/wiki/Savusavu",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "vanua-levu",
+   "text": "whyVisit3 1: Look for spinner dolphins / Spinner dolphins",
+   "source": "https://www.fijitravel.org/posts/complete-guide-to-vanua-levu ; https://fijipocketguide.com/where-to-see-whales-in-fiji/",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "vanua-levu",
+   "text": "whyVisit3 2: Watch for dolphins in Natewa Bay / Spinner dolphins",
+   "source": "https://www.fijitravel.org/posts/complete-guide-to-vanua-levu ; https://fijipocketguide.com/where-to-see-whales-in-fiji/",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "vanua-levu",
+   "text": "whyVisit3 3: Spot spinner dolphins offshore / Spinner dolphins",
+   "source": "https://www.fijitravel.org/posts/complete-guide-to-vanua-levu ; https://fijipocketguide.com/where-to-see-whales-in-fiji/",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "vanua-levu",
+   "text": "spare_reason 1: Tour a working pearl farm",
+   "source": "https://fijipearls.com/farm-tours/",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "vanua-levu",
+   "text": "spare_reason 2: See how pearls are farmed",
+   "source": "https://fijipearls.com/farm-tours/",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "vanua-levu",
+   "text": "gtk1 1: Flights from Nadi and Suva land at Savusavu and Labasa. Ferries are much slower, about 12 hours from Suva.",
+   "source": "https://en.wikivoyage.org/wiki/Vanua_Levu ; https://en.wikipedia.org/wiki/Savusavu",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu",
+   "text": "gtk1 2: Fly from Nadi or Suva to Savusavu or Labasa to save time. The ferry from Suva takes about 12 hours.",
+   "source": "https://en.wikivoyage.org/wiki/Vanua_Levu ; https://en.wikipedia.org/wiki/Savusavu",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu",
+   "text": "gtk2 1: Bring kava as a sevusevu gift when visiting a village. Cover shoulders and knees, and take your hat off.",
+   "source": "https://en.wikivoyage.org/wiki/Fiji ; https://tropicalgo.com/vuadomo-waterfall-savusavu-fiji/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu",
+   "text": "gtk2 2: In villages, offer kava as sevusevu, dress modestly and remove your hat.",
+   "source": "https://en.wikivoyage.org/wiki/Fiji ; https://tropicalgo.com/vuadomo-waterfall-savusavu-fiji/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu",
+   "text": "gtk3 1: Many shops and businesses close on Sunday, and some close on Saturday for the Sabbath. Stock up beforehand.",
+   "source": "https://en.wikivoyage.org/wiki/Fiji",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu",
+   "text": "gtk3 2: Expect closed shops on Sundays, or Saturdays for some businesses. Buy supplies ahead.",
+   "source": "https://en.wikivoyage.org/wiki/Fiji",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu",
+   "text": "bestTimeBlurb 1: {months} is the dry season, with cooler days and calm seas for diving.",
+   "source": "https://www.roughguides.com/articles/best-time-to-visit-fiji/ ; https://www.fijitravel.org/posts/complete-guide-to-vanua-levu",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu",
+   "text": "bestTimeBlurb 2: Come in {months} for drier, cooler weather and calm water over the reefs.",
+   "source": "https://www.roughguides.com/articles/best-time-to-visit-fiji/ ; https://www.fijitravel.org/posts/complete-guide-to-vanua-levu",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu",
+   "text": "bestTimeBlurb 3: Visit in {months}, when the weather is drier and the seas are calmer.",
+   "source": "https://www.roughguides.com/articles/best-time-to-visit-fiji/ ; https://www.fijitravel.org/posts/complete-guide-to-vanua-levu",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "vanua-levu",
+   "text": "bestMonths: [5, 6, 7, 8, 9, 10]",
+   "source": "https://www.roughguides.com/articles/best-time-to-visit-fiji/ ; https://www.fijitravel.org/posts/complete-guide-to-vanua-levu",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "rotuma",
+   "text": "tagline 1: A remote Polynesian island of white beaches and its own proud culture",
+   "source": "https://en.wikivoyage.org/wiki/Rotuma ; https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "rotuma",
+   "text": "tagline 2: Far north of Fiji's main islands, a quiet world of beaches and old tombs",
+   "source": "https://en.wikivoyage.org/wiki/Rotuma ; https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "rotuma",
+   "text": "tagline 3: White-sand beaches and Polynesian tradition, far from Fiji's tourist trail",
+   "source": "https://en.wikivoyage.org/wiki/Rotuma ; https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "rotuma",
+   "text": "description 1: Rotuma is a small volcanic island far to the north of the main Fiji islands. Its Polynesian people have their own language and a culture closer to Tonga and Samoa. Tourism is minimal, with no resorts, and visitors stay with families. Days are spent on white beaches, climbing to lookouts and seeing the stone tombs of old kings.",
+   "source": "https://en.wikivoyage.org/wiki/Rotuma ; https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf ; https://tripcuro.com/travelguide/fiji/rotuma/",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "rotuma",
+   "text": "description 2: Far north of the rest of Fiji, Rotuma is home to a Polynesian people with their own language. It has been part of Fiji since 1881 but keeps a distinct identity. There are no resorts, so guests are hosted by local families. Quiet beaches, volcanic hills and ancient tombs are the main things to see.",
+   "source": "https://en.wikivoyage.org/wiki/Rotuma ; https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf ; https://tripcuro.com/travelguide/fiji/rotuma/",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "rotuma",
+   "text": "whyVisit1 1: Swim off quiet white-sand beaches / Quiet beaches",
+   "source": "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "rotuma",
+   "text": "whyVisit1 2: Relax on empty white beaches / Quiet beaches",
+   "source": "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "rotuma",
+   "text": "whyVisit1 3: Picnic beside clear, quiet water / Quiet beaches",
+   "source": "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "rotuma",
+   "text": "whyVisit2 1: Climb volcanic heights for ocean views / Volcanic lookouts",
+   "source": "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf ; https://tripcuro.com/travelguide/fiji/rotuma/",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "rotuma",
+   "text": "whyVisit2 2: Hike to wide island lookouts / Volcanic lookouts",
+   "source": "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf ; https://tripcuro.com/travelguide/fiji/rotuma/",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "rotuma",
+   "text": "whyVisit2 3: Look out from volcanic cliffs / Volcanic lookouts",
+   "source": "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf ; https://tripcuro.com/travelguide/fiji/rotuma/",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "rotuma",
+   "text": "spare_reason 1: Visit ancient tombs of kings",
+   "source": "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf ; https://en.wikivoyage.org/wiki/Rotuma",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "rotuma",
+   "text": "spare_reason 2: Discover a distinct Polynesian culture",
+   "source": "https://media.lonelyplanet.com/shop/pdfs/fiji-8-rotuma.pdf ; https://en.wikivoyage.org/wiki/Rotuma",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "rotuma",
+   "text": "gtk1 current 0: Ask the Council of Rotuma for permission before booking travel, and arrange a host family: there are no resorts.",
+   "source": "https://www.fijitimes.com.fj/council-of-rotuma-bans-travel-content-creator-from-visiting-island/",
+   "status": "supported",
+   "fix": null
+  },
+  {
+   "id": "rotuma",
+   "text": "gtk1 1: Non-residents need permission from the Council of Rotuma. Get it before booking travel and arrange a host family.",
+   "source": "https://www.fijitimes.com.fj/council-of-rotuma-bans-travel-content-creator-from-visiting-island/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "rotuma",
+   "text": "gtk1 2: You must have the Council of Rotuma's permission to visit. Ask well ahead and line up a family to host you.",
+   "source": "https://www.fijitimes.com.fj/council-of-rotuma-bans-travel-content-creator-from-visiting-island/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "rotuma",
+   "text": "gtk2 1: There are no ATMs or card payments. Bring all the Fijian cash you need, plus medicines and essentials.",
+   "source": "https://www.fijitravel.org/posts/rotuma-fiji/ ; https://tripcuro.com/travelguide/fiji/rotuma/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "rotuma",
+   "text": "gtk2 2: Carry enough cash for your whole stay, as cards are no use. Pack medicines too, since shops can run out.",
+   "source": "https://www.fijitravel.org/posts/rotuma-fiji/ ; https://tripcuro.com/travelguide/fiji/rotuma/",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "rotuma",
+   "text": "bestTimeBlurb 1: {months} falls outside cyclone season, though rain can come at any time.",
+   "source": "https://en.wikipedia.org/wiki/Rotuma",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "rotuma",
+   "text": "bestTimeBlurb 2: Come in {months}, clear of cyclone season and before the wettest months.",
+   "source": "https://en.wikipedia.org/wiki/Rotuma",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "rotuma",
+   "text": "bestTimeBlurb 3: Visit in {months} to avoid cyclone season, but still pack for rain.",
+   "source": "https://en.wikipedia.org/wiki/Rotuma",
+   "status": "supported",
+   "fix": null,
+   "fit": "pass"
+  },
+  {
+   "id": "rotuma",
+   "text": "bestMonths: [5, 6, 7, 8, 9]",
+   "source": "https://en.wikipedia.org/wiki/Rotuma",
+   "status": "supported",
+   "fix": null
+  }
+ ]
+}
