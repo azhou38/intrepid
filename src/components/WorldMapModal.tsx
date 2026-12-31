@@ -14,12 +14,9 @@ import PhotoPlaceholder from './Map/PhotoPlaceholder';
 import { thumbCache, getOrFetchWikiThumbnail } from '../utils/photoCache';
 import { photoSubject } from '../utils/subjectCrop';
 import { NO_PHOTO } from '../data/imageOverrides';
-import { spotPhotoTitle, spotDestination } from '../data/spots';
-import SpotPinImages, { SPOT_MINI_PIN_VISITED, SPOT_MINI_PIN_PICKED } from './Map/SpotPinImages';
 import { getCountryBounds } from '../utils/countryBounds';
 import { countryCentreLngLat } from '../utils/countryCentre';
 import type { Destination } from '../types';
-import type { Spot } from '../data/spots';
 
 // The map's style: Mapbox Light without its text (country, place, water and road names), so the map shows only what has been
 // visited. Fetched once, as soon as the Profile mounts this (hidden) modal, and kept, so it is ready before the map opens.
@@ -77,23 +74,22 @@ const FlagImage = memo(function FlagImage({ code }: { code: string }) {
 });
 
 // The Profile tab's My World map, opened full screen to explore: pinch to zoom, drag to pan, and tap a highlighted country
-// (or, on Destinations and Spots, a dot) for a small card with its name. Deliberately simple next to the Explore tab: no
+// (or, on Destinations, a dot) for a small card with its name. Deliberately simple next to the Explore tab: no
 // sheets, no pins with photos, no rotation or tilt.
 
-export type WorldLevel = 'countries' | 'destinations' | 'spots';
+export type WorldLevel = 'countries' | 'destinations';
 const LEVELS: { level: WorldLevel; label: string }[] = [
   { level: 'countries', label: 'Countries' },
   { level: 'destinations', label: 'Destinations' },
-  { level: 'spots', label: 'Spots' },
 ];
 
 type Picked =
-  | { kind: 'country'; code: string; name: string; dests: number; spots: number }
-  // A destination or spot: its photo (the same small-photo key as the Profile's Explored rows), name, flag and spots visited.
+  | { kind: 'country'; code: string; name: string; dests: number }
+  // A destination: its photo (the same small-photo key as the Profile's Explored rows), name and flag.
   | { kind: 'place'; id: string; name: string; sub: string; code?: string; photoKey: string; photoTitle: string; icon?: string; category?: string };
 
 export default function WorldMapModal({
-  visible, onClose, level, onLevelChange, visitedCountryCodes, countryName, dests, spots, countsByCountry, spotsByDest,
+  visible, onClose, level, onLevelChange, visitedCountryCodes, countryName, dests, countsByCountry,
   focusCountry, pickedId, levelCounts,
 }: {
   visible: boolean;
@@ -103,13 +99,10 @@ export default function WorldMapModal({
   visitedCountryCodes: string[];
   countryName: (code: string) => string;
   dests: Destination[];
-  spots: { spot: Spot; country: string; countryCode?: string }[];
-  countsByCountry: Map<string, { dests: number; spots: number }>;
-  // Visited spots per destination id: a destination's card says how many, when any are logged.
-  spotsByDest: Map<string, number>;
+  countsByCountry: Map<string, { dests: number }>;
   // Opens framed on this country (the Profile's chosen one) instead of the whole world.
   focusCountry?: string | null;
-  // The destination or spot picked in the Profile's Explored grid: drawn in orange, and a little larger (as is any tapped here).
+  // The destination picked in the Profile's Explored grid: drawn in orange, and a little larger (as is any tapped here).
   pickedId?: string | null;
   // The number visited at each level, shown beside its name in the level switcher (the Profile bar's own totals).
   levelCounts: Record<WorldLevel, number>;
@@ -168,25 +161,15 @@ export default function WorldMapModal({
     features: shownLevel === 'destinations'
       ? dests.map(d => ({
         type: 'Feature', geometry: { type: 'Point', coordinates: [d.coordinates.longitude, d.coordinates.latitude] },
-        properties: { id: d.id, name: d.name, code: d.countryCode, spots: spotsByDest.get(d.id) ?? 0,
+        properties: { id: d.id, name: d.name, code: d.countryCode,
           photoKey: `pick_${d.id}`, photoTitle: d.name, icon: d.icon, category: d.category },
       }))
-      : shownLevel === 'spots'
-        ? spots.map(({ spot, countryCode }) => ({
-          type: 'Feature', geometry: { type: 'Point', coordinates: [spot.coordinates.longitude, spot.coordinates.latitude] },
-          properties: { id: spot.id, name: spot.name, code: countryCode ?? '', destName: spotDestination(spot)?.name ?? '',
-            photoKey: `pick_spot_${spot.id}`, photoTitle: spotPhotoTitle(spot), icon: spot.icon, category: spot.category },
-        }))
-        : [],
-  }), [shownLevel, dests, spots, spotsByDest]);
+      : [],
+  }), [shownLevel, dests]);
 
-  // The card for a destination or spot feature: its photo, name, and country (with how many spots are visited, for a destination).
+  // The card for a destination feature: its photo, name, and its country as the flag before the name.
   const placeCard = (pr: Record<string, any>): Picked => {
-    const n = Number(pr.spots ?? 0);
-    // The country is the flag before the name; the line under it is a destination's spots visited, or the destination a
-    // spot belongs to (none for a standalone spot).
-    const sub = pr.destName ? String(pr.destName) : n > 0 ? `${n} spot${n === 1 ? '' : 's'}` : '';
-    return { kind: 'place', id: pr.id, name: pr.name, sub, code: pr.code || undefined,
+    return { kind: 'place', id: pr.id, name: pr.name, sub: '', code: pr.code || undefined,
       photoKey: pr.photoKey, photoTitle: pr.photoTitle, icon: pr.icon, category: pr.category };
   };
   // Opening the map with a place already picked in the Profile's grid: its card is up at the bottom from the start.
@@ -203,7 +186,7 @@ export default function WorldMapModal({
     if (x == null || y == null || !mapRef.current) { setPicked(null); return; }
     try {
       if (shownLevel !== 'countries') {
-        const hit = await mapRef.current.queryRenderedFeaturesAtPoint([x, y], undefined, [shownLevel === 'spots' ? 'wmPins' : 'wmDots']);
+        const hit = await mapRef.current.queryRenderedFeaturesAtPoint([x, y], undefined, ['wmDots']);
         const f = hit?.features?.[0];
         if (f) {
           Haptics.selectionAsync();
@@ -214,9 +197,9 @@ export default function WorldMapModal({
         const hit = await mapRef.current.queryRenderedFeaturesAtPoint([x, y], undefined, ['wmCountryFill']);
         const code = hit?.features?.[0]?.properties?.iso_3166_1 as string | undefined;
         if (code) {
-          const n = countsByCountry.get(code) ?? { dests: 0, spots: 0 };
+          const n = countsByCountry.get(code) ?? { dests: 0 };
           Haptics.selectionAsync();
-          setPicked({ kind: 'country', code, name: countryName(code), dests: n.dests, spots: n.spots });
+          setPicked({ kind: 'country', code, name: countryName(code), dests: n.dests });
           return;
         }
       }
@@ -233,10 +216,6 @@ export default function WorldMapModal({
       return at ? [{ type: 'Feature' as const, properties: { code }, geometry: { type: 'Point' as const, coordinates: at } }] : [];
     }),
   }), [visitedCountryCodes]);
-  const pickedShape = useMemo((): GeoJSON.FeatureCollection => ({
-    type: 'FeatureCollection', features: points.features.filter(f => f.properties?.id === hlId),
-  }), [points, hlId]);
-
   // Where the map opens: the Profile's chosen country (its box, with the places visited there), else the whole world.
   const startView = useMemo(() => {
     const world = { centerCoordinate: [10, 25] as [number, number], zoomLevel: 0.4 };
@@ -245,7 +224,6 @@ export default function WorldMapModal({
     const cb = getCountryBounds(focusCountry);
     if (cb) { lons.push(cb.sw.longitude, cb.ne.longitude); lats.push(cb.sw.latitude, cb.ne.latitude); }
     for (const d of dests) if (d.countryCode === focusCountry) { lons.push(d.coordinates.longitude); lats.push(d.coordinates.latitude); }
-    for (const { spot, countryCode } of spots) if (countryCode === focusCountry) { lons.push(spot.coordinates.longitude); lats.push(spot.coordinates.latitude); }
     if (!lons.length) return world;
     const pad = 0.05;
     return {
@@ -254,7 +232,7 @@ export default function WorldMapModal({
         paddingTop: 190, paddingBottom: 120, paddingLeft: 40, paddingRight: 40,   // the top clears the heading and level bar
       },
     };
-  }, [focusCountry, dests, spots]);
+  }, [focusCountry, dests]);
 
   const close = () => { setPicked(null); onClose(); };
 
@@ -324,8 +302,6 @@ export default function WorldMapModal({
               </MapboxGL.ShapeSource>
             </>
           )}
-          {/* The app's small spot pin (the green, visited one), so spots read differently from destinations' dots. */}
-          <SpotPinImages />
           {shownLevel === 'destinations' && (
             <MapboxGL.ShapeSource id="wmPoints" shape={points}>
               <MapboxGL.CircleLayer
@@ -338,37 +314,6 @@ export default function WorldMapModal({
                   circleColor: ['case', ['==', ['get', 'id'], hlId ?? ''], '#F97316', '#10B981'] as any,
                   circleSortKey: ['case', ['==', ['get', 'id'], hlId ?? ''], 1, 0] as any,
                   circleStrokeColor: 'white', circleStrokeWidth: 1.5,
-                }}
-              />
-            </MapboxGL.ShapeSource>
-          )}
-          {shownLevel === 'spots' && (
-            <MapboxGL.ShapeSource id="wmSpotPoints" shape={points}>
-              <MapboxGL.SymbolLayer
-                id="wmPins"
-                // Not the picked spot: its orange pin (wmPickedPin) is drawn instead, and the green one peeked out behind it.
-                filter={['!=', ['get', 'id'], hlId ?? ''] as any}
-                style={{
-                  iconImage: SPOT_MINI_PIN_VISITED,
-                  iconAnchor: 'bottom',
-                  iconSize: ['interpolate', ['linear'], ['zoom'], 0, 0.7, 8, 1.25] as any,
-                  iconAllowOverlap: true,
-                  iconIgnorePlacement: true,
-                }}
-              />
-            </MapboxGL.ShapeSource>
-          )}
-          {/* The picked spot's pin again on top, orange and larger, so it stays visible among the rest. */}
-          {shownLevel === 'spots' && !!hlId && (
-            <MapboxGL.ShapeSource id="wmPickedSpot" shape={pickedShape}>
-              <MapboxGL.SymbolLayer
-                id="wmPickedPin"
-                style={{
-                  iconImage: SPOT_MINI_PIN_PICKED,
-                  iconAnchor: 'bottom',
-                  iconSize: ['interpolate', ['linear'], ['zoom'], 0, 1.2, 8, 2] as any,
-                  iconAllowOverlap: true,
-                  iconIgnorePlacement: true,
                 }}
               />
             </MapboxGL.ShapeSource>
@@ -429,10 +374,9 @@ export default function WorldMapModal({
                     <Text style={[st.cardTitle, { flexShrink: 1 }]} numberOfLines={1}>{picked.name}</Text>
                   </View>
                   {/* What was visited there, leaving out a count of none; nothing at all, and the name sits centred alone. */}
-                  {(picked.dests > 0 || picked.spots > 0) && (
+                  {picked.dests > 0 && (
                     <Text style={st.cardSub} numberOfLines={1}>
-                      {[picked.dests > 0 && `${picked.dests} destination${picked.dests === 1 ? '' : 's'}`,
-                        picked.spots > 0 && `${picked.spots} spot${picked.spots === 1 ? '' : 's'}`].filter(Boolean).join(' · ')}
+                      {`${picked.dests} destination${picked.dests === 1 ? '' : 's'}`}
                     </Text>
                   )}
                 </View>
@@ -487,7 +431,7 @@ const st = StyleSheet.create({
     flexDirection: 'row', padding: 3, backgroundColor: 'white', borderRadius: 12,
     shadowColor: '#000', shadowOpacity: 0.15, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 4,
   },
-  // Each level as wide as its text, with the room left over shared equally, so "Destinations" gets more than "Spots".
+  // Each level as wide as its text, with the room left over shared equally, so "Destinations" gets more than "Countries".
   levelBtn: { flexGrow: 1, flexShrink: 1, flexBasis: 'auto', alignItems: 'center', paddingVertical: 8, paddingHorizontal: 8, borderRadius: 9 },
   // The green highlight, sliding under the chosen level and taking its width (both measured, see levelBoxesSV).
   levelPill: { position: 'absolute', top: 3, bottom: 3, borderRadius: 9, backgroundColor: '#ECFDF5' },

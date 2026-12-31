@@ -26,17 +26,16 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Check, Plus, Users, Languages, Coins, Maximize, Landmark } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 import { useStore, useVisitIndex } from '../../store';
-import { countryTripsOf, visitedPlacesInCountry, removeCountryMessage } from '../../utils/visitStatus';
+import { countryTripsOf, visitedDestinationsInCountry, removeCountryMessage } from '../../utils/visitStatus';
 import { showVisitToast } from './VisitToast';
 import type { Destination, CountryCluster, Visit } from '../../types';
 import { DESTINATIONS } from '../../data/destinations';
-import { SPOTS } from '../../data/spots';
 import { photoCache, thumbCache, getOrFetchWikiThumbnail, HEADER_PX } from '../../utils/photoCache';
 import CircleFlag from '../CircleFlag';
 import { sheetPose } from './sheetPose';
 import EntityPhoto from './EntityPhoto';
 import DestinationCard from './DestinationCard';
-import { VisitCardList, VisitModuleSheet, PhotoGalleryModal, useDeferredMount, useLazyGrid, useTabScrollMemory, usePanelShift, trackRoom, AIContentNote, type VisitSelectorItem } from './sheetShared';
+import { VisitCardList, VisitModuleSheet, PhotoGalleryModal, useDeferredMount, useLazyGrid, useTabScrollMemory, usePanelShift, trackRoom, type VisitSelectorItem } from './sheetShared';
 
 interface Props {
   cluster: CountryCluster;
@@ -270,12 +269,6 @@ function CountrySheet({
 
   const continent   = dests[0]?.continent ?? 'Europe';
 
-  const spotsCount = useMemo(() => {
-    const destIds = new Set(dests.map(d => d.id));
-    // Spots of its destinations, plus any standalone spot in the country.
-    return SPOTS.filter(s => (s.destinationId ? destIds.has(s.destinationId) : s.countryCode === cluster.countryCode)).length;
-  }, [dests, cluster.countryCode]);
-
   const savedCountry       = savedCountries[cluster.countryCode];
   // Visited if this country has trips of its own or any of its destinations is visited (see
   // utils/visitStatus.ts).
@@ -334,13 +327,13 @@ function CountrySheet({
   const handleRemoveLegacyVisit = useCallback(() => unsaveCountry(cluster.countryCode), [cluster.countryCode, unsaveCountry]);
 
   // Header "Mark Visited"/"Visited" pill — same mechanism as DestinationSheet's own handleMarkVisited.
-  // "Mark Visited" marks the country visited in one tap, with an "Add details · Undo" bar (see SpotSheet).
+  // "Mark Visited" marks the country visited in one tap, with an "Add details · Undo" bar.
   const handleMarkVisited = useCallback(() => {
     if (isCountryVisited) {
-      // Un-visits it entirely: its own trips and everything logged for its destinations and spots.
+      // Un-visits it entirely: its own trips and everything logged for its destinations.
       Alert.alert(
         localVisits.length > 1 ? 'Remove visits?' : 'Remove visit?',
-        removeCountryMessage(cluster.country, visitedPlacesInCountry(useStore.getState(), cluster.countryCode)),
+        removeCountryMessage(cluster.country, visitedDestinationsInCountry(useStore.getState(), cluster.countryCode)),
         [
           { text: 'Cancel', style: 'cancel' },
           { text: 'Remove', style: 'destructive', onPress: () => unvisitCountry(cluster.countryCode) },
@@ -1265,15 +1258,6 @@ function CountrySheet({
                     <Text style={st.headerStatNum}>{dests.length}</Text>
                     <Text style={st.headerStatLbl}>Destination{dests.length !== 1 ? 's' : ''}</Text>
                   </View>
-                  {spotsCount > 0 && (
-                    <>
-                      <View style={st.headerStatDivider} />
-                      <View style={st.headerStat}>
-                        <Text style={st.headerStatNum}>{spotsCount}</Text>
-                        <Text style={st.headerStatLbl}>Spot{spotsCount !== 1 ? 's' : ''}</Text>
-                      </View>
-                    </>
-                  )}
                 </View>
               </Animated.View>
             </Animated.View>
@@ -1385,7 +1369,6 @@ function CountrySheet({
                       <Text style={st.glanceEmpty}>No details available yet.</Text>
                     )}
                   </View>
-                  <AIContentNote />
                 </Animated.View>
 
                 {/* ── DESTINATIONS PANEL ───────────────────────────────── */}
@@ -1446,14 +1429,6 @@ function CountrySheet({
                   <Text style={st.peekStatsTxt} numberOfLines={1}>
                     {dests.length} destination{dests.length !== 1 ? 's' : ''}
                   </Text>
-                  {spotsCount > 0 && (
-                    <>
-                      <View style={st.peekStatsDivider} />
-                      <Text style={st.peekStatsTxt} numberOfLines={1}>
-                        {spotsCount} spot{spotsCount !== 1 ? 's' : ''}
-                      </Text>
-                    </>
-                  )}
                 </View>
               </View>
             </Pressable>

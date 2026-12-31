@@ -5,7 +5,6 @@ import { View, Text, Image, Pressable, StyleSheet } from 'react-native';
 import { X } from 'lucide-react-native';
 import CircleFlag from '../CircleFlag';
 import { DESTINATIONS } from '../../data/destinations';
-import { SPOTS, spotCountry, spotDestination, spotPhotoTitle, type Spot } from '../../data/spots';
 import type { Destination } from '../../types';
 import type { VisitIndex } from '../../utils/visitStatus';
 import type { RecentSearch } from '../../store';
@@ -15,13 +14,11 @@ import { thumbCache, fetchWikiThumbnail } from '../../utils/photoCache';
 // a generic prompt. Static data, so computed once.
 const COUNTRY_COUNT = new Set(DESTINATIONS.map(d => d.countryCode)).size;
 export const SEARCH_PLACEHOLDER =
-  `Search ${COUNTRY_COUNT} countries, ${DESTINATIONS.length} destinations, ${SPOTS.length} spots`;
+  `Search ${COUNTRY_COUNT} countries, ${DESTINATIONS.length} destinations`;
 
 export type SearchResult =
   | { type: 'country';     country: string; countryCode: string }
-  | { type: 'destination'; destination: Destination }
-  // `destination` is the spot's parent — absent for a standalone spot.
-  | { type: 'spot';        spot: Spot; destination?: Destination };
+  | { type: 'destination'; destination: Destination };
 
 // Shared by the map's own search bar and the Explore sheet's inline one, so both always
 // return identical results for the same query.
@@ -42,9 +39,6 @@ export function computeSearchResults(query: string): SearchResult[] {
   for (const d of DESTINATIONS) {
     if (d.name.toLowerCase().includes(q)) results.push({ type: 'destination', destination: d });
   }
-  for (const s of SPOTS) {
-    if (s.name.toLowerCase().includes(q)) results.push({ type: 'spot', spot: s, destination: spotDestination(s) });
-  }
   return results.slice(0, 10);
 }
 
@@ -54,8 +48,8 @@ export function computeSearchResults(query: string): SearchResult[] {
 // just the first entries of destinations.ts.
 //   • Recent — places opened from search, newest first (persisted, see the store's recentSearches).
 //   • On the map — what's in the current view, once the map is zoomed in past continent level:
-//     destinations in view, or that view's spots once zoomed in to destination level. Unvisited
-//     first, then the most prominent, then the closest to the centre of the view.
+//     destinations in view. Unvisited first, then the most prominent, then the closest to the centre
+//     of the view.
 export type SearchSection = { kind: 'recent' | 'onMap'; title: string; items: SearchResult[] };
 
 export type MapView = {
@@ -65,18 +59,15 @@ export type MapView = {
 
 // Below this camera zoom the view spans a continent or more — "what's here" means nothing.
 const ON_MAP_MIN_ZOOM = 4;
-// At or past this zoom the view is a single destination's area, so suggest its spots instead.
-const ON_MAP_SPOTS_ZOOM = 8;
 const ON_MAP_MAX = 4;
 
 const resultKey = (r: SearchResult) =>
-  r.type === 'country' ? `country:${r.countryCode}` : r.type === 'destination' ? `destination:${r.destination.id}` : `spot:${r.spot.id}`;
+  r.type === 'country' ? `country:${r.countryCode}` : `destination:${r.destination.id}`;
 
 // The stored form of a search result (see the store's RecentSearch).
 export function toRecentSearch(item: SearchResult): RecentSearch {
   return item.type === 'country' ? { type: 'country', countryCode: item.countryCode }
-    : item.type === 'destination' ? { type: 'destination', id: item.destination.id }
-    : { type: 'spot', id: item.spot.id };
+    : { type: 'destination', id: item.destination.id };
 }
 
 function resolveRecent(r: RecentSearch): SearchResult | null {
@@ -88,8 +79,7 @@ function resolveRecent(r: RecentSearch): SearchResult | null {
     const destination = DESTINATIONS.find(x => x.id === r.id);
     return destination ? { type: 'destination', destination } : null;
   }
-  const spot = SPOTS.find(x => x.id === r.id);
-  return spot ? { type: 'spot', spot, destination: spotDestination(spot) } : null;
+  return null;   // a spot, searched for in the version of the app with spots
 }
 
 export function computeSuggestions({ recents, view, visitIndex }: {
@@ -110,26 +100,18 @@ export function computeSuggestions({ recents, view, visitIndex }: {
     const dist = (c: { latitude: number; longitude: number }) =>
       Math.hypot(c.latitude - view.latitude, (c.longitude - view.longitude) * Math.cos(view.latitude * Math.PI / 180));
 
-    let items: SearchResult[];
-    if (view.zoom >= ON_MAP_SPOTS_ZOOM) {
-      items = SPOTS
-        .filter(sp => inView(sp.coordinates))
-        .sort((a, b) => Number(visitIndex.isSpotVisited(a.id)) - Number(visitIndex.isSpotVisited(b.id)) || dist(a.coordinates) - dist(b.coordinates))
-        .map((spot): SearchResult => ({ type: 'spot', spot, destination: spotDestination(spot) }));
-    } else {
-      const visited = (d: Destination) => visitIndex.isDestVisited(d.id);
-      items = DESTINATIONS
-        .filter(d => inView(d.coordinates))
-        .sort((a, b) => Number(visited(a)) - Number(visited(b)) || a.rank - b.rank || dist(a.coordinates) - dist(b.coordinates))
-        .map((destination): SearchResult => ({ type: 'destination', destination }));
-    }
+    const visited = (d: Destination) => visitIndex.isDestVisited(d.id);
+    let items = DESTINATIONS
+      .filter(d => inView(d.coordinates))
+      .sort((a, b) => Number(visited(a)) - Number(visited(b)) || a.rank - b.rank || dist(a.coordinates) - dist(b.coordinates))
+      .map((destination): SearchResult => ({ type: 'destination', destination }));
     items = items.filter(r => !listed.has(resultKey(r))).slice(0, ON_MAP_MAX);
     if (items.length) sections.push({ kind: 'onMap', title: 'On the map', items });
   }
   return sections;
 }
 
-// Rounded-square header-image thumbnail for destination/spot rows, falling back to the emoji
+// Rounded-square header-image thumbnail for destination rows, falling back to the emoji
 // while the image is loading or if none was found.
 function SearchResultThumb({ name, icon, cacheKey, size }: {
   name: string; icon: string; cacheKey: string; size: number;
@@ -213,14 +195,10 @@ function SearchResultRow({ item, last, onSelect, onRemove }: {
   let thumbName: string | null = null, thumbKey: string | null = null;
   if (item.type === 'country') {
     icon = null; countryCode = item.countryCode; label = item.country; sublabel = ''; badge = 'Country';
-  } else if (item.type === 'destination') {
+  } else {
     icon = item.destination.icon ?? '📍'; countryCode = null; label = item.destination.name;
     sublabel = item.destination.country; badge = 'Destination';
     thumbName = item.destination.name; thumbKey = item.destination.id;
-  } else {
-    icon = item.spot.icon; countryCode = null; label = item.spot.name;
-    sublabel = item.destination?.name ?? spotCountry(item.spot) ?? ''; badge = 'Spot';
-    thumbName = spotPhotoTitle(item.spot); thumbKey = `spot_${item.spot.id}`;
   }
   return (
     <Pressable

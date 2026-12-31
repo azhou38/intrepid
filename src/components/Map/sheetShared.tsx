@@ -4,7 +4,6 @@ import React, { useRef, useEffect, useState, useCallback } from 'react';
 import {
   View, Text, StyleSheet, Pressable, ScrollView, Image,
   Dimensions, Modal, TextInput, Platform, KeyboardAvoidingView, Alert, Animated,
-  type StyleProp, type TextStyle,
 } from 'react-native';
 import { ScrollView as GHScrollView, Gesture, GestureDetector, State } from 'react-native-gesture-handler';
 import Reanimated, { useSharedValue, useAnimatedStyle, useAnimatedReaction, withTiming, runOnJS, scrollTo } from 'react-native-reanimated';
@@ -189,17 +188,6 @@ export function useDeferredMount(delayMs = SHEET_PANEL_MOUNT_DELAY_MS, initialRe
   }, [reveal, delayMs, paused]);
   return [ready, reveal];
 }
-
-// Small light-gray note at the bottom of every About tab (country, destination, spot), flagging that
-// its descriptive content is AI-collated.
-export function AIContentNote({ style }: { style?: StyleProp<TextStyle> }) {
-  return (
-    <Text style={[aiNoteStyle, style]}>
-      AI-collated content. Verify important information.
-    </Text>
-  );
-}
-const aiNoteStyle = { fontSize: 12, color: '#D1D5DB', textAlign: 'center' as const, marginTop: 0, marginBottom: 10, lineHeight: 16 };
 
 export function dedupeNewPhotos(existing: PhotoEntry[], picked: PhotoEntry[]): PhotoEntry[] {
   const existingAssetIds = new Set(existing.map(p => p.assetId).filter((id): id is string => !!id));
@@ -628,11 +616,6 @@ function EditableGridTile({ photo, index, hidden, draggable, tileSize, offsetX, 
       style={[{ position: 'absolute', left: 0, top: 0, width: tileSize, height: tileSize, borderRadius: 10, overflow: 'hidden', opacity: hidden ? 0 : 1 }, posStyle]}
     >
       {draggable ? <GestureDetector gesture={pan}><View style={pcS.imgFill}>{image}</View></GestureDetector> : image}
-      {photo.spotName ? (
-        <View pointerEvents="none" style={pcS.spotTag}>
-          <Text style={pcS.spotTagTxt} numberOfLines={1}>📍 {photo.spotName}</Text>
-        </View>
-      ) : null}
       {onDelete && !hidden ? (
         <Pressable style={pcS.delBtn} onPress={() => onDelete(index)} hitSlop={6}>
           <View style={pcS.delBtnInner}><X size={9} color="white" strokeWidth={3} /></View>
@@ -1019,25 +1002,18 @@ export function PhotoCollage({ photos, onAdd, onDelete, onReorder, hideAddMore, 
     </Pressable>
   ) : null;
 
-  // Small tag pill shown on photos that came from a spot (only in the destination collage).
-  const spotTag = (idx: number) => photos[idx].spotName ? (
-    <View pointerEvents="none" style={pcS.spotTag}>
-      <Text style={pcS.spotTagTxt} numberOfLines={1}>📍 {photos[idx].spotName}</Text>
-    </View>
-  ) : null;
 
   // flex: 1 is a DEFAULT here, not just for the callers that happen to pass it explicitly —
   // several call sites below nest a bare `tile(uri, idx)` (no style) as the sole child of an
   // already-sized wrapper View, relying on it to fill that wrapper. Without an explicit
   // flex/height of its own, a View whose only children are absolutely-positioned (imgFill,
-  // spotTag, delBtn all are) collapses to 0 height regardless of its parent's real size, since
+  // delBtn all are) collapses to 0 height regardless of its parent's real size, since
   // Yoga sizes a column's main axis from content, not from the parent's height — leaving the
   // photo invisible even though the layout around it looks correct. flex:1 (overridden by any
   // caller-supplied style, since it's merged first) makes the tile fill its parent by default.
   const tile = (uri: string, idx: number, style?: object) => (
     <View style={[{ overflow: 'hidden', flex: 1 }, style]}>
       <Image source={{ uri: localFileUri(uri) }} style={pcS.imgFill} resizeMode="cover" />
-      {spotTag(idx)}
       {delBtn(idx)}
     </View>
   );
@@ -1194,9 +1170,6 @@ const pcS = StyleSheet.create({
   delBtn:     { position:'absolute', top:5, right:5, zIndex:10 },
   delBtnInner:{ width:20, height:20, borderRadius:10, backgroundColor:'rgba(0,0,0,0.55)',
                 alignItems:'center', justifyContent:'center' },
-  spotTag:    { position:'absolute', bottom:5, left:5, maxWidth:'80%',
-                backgroundColor:'rgba(0,0,0,0.6)', borderRadius:8, paddingHorizontal:7, paddingVertical:3 },
-  spotTagTxt: { fontSize:10, fontWeight:'700', color:'white' },
 });
 
 // ── Full-screen photo gallery — "view all" for a visit's whole photo set ─────────────────────
@@ -1241,11 +1214,6 @@ export function PhotoGalleryModal({ photos, title, onClose }: {
           {photos.map((p, i) => (
             <Pressable key={p.assetId ?? p.uri ?? i} style={pgS.tile} onPress={() => setViewerIndex(i)}>
               <Image source={{ uri: localFileUri(p.uri) }} style={pcS.imgFill} resizeMode="cover" />
-              {!!p.spotName && (
-                <View pointerEvents="none" style={pcS.spotTag}>
-                  <Text style={pcS.spotTagTxt} numberOfLines={1}>📍 {p.spotName}</Text>
-                </View>
-              )}
             </Pressable>
           ))}
         </ScrollView>
@@ -1871,7 +1839,7 @@ export function defaultTripTitle(name: string, noun: string, existing = 0): stri
 export function VisitModuleSheet<T extends VisitSelectorItem>({
   entityName, visit, onSave, onDelete, onClose,
   selectorLabel, selectorItems, onRemoveLegacy,
-  ratingValue, onRatingChange, noun = 'Trip', hideSingleDayCount, existingCount = 0,
+  noun = 'Trip', hideSingleDayCount, existingCount = 0,
 }: {
   // Used for the title placeholder/fallback (see defaultTripTitle) — the destination's, country's,
   // or spot's own name.
@@ -1902,18 +1870,8 @@ export function VisitModuleSheet<T extends VisitSelectorItem>({
   // unsaves the whole entity rather than trying to delete a visit id that was never actually
   // persisted as its own record.
   onRemoveLegacy?: () => void;
-  // Rating lives outside the visits system (it's a per-ENTITY attribute — e.g. a spot's own
-  // rating — not tied to any one trip's own fields), but is edited HERE, right under Dates, for
-  // the levels that have one. Omitted entirely (both props) hides the row — only the spot level
-  // passes these.
-  ratingValue?: number;
-  onRatingChange?: (v: number) => void;
 }) {
   const insets = useSafeAreaInsets();
-  // The rating row is the place's own rating, asked for while it has none, or while it has no visits logged (SpotSheet's
-  // My Rating, where it is otherwise edited, shows only alongside a visit). Decided when the editor opens, so rating it
-  // here doesn't take the row away mid-edit.
-  const askRating = useRef(!ratingValue || existingCount === 0).current;
   const isLegacy = visit?.id === 'legacy';
   const defaultTitle = defaultTripTitle(entityName, noun, visit ? 0 : existingCount);
   const idRef = useRef(visit?.id ?? Date.now().toString());
@@ -2249,21 +2207,6 @@ export function VisitModuleSheet<T extends VisitSelectorItem>({
                 <Pencil size={16} color="#D1D5DB" />
               </Pressable>
             </View>
-
-            {onRatingChange && askRating && (
-              <View style={esS.section}>
-                <View style={esS.sectionHead}>
-                  <Text style={esS.sectionTitle}>Rate this spot</Text>
-                </View>
-                <View style={esS.ratingRow}>
-                  {/* onRatingChange itself writes straight to the caller's store (rating lives
-                      outside the local draft/Save system, unlike every other field here) — commit()
-                      alongside it just marks the Save button's own dirty state so it
-                      reflects a rating that was just set, same as every other field's own setter does. */}
-                  <StarRating value={ratingValue ?? 0} onChange={r => { onRatingChange(r); commit(); }} />
-                </View>
-              </View>
-            )}
 
             {/* ── NOTES ───────────────────────────────────────────── */}
             <View style={esS.section}>

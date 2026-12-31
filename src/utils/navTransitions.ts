@@ -27,17 +27,16 @@ export function pillBottomForSheet(
 
 // Which mounted sheet positions the pills. Exactly one owner at a time, so an incoming sheet mounting under an outgoing
 // one can never move the pills off the sheet the user is looking at. Ids are fixed per sheet role.
-export const PILL_OWNER = { none: 0, country: 1, dest: 2, spot: 3, leavingCopy: 4 } as const;
+export const PILL_OWNER = { none: 0, country: 1, dest: 2, leavingCopy: 4 } as const;
 export type PillOwner = (typeof PILL_OWNER)[keyof typeof PILL_OWNER];
 
 export function pillOwnerFor(state: {
-  liveKind: 'country' | 'dest' | 'spot' | null;
+  liveKind: 'country' | 'dest' | null;
   // A swap is animating: the old sheet is sliding off, either as an outgoing copy or as the live instance leaving in place.
-  leaving: 'copy' | 'dest-in-place' | 'spot-in-place' | null;
+  leaving: 'copy' | 'dest-in-place' | null;
 }): PillOwner {
   if (state.leaving === 'copy') return PILL_OWNER.leavingCopy;
   if (state.leaving === 'dest-in-place') return PILL_OWNER.dest;
-  if (state.leaving === 'spot-in-place') return PILL_OWNER.spot;
   return state.liveKind ? PILL_OWNER[state.liveKind] : PILL_OWNER.none;
 }
 
@@ -46,8 +45,8 @@ export function pillOwnerFor(state: {
 // when the close lands. It stays in force only while the selection is still the one tapped from (`from`). It ends when
 // the selection reaches the target (the close landed), or becomes anything else (a new tap interrupted it), so a stale
 // target can never outlive its transition or restore an old selection.
-export type NavSel = { country: string | null; dest: string | null; spot: string | null };
-export const sameNavSel = (a: NavSel, b: NavSel) => a.country === b.country && a.dest === b.dest && a.spot === b.spot;
+export type NavSel = { country: string | null; dest: string | null };
+export const sameNavSel = (a: NavSel, b: NavSel) => a.country === b.country && a.dest === b.dest;
 export function navTargetStatus(from: NavSel, to: NavSel, now: NavSel): 'pending' | 'landed' | 'interrupted' {
   if (sameNavSel(now, to)) return 'landed';
   if (sameNavSel(now, from)) return 'pending';

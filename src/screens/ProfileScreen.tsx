@@ -12,9 +12,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ScrollView as GHScrollView } from 'react-native-gesture-handler';
 import { useStore, useStats, useVisitIndex } from '../store';
 import { DESTINATIONS } from '../data/destinations';
-import { SPOTS, spotCountry, spotCountryCode, spotDestination, spotPhotoTitle } from '../data/spots';
-import { NO_PHOTO } from '../data/imageOverrides';
-import PhotoPlaceholder from '../components/Map/PhotoPlaceholder';
 // Country outlines for My World: Natural Earth 1:50m admin-0 (public domain), simplified, in the Miller projection as SVG
 // paths (x = longitude + 180, y = MILLER_TOP − miller(latitude), in degrees, 84° N to 58° S), one entry per ISO 3166-1 code.
 import WORLD_COUNTRIES from '../data/worldCountries.json';
@@ -60,17 +57,6 @@ const worldDot = (id: string, code: string, c: { longitude: number; latitude: nu
   return { id, code, x: pt.x < WORLD_X0 ? pt.x + 360 : pt.x, y: pt.y };
 };
 const NO_DOTS: WorldDot[] = [];
-// A spot pin on the card's map, in its map units: the app's teardrop (a round head, the tail's edges tangent to it) with
-// its tip on the place. PIN_TIP is the tip's distance below the head's centre.
-const PIN_R = 1.5, PIN_TIP = 3.4;
-// How much larger the picked spot's pin is drawn than the others.
-const PICK_PIN_SCALE = 2;
-const PIN_TY = (PIN_R * PIN_R) / PIN_TIP, PIN_TX = PIN_R * Math.sqrt(1 - (PIN_R * PIN_R) / (PIN_TIP * PIN_TIP));
-const pinPath = (x: number, y: number) => {
-  const cy = y - PIN_TIP;
-  return `M ${x - PIN_TX} ${cy + PIN_TY} L ${x} ${y} L ${x + PIN_TX} ${cy + PIN_TY} A ${PIN_R} ${PIN_R} 0 1 0 ${x - PIN_TX} ${cy + PIN_TY} Z`;
-};
-
 // A country's box on the map, in map units: the app's own box for it (countryBounds: the mainland and the islands that
 // belong with it), or, failing that, the detailed outline's largest piece of land with the pieces near it (not the
 // overseas territories, which would stretch the Netherlands' box to the Caribbean).
@@ -104,15 +90,13 @@ function countryBox(code: string): { x0: number; y0: number; x1: number; y1: num
   };
 }
 
-// The Spots destination filter's choice for a country's spots that belong to no destination.
-const SPOT_NO_DEST = '__none';
-
-type WorldMode = 'countries' | 'destinations' | 'spots';
+type WorldMode = 'countries' | 'destinations';
 const WORLD_MODES: { mode: WorldMode; label: string }[] = [
   { mode: 'countries', label: 'Countries' },
   { mode: 'destinations', label: 'Destinations' },
-  { mode: 'spots', label: 'Spots' },
 ];
+// The selector's positions, for the pill's and underline's interpolations.
+const MODE_INDICES = WORLD_MODES.map((_, i) => i);
 
 export default function ProfileScreen() {
   const insets = useSafeAreaInsets();
@@ -129,13 +113,11 @@ export default function ProfileScreen() {
     DESTINATIONS.filter(d => visitIndex.isDestVisited(d.id)),
   [visitIndex]);
 
-  const visitedSpots = useMemo(() => SPOTS.filter(sp => visitIndex.isSpotVisited(sp.id)), [visitIndex]);
-
   // My World shows one level at a time (the counts at its top choose it): the visited countries filled in, or a dot per
-  // visited destination or spot. Under it, every level lists what it has explored the same way: a photo grid or a ranked list.
+  // visited destination. Under it, every level lists what it has explored the same way: a photo grid or a ranked list.
   const [worldMode, setWorldMode] = useState<WorldMode>('countries');
   // The selector's sliding pill: levelSV is the selected item's index (animated between them), selectorWSV the row's inner
-  // width (three equal items and two 1 pt dividers).
+  // width (equal items with a 1 pt divider between each two).
   const levelSV = useSharedValue(WORLD_MODES.findIndex(m => m.mode === 'countries'));
   // Once the selector is pinned (the page has scrolled past where it sits), the bar fills in: its background, a small
   // centred avatar and name, and a hairline and soft shadow under it, so it reads as a bar that stays while the sections
@@ -197,10 +179,10 @@ export default function ProfileScreen() {
   );
   // The tabs' underline slides with the selection, like the pill, under each tab's text: tabXSV/tabWSV are where each
   // tab's text sits in the row (measured).
-  const tabXSV = useSharedValue([0, 0, 0]);
-  const tabWSV = useSharedValue([0, 0, 0]);
-  const tabRef = useRef([0, 0, 0]);
-  const tabTextRef = useRef([{ x: 0, w: 0 }, { x: 0, w: 0 }, { x: 0, w: 0 }]);
+  const tabXSV = useSharedValue(WORLD_MODES.map(() => 0));
+  const tabWSV = useSharedValue(WORLD_MODES.map(() => 0));
+  const tabRef = useRef(WORLD_MODES.map(() => 0));
+  const tabTextRef = useRef(WORLD_MODES.map(() => ({ x: 0, w: 0 })));
   const placeUnderline = () => {
     tabXSV.value = tabRef.current.map((x, k) => x + tabTextRef.current[k].x);
     tabWSV.value = tabTextRef.current.map(t => t.w);
@@ -208,8 +190,8 @@ export default function ProfileScreen() {
   const underlineStyle = useAnimatedStyle(() => {
     const xs = tabXSV.value, ws = tabWSV.value, l = levelSV.value;
     return {
-      width: interpolate(l, [0, 1, 2], ws), opacity: ws[1] > 0 ? 1 : 0,
-      transform: [{ translateX: interpolate(l, [0, 1, 2], xs) }],
+      width: interpolate(l, MODE_INDICES, ws), opacity: ws[ws.length - 1] > 0 ? 1 : 0,
+      transform: [{ translateX: interpolate(l, MODE_INDICES, xs) }],
     };
   });
   // The full header (fixed behind the page) fades as the selector slides up over it, gone before the bar fills in.
@@ -232,7 +214,8 @@ export default function ProfileScreen() {
   });
   const selectorWSV = useSharedValue(0);
   const pillStyle = useAnimatedStyle(() => {
-    const itemW = Math.max(0, (selectorWSV.value - 2) / 3);
+    const n = WORLD_MODES.length;
+    const itemW = Math.max(0, (selectorWSV.value - (n - 1)) / n);
     return { width: itemW, transform: [{ translateX: levelSV.value * (itemW + 1) }], opacity: selectorWSV.value > 0 ? 1 : 0 };
   });
   // The pill follows the level wherever it is chosen (here, from the tap itself: see selectMode; or on the full-screen map).
@@ -254,18 +237,16 @@ export default function ProfileScreen() {
   // thread) so the change is seen to follow the selection.
   const contentSV = useSharedValue(1);
   const contentFadeStyle = useAnimatedStyle(() => ({ opacity: contentSV.value }));
-  // The Explored lists for destinations and spots, alphabetical.
-  // How the Explored grids are ordered: A–Z, most recently visited first, or (spots only) best rated first. Places with no
-  // date or rating come last.
+  // How the Explored grids are ordered: A–Z, most recently visited first, or (countries) most destinations visited first.
+  // Places with no date come last.
   // Each level keeps its own sort, so switching level re-sorts nothing (see changeMode).
   const [sorts, setSorts] = useState<Record<WorldMode, ExploredSort>>(DEFAULT_SORT);
   const setCountriesSort = useCallback((v: ExploredSort) => setSorts(c => ({ ...c, countries: v })), []);
   const setDestsSort = useCallback((v: ExploredSort) => setSorts(c => ({ ...c, destinations: v })), []);
-  const setSpotsSort = useCallback((v: ExploredSort) => setSorts(c => ({ ...c, spots: v })), []);
   // The Explored places as a photo grid, or as a ranked list in the order of the sort (see RankList).
   const [exploredView, setExploredView] = useState<ExploredView>('grid');
   // Each level's grid and list both stay mounted once built, the one not shown hidden (ViewSwitch), so the toggle only
-  // changes which shows. It used to rebuild all three levels' grid or list from scratch (every tile and row, and their
+  // changes which shows. It used to rebuild every level's grid or list from scratch (every tile and row, and their
   // photos), which held the page back for a beat after the toggle moved. The list is built just after the page first
   // draws, in a low-priority render, or at once if it is chosen before then.
   const [builtViews, setBuiltViews] = useState<Record<ExploredView, boolean>>({ grid: true, list: false });
@@ -277,63 +258,37 @@ export default function ProfileScreen() {
     setBuiltViews(b => (b[v] ? b : { ...b, [v]: true }));
     setExploredView(v);
   }, []);
-  const savedSpots = useStore(s => s.savedSpots);
   const savedDests = useStore(s => s.savedDestinations);
   const savedCountries = useStore(s => s.savedCountries);
   const sortKeys = useMemo(() => {
-    // Each place's most recent visit (the one that ended last): its last day sorts the date sort (spotDate, destDate), and
-    // its start and end are what the tiles and rows show (spotVisit, destVisit; see visitLabel).
-    const spotDate = new Map<string, string>();
+    // Each destination's most recent visit (the one that ended last): its last day sorts the date sort (destDate), and its
+    // start and end are what the tiles and rows show (destVisit; see visitLabel).
     const destDate = new Map<string, string>();
-    const spotVisit = new Map<string, { start: string; end: string }>();
     const destVisit = new Map<string, { start: string; end: string }>();
-    // Every dated visit of each place, for its visit count (visitCount).
-    const spotRanges = new Map<string, { start: string; end: string }[]>();
+    // Every dated visit of each destination, for its visit count (visitCount).
     const destRanges = new Map<string, { start: string; end: string }[]>();
-    const bump = (m: Map<string, string>, vm: Map<string, { start: string; end: string }>, id: string, start?: string, end?: string) => {
+    const bump = (id: string, start?: string, end?: string) => {
       if (!start) return;
       const e = end && end > start ? end : start;
-      const rm = vm === spotVisit ? spotRanges : destRanges;
-      const rs = rm.get(id) ?? [];
+      const rs = destRanges.get(id) ?? [];
       rs.push({ start, end: e });
-      rm.set(id, rs);
-      if (e > (m.get(id) ?? '')) { m.set(id, e); vm.set(id, { start, end: e }); }
+      destRanges.set(id, rs);
+      if (e > (destDate.get(id) ?? '')) { destDate.set(id, e); destVisit.set(id, { start, end: e }); }
     };
     for (const [id, dv] of Object.entries(savedDests)) {
-      bump(destDate, destVisit, id, dv.visitDate);
-      for (const v of dv.visits ?? []) {
-        bump(destDate, destVisit, id, v.startDate, v.endDate);
-        for (const sid of v.spotIds ?? []) bump(spotDate, spotVisit, sid, v.startDate, v.endDate);
-      }
+      bump(id, dv.visitDate);
+      for (const v of dv.visits ?? []) bump(id, v.startDate, v.endDate);
     }
-    for (const [id, sv] of Object.entries(savedSpots)) {
-      bump(spotDate, spotVisit, id, sv.visitDate);
-      for (const v of sv.visits ?? []) bump(spotDate, spotVisit, id, v.startDate, v.endDate);
-    }
-    // Per destination: its visited spots (c), and the sum and count of their ratings.
-    const sum = new Map<string, { t: number; n: number; c: number }>();
-    for (const sp of visitedSpots) {
-      if (!sp.destinationId) continue;
-      const a = sum.get(sp.destinationId) ?? { t: 0, n: 0, c: 0 };
-      a.c += 1;
-      const r = savedSpots[sp.id]?.rating;
-      if (r) { a.t += r; a.n += 1; }
-      sum.set(sp.destinationId, a);
-    }
-    const destRating = (id: string) => { const a = sum.get(id); return a && a.n ? a.t / a.n : 0; };
-    const destSpots = (id: string) => sum.get(id)?.c ?? 0;
-    return { spotDate, destDate, spotVisit, destVisit, destRating, destSpots, spotRanges, destRanges };
-  }, [savedSpots, savedDests, visitedSpots]);
-  const sortBy = <T extends { id: string; name: string }>(exploredSort: ExploredSort, list: T[], date: (id: string) => string, rating: (id: string) => number, spots?: (id: string) => number, dests?: (id: string) => number) =>
+    return { destDate, destVisit, destRanges };
+  }, [savedDests]);
+  const sortBy = <T extends { id: string; name: string }>(exploredSort: ExploredSort, list: T[], date: (id: string) => string, dests?: (id: string) => number) =>
     [...list].sort((x, y) => {
       if (exploredSort === 'date') { const c = date(y.id).localeCompare(date(x.id)); if (c) return c; }
-      else if (exploredSort === 'spots' && spots) { const c = spots(y.id) - spots(x.id); if (c) return c; }
       else if (exploredSort === 'dests' && dests) { const c = dests(y.id) - dests(x.id); if (c) return c; }
-      else if (exploredSort === 'rating') { const c = rating(y.id) - rating(x.id); if (c) return c; }
       return x.name.localeCompare(y.name);
     });
   const exploredDests = useMemo(
-    () => sortBy(sorts.destinations, visitedDests, id => sortKeys.destDate.get(id) ?? '', sortKeys.destRating, sortKeys.destSpots),
+    () => sortBy(sorts.destinations, visitedDests, id => sortKeys.destDate.get(id) ?? ''),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [visitedDests, sortKeys, sorts.destinations]);
   // Destinations Explored can be filtered to one country: the countries with visited destinations, most first.
@@ -349,58 +304,16 @@ export default function ProfileScreen() {
   const shownDests = useMemo(
     () => exploredDests.filter(d => !destCountry || d.countryCode === destCountry),
     [exploredDests, destCountry]);
-  const exploredSpots = useMemo(
-    () => sortBy(sorts.spots, visitedSpots, id => sortKeys.spotDate.get(id) ?? '', id => savedSpots[id]?.rating ?? 0),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [visitedSpots, sortKeys, savedSpots, sorts.spots]);
-  // Spots Explored works the same way: search by a spot's name or its destination's, filter by country with chips.
-  const [spotCountryF, setSpotCountryF] = useState<string | null>(null);
-  const spotCountries = useMemo(() => {
-    const m = new Map<string, { code: string; name: string; count: number }>();
-    for (const sp of visitedSpots) {
-      const code = spotCountryCode(sp);
-      if (!code) continue;
-      const r = m.get(code) ?? { code, name: spotCountry(sp) ?? code, count: 0 };
-      r.count += 1; m.set(code, r);
-    }
-    return [...m.values()].sort((x, y) => y.count - x.count || x.name.localeCompare(y.name));
-  }, [visitedSpots]);
-  // With a country chosen, Spots can narrow further to one of its destinations (or to its standalone spots, SPOT_NO_DEST).
-  const [spotDestF, setSpotDestF] = useState<string | null>(null);
-  useEffect(() => { setSpotDestF(null); }, [spotCountryF]);
-  const spotDests = useMemo(() => {
-    if (!spotCountryF) return [];
-    const m = new Map<string, { code: string; name: string; count: number }>();
-    for (const sp of visitedSpots) {
-      if (spotCountryCode(sp) !== spotCountryF) continue;
-      const d = spotDestination(sp);
-      const id = d?.id ?? SPOT_NO_DEST;
-      const r = m.get(id) ?? { code: id, name: d?.name ?? 'Other spots', count: 0 };
-      r.count += 1; m.set(id, r);
-    }
-    return [...m.values()].sort((x, y) => y.count - x.count || x.name.localeCompare(y.name));
-  }, [visitedSpots, spotCountryF]);
-  const shownSpots = useMemo(() => exploredSpots.filter(sp =>
-    (!spotCountryF || spotCountryCode(sp) === spotCountryF) &&
-    (!spotDestF || (spotDestination(sp)?.id ?? SPOT_NO_DEST) === spotDestF)),
-  [exploredSpots, spotCountryF, spotDestF]);
 
   // The map opens full screen to explore (WorldMapModal), on the same level; its tap card counts per country.
   const [mapOpen, setMapOpen] = useState(false);
   const countsByCountry = useMemo(() => {
-    const m = new Map<string, { dests: number; spots: number }>();
-    const row = (c: string) => { const r = m.get(c) ?? { dests: 0, spots: 0 }; m.set(c, r); return r; };
-    for (const d of visitedDests) row(d.countryCode).dests++;
-    for (const sp of visitedSpots) { const c = spotCountryCode(sp); if (c) row(c).spots++; }
+    const m = new Map<string, { dests: number }>();
+    for (const d of visitedDests) { const r = m.get(d.countryCode) ?? { dests: 0 }; r.dests++; m.set(d.countryCode, r); }
     return m;
-  }, [visitedDests, visitedSpots]);
-  const spotsByDest = useMemo(() => {
-    const m = new Map<string, number>();
-    for (const sp of visitedSpots) if (sp.destinationId) m.set(sp.destinationId, (m.get(sp.destinationId) ?? 0) + 1);
-    return m;
-  }, [visitedSpots]);
-  // Countries Explored, as Destinations and Spots: every visited country with its visited destinations and spots, its most
-  // recent visit (the latest of its destinations' and spots'), and the average rating of its rated spots.
+  }, [visitedDests]);
+  // Countries Explored, as Destinations: every visited country with its visited destinations and its most recent visit (the
+  // latest of its own and its destinations').
   const countryKeys = useMemo(() => {
     const visit = new Map<string, { start: string; end: string }>();
     const later = (code: string | null | undefined, v?: { start: string; end: string }) => {
@@ -413,7 +326,7 @@ export default function ProfileScreen() {
       if (code && rs) ranges.set(code, [...(ranges.get(code) ?? []), ...rs]);
     };
     for (const d of visitedDests) { later(d.countryCode, sortKeys.destVisit.get(d.id)); add(d.countryCode, sortKeys.destRanges.get(d.id)); }
-    // The country's own visits (its sheet's My Visit), as well as its destinations' and spots'.
+    // The country's own visits (its sheet's My Visit), as well as its destinations'.
     for (const [code, cv] of Object.entries(savedCountries)) {
       const own: { start: string; end: string }[] = [];
       if (cv.visitDate) own.push({ start: cv.visitDate, end: cv.visitDate });
@@ -421,33 +334,19 @@ export default function ProfileScreen() {
       for (const v of own) later(code, v);
       add(code, own);
     }
-    const rate = new Map<string, { t: number; n: number }>();
-    for (const sp of visitedSpots) {
-      const code = spotCountryCode(sp);
-      later(code, sortKeys.spotVisit.get(sp.id));
-      add(code, sortKeys.spotRanges.get(sp.id));
-      const r = savedSpots[sp.id]?.rating;
-      if (code && r) { const a = rate.get(code) ?? { t: 0, n: 0 }; a.t += r; a.n += 1; rate.set(code, a); }
-    }
-    const rating = (code: string) => { const a = rate.get(code); return a && a.n ? a.t / a.n : 0; };
-    return { visit, rating, ranges };
-  }, [visitedDests, visitedSpots, sortKeys, savedSpots, savedCountries]);
+    return { visit, ranges };
+  }, [visitedDests, sortKeys, savedCountries]);
   const exploredCountries = useMemo(
     () => sortBy(
       sorts.countries,
       stats.visitedCountryCodes.map(code => ({ id: code, name: COUNTRY_NAME.get(code) ?? code })),
-      code => countryKeys.visit.get(code)?.end ?? '', countryKeys.rating,
-      code => countsByCountry.get(code)?.spots ?? 0, code => countsByCountry.get(code)?.dests ?? 0),
+      code => countryKeys.visit.get(code)?.end ?? '', code => countsByCountry.get(code)?.dests ?? 0),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [stats.visitedCountryCodes, countryKeys, countsByCountry, sorts.countries]);
-  const modalSpots = useMemo(
-    () => visitedSpots.map(sp => ({ spot: sp, country: spotCountry(sp) ?? '', countryCode: spotCountryCode(sp) })),
-    [visitedSpots]);
 
   const visitedCountrySet = visitIndex.visitedCountryCodes;
-  // The places drawn on each level's map, in map units: a dot per visited destination, a pin per visited spot.
+  // The places drawn on the Destinations map, in map units: a dot per visited destination.
   const destDots = useMemo(() => visitedDests.map(d => worldDot(d.id, d.countryCode, d.coordinates)), [visitedDests]);
-  const spotDots = useMemo(() => visitedSpots.map(sp => worldDot(sp.id, spotCountryCode(sp) ?? '', sp.coordinates)), [visitedSpots]);
 
   // The Explored tile tapped: its dot on the world map is highlighted. Tapping it again clears it.
   const [pickedId, setPickedId] = useState<string | null>(null);
@@ -458,9 +357,9 @@ export default function ProfileScreen() {
   // Every level's sections stay mounted once built, the hidden ones out of sight (see LevelPane), so a tap only changes which
   // one shows. Rebuilding the level on each switch (its map and every tile) held the page back for a beat after the pill
   // moved. The levels not shown first are built just after the page first draws, in a low-priority render.
-  const [built, setBuilt] = useState<Record<WorldMode, boolean>>({ countries: true, destinations: false, spots: false });
+  const [built, setBuilt] = useState<Record<WorldMode, boolean>>({ countries: true, destinations: false });
   useEffect(() => {
-    const t = setTimeout(() => startTransition(() => setBuilt({ countries: true, destinations: true, spots: true })), 300);
+    const t = setTimeout(() => startTransition(() => setBuilt({ countries: true, destinations: true })), 300);
     return () => clearTimeout(t);
   }, []);
   // A level change, from here or the full-screen map: no pick carried over, and the level left goes back to its own
@@ -490,14 +389,14 @@ export default function ProfileScreen() {
     modeTimerRef.current = setTimeout(() => { modeTimerRef.current = null; changeMode(mode); }, PILL_MS + MODE_COMMIT_AFTER_MS);
   };
   // With a country picked in a level's Explored dropdown, its map frames that country (see WorldMapCard).
-  const pickedCountry = worldMode === 'destinations' ? destCountry : worldMode === 'spots' ? spotCountryF : null;
+  const pickedCountry = worldMode === 'destinations' ? destCountry : null;
   const mapW = SCREEN_W - 2 * EXPLORED_PAD;
   // A level's pick, for that level only (a hidden level's sections never change with another level's pick).
   const pickFor = (m: WorldMode) => (m === worldMode ? pickedId : null);
   // Each level's height (see LevelPane): the levels sit stacked at the top of their box, which takes the shown one's height.
   const [paneHeights, setPaneHeights] = useState<Partial<Record<WorldMode, number>>>({});
   const onPaneHeight = useCallback((m: WorldMode, h: number) => setPaneHeights(c => (c[m] === h ? c : { ...c, [m]: h })), []);
-  const countriesPick = pickFor('countries'), destsPick = pickFor('destinations'), spotsPick = pickFor('spots');
+  const countriesPick = pickFor('countries'), destsPick = pickFor('destinations');
   // Each level's grid and list, built apart from the level's other sections so a switch of view rebuilds neither (see
   // ViewSwitch). A level's are built with the level (`built`), the list once `builtViews.list` is set.
   const countriesList = useMemo(() => !builtViews.list || exploredCountries.length === 0 ? null : (
@@ -506,34 +405,32 @@ export default function ProfileScreen() {
               return {
                 // The country's flag beside its name, and its photo in front.
                 key: c.id, name: c.name, countryCode: c.id, sub: '',
-                dests: n?.dests ?? 0, spots: n?.spots ?? 0, rating: countryKeys.rating(c.id),
+                dests: n?.dests ?? 0, rating: 0,
                 date: visitLabel(countryKeys.visit.get(c.id)), more: moreVisits(sorts.countries, countryKeys.ranges.get(c.id)),
                 photo: <CountryPhoto code={c.id} name={c.name} dark />,
               };
             })} />
   ), [builtViews.list, sorts.countries, exploredCountries, countsByCountry, countryKeys, countriesPick]);
-  // A photo grid: one tile per country, its name and (by the sort) its count, date or rating over its photo.
+  // A photo grid: one tile per country, its name and (by the sort) its count or date over its photo.
   const countriesGrid = useMemo(() => exploredCountries.length === 0 ? null : (
             <PhotoGrid pickedId={countriesPick} onPick={pickTile} onClearPick={clearPick} tiles={exploredCountries.map(c => {
               const n = countsByCountry.get(c.id);
-              const counted = sorts.countries === 'dests' ? n?.dests ?? 0 : sorts.countries === 'spots' ? n?.spots ?? 0 : 0;
+              const counted = sorts.countries === 'dests' ? n?.dests ?? 0 : 0;
               return {
                 key: c.id, name: c.name, countryCode: c.id,
                 more: moreVisits(sorts.countries, countryKeys.ranges.get(c.id)),
                 sub: tileSub(sorts.countries, visitLabel(countryKeys.visit.get(c.id)),
-                  sorts.countries === 'dests' && counted ? `${counted} destination${counted === 1 ? '' : 's'}`
-                  : sorts.countries === 'spots' && counted ? `${counted} spot${counted === 1 ? '' : 's'}` : ''),
+                  sorts.countries === 'dests' && counted ? `${counted} destination${counted === 1 ? '' : 's'}` : ''),
                 photo: <CountryPhoto code={c.id} name={c.name} dark />,
               };
             })} />
   ), [sorts.countries, exploredCountries, countsByCountry, countryKeys, countriesPick]);
   const destsList = useMemo(() => !builtViews.list || !built.destinations ? null : (
               <RankList sort={sorts.destinations} pickedId={destsPick} onPick={pickTile} onClearPick={clearPick} rows={shownDests.map(d => {
-                const n = spotsByDest.get(d.id) ?? 0;
                 return {
                   // The country as its flag beside the name, not its name.
                   key: d.id, name: d.name, countryCode: d.countryCode, sub: '',
-                  spots: n, rating: sortKeys.destRating(d.id), date: visitLabel(sortKeys.destVisit.get(d.id)), more: moreVisits(sorts.destinations, sortKeys.destRanges.get(d.id)),
+                  rating: 0, date: visitLabel(sortKeys.destVisit.get(d.id)), more: moreVisits(sorts.destinations, sortKeys.destRanges.get(d.id)),
                   // The destination's own photo in place of its flag: the grid tiles' small photo (same cache key).
                   photo: (
                     <EntityPhoto
@@ -546,15 +443,14 @@ export default function ProfileScreen() {
                   ),
                 };
               })} />
-  ), [builtViews.list, built.destinations, sorts.destinations, shownDests, spotsByDest, sortKeys, destsPick]);
-  // A photo grid: one tile per destination, its name and its visited spots over its photo.
+  ), [builtViews.list, built.destinations, sorts.destinations, shownDests, sortKeys, destsPick]);
+  // A photo grid: one tile per destination, its name (and by the sort its date) over its photo.
   const destsGrid = useMemo(() => !built.destinations ? null : (
             <PhotoGrid pickedId={destsPick} onPick={pickTile} onClearPick={clearPick} tiles={shownDests.map(d => {
-              const n = spotsByDest.get(d.id) ?? 0;
               return {
                 key: d.id, name: d.name, countryCode: d.countryCode,
                 more: moreVisits(sorts.destinations, sortKeys.destRanges.get(d.id)),
-                sub: tileSub(sorts.destinations, visitLabel(sortKeys.destVisit.get(d.id)), sorts.destinations === 'spots' && n > 0 ? `${n} spot${n === 1 ? '' : 's'}` : ''),
+                sub: tileSub(sorts.destinations, visitLabel(sortKeys.destVisit.get(d.id)), ''),
                 photo: (
                   // The same small-photo key as the country sheet's destination pickers, so either can reuse it.
                   <EntityPhoto
@@ -567,45 +463,7 @@ export default function ProfileScreen() {
                 ),
               };
             })} />
-  ), [built.destinations, sorts.destinations, shownDests, spotsByDest, sortKeys, destsPick]);
-  const spotsList = useMemo(() => !builtViews.list || !built.spots ? null : (
-              <RankList sort={sorts.spots} pickedId={spotsPick} onPick={pickTile} onClearPick={clearPick} rows={shownSpots.map(sp => ({
-                // Its photo in front, and under its name the country's flag and its destination.
-                key: sp.id, name: sp.name, countryCode: spotCountryCode(sp), flagBelow: true, sub: spotDestination(sp)?.name ?? '',
-                rating: savedSpots[sp.id]?.rating ?? 0, date: visitLabel(sortKeys.spotVisit.get(sp.id)), more: moreVisits(sorts.spots, sortKeys.spotRanges.get(sp.id)),
-                // The grid tiles' small photo (same cache key), or the placeholder for a place with none.
-                photo: NO_PHOTO.has(spotPhotoTitle(sp))
-                  ? <PhotoPlaceholder icon={sp.icon} category={sp.category} size={30} />
-                  : <EntityPhoto
-                      cacheKey={`pick_spot_${sp.id}`}
-                      cache={thumbCache}
-                      load={() => getOrFetchWikiThumbnail(`pick_spot_${sp.id}`, thumbCache, spotPhotoTitle(sp), 300)}
-                      subject={photoSubject(spotPhotoTitle(sp))}
-                      placeholderColor={GRID_PHOTO_BG} fadeMs={GRID_PHOTO_FADE_MS}
-                      fallback={<PhotoPlaceholder icon={sp.icon} category={sp.category} size={30} />}
-                    />,
-              }))} />
-  ), [builtViews.list, built.spots, sorts.spots, shownSpots, savedSpots, sortKeys, spotsPick]);
-  // The same photo grid for spots: the spot's country under its name.
-  const spotsGrid = useMemo(() => !built.spots ? null : (
-            <PhotoGrid pickedId={spotsPick} onPick={pickTile} onClearPick={clearPick} tiles={shownSpots.map(sp => ({
-              key: sp.id, name: sp.name, countryCode: spotCountryCode(sp),
-              sub: sorts.spots === 'rating' ? '' : tileSub(sorts.spots, visitLabel(sortKeys.spotVisit.get(sp.id)), spotCountry(sp) ?? ''),
-              more: moreVisits(sorts.spots, sortKeys.spotRanges.get(sp.id)),
-              rating: sorts.spots === 'rating' ? savedSpots[sp.id]?.rating ?? 0 : undefined,
-              photo: NO_PHOTO.has(spotPhotoTitle(sp))
-                ? <PhotoPlaceholder icon={sp.icon} category={sp.category} size={TILE} />
-                : // The same small-photo key as the destination sheet's spot pickers, so either can reuse it.
-                  <EntityPhoto
-                    cacheKey={`pick_spot_${sp.id}`}
-                    cache={thumbCache}
-                    load={() => getOrFetchWikiThumbnail(`pick_spot_${sp.id}`, thumbCache, spotPhotoTitle(sp), 300)}
-                    subject={photoSubject(spotPhotoTitle(sp))}
-                    placeholderColor={GRID_PHOTO_BG} fadeMs={GRID_PHOTO_FADE_MS}
-                    fallback={<PhotoPlaceholder icon={sp.icon} category={sp.category} size={TILE} />}
-                  />,
-            }))} />
-  ), [built.spots, sorts.spots, shownSpots, savedSpots, sortKeys, spotsPick]);
+  ), [built.destinations, sorts.destinations, shownDests, sortKeys, destsPick]);
   // Each level's sections, rebuilt only when what they show changes, never by a switch of level (see LevelPane).
   const countriesView = useMemo(() => (
         <View style={styles.exploredSection}>
@@ -643,27 +501,6 @@ export default function ProfileScreen() {
   </>
   // eslint-disable-next-line react-hooks/exhaustive-deps
   ), [built.destinations, sorts.destinations, exploredView, exploredDests, shownDests, destCountries, destCountry, destsGrid, destsList, destsPick, destDots, visitedCountrySet]);
-  const spotsView = useMemo(() => !built.spots ? null : (
-        <View style={styles.exploredSection}>
-          <View style={styles.exploredPad}>
-            <View style={styles.mapShadow}><WorldMapCard mode="spots" width={mapW} dots={spotDots} focusCountry={spotCountryF} pickedId={spotsPick} visited={visitedCountrySet} onOpen={openMap} /></View>
-          </View>
-          {exploredSpots.length > 0 && <SortRow sort={sorts.spots} onSort={setSpotsSort} view={exploredView} onView={selectView} options={SORT_OPTIONS.spots} countries={spotCountries} total={exploredSpots.length} country={spotCountryF} onCountry={setSpotCountryF} dests={spotDests} dest={spotDestF} onDest={setSpotDestF} matches={shownSpots.length} />}
-          {exploredSpots.length === 0 ? (
-            <Text style={[styles.topEmpty, styles.exploredPad, { marginTop: 12 }]}>No spots visited yet.</Text>
-          ) : (
-            <>
-            {shownSpots.length === 0 && (
-              <Text style={[styles.topEmpty, styles.exploredPad]}>
-                No spots match.
-              </Text>
-            )}
-            <ViewSwitch view={exploredView} grid={spotsGrid} list={spotsList} />
-            </>
-          )}
-        </View>
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  ), [built.spots, sorts.spots, exploredView, exploredSpots, shownSpots, spotCountries, spotCountryF, spotDests, spotDestF, spotsGrid, spotsList, spotsPick, spotDots, visitedCountrySet]);
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
@@ -710,7 +547,7 @@ export default function ProfileScreen() {
         <Pressable style={styles.avatarHit} onPress={() => setEditOpen(true)} accessibilityLabel="Edit profile" />
       </View>
 
-      {/* ── The level selector: Countries / Destinations / Spots. It heads the My World card and chooses what the map and
+      {/* ── The level selector: Countries / Destinations. It heads the My World card and chooses what the map and
           every section below show; it stays pinned at the top as they scroll. ── */}
       {/* The sticky child stays a plain View: the ScrollView's sticky wrapper attaches its own ref to it, which an animated
           component would freeze ("set the key `current` … frozen"). The fading line and shadow are on the view inside. */}
@@ -739,7 +576,7 @@ export default function ProfileScreen() {
           {/* The dark pill slides to the selected level; the numbers and dividers fade with it. */}
           <Animated.View pointerEvents="none" style={[styles.selectorPill, pillStyle]} />
           {WORLD_MODES.map(({ mode, label }, i) => {
-            const value = mode === 'countries' ? stats.totalCountries : mode === 'destinations' ? stats.totalDestinations : stats.totalSpots;
+            const value = mode === 'countries' ? stats.totalCountries : stats.totalDestinations;
             return (
               <React.Fragment key={mode}>
                 {i > 0 && <StatDivider index={i} level={levelSV} />}
@@ -758,13 +595,12 @@ export default function ProfileScreen() {
           style={[styles.tabs, tabsStyle]}
         >
           {WORLD_MODES.map(({ mode, label }, i) => {
-            const value = mode === 'countries' ? stats.totalCountries : mode === 'destinations' ? stats.totalDestinations : stats.totalSpots;
+            const value = mode === 'countries' ? stats.totalCountries : stats.totalDestinations;
             return (
-              // The middle tab takes its text's own width and the outer two share the rest equally, so the middle tab is
-              // centred on the screen whatever the counts' widths.
+              // The tabs share the bar's width equally.
               <Pressable
                 key={mode}
-                style={[styles.tab, i !== 1 && { flex: 1 }]}
+                style={[styles.tab, { flex: 1 }]}
                 onPress={() => selectMode(mode)}
                 hitSlop={{ top: 6, bottom: 6 }}
                 onLayout={e => { tabRef.current[i] = e.nativeEvent.layout.x; placeUnderline(); }}
@@ -795,7 +631,6 @@ export default function ProfileScreen() {
       <View style={paneHeights[worldMode] ? { height: paneHeights[worldMode] } : null}>
         <LevelPane mode="countries" index={0} shownSV={shownSV} shown={worldMode === 'countries'} measured={!!paneHeights[worldMode]} onHeight={onPaneHeight}>{countriesView}</LevelPane>
         <LevelPane mode="destinations" index={1} shownSV={shownSV} shown={worldMode === 'destinations'} measured={!!paneHeights[worldMode]} onHeight={onPaneHeight}>{destsView}</LevelPane>
-        <LevelPane mode="spots" index={2} shownSV={shownSV} shown={worldMode === 'spots'} measured={!!paneHeights[worldMode]} onHeight={onPaneHeight}>{spotsView}</LevelPane>
       </View>
       </Animated.View>
       </View>
@@ -817,12 +652,10 @@ export default function ProfileScreen() {
       visitedCountryCodes={[...visitedCountrySet]}
       countryName={code => COUNTRY_NAME.get(code) ?? code}
       dests={visitedDests}
-      spots={modalSpots}
       countsByCountry={countsByCountry}
-      spotsByDest={spotsByDest}
       focusCountry={pickedCountry}
       pickedId={pickedId}
-      levelCounts={{ countries: stats.totalCountries, destinations: stats.totalDestinations, spots: stats.totalSpots }}
+      levelCounts={{ countries: stats.totalCountries, destinations: stats.totalDestinations }}
     />
     </View>
   );
@@ -934,25 +767,15 @@ const WorldMapCard = React.memo(function WorldMapCard({ mode, width: w, dots, fo
           const m = countryCentreMapUnits(pickedId);
           return m && <PickedCountryPing key={pickedId} cx={m.x < WORLD_X0 ? m.x + 360 : m.x} cy={m.y} u={mapView.w / w} />;
         })()}
-        {/* Destinations: a dot at each one visited. Spots: a small pin (the app's spot pin, its tip on the place), so they
-            read differently from destinations, as on the full-screen map. */}
+        {/* Destinations: a dot at each one visited. */}
         {/* The picked tile's place is drawn last (on top), in orange and a little larger. */}
-        {/* The picked place pops up in front of its neighbours (PickedDot, PickedPin): growing from its usual size to its
+        {/* The picked place pops up in front of its neighbours (PickedDot): growing from its usual size to its
             picked size, with a little overshoot, so moving between two places a few pixels apart still reads as a change. */}
         {mode === 'destinations' && [...dots].sort((x, y) => +(x.id === pickedId) - +(y.id === pickedId)).map(p => (
           p.id === pickedId
             ? <PickedDot key={p.id} cx={p.x} cy={p.y} scale={dotScale} />
             : <Circle key={p.id} cx={p.x} cy={p.y} r={2 * dotScale} fill="#10B981" stroke="white" strokeWidth={0.5 * dotScale} />
         ))}
-        {mode === 'spots' && [...dots].sort((x, y) => +(x.id === pickedId) - +(y.id === pickedId)).map(p => {
-          if (p.id === pickedId) return <PickedPin key={p.id} x={p.x} y={p.y} scale={dotScale} />;
-          return (
-            <G key={p.id} transform={`translate(${p.x} ${p.y}) scale(${dotScale}) translate(${-p.x} ${-p.y})`}>
-              <Path d={pinPath(p.x, p.y)} fill="#10B981" stroke="white" strokeWidth={0.3} strokeLinejoin="round" />
-              <Circle cx={p.x} cy={p.y - PIN_TIP} r={0.55} fill="#111111" />
-            </G>
-          );
-        })}
       </Svg>
       {w !== WORLD_W && <View style={styles.mapBorder} pointerEvents="none" />}
       {/* A hint that the map opens. */}
@@ -1039,9 +862,8 @@ function PhotoGrid({ tiles, pickedId, onPick, onClearPick }: {
 }
 
 // The picked place, popping up in front of its neighbours: it grows from its usual size to its picked size with a little
-// overshoot (remounted, by its key, for every pick). A spot's pin grows about its tip, so it stays on its place.
+// overshoot (remounted, by its key, for every pick).
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
-const AnimatedPath = Animated.createAnimatedComponent(Path);
 const PICK_POP = { damping: 9, stiffness: 260, mass: 0.6 };
 function PickedDot({ cx, cy, scale }: { cx: number; cy: number; scale: number }) {
   const k = useSharedValue(2 * scale);
@@ -1062,22 +884,6 @@ function PickedCountryPing({ cx, cy, u }: { cx: number; cy: number; u: number })
     <G>
       <AnimatedCircle cx={cx} cy={cy} fill="none" stroke="white" strokeWidth={3.4 * u} animatedProps={props} />
       <AnimatedCircle cx={cx} cy={cy} fill="none" stroke={PICK_COLOR} strokeWidth={1.6 * u} animatedProps={props} />
-    </G>
-  );
-}
-function PickedPin({ x, y, scale }: { x: number; y: number; scale: number }) {
-  const k = useSharedValue(scale);
-  useEffect(() => { k.value = withSpring(scale * PICK_PIN_SCALE, PICK_POP); }, [scale]);
-  // pinPath at scale k about the tip, built on the UI thread each frame.
-  const pinProps = useAnimatedProps(() => {
-    const r = PIN_R * k.value, tx = PIN_TX * k.value, ty = PIN_TY * k.value, cy = y - PIN_TIP * k.value;
-    return { d: `M ${x - tx} ${cy + ty} L ${x} ${y} L ${x + tx} ${cy + ty} A ${r} ${r} 0 1 0 ${x - tx} ${cy + ty} Z`, strokeWidth: 0.3 * k.value };
-  });
-  const headProps = useAnimatedProps(() => ({ cy: y - PIN_TIP * k.value, r: 0.55 * k.value }));
-  return (
-    <G>
-      <AnimatedPath fill={PICK_COLOR} stroke="white" strokeLinejoin="round" animatedProps={pinProps} />
-      <AnimatedCircle cx={x} fill="#111111" animatedProps={headProps} />
     </G>
   );
 }
@@ -1173,27 +979,23 @@ type ExploredView = 'grid' | 'list';
 const SORTS: { key: ExploredSort; label: string; short?: string }[] = [
   { key: 'name', label: 'A–Z' },
   { key: 'date', label: 'Date Visited', short: 'Date' },
-  { key: 'rating', label: 'Rating' },
-  // Countries only: the most visited destinations first. Countries and destinations: the most visited spots first.
+  // Countries only: the most visited destinations first.
   { key: 'dests', label: 'Destinations Visited', short: 'Destinations' },
-  { key: 'spots', label: 'Spots Visited', short: 'Spots' },
 ];
-// The sorts each level offers (a spot has no destinations or spots of its own to count). Rating is a spot's only: a country
-// or destination has no rating of its own, only an average of its spots'.
+// The sorts each level offers.
 const SORT_OPTIONS: Record<WorldMode, ExploredSort[]> = {
-  countries: ['name', 'date', 'dests', 'spots'],
-  destinations: ['name', 'date', 'spots'],
-  spots: ['name', 'date', 'rating'],
+  countries: ['name', 'date', 'dests'],
+  destinations: ['name', 'date'],
 };
-// Each level's sort when it is chosen: countries by destinations visited, destinations by spots visited, spots A–Z.
-const DEFAULT_SORT: Record<WorldMode, ExploredSort> = { countries: 'dests', destinations: 'spots', spots: 'name' };
+// Each level's sort when it is chosen: countries by destinations visited, destinations most recently visited first.
+const DEFAULT_SORT: Record<WorldMode, ExploredSort> = { countries: 'dests', destinations: 'date' };
 // An Explored list: one row per place, in the sort's order (unnumbered). What a
 // row measures follows the sort: spots visited (destinations) or rating, as a bar against the top value and the number; the
 // date visited for a chronology; nothing extra for A–Z. Tapping a row picks it, as tapping a tile does. Paged sideways like
 // the photo grid, LIST_PAGE_SIZE rows to a page with the same dots and range, so the list never scrolls up and down inside
 // the page (which scrolls up and down itself).
 const LIST_PAGE_SIZE = PAGE_SIZE;   // as many rows as the photo grid has tiles, so a page holds the same places in either view
-// The level selector's pill slide (Countries / Destinations / Spots).
+// The level selector's pill slide (Countries / Destinations).
 const PILL_MS = 220;
 // The new level's ease-in from the tap: from this opacity to full.
 const CONTENT_FROM = 0.4;

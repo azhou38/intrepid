@@ -2,12 +2,10 @@ import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { useMemo } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { SavedDestination, SavedSpot, SavedCountry, PhotoEntry, Continent, AvatarCrop } from '../types';
+import type { SavedDestination, SavedCountry, PhotoEntry, Continent, AvatarCrop } from '../types';
 import { DESTINATIONS } from '../data/destinations';
-import { SPOTS } from '../data/spots';
 import {
-  buildVisitIndex, withoutAutoLogs, withoutCountry, withoutDestination, withoutDestinationRecord, withoutSpot,
-  withoutSpotRecord,
+  buildVisitIndex, withoutAutoLogs, withoutCountry, withoutDestination, withoutDestinationRecord,
   type VisitIndex,
 } from '../utils/visitStatus';
 
@@ -16,12 +14,10 @@ import {
 export type RecentSearch =
   | { type: 'country';     countryCode: string }
   | { type: 'destination'; id: string }
+  // A spot searched for in the version of the app with spots: kept in storage, never shown here.
   | { type: 'spot';        id: string };
 const MAX_RECENT_SEARCHES = 5;
 const recentKey = (r: RecentSearch) => r.type === 'country' ? `country:${r.countryCode}` : `${r.type}:${r.id}`;
-
-// A spot's parent destination id — undefined for a standalone spot.
-const SPOT_DEST_ID = new Map<string, string | undefined>(SPOTS.map(s => [s.id, s.destinationId]));
 
 function uid() {
   return Math.random().toString(36).slice(2) + Date.now().toString(36);
@@ -29,7 +25,9 @@ function uid() {
 
 interface AppState {
   savedDestinations: Record<string, SavedDestination>;
-  savedSpots: Record<string, SavedSpot>;
+  // Spot visits logged in the version of the app with spots. This version has no spots: the records are kept
+  // in storage exactly as they were, never read or changed, so going back to that version shows them again.
+  savedSpots: Record<string, unknown>;
   savedCountries: Record<string, SavedCountry>;
   selectedDestinationId: string | null;
   userName: string;
@@ -44,17 +42,11 @@ interface AppState {
   saveDestination: (id: string, type: 'visited', extra?: Partial<Omit<SavedDestination, 'destinationId' | 'type'>>) => void;
   unsaveDestination: (id: string) => void;
   updateSaved: (id: string, update: Partial<SavedDestination>) => void;
-  // Spots. Presence of an entry in savedSpots means "visited".
-  // `destinationId` is the spot's parent, absent for a standalone spot.
-  saveSpotVisited: (spotId: string, destinationId?: string) => void;
-  updateSpot: (spotId: string, update: Partial<SavedSpot>) => void;
-  unsaveSpot: (spotId: string) => void;
   // Whole-country visited tracking — independent of any individual destination's own status.
   saveCountryVisited: (countryCode: string, extra?: Partial<Omit<SavedCountry, 'countryCode'>>) => void;
   unsaveCountry: (countryCode: string) => void;
   updateSavedCountry: (countryCode: string, update: Partial<SavedCountry>) => void;
   // Un-visit a place entirely: everything logged for it and beneath it, and its ticks in the trips above.
-  unvisitSpot: (spotId: string) => void;
   unvisitDestination: (destinationId: string) => void;
   unvisitCountry: (countryCode: string) => void;
   selectDestination: (id: string | null) => void;
@@ -113,34 +105,6 @@ export const useStore = create<AppState>()(
           },
         })),
 
-      // ── Spots ────────────────────────────────────────────────────────────
-      // Only the spot's own record. Its destination (and country) count as visited through it — see
-      // utils/visitStatus.ts — rather than through a destination record written here, which used to
-      // leave the destination visited after the spot was un-visited.
-      saveSpotVisited: (spotId, destinationId) =>
-        set((s) => ({
-          savedSpots: {
-            ...s.savedSpots,
-            [spotId]: s.savedSpots[spotId] ?? { spotId, destinationId },
-          },
-        })),
-
-      // Creates the record if needed (e.g. rating a spot in its trip editor before the trip is saved),
-      // always with its own ids — a record without them was missed by un-visiting its destination.
-      updateSpot: (spotId, update) =>
-        set((s) => ({
-          savedSpots: {
-            ...s.savedSpots,
-            [spotId]: {
-              ...s.savedSpots[spotId], ...update,
-              spotId, destinationId: s.savedSpots[spotId]?.destinationId ?? SPOT_DEST_ID.get(spotId),
-            },
-          },
-        })),
-
-      // Never un-visits its destination or country (see withoutSpotRecord).
-      unsaveSpot: (spotId) => set((s) => withoutSpotRecord(s, spotId)),
-
       // ── Countries ────────────────────────────────────────────────────────
       // Merges with any existing record (e.g. existing notes) rather than replacing it
       // outright — this doubles as the general "create or update a saved country" entry
@@ -168,7 +132,6 @@ export const useStore = create<AppState>()(
           },
         })),
 
-      unvisitSpot: (spotId) => set((s) => withoutSpot(s, spotId)),
       unvisitDestination: (destinationId) => set((s) => withoutDestination(s, destinationId)),
       unvisitCountry: (countryCode) => set((s) => withoutCountry(s, countryCode)),
 
@@ -211,9 +174,6 @@ export const useStore = create<AppState>()(
         }
         // Records written by a field update before their place was saved could lack their own ids.
         if (state) {
-          for (const [id, rec] of Object.entries(state.savedSpots)) {
-            if (!rec.spotId) state.savedSpots[id] = { ...rec, spotId: id, destinationId: rec.destinationId ?? SPOT_DEST_ID.get(id) };
-          }
           for (const [id, rec] of Object.entries(state.savedDestinations)) {
             if (!rec.destinationId || !rec.type) state.savedDestinations[id] = { ...rec, destinationId: id, type: 'visited' };
           }
@@ -223,7 +183,6 @@ export const useStore = create<AppState>()(
         if (state) {
           const r = withoutAutoLogs(state);
           state.savedDestinations = r.savedDestinations;
-          state.savedSpots = r.savedSpots;
         }
       },
     }
@@ -231,37 +190,23 @@ export const useStore = create<AppState>()(
 );
 
 /**
- * Merged photo list for a destination: its own photos (added at destination level, untagged)
- * followed by every child-spot photo (tagged with spotId/spotName so the collage can label them).
- * Spot photos are the single source of truth — they live on the spot, not duplicated here.
+ * A destination's own photos (added at destination level). Photos logged on its spots in the version of the
+ * app with spots stay on those spot records, untouched, and are not shown here.
  */
 export function useDestinationPhotos(destinationId: string): PhotoEntry[] {
   const savedDestinations = useStore((s) => s.savedDestinations);
-  const savedSpots        = useStore((s) => s.savedSpots);
-
-  return useMemo(() => {
-    const own = savedDestinations[destinationId]?.photos ?? [];
-    const spotPhotos: PhotoEntry[] = [];
-    for (const [key, ss] of Object.entries(savedSpots)) {
-      // By the record's key (the spot's id), not the destinationId field inside it, which a standalone spot lacks.
-      if (SPOT_DEST_ID.get(key) !== destinationId || !ss.photos?.length) continue;
-      const spot = SPOTS.find((sp) => sp.id === key);
-      for (const p of ss.photos) {
-        spotPhotos.push({ ...p, spotId: key, spotName: p.spotName ?? spot?.name });
-      }
-    }
-    return [...own, ...spotPhotos];
-  }, [savedDestinations, savedSpots, destinationId]);
+  return useMemo(() => (savedDestinations[destinationId]?.photos ?? []).filter(p => !p.spotId),
+    [savedDestinations, destinationId]);
 }
 
-// Visited status for every spot, destination and country, derived from what's logged — the one place
+// Visited status for every destination and country, derived from what's logged — the one place
 // the app gets it from (see utils/visitStatus.ts). Built once per change to the saved records and
 // shared by every caller, so a list of cards each asking for it doesn't each rebuild it.
 let visitIndexCache: { inputs: unknown[]; index: VisitIndex } | null = null;
 function getVisitIndex(s: AppState): VisitIndex {
-  const inputs = [s.savedDestinations, s.savedSpots, s.savedCountries];
+  const inputs = [s.savedDestinations, s.savedCountries];
   if (!visitIndexCache || inputs.some((x, i) => x !== visitIndexCache!.inputs[i])) {
-    visitIndexCache = { inputs, index: buildVisitIndex(s.savedDestinations, s.savedSpots, s.savedCountries) };
+    visitIndexCache = { inputs, index: buildVisitIndex(s.savedDestinations, s.savedCountries) };
   }
   return visitIndexCache.index;
 }
@@ -277,8 +222,8 @@ export function useStats() {
     const entries = Object.values(savedDestinations);
     const visitedEntries = entries.filter((e) => e.type === 'visited');
 
-    // Visited destinations/countries per the visit index — including ones visited only through a spot
-    // or a country trip — rather than only destinations with their own record.
+    // Visited destinations/countries per the visit index — including ones visited only through a country
+    // trip — rather than only destinations with their own record.
     const visitedDests = DESTINATIONS.filter((d) => index.isDestVisited(d.id));
 
     const countryCodes = index.visitedCountryCodes;
@@ -312,8 +257,6 @@ export function useStats() {
     return {
       totalDestinations: visitedDests.length,
       totalVisited: visitedDests.length,
-      // Spots actually logged (their own visit, or ticked on a trip) — not every spot of a visited destination.
-      totalSpots: index.visitedSpotIds.size,
       totalCountries: countryCodes.size,
       visitedCountryCodes: [...countryCodes],
       continentsVisited: [...continents] as Continent[],

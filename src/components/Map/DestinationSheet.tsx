@@ -33,15 +33,12 @@ import { Gesture, GestureDetector, ScrollView } from 'react-native-gesture-handl
 // drag down from full-screen saw a stale offset, held the sheet still, then jumped it to the finger once JS caught up.
 const SheetScrollView = Reanimated.createAnimatedComponent(ScrollView);
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { X, Check, Calendar, MapPin, Camera, Pencil, Plus, ChevronRight, ChevronDown } from 'lucide-react-native';
+import { X, Check, Calendar, Camera, Pencil, Plus, ChevronRight, ChevronDown, ChevronUp } from 'lucide-react-native';
 import { useStore, useVisitIndex } from '../../store';
-import { destinationTripsOf, removeDestinationMessage, visitedSpotsIn } from '../../utils/visitStatus';
+import { destinationTripsOf, removeDestinationMessage } from '../../utils/visitStatus';
 import { showVisitToast } from './VisitToast';
-import SpotCard from './SpotCard';
 import type { Destination, PhotoEntry, Visit, GoodToKnowTip } from '../../types';
-import { SPOTS, spotPhotoTitle, type Spot } from '../../data/spots';
-import { popularSpotsOf } from '../../data/popularSpots';
-import { photoCache, thumbCache, getOrFetchWikiThumbnail, fetchCommonsPhoto, HEADER_PX } from '../../utils/photoCache';
+import { photoCache, getOrFetchWikiThumbnail, fetchCommonsPhoto, HEADER_PX } from '../../utils/photoCache';
 import CircleFlag from '../CircleFlag';
 import { sheetPose } from './sheetPose';
 import { withSheetSettle } from './sheetSettle';
@@ -55,13 +52,12 @@ import { MONTHS_SHORT } from '../../utils/travelData';
 import { getCrowdMeta } from '../../utils/climateApi';
 import {
   parseDateStr, DatePickerModal, PhotoGalleryModal,
-  VisitCardList, VisitModuleSheet, type VisitSelectorItem,
+  VisitCardList, VisitModuleSheet,
   useDeferredMount,
   useTabScrollMemory,
-  useLazyGrid,
   usePanelShift,
   trackRoom,
-  AIContentNote, nameFontSize, heroFontSize,
+  nameFontSize, heroFontSize,
 } from './sheetShared';
 
 const { height: H, width: W } = Dimensions.get('window');
@@ -84,6 +80,17 @@ const COMPACT_H   = Math.max(0, (H - BOTTOM_TAB_H) - COLLAPSED_Y);
 // needs to be so the tab bar (including its bottom underline) fits fully within the fixed
 // collapsed visible window instead of being cut off at its edge. See heroAnimStyle.
 const TAB_BAR_TUCK = 24;
+// The content's top gap above the first heading (st.content's top padding plus st.aboutFirstSection's margin), closed at
+// full screen on a sheet with only the About tab (see aboutPullStyle).
+const ABOUT_FULL_PULL = 16 + 8;
+// The slide off the bottom when the X or the back pill closes the sheet: long enough, and eased at both ends, that it
+// reads as the sheet going down rather than vanishing (180 ms, accelerating all the way, looked sudden). Keep MapScreen's
+// SHEET_EXIT_MS in step.
+const SHEET_EXIT_MS = 280;
+const SHEET_EXIT_FROM_FULL_MS = 380;
+const SHEET_EXIT_EASING = Easing.inOut(Easing.quad);
+// The About bar's label height below its rounded top (its measured value, aboutGapSV, is a shared value; this is for layout).
+const ABOUT_GAP_EST = 26;
 // Peek — slid down further than collapsed, so only a thin strip of the hero image (with the
 // destination's name) sticks up above the tab bar. Entered automatically (not by user drag)
 // whenever the map itself is panned/zoomed, so the sheet gets out of the way while still
@@ -470,68 +477,21 @@ function WhenToVisitCard({ destination, onOpenClimateDetail }: {
   );
 }
 
-// ── Spots panel — full grid of a destination's spots; a card opens the sliding spot carousel (SpotSheet, via onSelectSpot).
-// One grid card with its own stable press handler, so a memoized SpotCard is not re-rendered by a new inline callback.
-const GridSpotCard = React.memo(function GridSpotCard({ spot, onSelectSpot }: { spot: Spot; onSelectSpot?: (spot: Spot) => void }) {
-  const onPress = useCallback(() => onSelectSpot?.(spot), [onSelectSpot, spot]);
-  return <SpotCard spot={spot} width={GRID_CARD_W} onPress={onPress} />;
-});
-// How many grid cards the Spots panel mounts in its first frame, and how many it adds per animation frame after that.
-// Mounting all of a large destination's cards at once (Sydney's 84) took about 330 ms in one block, which stalled the map
-// and the sheet just after a destination opened; spread over a few frames the cards in view appear at once and the rest
-// follow without a long block.
-// The first batch is what full screen shows under the header (three rows); a little later (SPOT_GRID_WAIT_MS, once a sheet
-// opening straight to full screen has slid up) it fills the screen, and after that cards are added only as the content is
-// scrolled toward them (SPOT_GRID_AHEAD of them past the bottom of the screen). Building every card in the background
-// (Melbourne's or Sydney's 80-odd, ~8 ms each) kept the JS thread busy for one to two seconds after each opening, and
-// opening it a few times in a row piled that work up until the sheets stuttered.
-const SPOT_GRID_FIRST = 6;
-const SPOT_GRID_WAIT_MS = 400;
-const SPOT_GRID_AHEAD = 1.0;   // screen heights of cards built past the bottom of the screen
-const SpotsPanel = React.memo(function SpotsPanel({ spots, onSelectSpot, scrollYSV }: {
-  spots: typeof SPOTS;
-  onSelectSpot?: (spot: Spot) => void;
-  scrollYSV: SharedValue<number>;   // the sheet's content scroll, which draws in more cards (see SPOT_GRID_AHEAD)
-}) {
-  const { shown, onGridLayout } = useLazyGrid({ count: spots.length, first: SPOT_GRID_FIRST, scrollY: scrollYSV, waitMs: SPOT_GRID_WAIT_MS, ahead: SPOT_GRID_AHEAD });
-  return (
-    <View style={{ gap: 16 }}>
-      {spots.length > 0 ? (
-        <View style={st.spotsGrid} onLayout={e => onGridLayout(e.nativeEvent.layout.height)}>
-          {spots.slice(0, shown).map(spot => (
-            <GridSpotCard key={spot.id} spot={spot} onSelectSpot={onSelectSpot} />
-          ))}
-        </View>
-      ) : (
-        <Text style={st.gridEmptyTxt}>No spots yet.</Text>
-      )}
-    </View>
-  );
-});
-
 // ── About panel (shared by visited "About" tab + non-visited view) ────────────
 function AboutPanel({
-  destination, spots, onSelectSpot, onOpenClimateDetail,
-  onSeeAllSpots, hlScrollRef, whyScrollRef,
+  destination, onOpenClimateDetail, whyScrollRef,
 }: {
   destination: Destination;
-  spots: typeof SPOTS;
-  onSelectSpot?: (spot: Spot) => void;
   onOpenClimateDetail?: () => void;
-  onSeeAllSpots?: () => void;
-  hlScrollRef?: React.RefObject<ScrollView | null>;
   whyScrollRef?: React.RefObject<ScrollView | null>;
 }) {
-  // The spots people actually look up, most popular first: 2–10 of them depending on how popular this destination's spots are.
-  const popularSpots = useMemo(() => popularSpotsOf(spots), [spots]);
   const hasWhy = useMemo(() => shownWhyVisit(destination).length > 0, [destination]);
   return (
     <View style={st.aboutStack}>
       {(hasWhy || !!destination.description) && (
         <View style={[st.section, st.aboutFirstSection]}>
-          {hasWhy && (
-            <Text style={st.plainSectionHeader}>WHY VISIT {destination.name.toUpperCase()}?</Text>
-          )}
+          {/* Shown with or without the photo carousel: a destination with no "Why visit" photos still heads its description. */}
+          <Text style={st.plainSectionHeader}>WHY VISIT {destination.name.toUpperCase()}?</Text>
           {/* Unbounded — bleeds to the panel's own edges rather than being clipped inside a box,
               so cards scroll in from the screen edge, not a box edge. */}
           {hasWhy && <WhyVisitCarousel destination={destination} scrollRef={whyScrollRef} />}
@@ -540,23 +500,6 @@ function AboutPanel({
               <Text style={[st.aboutTxt, st.glanceDescription]}>{destination.description}</Text>
             </View>
           )}
-        </View>
-      )}
-
-      {spots.length > 0 && (
-        <View style={st.section}>
-          <View style={st.secHeadRow}>
-            <Text style={st.plainSectionHeader}>POPULAR SPOTS</Text>
-            <Pressable style={st.seeAllRow} onPress={onSeeAllSpots} hitSlop={8}>
-              <Text style={st.seeAllTxt}>See all</Text>
-              <ChevronRight size={15} color="#16A34A" />
-            </Pressable>
-          </View>
-          <ScrollView ref={hlScrollRef} horizontal showsHorizontalScrollIndicator={false} style={st.hlScroll} contentContainerStyle={st.hlRow}>
-            {popularSpots.map(spot => (
-              <SpotCard key={spot.id} spot={spot} width={GRID_CARD_W} onPress={() => onSelectSpot?.(spot)} />
-            ))}
-          </ScrollView>
         </View>
       )}
 
@@ -589,7 +532,7 @@ function AboutPanel({
 }
 
 // ── Main ─────────────────────────────────────────────────────────────────────
-type Tab = 'visit' | 'about' | 'spots';
+type Tab = 'visit' | 'about';
 type SnapState = 'peek' | 'collapsed' | 'full';
 
 interface Props {
@@ -600,7 +543,6 @@ interface Props {
   onClose: (toCollapsed?: boolean) => void;
   onExpand?: () => void;
   onCollapse?: () => void;
-  onSelectSpot?: (spot: Spot) => void;
   // Reports how far the collapsed compact card's top edge sits from the very bottom of the
   // screen, once measured — lets callers (e.g. the map's back-navigation pill) position
   // themselves an exact, matching distance above it instead of guessing a fixed height.
@@ -668,7 +610,7 @@ interface Props {
 }
 
 function DestinationSheet({
-  destination, onClose, onExpand, onCollapse, onSelectSpot, onCollapsedTopChange,
+  destination, onClose, onExpand, onCollapse, onCollapsedTopChange,
   onSnapStateChange, pillOffsetSV, pillOwnerSV, pillOwnerId, pillNextOwnerSV, pillHandoverSV, pillFullSV,
   collapseSignal, peekSignal, peekSV, exitSignal, exitSV, onExitDone, mapGestureAtSV, isMapInteracting, isPressBlocked, enterFromPrevious, leaving, leaveNow, leaveEarlySV, onExited,
 }: Props) {
@@ -677,16 +619,12 @@ function DestinationSheet({
   const saveDestination   = useStore(s => s.saveDestination);
   const unsaveDestination = useStore(s => s.unsaveDestination);
   const updateSaved       = useStore(s => s.updateSaved);
-  const savedSpots        = useStore(s => s.savedSpots);
   const unvisitDestination    = useStore(s => s.unvisitDestination);
   const visitIndex        = useVisitIndex();
 
   // `saved` is the destination's own record (its own trips) — the only thing this sheet writes.
-  // Visited status also comes through its spots and country trips (see utils/visitStatus.ts).
+  // Visited status also comes through country trips (see utils/visitStatus.ts).
   const saved      = savedDestinations[destination.id];
-  // Memoized: a fresh array on every render re-rendered the Spots panel and all its cards (measured 181–337 ms for
-  // Sydney's 84) whenever anything else in the sheet changed.
-  const spots      = useMemo(() => SPOTS.filter(s => s.destinationId === destination.id), [destination.id]);
   const isVisited  = visitIndex.isDestVisited(destination.id);
 
   // Drives the standalone per-visit edit sheet for BOTH creating a new visit module
@@ -701,45 +639,17 @@ function DestinationSheet({
   // editingVisitModule (which opens the EDIT sheet) since viewing all photos is read-only and
   // shouldn't also surface the date/spots/notes editing UI.
   const [galleryVisit, setGalleryVisit] = useState<Visit | null>(null);
-  // The shared visit-log components' generic selector, one item per spot belonging to this
-  // destination — thumbnail loading stays here (this file already owns getOrFetchWikiThumbnail
-  // for spots elsewhere), the shared list/editor only ever sees id/name/renderThumb.
-  const spotSelectorItems: VisitSelectorItem[] = useMemo(
-    () => spots.map(spot => ({
-      id: spot.id,
-      name: spot.name,
-      renderThumb: () => (
-        <EntityPhoto
-          // Its own small-image key: sharing the spot's header key (spot_<id>) let this 300px copy be
-          // reused as that spot's header, which then looked blurry.
-          cacheKey={`pick_spot_${spot.id}`}
-          cache={thumbCache}
-          load={() => getOrFetchWikiThumbnail(`pick_spot_${spot.id}`, thumbCache, spotPhotoTitle(spot), 300)}
-          subject={photoSubject(spotPhotoTitle(spot))}
-          placeholderColor="#F3F4F6"
-          fallback={<PhotoPlaceholder icon={spot.icon} category={spot.category} />}
-        />
-      ),
-    })),
-    [spots],
-  );
-
   // The sheet always opens at half-screen (or peeking, during a map gesture: see the mount effect).
   const resolvedInitialSnap: SnapState = 'collapsed';
-  // Non-visited destinations have no "My Visit" tab — About and Spots only.
-  const TAB_ORDER: Tab[] = useMemo(() => isVisited ? ['visit', 'about', 'spots'] : ['about', 'spots'], [isVisited]);
+  // Non-visited destinations have no "My Visit" tab — About only.
+  const TAB_ORDER: Tab[] = useMemo(() => isVisited ? ['visit', 'about'] : ['about'], [isVisited]);
   const defaultTab: Tab = isVisited ? 'visit' : 'about';
   const startTab: Tab = defaultTab;
   const [activeTab,     setActiveTab    ] = useState<Tab>(startTab);
-  // The Spots tab's grid (Sydney: 84 photo cards, added a few per frame) is mounted the first time it can be seen: the
-  // sheet at full screen, or the Spots tab opened. Mounted with the other panels, it kept the sheet and the map busy for
-  // about 2.5 s after every destination tap, right through the sheet's slide-in and the camera move.
-  const [spotsPanelOn, setSpotsPanelOn] = useState(false);
-
-  // Derive visits from store, carrying the old destination-level photos/notes/spots onto
+  // Derive visits from store, carrying the old destination-level photos/notes onto
   // the synthesized legacy entry so a pre-redesign visit still shows its content as its
   // own module — editing it migrates those fields onto a real Visit the first time it's saved.
-  const localVisits: Visit[] = useMemo(() => destinationTripsOf(saved, savedSpots), [saved, savedSpots]);
+  const localVisits: Visit[] = useMemo(() => destinationTripsOf(saved), [saved]);
 
   // Saves one visit module — appends a brand new one ('new') or replaces just the matching
   // id in place. Every other entry in the array is copied through untouched either way, so
@@ -771,16 +681,8 @@ function DestinationSheet({
   // Ref to the sheet's main content ScrollView — declared early since both the tab-swipe
   // gesture below and the main vertical drag gesture (further down) need it.
   const scrollRef       = useRef<ScrollView>(null);
-  // Refs to the horizontal ScrollViews nested *inside* each tab panel (About's "popular spots"
-  // row, Visit's spots-visited carousel). The top-spots row BLOCKS tab swiping. Without
-  // registering
-  // these as simultaneous with tabSwipeGesture below, a horizontal drag that starts on top
-  // of one of them is claimed by that inner ScrollView first, and only a much larger/more
-  // forceful swipe manages to also activate the tab-swipe gesture. Registering them all
-  // lets both recognize together regardless of where on the panel the swipe starts.
-  const aboutHlScrollRef     = useRef<ScrollView>(null);
-  // The About tab's "Why visit" photo carousel — same treatment as the top-spots row (see
-  // tabSwipeGesture's requireExternalGestureToFail).
+  // The About tab's "Why visit" photo carousel, a horizontal ScrollView nested inside the panel: a drag that starts on it
+  // only scrolls it (see tabSwipeGesture's requireExternalGestureToFail).
   const whyScrollRef         = useRef<ScrollView>(null);
   // Tab slide position: 0 = first tab, -W = second, -2W = third (if present). A Reanimated
   // shared value (not core Animated) — the gesture below writes to it directly from the UI
@@ -809,8 +711,9 @@ function DestinationSheet({
   // Derived indicator position for the tab bar underline — evenly spaced by tab count
   // Moved with a transform, not `left`: a layout change every frame of the slide re-laid-out the whole sheet.
   const tabBarWSV = useSharedValue(W);
+  // A destination not yet visited has a single tab (About): interpolate needs two points, so the underline just stays put.
   const tabIndicatorStyle = useAnimatedStyle(() => ({
-    transform: [{ translateX: interpolate(
+    transform: [{ translateX: TAB_ORDER.length < 2 ? 0 : interpolate(
       tabSlideAnim.value,
       TAB_ORDER.map((_, i) => -i * W).reverse(),
       TAB_ORDER.map((_, i) => (i * tabBarWSV.value) / TAB_ORDER.length).reverse(),
@@ -955,20 +858,19 @@ function DestinationSheet({
       });
     })
     .simultaneousWithExternalGesture(scrollRef)
-    // The About tab's "Popular Spots" and "Why visit" carousels are the exception to the simultaneous
+    // The About tab's "Why visit" carousel is the exception to the simultaneous
     // registration above: a horizontal drag that starts on one should ONLY scroll that carousel,
     // not also slide the sheet to another tab. Requiring their native scroll gestures to fail
     // first means this pan never activates for touches that begin on a carousel (the scroll wins
     // the moment it starts moving), while touches anywhere else on the panel are unaffected —
     // a handler that isn't tracking the touch isn't waited on.
-    .requireExternalGestureToFail(aboutHlScrollRef, whyScrollRef);
+    .requireExternalGestureToFail(whyScrollRef);
 
   // NOTE: this sheet deliberately has NO lateral destination-swiping (neither on the hero
   // nor at collapsed height, which is now just a shorter crop of the same hero — see
   // heroAnimStyle). Sheets only page laterally when the siblings they'd page through are
-  // the pins currently visible on the map (SpotSheet's carousel passes that test — its
-  // sibling spots are all on screen at spot zoom; a destination's siblings are other
-  // cities, off-screen). Moving between destinations happens on the map (tapping sibling
+  // the pins currently visible on the map (a destination's siblings are other cities,
+  // off-screen). Moving between destinations happens on the map (tapping sibling
   // pins) — there's deliberately no in-sheet destination list either.
 
   // Shared tab-bar content (buttons + sliding indicator) — rendered both inline (scrolls
@@ -1001,11 +903,6 @@ function DestinationSheet({
                 </View>
               )}
             </View>
-          ) : tab === 'spots' ? (
-            // Count as plain text after the label — "Spots (12)".
-            <TabLabel index={i} slide={tabSlideAnim}>
-              Spots{spots.length > 0 ? ` (${spots.length})` : ''}
-            </TabLabel>
           ) : (
             <TabLabel index={i} slide={tabSlideAnim}>About</TabLabel>
           )}
@@ -1041,9 +938,6 @@ function DestinationSheet({
   // needed for scrollEnabled below, which must flip the instant the sheet reaches
   // full-screen. Set in transitionTo (after a drag, once the sheet has landed).
   const [snapStateReact, setSnapStateReact] = useState<SnapState>(resolvedInitialSnap);
-  useEffect(() => {
-    if (!spotsPanelOn && (snapStateReact === 'full' || activeTab === 'spots')) setSpotsPanelOn(true);
-  }, [snapStateReact, activeTab, spotsPanelOn]);
   // A drag's snap, reported to React once the sheet has landed — see transitionTo.
   const pendingReportRef = useRef<(() => void) | null>(null);
   const flushSnapReport = useCallback(() => {
@@ -1171,6 +1065,34 @@ function DestinationSheet({
   // pre-layout guess so the very first collapsed frame isn't off before onLayout fires.
   const tabBarHAnim = useSharedValue(54);
 
+  // The "About <name>" bar a destination with only the About tab shows (see TAB BAR). Nothing about it changes size as
+  // the sheet moves: its position (slideAnim) drives only opacity and transforms, so dragging never re-lays-out the screen
+  // and the content never jumps against the hero. Going up from half screen:
+  //  - the label and its line fade over the first half of the way (aboutInnerStyle);
+  //  - over the second half the content slides up by aboutGapSV (the label's height below the rounded top) plus its own
+  //    top gap, so at full screen the first heading sits just below the hero (aboutPullStyle);
+  //  - the white under the label (aboutBackingStyle) fills exactly the space between the rounded top and the content's
+  //    top, shrinking from below as the content arrives, so the sheet's background never shows through the gap;
+  //  - a square-cornered white strip fades in over the rounded top, so its corners go from rounded to straight
+  //    (aboutSquareStyle).
+  const aboutOnly = TAB_ORDER.length < 2;
+  const aboutGapSV = useSharedValue(51 - (TAB_BAR_TUCK + 1));
+  const aboutMidY = FULL_POS + (COLLAPSED_Y - FULL_POS) / 2;
+  const aboutInnerStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(slideAnim.value, [aboutMidY, COLLAPSED_Y], [0, 1], Extrapolation.CLAMP),
+  }));
+  const aboutSquareStyle = useAnimatedStyle(() => ({
+    opacity: interpolate(slideAnim.value, [FULL_POS, aboutMidY], [1, 0], Extrapolation.CLAMP),
+  }));
+  const aboutPullStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: interpolate(slideAnim.value, [FULL_POS, aboutMidY], [-(aboutGapSV.value + ABOUT_FULL_PULL), 0], Extrapolation.CLAMP) }],
+  }));
+  const aboutBackingStyle = useAnimatedStyle(() => {
+    const g = aboutGapSV.value;
+    const pulled = interpolate(slideAnim.value, [FULL_POS, aboutMidY], [g + ABOUT_FULL_PULL, 0], Extrapolation.CLAMP);
+    return { transform: [{ scaleY: g <= 0 ? 0 : Math.max(0, 1 - pulled / g) }] };
+  });
+
   // Hero height animates CONTINUOUSLY with the drag — one single element that grows from
   // its collapsed-height crop up to its full height (fullHeroH), rather than a separate
   // duplicate card sliding away to reveal a different full-size hero underneath. This is
@@ -1234,6 +1156,14 @@ function DestinationSheet({
   // The bar's white reaches down to the tab bar's top edge the whole time it is fading in, so no photo shows between them:
   // a backing COMPACT_FADE_PT taller than the bar, slid up by a transform (not a height, which lags a fast scroll) so its
   // bottom edge stays on the tab bar until the bar pins.
+  // With only the About tab there is no tab bar to draw a line under the title bar once the content scrolls beneath it,
+  // so the About bar's rounded top draws one at its foot, faded in as the header pins (at full screen only).
+  const aboutPinLineStyle = useAnimatedStyle(() => {
+    const at = fullHeroH - TAB_BAR_TUCK - COMPACT_BAR_H;
+    const on = interpolate(scrollYSV.value, [at - 12, at], [0, 1], Extrapolation.CLAMP);
+    const full = interpolate(slideAnim.value, [FULL_POS, FULL_POS + 40], [1, 0], Extrapolation.CLAMP);
+    return { opacity: on * full };
+  });
   const compactBarBackingStyle = useAnimatedStyle(() => {
     const at = fullHeroH - TAB_BAR_TUCK - COMPACT_BAR_H;
     const gap = Math.min(COMPACT_FADE_PT, Math.max(0, at - scrollYSV.value));
@@ -1426,7 +1356,7 @@ function DestinationSheet({
     closingRef.current = true;
     if (__DEV__) console.log('[sheet] Destination', destination.id, snapStateRef.current, '-> closed', 'reason=exit');
     sheetPose.set(null);
-    hidePeekSV.value = 1; slideAnim.value = withTiming(CLOSE_POS, { duration: 180, easing: Easing.in(Easing.cubic) });
+    hidePeekSV.value = 1; slideAnim.value = withTiming(CLOSE_POS, { duration: SHEET_EXIT_MS, easing: SHEET_EXIT_EASING });
   }, [exitSignal]);
 
   // The UI-thread exit (exitSV, see its prop): marks the sheet closing on the JS side, slides it out, and reports back.
@@ -1442,8 +1372,8 @@ function DestinationSheet({
       exitingSV.value = true;
       runOnJS(markExiting)();
       // From above half-screen (full screen: a spot opened from the spot grid) the slide is twice as long, so it gets longer too.
-      const exitMs = slideAnim.value < COLLAPSED_Y - 1 ? 280 : 180;
-      hidePeekSV.value = 1; slideAnim.value = withTiming(CLOSE_POS, { duration: exitMs, easing: Easing.in(Easing.cubic) }, () => { runOnJS(exitDone)(); });
+      const exitMs = slideAnim.value < COLLAPSED_Y - 1 ? SHEET_EXIT_FROM_FULL_MS : SHEET_EXIT_MS;
+      hidePeekSV.value = 1; slideAnim.value = withTiming(CLOSE_POS, { duration: exitMs, easing: SHEET_EXIT_EASING }, () => { runOnJS(exitDone)(); });
     },
     [exitSV],
   );
@@ -1637,13 +1567,13 @@ function DestinationSheet({
   pan = pan.simultaneousWithExternalGesture(scrollRef);
 
   // Actions
-  // "Mark Visited" marks the destination visited in one tap, with an "Add details · Undo" bar (see SpotSheet).
+  // "Mark Visited" marks the destination visited in one tap, with an "Add details · Undo" bar.
   const handleMarkVisited = () => {
     if (isVisited) {
-      // Un-visits it entirely: its own trips, its spots' visits, and its ticks on country trips.
+      // Un-visits it entirely: its own trips and its ticks on country trips.
       Alert.alert(
         localVisits.length > 1 ? 'Remove visits?' : 'Remove visit?',
-        removeDestinationMessage(destination.name, visitedSpotsIn(useStore.getState(), destination.id)),
+        removeDestinationMessage(destination.name),
         [
           { text: 'Cancel', style: 'cancel' },
           {
@@ -1854,14 +1784,6 @@ function DestinationSheet({
                     </View>
                   </View>
                   <Text style={st.heroMetaTxt}>{destination.country}</Text>
-                  {/* The spot count takes the continent's old place after the country. */}
-                  {spots.length > 0 && (
-                    <>
-                      <View style={st.heroMetaDivider} />
-                      <MapPin size={13} color="rgba(255,255,255,0.90)" />
-                      <Text style={[st.heroMetaTxt, { marginLeft: 4 }]}>{spots.length} spots</Text>
-                    </>
-                  )}
                 </View>
 
                 {!!destination.tagline && (
@@ -1882,21 +1804,50 @@ function DestinationSheet({
           <View pointerEvents="none" style={{ height: COMPACT_BAR_H }} />
           {/* White behind the tab bar's rounded top corners once pinned under the bar. */}
           <Reanimated.View pointerEvents="none" style={[st.tabCornerFill, { top: COMPACT_BAR_H }, compactBarStyle]} />
-          {/* ── TAB BAR — every destination gets About + Spots; visited also gets My Visit. */}
-          <View
-            style={[st.tabBar, { marginTop: 0 }]}
-            onLayout={e => { tabBarHAnim.value = e.nativeEvent.layout.height; tabBarWSV.value = e.nativeEvent.layout.width; }}
-          >
-            {renderTabBarRow()}
-          </View>
+          {/* ── TAB BAR — shown only when there is more than one tab (visited: My Visit + About). With About alone, just
+              the bar shows "About <name>" with an up chevron, inviting a swipe up from half screen, and fades away to just its
+              rounded white top as the sheet goes up to full screen (aboutInnerStyle, aboutPullStyle). */}
+          {TAB_ORDER.length > 1 ? (
+            <View
+              style={[st.tabBar, { marginTop: 0 }]}
+              onLayout={e => { tabBarHAnim.value = e.nativeEvent.layout.height; tabBarWSV.value = e.nativeEvent.layout.width; }}
+            >
+              {renderTabBarRow()}
+            </View>
+          ) : (
+            <View pointerEvents="none" style={st.aboutBar}>
+              {/* The rounded white top over the hero's bottom edge stays; everything else fades (aboutInnerStyle). */}
+              <Reanimated.View style={[st.aboutBarBacking, aboutBackingStyle]} />
+              <View style={st.aboutBarCap} />
+              <Reanimated.View style={[st.aboutBarSquare, aboutSquareStyle]} />
+              <Reanimated.View
+                style={[st.aboutBarInner, aboutInnerStyle]}
+                onLayout={e => {
+                  const h = e.nativeEvent.layout.height;
+                  tabBarHAnim.value = h; tabBarWSV.value = e.nativeEvent.layout.width;
+                  aboutGapSV.value = Math.max(0, h - (TAB_BAR_TUCK + 1));
+                }}
+              >
+                <View style={st.aboutLabelRow}>
+                  <Text style={st.aboutLabelTxt} numberOfLines={1}>About {destination.name}</Text>
+                  <ChevronUp size={17} color="#6B7280" strokeWidth={2.4} />
+                </View>
+                <View style={st.aboutBarLine} />
+              </Reanimated.View>
+              {/* The line under the title bar once the content has scrolled up beneath it (aboutPinLineStyle). */}
+              <Reanimated.View style={[st.aboutPinLine, aboutPinLineStyle]} />
+            </View>
+          )}
         </View>
 
         {/* Tab swipe handler wraps only the tab bar row + content below it — NOT the hero
             above — so a horizontal swipe on the header never risks being read as a tab
             switch. */}
         <GestureDetector gesture={tabSwipeGesture}>
-        <View
-          style={{ flexGrow: 1, backgroundColor: 'white', paddingBottom: insets.bottom + 55 }}
+        <Reanimated.View
+          // With only the About tab the content is slid up at full screen (aboutPullStyle), which leaves that much blank below
+          // its end: take it off the bottom padding.
+          style={[{ flexGrow: 1, backgroundColor: 'white', paddingBottom: insets.bottom + 55 - (aboutOnly ? ABOUT_FULL_PULL + ABOUT_GAP_EST : 0) }, aboutOnly && aboutPullStyle]}
         >
           {/* ── CONTENT ────────────────────────────────────────────────── */}
           <View style={st.content}>
@@ -1922,19 +1873,13 @@ function DestinationSheet({
                         dates, photos, and notes — like a separate journal entry. Adding a
                         new one (or editing/deleting a specific one) only ever touches that
                         single module's own card; every sibling module is copied through
-                        untouched. Shared with CountrySheet/SpotSheet — see VisitCardList. */}
+                        untouched. Shared with CountrySheet — see VisitCardList. */}
                     <VisitCardList
                       defaultTitle={`${destination.name} Trip`}
                       visits={localVisits}
                       onEditVisit={setEditingVisitModule}
                       onNewVisit={() => setEditingVisitModule('new')}
                       onOpenGallery={setGalleryVisit}
-                      onSelectItem={item => {
-                        const spot = spots.find(sp => sp.id === item.id);
-                        if (spot) onSelectSpot?.(spot);
-                      }}
-                      selectorLabel={spots.length > 0 ? 'Spots Visited' : undefined}
-                      selectorItems={spots.length > 0 ? spotSelectorItems : undefined}
                     />
 
                   </Reanimated.View>
@@ -1946,29 +1891,18 @@ function DestinationSheet({
                     onLayout={e => measurePanel('about', e.nativeEvent.layout.height)}
                   >
                     <AboutPanel
-                      destination={destination} spots={spots}
-                      onSelectSpot={onSelectSpot}
+                      destination={destination}
                       onOpenClimateDetail={() => setShowClimateDetail(true)}
-                      onSeeAllSpots={() => switchTabRef.current('spots')}
-                      hlScrollRef={aboutHlScrollRef}
                       whyScrollRef={whyScrollRef}
                     />
-                    <AIContentNote />
                   </Reanimated.View>
 
-                  {/* ── SPOTS PANEL — full grid ── */}
-                  <Reanimated.View
-                    style={[st.slidePanel, panelShiftFor('spots')]}
-                    onLayout={e => measurePanel('spots', e.nativeEvent.layout.height)}
-                  >
-                    {spotsPanelOn && <SpotsPanel spots={spots} onSelectSpot={onSelectSpot} scrollYSV={scrollYSV} />}
-                  </Reanimated.View>
                 </Reanimated.View>
               </Reanimated.View>
             )}
 
           </View>
-        </View>
+        </Reanimated.View>
         </GestureDetector>{/* end tab-swipe gesture wrapper */}
         </SheetScrollView>
         </Reanimated.View>
@@ -2014,7 +1948,7 @@ function DestinationSheet({
             </View>
             <View pointerEvents="none" style={st.peekNameRow}>
               <Text style={st.peekNameTxt} numberOfLines={1}>{destination.name}</Text>
-              {/* The country, then the spot count after the header's divider (as in the full-screen header).
+              {/* The country (as in the full-screen header).
                   marginTop:0 override — commRatingRow's own marginTop:6 is meant for the hero (no other spacing
                   mechanism there); here peekNameRow's own gap:2 already spaces this from the name above it. */}
               <View style={[st.commRatingRow, { marginTop: 0 }]}>
@@ -2024,13 +1958,6 @@ function DestinationSheet({
                   </View>
                 </View>
                 <Text style={[st.peekMetaTxt, st.peekCountry]} numberOfLines={1}>{destination.country}</Text>
-                {spots.length > 0 && (
-                  <>
-                    <View style={st.peekMetaDivider} />
-                    <MapPin size={12} color="rgba(255,255,255,0.80)" />
-                    <Text style={st.peekMetaTxt} numberOfLines={1}>{spots.length} spots</Text>
-                  </>
-                )}
               </View>
             </View>
           </Pressable>
@@ -2051,8 +1978,6 @@ function DestinationSheet({
           onSave={handleSaveVisitModule}
           onDelete={handleDeleteVisitModule}
           onClose={() => setEditingVisitModule(null)}
-          selectorLabel={spots.length > 0 ? 'Spots Visited' : undefined}
-          selectorItems={spots.length > 0 ? spotSelectorItems : undefined}
           onRemoveLegacy={() => unsaveDestination(destination.id)}
         />
       )}
@@ -2071,11 +1996,6 @@ function DestinationSheet({
 }
 
 const CROWD_CHART_H = 64;
-// Spots grid: 2 columns filling the content area (W minus its 16px side padding) with a
-// 14px gap between — computed in px rather than a '%' width, since RN's flex `gap` adds
-// extra space between percentage-sized items rather than subtracting from them.
-const GRID_GAP = 14;
-const GRID_CARD_W = (W - 32 - GRID_GAP) / 2;
 
 const st = StyleSheet.create({
   backdrop: { ...StyleSheet.absoluteFill, zIndex:200, elevation:200 },
@@ -2184,6 +2104,26 @@ const st = StyleSheet.create({
     zIndex: 1,
     overflow: 'hidden',
   },
+  // The tab bar with only About: "About <name>" and a chevron, centred, as tall as a tab (tabBtn's padding, tabBtnTxt's size).
+  // Its own line, not the bar's border, so it goes with the label when the bar shrinks. The bar overlaps the content by
+  // one point so no hairline of the hero shows through the seam at full screen.
+  aboutBar:      { zIndex: 1 },
+  // One point taller than the tuck, so it overlaps the content's top edge and no hairline of the hero shows on the seam.
+  aboutBarCap:   { position: 'absolute', top: 0, left: 0, right: 0, height: TAB_BAR_TUCK + 1, backgroundColor: 'white',
+                   borderTopLeftRadius: 24, borderTopRightRadius: 24 },
+  aboutBarLine:  { height: 1, backgroundColor: '#D1D5DB' },
+  aboutPinLine:  { position: 'absolute', top: TAB_BAR_TUCK, left: 0, right: 0, height: StyleSheet.hairlineWidth * 2,
+                   backgroundColor: '#D1D5DB' },
+  // The bar lays its children out in a row (tabBar): full width, at its own natural height rather than stretched to the
+  // bar's animated one, so it stays centred and is measured at its real height.
+  aboutBarInner: {},
+  aboutBarSquare: { position: 'absolute', top: 0, left: 0, right: 0, height: TAB_BAR_TUCK + 1, backgroundColor: 'white' },
+  // From the rounded top's foot to the bar's bottom, scaled from its bottom edge up (aboutBackingStyle).
+  aboutBarBacking: { position: 'absolute', top: TAB_BAR_TUCK, left: 0, right: 0, bottom: 0, backgroundColor: 'white',
+                     transformOrigin: 'top' },
+  aboutLabelRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
+                   paddingVertical: 15, paddingHorizontal: 24 },
+  aboutLabelTxt: { fontSize: 15, fontWeight: '600', color: '#6B7280', flexShrink: 1 },
   // Fixed copy of tabBar shown once scrolling passes the inline one — flat top (no
   // marginTop/radius carried over, since it's not tucked under the hero here) and a touch
   // of shadow so it visually separates from the content sliding underneath it.
@@ -2286,16 +2226,6 @@ const st = StyleSheet.create({
   // SpotSheet's Nearby Spots row.
   hlScroll:     { marginHorizontal:-12, marginTop:-12, marginBottom:-18 },
   hlRow:        { gap:14, paddingHorizontal:12, paddingTop:12, paddingBottom:22 },
-
-  // Spots tab — 2-column wrapping grid of SpotCards,
-  // and a discrete link into the sliding spot carousel (kept
-  // low-key since the grid itself, not the carousel, is the primary way to browse here).
-  // Bordered pill, same shape/sizing as the spot carousel's own List button (SpotSheet's
-  // carListBtn/carListBtnTxt) — mirrored so the two "jump to the other view" controls read
-  // as the same affordance wherever they show up.
-  // Same padding the country sheet's destination grid has: room above and below for the cards' shadows.
-  spotsGrid:       { flexDirection:'row', flexWrap:'wrap', gap:GRID_GAP, paddingTop:4, paddingBottom:16 },
-  gridEmptyTxt:    { fontSize:14, color:'#9CA3AF', textAlign:'center', paddingVertical:24 },
 
   // About
   aboutTxt: { fontSize:15.5, color:'#374151', lineHeight:25 },

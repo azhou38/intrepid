@@ -25,19 +25,17 @@ assert.notEqual(pillBottomForSheet(800, stops, targets), 80);
 // Exactly one owner, and during a swap it is the sheet that is leaving.
 assert.equal(pillOwnerFor({ liveKind: 'dest', leaving: null }), PILL_OWNER.dest);
 assert.equal(pillOwnerFor({ liveKind: 'country', leaving: 'dest-in-place' }), PILL_OWNER.dest);
-assert.equal(pillOwnerFor({ liveKind: 'dest', leaving: 'spot-in-place' }), PILL_OWNER.spot);
 assert.equal(pillOwnerFor({ liveKind: 'dest', leaving: 'copy' }), PILL_OWNER.leavingCopy);
 assert.equal(pillOwnerFor({ liveKind: null, leaving: null }), PILL_OWNER.none);
 
 // A close's planned target selection: pending until it lands, dropped the moment anything else is selected.
-const sydney = { country: 'AU', dest: 'sydney', spot: null };
-const australia = { country: 'AU', dest: null, spot: null };
-const nothing = { country: null, dest: null, spot: null };
+const sydney = { country: 'AU', dest: 'sydney' };
+const australia = { country: 'AU', dest: null };
+const nothing = { country: null, dest: null };
 assert.equal(navTargetStatus(sydney, australia, sydney), 'pending');
 assert.equal(navTargetStatus(sydney, australia, australia), 'landed');
 assert.equal(navTargetStatus(sydney, nothing, nothing), 'landed');
-assert.equal(navTargetStatus(sydney, australia, { country: 'NZ', dest: 'queenstown', spot: null }), 'interrupted');
-assert.equal(navTargetStatus(sydney, nothing, { country: 'AU', dest: 'sydney', spot: 'sydney-1' }), 'interrupted');
+assert.equal(navTargetStatus(sydney, australia, { country: 'NZ', dest: 'queenstown' }), 'interrupted');
 
 // The X close's stale-close guard: only the selection it was tapped from may be closed.
 assert.equal(sameNavSel(sydney, { ...sydney }), true);
