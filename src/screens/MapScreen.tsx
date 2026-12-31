@@ -4546,7 +4546,7 @@ const destItems = useMemo((): DestItem[] =>
             ))}
           </MapboxGL.ShapeSource>
         )}
-        {/* The selected destination's pin: a glow and a pulsing ring under it (SelectedDestHalo), below the lowest pin layer. */}
+        {/* The selected destination's pin: a glow under it (SelectedDestHalo), below the lowest pin layer. */}
         {nativeDestPins && selectedDest && (
           <SelectedDestHalo dest={selectedDest} belowLayerID={`destPhotoSymbols-${destTierOrder()[0] || 'ungated'}`} />
         )}
