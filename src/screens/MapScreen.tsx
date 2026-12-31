@@ -3439,7 +3439,8 @@ const destItems = useMemo((): DestItem[] =>
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     // Going out a level: the sheet slides all the way off, then the parent's rises.
     // The selected pin's halo goes at the tap, as with X (handleCloseToMap).
-    if (selectedDest) { setHaloHiddenFor(selectedDest.id); startCountryBackZoom(); closeWithSheetExit(() => handleCloseDestinationSheetToCountry(), true); }
+    // The slide starts first, then the camera (as the X does, handleCloseToMap), so the sheet moves on the tap.
+    if (selectedDest) { closeWithSheetExit(() => handleCloseDestinationSheetToCountry(), true); setHaloHiddenFor(selectedDest.id); startCountryBackZoom(); }
   }, [selectedDest, handleCloseDestinationSheetToCountry, closeWithSheetExit, startCountryBackZoom]);
   // The X pill: close to the map (the sheet slides off first, then the camera steps back; see the *View closes).
   // The zoom an X close will fly out to (the same rules as the close handlers), or null where the camera stays put.
@@ -3482,6 +3483,14 @@ const destItems = useMemo((): DestItem[] =>
     if (pressBlocked()) return;
     if (sheetExitingRef.current) return;
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    // The sheet starts sliding off first, before the pins are planned for the zoomed-out view and the camera starts
+    // (beginBackPlan, startXCloseCamera, below): run after them, the slide began only once that work was done, a visible
+    // beat after the tap. What runs when the slide has finished is set below (afterSlide); if the slide had nothing to do
+    // (the sheet was full screen) it ran at once, and runs as soon as that is set.
+    let afterSlide: (() => void) | null = null;
+    let slid = false;
+    const setAfterSlide = (f: () => void) => { afterSlide = f; if (slid) f(); };
+    closeWithSheetExit(() => { slid = true; afterSlide?.(); });
     fadeCrumbForClose();
     // The selected pin's halo goes at the tap, not when the zoom-out lands and the selection clears.
     if (selectedDest) setHaloHiddenFor(selectedDest.id);
@@ -3501,7 +3510,7 @@ const destItems = useMemo((): DestItem[] =>
     const target = xCloseTargetZoom();
     if (target === null) {
       setHeldSelTick(t => t + 1);
-      closeWithSheetExit(() => { if (stillFrom()) close(); });
+      setAfterSlide(() => { if (stillFrom()) close(); });
       return;
     }
     // The pins switch to the target view at the tap (planned with the selection kept until the close lands; see
@@ -3513,7 +3522,7 @@ const destItems = useMemo((): DestItem[] =>
     const cameraStarted = startXCloseCamera();
     const run = () => { xClosePendingRef.current = false; if (stillFrom()) close({ cameraStarted }); };
     // From full-screen there is no slide: the close runs after the plan's own render.
-    closeWithSheetExit(sheetSnapStateRef.current === 'full' ? () => { afterCommitRef.current = run; } : run);
+    setAfterSlide(sheetSnapStateRef.current === 'full' ? () => { afterCommitRef.current = run; } : run);
   }, [selectedDest, handleCloseDestinationToCountryView, handleCloseCountry, closeWithSheetExit, xCloseTargetZoom, beginBackPlan, startXCloseCamera, fadeCrumbForClose]);
 
   // Back pill, while the country/destination sheet is full-screen: instead of navigating up
