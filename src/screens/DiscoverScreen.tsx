@@ -14,7 +14,6 @@ import { useVisitIndex } from '../store';
 import type { Destination } from '../types';
 import { nearYouDestinations, type Coords } from '../utils/nearYou';
 import { DESTINATIONS } from '../data/destinations';
-import { SPOTS } from '../data/spots';
 import DestinationCard from '../components/Map/DestinationCard';
 
 // The search bar mirrors MapScreen's own search bar exactly (same top offset, height, padding,
@@ -253,7 +252,7 @@ export default function DiscoverScreen({
           >
             <Text style={styles.feedTitle}>Explore</Text>
             <Text style={styles.feedSub}>
-              {COUNTRY_COUNT} countries · {DESTINATIONS.length} destinations · {SPOTS.length} spots
+              {COUNTRY_COUNT} countries · {DESTINATIONS.length} destinations
             </Text>
           </View>
         </Animated.View>

@@ -8,7 +8,6 @@ import { Check } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 import { CONTINENT_COLORS } from '../../types';
 import type { Destination, SavedDestination } from '../../types';
-import { SPOTS } from '../../data/spots';
 import { useVisitIndex } from '../../store';
 import { photoCache, fetchWikiThumbnail, HEADER_PX } from '../../utils/photoCache';
 import CircleFlag from '../CircleFlag';
@@ -36,7 +35,6 @@ function parseMonthYear(s: string): string | null {
 
 
 export default function DestinationContextCard({ destination, savedEntry, visible, onOpen }: Props) {
-  const spots      = SPOTS.filter(s => s.destinationId === destination.id);
   const isVisited  = useVisitIndex().isDestVisited(destination.id);
   const color      = CONTINENT_COLORS[destination.continent];
 
@@ -153,9 +151,6 @@ export default function DestinationContextCard({ destination, savedEntry, visibl
                 {destination.country} · {destination.continent}
               </Text>
             </View>
-            {spots.length > 0 && (
-              <Text style={st.sep}>{spots.length} spots</Text>
-            )}
           </View>
         )}
 
@@ -171,9 +166,6 @@ export default function DestinationContextCard({ destination, savedEntry, visibl
                 {destination.country} · {destination.continent}
               </Text>
             </View>
-            {spots.length > 0 && (
-              <Text style={st.sep}>{spots.length} spots visited</Text>
-            )}
           </View>
         )}
 

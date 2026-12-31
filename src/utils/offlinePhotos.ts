@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import * as FileSystem from 'expo-file-system/legacy';
 import { DESTINATIONS } from '../data/destinations';
-import { SPOTS, spotPhotoTitle } from '../data/spots';
 import { ALL_COUNTRIES } from '../data/countries';
 import { useStore, useVisitIndex } from '../store';
 import { manifestThumbUrl, HEADER_PX } from './photoCache';
@@ -50,10 +49,10 @@ export function offlineUri(url: string | undefined): string | undefined {
   return names.has(fileName(url)) ? `${DIR}${fileName(url)}` : undefined;
 }
 
-// The remote URLs visited places show: each visited destination's and spot's tile photo (the profile's grid and list,
+// The remote URLs visited places show: each visited destination's tile photo (the profile's grid and list,
 // 300 px), each visited destination's header, and each visited country's photo (its top destination's, as CountryPhoto
 // asks for it). Only photos the manifest knows: the URL of any other one is only learned by a live lookup.
-function wantedUrls(destIds: string[], spotIds: Set<string>, countryCodes: Set<string>): string[] {
+function wantedUrls(destIds: string[], countryCodes: Set<string>): string[] {
   const urls: string[] = [];
   const add = (u: string | null) => { if (u) urls.push(u); };
   for (const d of DESTINATIONS) {
@@ -61,7 +60,6 @@ function wantedUrls(destIds: string[], spotIds: Set<string>, countryCodes: Set<s
     add(manifestThumbUrl(d.name, 300));
     add(manifestThumbUrl(d.name, HEADER_PX));
   }
-  for (const sp of SPOTS) if (spotIds.has(sp.id)) add(manifestThumbUrl(spotPhotoTitle(sp), 300));
   for (const code of countryCodes) {
     const name = ALL_COUNTRIES.find(c => c.code === code)?.name;
     if (!name) continue;
@@ -115,7 +113,7 @@ export function useKeepVisitedPhotosOffline(): void {
     if (!useStore.persist.hasHydrated()) return;
     const destIds = DESTINATIONS.filter(d => index.isDestVisited(d.id)).map(d => d.id);
     // After the app's first busy seconds (the map, its pins), so these downloads never compete with them.
-    const t = setTimeout(() => { void sync(wantedUrls(destIds, index.visitedSpotIds, index.visitedCountryCodes)); }, 4000);
+    const t = setTimeout(() => { void sync(wantedUrls(destIds, index.visitedCountryCodes)); }, 4000);
     return () => clearTimeout(t);
   }, [index]);
 }

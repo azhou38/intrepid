@@ -128,33 +128,6 @@ export interface Destination {
   bestTimeBlurb?: string;
 }
 
-export type SpotCategory =
-  | 'museum'
-  | 'landmark'
-  | 'monument'
-  | 'religious'
-  | 'nature'
-  | 'viewpoint'
-  | 'hike'
-  | 'entertainment'
-  | 'market'
-  | 'beach'
-  | 'historic';
-
-export const SPOT_CATEGORY_META: Record<SpotCategory, { label: string; icon: string }> = {
-  museum:        { label: 'Museum',         icon: '🏛️' },
-  landmark:      { label: 'Landmark',       icon: '🗽' },
-  monument:      { label: 'Monument',       icon: '🗿' },
-  religious:     { label: 'Religious Site', icon: '⛪' },
-  nature:        { label: 'Nature & Parks', icon: '🌿' },
-  viewpoint:     { label: 'Viewpoint',      icon: '🌄' },
-  hike:          { label: 'Hike / Trail',   icon: '🥾' },
-  entertainment: { label: 'Entertainment',  icon: '🎭' },
-  market:        { label: 'Market',         icon: '🛍️' },
-  beach:         { label: 'Beach',          icon: '🏖️' },
-  historic:      { label: 'Historic Site',  icon: '🏺' },
-};
-
 export interface PhotoEntry {
   uri: string;
   width: number;
@@ -165,23 +138,9 @@ export interface PhotoEntry {
   // later pick, e.g. on iOS). Absent when the OS didn't provide one (e.g. limited library
   // access, or an Android file picked outside the media library) — those can't be deduped.
   assetId?: string;
-  // When a photo originates from a spot, it's tagged so the destination collage
-  // can show which spot it came from. Absent for photos added at the destination level.
+  // Set on photos logged at a spot in the version of the app with spots. Kept in storage, never shown here.
   spotId?: string;
   spotName?: string;
-}
-
-export interface SavedSpot {
-  spotId: string;
-  destinationId?: string;   // absent for a standalone spot (see Spot in data/spots.ts)
-  rating?: number;       // 1–5 stars
-  visitDate?: string;    // legacy single date (YYYY-MM-DD, day may be '00')
-  notes?: string;        // legacy single note
-  photos?: PhotoEntry[]; // legacy single photo set
-  // Same per-visit journal-entry system as SavedDestination.visits — a spot has no selector
-  // section of its own (see the shared VisitCardList/VisitModuleSheet's own selectorLabel), but
-  // otherwise logs trips the same way.
-  visits?: Visit[];
 }
 
 export interface Visit {
@@ -191,9 +150,9 @@ export interface Visit {
   title?: string;
   startDate: string;
   endDate?: string;
-  // Each visit is its own self-contained log entry (like a separate Strava activity) —
-  // spots visited, photos, and notes all live here per-visit, not shared across every
-  // trip to the destination.
+  // Each visit is its own self-contained log entry (like a separate Strava activity) — photos and notes live here
+  // per-visit. `spotIds` holds the items ticked in the trip editor's selector: a country trip's destinations, and (from
+  // the version of the app with spots) a destination trip's spots, which are kept but not shown.
   spotIds?: string[];
   photos?: PhotoEntry[];
   notes?: string;
