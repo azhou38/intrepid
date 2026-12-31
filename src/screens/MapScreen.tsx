@@ -119,7 +119,6 @@ import CountrySheet, { COUNTRY_MOUNT_SLIDE_DELAY_MS } from '../components/Map/Co
 import ExploreSheet from '../components/Map/ExploreSheet';
 import { pumpTimeouts } from '../utils/pumpedTimeout';
 import { thumbCache, photoCache, fetchWikiThumbnail, prefetchWikiThumbnail, HEADER_PX } from '../utils/photoCache';
-import SelectedDestHalo from '../components/Map/SelectedDestHalo';
 import DestPinImages, { DEST_PIN_SIZE, destPinImageName, type DestPinImageSpec } from '../components/Map/DestPinImages';
 
 const VISITED_COLOR  = '#10B981';
@@ -732,6 +731,21 @@ const MAP_TYPES: { key: MapStyleKey; label: string }[] = [
 // The native destination pin: its photo image (DestPinImages) centred on the coordinate, the name hanging below it.
 // Pins never overlap one another (lower symbolSortKey wins); a name that would collide is dropped while its pin stays
 // (textOptional), and returns once there is room. Mapbox fades both in and out as placements change.
+// The selected destination's pin gets a soft blue halo behind it (blue, not the visited green, so it reads differently
+// from a visited pin). It is a symbol in the pins' own source rather than a circle layer: Mapbox re-tiles a source as the
+// camera zooms, and a circle vanished for a frame or two while the new tiles came in, so the halo flickered on every
+// zoom-out; symbols are carried across tiles like the pins themselves. The image (assets/map/selected-halo.png) is a
+// #3B82F6 disc drawn at 3x, 37.5 pt in radius, solid to 35% of the radius and fading out smoothly to the edge.
+const SELECTED_HALO_IMAGES = { selectedDestHalo: require('../../assets/map/selected-halo.png') };
+const SELECTED_HALO_STYLE: any = {
+  iconImage: 'selectedDestHalo',
+  iconSize: 1 / 3,
+  iconOpacity: 0.52,
+  iconAllowOverlap: true,
+  iconIgnorePlacement: true,
+  iconPitchAlignment: 'viewport',
+};
+
 const DEST_SYMBOL_STYLE: any = {
   iconImage: ['get', 'img'],
   // Always drawn: destPhotoPlan already keeps pins and names apart. They still record their place (ignorePlacement off)
@@ -4508,6 +4522,7 @@ const destItems = useMemo((): DestItem[] =>
         </MapboxGL.ShapeSource>
 
         {nativeDestPins && <DestPinImages specs={nativeDestPins.specs} />}
+        <MapboxGL.Images images={SELECTED_HALO_IMAGES} />
         {nativeDestPins && (
           <MapboxGL.ShapeSource
             id="destPhotos"
@@ -4530,11 +4545,21 @@ const destItems = useMemo((): DestItem[] =>
               pressDest(id);
             }}
           >
-            {destTierOrder().map((tier, i, all) => (
+            {/* The selected destination's pin: a soft blue halo under it (SELECTED_HALO_STYLE), below every pin layer. One
+                array with the tier layers, as ShapeSource takes. */}
+            {[
+            <MapboxGL.SymbolLayer
+              key="selected-halo"
+              id="destSelectedHalo"
+              aboveLayerID="destStampCircles"
+              filter={['all', ['==', ['get', 'id'], selectedDest?.id ?? ''], ['!=', ['get', 'img'], '']] as any}
+              style={SELECTED_HALO_STYLE}
+            />,
+            ...destTierOrder().map((tier, i, all) => (
               <MapboxGL.SymbolLayer
                 key={tier || 'ungated'}
                 id={`destPhotoSymbols-${tier || 'ungated'}`}
-                aboveLayerID={i === 0 ? 'destStampCircles' : `destPhotoSymbols-${all[i - 1] || 'ungated'}`}
+                aboveLayerID={i === 0 ? 'destSelectedHalo' : `destPhotoSymbols-${all[i - 1] || 'ungated'}`}
                 filter={['==', ['get', 'tier'], tier] as any}
                 // The tier's gate is in its opacity (destTierStyle): Mapbox hides it the frame the camera zooms out past
                 // the gate, where destTierOn only learns of the zoom a render later (half a second and more behind a fast
@@ -4543,12 +4568,9 @@ const destItems = useMemo((): DestItem[] =>
                 // below the target's gates on its way out, moves the pins it shows to the ungated '' layer instead.
                 style={destTierStyle(tier, destTierOn(tier))}
               />
-            ))}
+            )),
+            ]}
           </MapboxGL.ShapeSource>
-        )}
-        {/* The selected destination's pin: a blue halo under it (SelectedDestHalo), below the lowest pin layer. */}
-        {nativeDestPins && selectedDest && (
-          <SelectedDestHalo dest={selectedDest} belowLayerID={`destPhotoSymbols-${destTierOrder()[0] || 'ungated'}`} />
         )}
 
         {/* All MarkerViews require the map style to be loaded before Mapbox can
