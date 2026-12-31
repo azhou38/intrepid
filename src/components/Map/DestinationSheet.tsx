@@ -1797,7 +1797,7 @@ function DestinationSheet({
           {/* White behind the tab bar's rounded top corners once pinned under the bar. */}
           <Reanimated.View pointerEvents="none" style={[st.tabCornerFill, { top: COMPACT_BAR_H }, compactBarStyle]} />
           {/* ── TAB BAR — shown only when there is more than one tab (visited: My Visit + About). With About alone, just
-              the bar shows "About" with an up chevron, inviting a swipe up from half screen, and fades away to just its
+              the bar shows "About <name>" with an up chevron, inviting a swipe up from half screen, and fades away to just its
               rounded white top as the sheet goes up to full screen (aboutInnerStyle, aboutPullStyle). */}
           {TAB_ORDER.length > 1 ? (
             <View
@@ -1821,7 +1821,7 @@ function DestinationSheet({
                 }}
               >
                 <View style={st.aboutLabelRow}>
-                  <Text style={st.aboutLabelTxt} numberOfLines={1}>About</Text>
+                  <Text style={st.aboutLabelTxt} numberOfLines={1}>About {destination.name}</Text>
                   <ChevronUp size={17} color="#6B7280" strokeWidth={2.4} />
                 </View>
                 <View style={st.aboutBarLine} />
