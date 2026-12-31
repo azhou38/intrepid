@@ -1070,6 +1070,12 @@ function DestinationSheet({
     [aboutOnly],
   );
   const aboutBarStyle = useAnimatedStyle(() => ({ height: aboutBarHSV.value }));
+  // The label fades with the shrink: the bar's top TAB_BAR_TUCK sits over the hero, so at full screen the label would
+  // otherwise still show there.
+  const aboutInnerStyle = useAnimatedStyle(() => {
+    const span = aboutRowHSV.value - (TAB_BAR_TUCK + 1);
+    return { opacity: span <= 0 ? 1 : Math.min(1, Math.max(0, (aboutBarHSV.value - (TAB_BAR_TUCK + 1)) / span)) };
+  });
 
   // Hero height animates CONTINUOUSLY with the drag — one single element that grows from
   // its collapsed-height crop up to its full height (fullHeroH), rather than a separate
@@ -1787,7 +1793,8 @@ function DestinationSheet({
           ) : (
             <Reanimated.View pointerEvents="none" style={[st.tabBar, st.aboutBar, aboutBarStyle]}>
               {/* Measured at its natural height (the bar's own height is animated, see aboutBarHSV). */}
-              <View
+              <Reanimated.View
+                style={[st.aboutBarInner, aboutInnerStyle]}
                 onLayout={e => {
                   const h = e.nativeEvent.layout.height;
                   aboutRowHSV.value = h; tabBarHAnim.value = h; tabBarWSV.value = e.nativeEvent.layout.width;
@@ -1798,7 +1805,7 @@ function DestinationSheet({
                   <ChevronUp size={17} color="#6B7280" strokeWidth={2.4} />
                 </View>
                 <View style={st.aboutBarLine} />
-              </View>
+              </Reanimated.View>
             </Reanimated.View>
           )}
         </View>
@@ -2071,6 +2078,9 @@ const st = StyleSheet.create({
   // one point so no hairline of the hero shows through the seam at full screen.
   aboutBar:      { marginTop: 0, marginBottom: -1, borderBottomWidth: 0 },
   aboutBarLine:  { height: 1, backgroundColor: '#D1D5DB' },
+  // The bar lays its children out in a row (tabBar): full width, at its own natural height rather than stretched to the
+  // bar's animated one, so it stays centred and is measured at its real height.
+  aboutBarInner: { width: '100%', alignSelf: 'flex-start' },
   aboutLabelRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
                    paddingVertical: 15, paddingHorizontal: 24 },
   aboutLabelTxt: { fontSize: 15, fontWeight: '600', color: '#6B7280', flexShrink: 1 },
