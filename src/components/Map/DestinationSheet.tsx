@@ -701,8 +701,6 @@ function DestinationSheet({
   // Derived indicator position for the tab bar underline — evenly spaced by tab count
   // Moved with a transform, not `left`: a layout change every frame of the slide re-laid-out the whole sheet.
   const tabBarWSV = useSharedValue(W);
-  // With About alone: how far the content is pulled up under the see-through part of the tab bar's space (see TAB BAR).
-  const [bareTabGap, setBareTabGap] = useState(54 - TAB_BAR_TUCK);
   // A destination not yet visited has a single tab (About): interpolate needs two points, so the underline just stays put.
   const tabIndicatorStyle = useAnimatedStyle(() => ({
     transform: [{ translateX: TAB_ORDER.length < 2 ? 0 : interpolate(
@@ -1760,10 +1758,9 @@ function DestinationSheet({
           <View pointerEvents="none" style={{ height: COMPACT_BAR_H }} />
           {/* White behind the tab bar's rounded top corners once pinned under the bar. */}
           <Reanimated.View pointerEvents="none" style={[st.tabCornerFill, { top: COMPACT_BAR_H }, compactBarStyle]} />
-          {/* ── TAB BAR — tabs shown only when there is more than one (visited: My Visit + About). With About alone the bar
-              keeps its full height (the row laid out invisibly, so the half-screen sheet crops the hero exactly as it does
-              with tabs), but only its rounded white top over the hero is drawn: the rest is see-through, and the content is
-              pulled up under it (bareTabGap), so the first heading sits just below the hero and shows at half screen. */}
+          {/* ── TAB BAR — shown only when there is more than one tab (visited: My Visit + About). With About alone, just
+              its white rounded top stays, tucked over the hero's bottom edge, so the half-screen sheet shows the hero with
+              a thin white strip at its foot. */}
           {TAB_ORDER.length > 1 ? (
             <View
               style={[st.tabBar, { marginTop: 0 }]}
@@ -1775,15 +1772,8 @@ function DestinationSheet({
             <View
               pointerEvents="none"
               style={[st.tabBar, st.tabBarBare]}
-              onLayout={e => {
-                const h = e.nativeEvent.layout.height;
-                tabBarHAnim.value = h; tabBarWSV.value = e.nativeEvent.layout.width;
-                setBareTabGap(Math.max(0, h - TAB_BAR_TUCK));
-              }}
-            >
-              <View style={st.tabBarBareCap} />
-              <View style={st.tabRowHidden}>{renderTabBarRow()}</View>
-            </View>
+              onLayout={e => { tabBarHAnim.value = e.nativeEvent.layout.height; tabBarWSV.value = e.nativeEvent.layout.width; }}
+            />
           )}
         </View>
 
@@ -1792,8 +1782,7 @@ function DestinationSheet({
             switch. */}
         <GestureDetector gesture={tabSwipeGesture}>
         <View
-          style={{ flexGrow: 1, backgroundColor: 'white', paddingBottom: insets.bottom + 55,
-                   marginTop: TAB_ORDER.length < 2 ? -bareTabGap : 0 }}
+          style={{ flexGrow: 1, backgroundColor: 'white', paddingBottom: insets.bottom + 55 }}
         >
           {/* ── CONTENT ────────────────────────────────────────────────── */}
           <View style={[st.content, TAB_ORDER.length < 2 && st.contentNoTabs]}>
@@ -2052,13 +2041,10 @@ const st = StyleSheet.create({
     zIndex: 1,
     overflow: 'hidden',
   },
-  // The tab bar with only About: no tabs, just the rounded white top over the hero's bottom edge.
-  // The tab bar with only About: same height, see-through (border kept for the height, but clear), with only its rounded
-  // white top drawn, one point taller than the tuck so it overlaps the content's top edge and no seam shows.
-  tabBarBare: { marginTop: 0, backgroundColor: 'transparent', borderBottomColor: 'transparent' },
-  tabBarBareCap: { position: 'absolute', top: 0, left: 0, right: 0, height: TAB_BAR_TUCK + 1, backgroundColor: 'white',
-                   borderTopLeftRadius: 24, borderTopRightRadius: 24 },
-  tabRowHidden: { flex: 1, flexDirection: 'row', opacity: 0 },
+  // The tab bar with only About: no tabs, just the rounded white top over the hero's bottom edge. One point taller than
+  // the tuck, and pulled back by one, so it overlaps the content below: without the tab bar's border on that seam, a
+  // hairline of the hero photo showed through it while the sheet moved.
+  tabBarBare: { marginTop: 0, height: TAB_BAR_TUCK + 1, marginBottom: -1, borderBottomWidth: 0 },
   // Fixed copy of tabBar shown once scrolling passes the inline one — flat top (no
   // marginTop/radius carried over, since it's not tucked under the hero here) and a touch
   // of shadow so it visually separates from the content sliding underneath it.
