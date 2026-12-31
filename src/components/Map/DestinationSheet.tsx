@@ -701,8 +701,9 @@ function DestinationSheet({
   // Derived indicator position for the tab bar underline — evenly spaced by tab count
   // Moved with a transform, not `left`: a layout change every frame of the slide re-laid-out the whole sheet.
   const tabBarWSV = useSharedValue(W);
+  // A destination not yet visited has a single tab (About): interpolate needs two points, so the underline just stays put.
   const tabIndicatorStyle = useAnimatedStyle(() => ({
-    transform: [{ translateX: interpolate(
+    transform: [{ translateX: TAB_ORDER.length < 2 ? 0 : interpolate(
       tabSlideAnim.value,
       TAB_ORDER.map((_, i) => -i * W).reverse(),
       TAB_ORDER.map((_, i) => (i * tabBarWSV.value) / TAB_ORDER.length).reverse(),
