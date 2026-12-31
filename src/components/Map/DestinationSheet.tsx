@@ -83,6 +83,12 @@ const TAB_BAR_TUCK = 24;
 // The content's top gap above the first heading (st.content's top padding plus st.aboutFirstSection's margin), closed at
 // full screen on a sheet with only the About tab (see aboutPullStyle).
 const ABOUT_FULL_PULL = 16 + 8;
+// The slide off the bottom when the X or the back pill closes the sheet: long enough, and eased at both ends, that it
+// reads as the sheet going down rather than vanishing (180 ms, accelerating all the way, looked sudden). Keep MapScreen's
+// SHEET_EXIT_MS in step.
+const SHEET_EXIT_MS = 280;
+const SHEET_EXIT_FROM_FULL_MS = 380;
+const SHEET_EXIT_EASING = Easing.inOut(Easing.quad);
 // The About bar's label height below its rounded top (its measured value, aboutGapSV, is a shared value; this is for layout).
 const ABOUT_GAP_EST = 26;
 // Peek — slid down further than collapsed, so only a thin strip of the hero image (with the
@@ -1350,7 +1356,7 @@ function DestinationSheet({
     closingRef.current = true;
     if (__DEV__) console.log('[sheet] Destination', destination.id, snapStateRef.current, '-> closed', 'reason=exit');
     sheetPose.set(null);
-    hidePeekSV.value = 1; slideAnim.value = withTiming(CLOSE_POS, { duration: 180, easing: Easing.in(Easing.cubic) });
+    hidePeekSV.value = 1; slideAnim.value = withTiming(CLOSE_POS, { duration: SHEET_EXIT_MS, easing: SHEET_EXIT_EASING });
   }, [exitSignal]);
 
   // The UI-thread exit (exitSV, see its prop): marks the sheet closing on the JS side, slides it out, and reports back.
@@ -1366,8 +1372,8 @@ function DestinationSheet({
       exitingSV.value = true;
       runOnJS(markExiting)();
       // From above half-screen (full screen: a spot opened from the spot grid) the slide is twice as long, so it gets longer too.
-      const exitMs = slideAnim.value < COLLAPSED_Y - 1 ? 280 : 180;
-      hidePeekSV.value = 1; slideAnim.value = withTiming(CLOSE_POS, { duration: exitMs, easing: Easing.in(Easing.cubic) }, () => { runOnJS(exitDone)(); });
+      const exitMs = slideAnim.value < COLLAPSED_Y - 1 ? SHEET_EXIT_FROM_FULL_MS : SHEET_EXIT_MS;
+      hidePeekSV.value = 1; slideAnim.value = withTiming(CLOSE_POS, { duration: exitMs, easing: SHEET_EXIT_EASING }, () => { runOnJS(exitDone)(); });
     },
     [exitSV],
   );

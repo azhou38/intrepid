@@ -1,4 +1,4 @@
-import React, { useRef, useState, useMemo, useCallback, useEffect, useLayoutEffect } from 'react';
+import React, { useRef, useState, useMemo, useCallback, useEffect, useLayoutEffect, useSyncExternalStore, memo } from 'react';
 import FlagImage from '../components/FlagImage';
 import { unstable_batchedUpdates, View, StyleSheet, Pressable, Text, Dimensions, Animated, Platform, TextInput, Image, Easing as RNEasing, Keyboard, ScrollView } from 'react-native';
 import Reanimated, { useSharedValue, useAnimatedStyle, useAnimatedReaction, runOnJS, withTiming, Easing, interpolate as rInterpolate, Extrapolation as RExtrapolation, type SharedValue } from 'react-native-reanimated';
@@ -660,6 +660,42 @@ const haloTierStyle = (tier: string, on: boolean, strength = 1) => {
   return st;
 };
 
+// Hiding the selected pin's halo the moment X or the back pill is pressed. It is its own tiny store, read only by
+// SelectedHaloLayers, so hiding it re-renders that component alone: state in MapScreen re-rendered the whole map screen at
+// the tap, in the middle of the sheet's slide-off, which made the slide stutter.
+let haloHiddenFor: string | null = null;
+const haloListeners = new Set<() => void>();
+const setHaloHiddenFor = (id: string | null) => {
+  if (haloHiddenFor === id) return;
+  haloHiddenFor = id;
+  haloListeners.forEach(f => f());
+};
+const subscribeHalo = (f: () => void) => { haloListeners.add(f); return () => { haloListeners.delete(f); }; };
+const getHaloHiddenFor = () => haloHiddenFor;
+
+// The selected pin's halo layers, one per tier (haloTierStyle), inside the destination pins' ShapeSource, which hands
+// every child its `sourceID`; passed on here to each layer.
+const SelectedHaloLayers = memo(function SelectedHaloLayers({ sourceID, destId, layers }: {
+  sourceID?: string; destId: string; layers: { tier: string; style: any }[];
+}) {
+  const hiddenFor = useSyncExternalStore(subscribeHalo, getHaloHiddenFor);
+  const id = destId && destId !== hiddenFor ? destId : '';
+  return (
+    <>
+      {layers.map(({ tier, style }, i) => (
+        <MapboxGL.SymbolLayer
+          key={`halo-${tier || 'ungated'}`}
+          id={`destSelectedHalo-${tier || 'ungated'}`}
+          sourceID={sourceID}
+          aboveLayerID={i === 0 ? 'destStampCircles' : `destSelectedHalo-${layers[i - 1].tier || 'ungated'}`}
+          filter={['all', ['==', ['get', 'tier'], tier], ['==', ['get', 'id'], id], ['!=', ['get', 'img'], '']] as any}
+          style={style}
+        />
+      ))}
+    </>
+  );
+});
+
 // How many zoom levels out from a destination's settled home view counts as "zoomed out" for
 // its return arrow — log2(1.6), i.e. the same 1.6× visible-span threshold this used to express
 // as a latitudeDelta ratio. Measured on the camera's zoom LEVEL rather than its reported bounds:
@@ -1155,12 +1191,9 @@ export default function MapScreen({ onMapReady }: { onMapReady?: () => void } = 
   const [mapReady, setMapReady] = useState(false);
   const [mapState,       setMapState      ] = useState<MapState>('world');
   const [selectedDest, setSelectedDest] = useState<Destination | null>(null);
-  // A destination whose halo the X or the back pill has already taken away while its close is still running
-  // (handleCloseToMap, handleUpNav). Cleared
-  // once nothing is selected, so opening it again brings the halo back.
-  const [haloOffFor, setHaloOffFor] = useState<string | null>(null);
-  useEffect(() => { if (!selectedDest && haloOffFor) setHaloOffFor(null); }, [selectedDest, haloOffFor]);
-  const haloDestId = selectedDest && selectedDest.id !== haloOffFor ? selectedDest.id : '';
+  // The halo the X or the back pill took away at the tap (setHaloHiddenFor, handleCloseToMap / handleUpNav) comes back
+  // once nothing is selected, so opening that destination again shows it.
+  useEffect(() => { if (!selectedDest) setHaloHiddenFor(null); }, [selectedDest]);
   // Exact distance from the screen bottom to the top of the destination compact card,
   // reported live by DestinationSheet once it measures itself — lets the back-nav pill
   // reproduce the same real gap above it, rather than guessing a fixed offset that drifts
@@ -3355,7 +3388,7 @@ const destItems = useMemo((): DestItem[] =>
   // (the pill collapses instead), but run immediately if it ever does.
   const [sheetExitSignal, setSheetExitSignal] = useState(0);
   const sheetExitingRef = useRef(false);
-  const SHEET_EXIT_MS = 180;
+  const SHEET_EXIT_MS = 280;   // as DestinationSheet's own
   // The open sheet (destination or country) slides out on the UI thread (sheetExitSV) without a re-render here or in
   // the sheet, and the close runs when its slide has finished (onSheetExited) rather than after a timer. Bumping sheetExitSignal (state)
   // re-rendered the whole map screen and the sheet first, which delayed the slide by 240–370 ms after the X tap.
@@ -3406,7 +3439,7 @@ const destItems = useMemo((): DestItem[] =>
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     // Going out a level: the sheet slides all the way off, then the parent's rises.
     // The selected pin's halo goes at the tap, as with X (handleCloseToMap).
-    if (selectedDest) { setHaloOffFor(selectedDest.id); startCountryBackZoom(); closeWithSheetExit(() => handleCloseDestinationSheetToCountry(), true); }
+    if (selectedDest) { setHaloHiddenFor(selectedDest.id); startCountryBackZoom(); closeWithSheetExit(() => handleCloseDestinationSheetToCountry(), true); }
   }, [selectedDest, handleCloseDestinationSheetToCountry, closeWithSheetExit, startCountryBackZoom]);
   // The X pill: close to the map (the sheet slides off first, then the camera steps back; see the *View closes).
   // The zoom an X close will fly out to (the same rules as the close handlers), or null where the camera stays put.
@@ -3451,7 +3484,7 @@ const destItems = useMemo((): DestItem[] =>
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     fadeCrumbForClose();
     // The selected pin's halo goes at the tap, not when the zoom-out lands and the selection clears.
-    if (selectedDest) setHaloOffFor(selectedDest.id);
+    if (selectedDest) setHaloHiddenFor(selectedDest.id);
     const close = selectedDest ? handleCloseDestinationToCountryView
       : handleCloseCountry;
     // Where every X close lands: nothing selected. The pins plan for that from the tap (navTargetRef, at the target zoom
@@ -4174,6 +4207,18 @@ const destItems = useMemo((): DestItem[] =>
     return { shape: { type: 'FeatureCollection' as const, features }, specs: destPinSpecListRef.current };
   }, [promotedDests, visitIndex, destPhotoPlan, planDest, stablePhotoIds, backPlan, closeTarget]);
 
+  // The selected pin's halo layers (SelectedHaloLayers): one per tier, styled like that tier's pins. Kept as the same
+  // array while nothing in it changes (the styles are cached objects), so the memoized component skips the map screen's
+  // renders.
+  const haloStrength = mapType === 'satellite' ? SATELLITE_HALO_STRENGTH : 1;
+  const haloLayersNow = destTierOrder().map(tier => ({ tier, style: haloTierStyle(tier, destTierOn(tier), haloStrength) }));
+  const haloLayersRef = useRef(haloLayersNow);
+  const prevHalo = haloLayersRef.current;
+  if (prevHalo.length !== haloLayersNow.length || haloLayersNow.some((l, i) => l.tier !== prevHalo[i].tier || l.style !== prevHalo[i].style)) {
+    haloLayersRef.current = haloLayersNow;
+  }
+  const haloLayers = haloLayersRef.current;
+
   // Destination taps, from a photo pin or a dot. A dot only takes a tap while it shows: each fades out below its tier's zoom
   // (stampOpacityExpr) but stays in the data.
   // Tested at the WHOLE zoom level below the camera's, as Mapbox draws them: stampOpacityExpr reads both the zoom and each
@@ -4581,15 +4626,7 @@ const destItems = useMemo((): DestItem[] =>
                 faded exactly like that tier's pin layer (haloTierStyle), so the halo goes when its pin turns back into a
                 dot rather than lingering. One array with the pin layers, as ShapeSource takes. */}
             {[
-            ...destTierOrder().map((tier, i, all) => (
-              <MapboxGL.SymbolLayer
-                key={`halo-${tier || 'ungated'}`}
-                id={`destSelectedHalo-${tier || 'ungated'}`}
-                aboveLayerID={i === 0 ? 'destStampCircles' : `destSelectedHalo-${all[i - 1] || 'ungated'}`}
-                filter={['all', ['==', ['get', 'tier'], tier], ['==', ['get', 'id'], haloDestId], ['!=', ['get', 'img'], '']] as any}
-                style={haloTierStyle(tier, destTierOn(tier), mapType === 'satellite' ? SATELLITE_HALO_STRENGTH : 1)}
-              />
-            )),
+            <SelectedHaloLayers key="selected-halo" destId={selectedDest?.id ?? ''} layers={haloLayers} />,
             ...destTierOrder().map((tier, i, all) => (
               <MapboxGL.SymbolLayer
                 key={tier || 'ungated'}
