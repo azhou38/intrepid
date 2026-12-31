@@ -1,6 +1,7 @@
 import React, { memo, useEffect, useRef, useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import PinPhoto from './PinPhoto';
+import { pp } from '../../utils/pinProbe';   // TEMP probe
 import { photoSubject } from '../../utils/subjectCrop';
 import MapboxGL from '@rnmapbox/maps';
 import type { Destination } from '../../types';
@@ -54,6 +55,7 @@ const DestPinImage = memo(function DestPinImage({ spec }: { spec: DestPinImageSp
     timers.current.push(setTimeout(() => setTries(t => t + 1), 1500 * (tries + 1)));
   };
   const snap = () => {
+    if (dest.id === 'wyndham') pp(`wyndham pin image snapshot (url=${url ? 'yes' : 'no'})`);   // TEMP probe
     timers.current.push(setTimeout(() => imageRef.current?.refresh(), 60));
     timers.current.push(setTimeout(() => imageRef.current?.refresh(), 500));
   };

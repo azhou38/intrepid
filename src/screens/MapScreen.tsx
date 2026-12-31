@@ -114,6 +114,7 @@ import CircleFlag from '../components/CircleFlag';
 import PinPhoto from '../components/Map/PinPhoto';
 import { VisitToastHost } from '../components/Map/VisitToast';
 import { photoSubject } from '../utils/subjectCrop';
+import { probeStart, pp } from '../utils/pinProbe';   // TEMP probe
 import { computeSearchResults, SEARCH_PLACEHOLDER, computeSuggestions, SearchResultRows, toRecentSearch, type SearchResult } from '../components/Map/SearchResults';
 import CountrySheet, { COUNTRY_MOUNT_SLIDE_DELAY_MS } from '../components/Map/CountrySheet';
 import ExploreSheet from '../components/Map/ExploreSheet';
@@ -1858,6 +1859,7 @@ export default function MapScreen({ onMapReady }: { onMapReady?: () => void } = 
   const tierZoom = zoomInTier ? Math.max(camZoom, zoomInTier.target) : camZoom;
   const destTierOn = (tier: string): boolean => {
     const on = destGateOn(tier, tierZoom);
+    if (destTierOnRef.current.get(tier) !== on) pp(`tier '${tier}' -> ${on} (gate ${destGateZooms()[tier]?.toFixed(3)}, tierZoom ${tierZoom.toFixed(3)}, camZoom ${camZoom.toFixed(3)})`);   // TEMP probe
     destTierOnRef.current.set(tier, on);
     return on;
   };
@@ -3342,6 +3344,7 @@ const destItems = useMemo((): DestItem[] =>
     openPeeked = false,
     opts?: { cameraStarted?: boolean },   // "← Country" started this move at the tap (see handleCloseDestinationSheetToCountry)
   ) => {
+    probeStart(`country tap ${cluster.countryCode} camZoom=${camZoomRef.current.toFixed(3)}`);   // TEMP probe
     lastCountryPressRef.current = Date.now();
     selectedCountryRef.current = cluster;
     countryHomeRegionRef.current = null;
@@ -3941,6 +3944,7 @@ const destItems = useMemo((): DestItem[] =>
     // instead of idle — by the time onMapIdle fires here, the glide-back has already
     // finished and the region below is normally already back within bounds.
 
+    pp(`idle zoom=${state.properties.zoom.toFixed(3)} movePending=${movePending}`);   // TEMP probe
     setRegion(newRegion);
     setCamZoom(state.properties.zoom);
     zoomSampleRef.current = null;
@@ -4229,6 +4233,9 @@ const destItems = useMemo((): DestItem[] =>
       if (!specs.has(img)) { specs.set(img, { name: img, dest, visited, badge, selected: false }); added = true; }
     }
     if (added) destPinSpecListRef.current = [...specs.values()];
+    // TEMP probe
+    { const w = features.filter(f => f.properties?.id === 'wyndham').map(f => `${f.properties?.img ? 'pin' : 'name'}(tier=${f.properties?.tier},sort=${f.properties?.sort})`).join(' ');
+      pp(`pins n=${features.length} camZoom=${camZoom.toFixed(3)} tierZoom=${tierZoom.toFixed(3)} zin=${zoomInTierRef.current ? zoomInTierRef.current.target.toFixed(3) : '-'} planZoom=${planZoom.toFixed(3)} wyndham=[${w || 'absent'}] fade=${destPhotoPlan.fadeTier.get('wyndham')}@${destGateZooms()[destPhotoPlan.fadeTier.get('wyndham') ?? '']?.toFixed(3)} nameT=${destPhotoPlan.nameTier.get('wyndham')}@${destGateZooms()[destPhotoPlan.nameTier.get('wyndham') ?? '']?.toFixed(3)} on=${[...destTierOnRef.current].filter(([,v]) => v).map(([k]) => k || "''").join(',')} plan=${planCountry?.countryCode}/${planDest?.id ?? '-'} backPlan=${backPlan}`); }
     return { shape: { type: 'FeatureCollection' as const, features }, specs: destPinSpecListRef.current };
   }, [promotedDests, visitIndex, destPhotoPlan, planDest, stablePhotoIds, backPlan, closeTarget]);
 
